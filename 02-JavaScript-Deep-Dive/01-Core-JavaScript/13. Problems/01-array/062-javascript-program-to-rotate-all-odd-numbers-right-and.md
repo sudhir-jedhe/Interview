@@ -16,33 +16,33 @@
 // the above approach
 
 // function to left rotate
-function left_rotate(arr) {
-  let last = arr[1];
-  for (let i = 3; i < 6; i = i + 2) {
-    arr[i - 2] = arr[i];
+function rotateEvenPositionsLeft(numbers) {
+  let firstEvenPositionValue = numbers[1];
+  for (let oddIndex = 3; oddIndex < 6; oddIndex = oddIndex + 2) {
+    numbers[oddIndex - 2] = numbers[oddIndex];
   }
-  arr[6 - 1] = last;
+  numbers[6 - 1] = firstEvenPositionValue;
 }
 
 // function to right rotate
-function right_rotate(arr) {
-  let start = arr[6 - 2];
-  for (let i = 6 - 4; i >= 0; i = i - 2) {
-    arr[i + 2] = arr[i];
+function rotateOddPositionsRight(numbers) {
+  let lastOddPositionValue = numbers[6 - 2];
+  for (let evenIndex = 6 - 4; evenIndex >= 0; evenIndex = evenIndex - 2) {
+    numbers[evenIndex + 2] = numbers[evenIndex];
   }
-  arr[0] = start;
+  numbers[0] = lastOddPositionValue;
 }
 
 // Function to rotate the array
-function rotate(arr) {
-  left_rotate(arr);
-  right_rotate(arr);
-  for (let i = 0; i < 6; i++) {
-    document.write(arr[i] + " ");
+function rotateOddRightAndEvenLeft(numbers) {
+  rotateEvenPositionsLeft(numbers);
+  rotateOddPositionsRight(numbers);
+  for (let index = 0; index < 6; index++) {
+    document.write(numbers[index] + " ");
   }
 }
 
-let arr = [1, 2, 3, 4, 5, 6];
+let numbers = [1, 2, 3, 4, 5, 6];
 
-rotate(arr);
+rotateOddRightAndEvenLeft(numbers);
 ```

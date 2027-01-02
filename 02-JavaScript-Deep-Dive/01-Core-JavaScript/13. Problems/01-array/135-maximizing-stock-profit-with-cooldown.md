@@ -20,36 +20,42 @@
 
 // Javascript program to maximize profit by buying and
 // selling stock with cooldown
-function maximumProfit(v) {
-  var n = v.length;
-  var dp = new Array(n + 1);
-  for (var i = 0; i < n + 1; i++) {
-    dp[i] = new Array(3);
-    for (var j = 0; j < 3; j++) {
-      dp[i][j] = 0;
+function calculateMaxStockProfit(stockPrices) {
+  var totalDays = stockPrices.length;
+  var profitTable = new Array(totalDays + 1);
+  for (var dayIndex = 0; dayIndex < totalDays + 1; dayIndex++) {
+    profitTable[dayIndex] = new Array(3);
+    for (var stateIndex = 0; stateIndex < 3; stateIndex++) {
+      profitTable[dayIndex][stateIndex] = 0;
     }
   }
-  dp[0][0] = -v[0];
+  profitTable[0][0] = -stockPrices[0];
 
-  for (var i = 1; i <= n; i++) {
+  for (var dayIndex = 1; dayIndex <= totalDays; dayIndex++) {
     // Maximum of buy state profit till the previous day or
     // buying a new stock with the cooldown state of the previous day
-    dp[i][0] = Math.max(dp[i - 1][0], dp[i - 1][2] - v[i - 1]);
+    profitTable[dayIndex][0] = Math.max(
+      profitTable[dayIndex - 1][0],
+      profitTable[dayIndex - 1][2] - stockPrices[dayIndex - 1]
+    );
 
     // Maximum of sold state profit till the previous day or
     // selling the stock on the current day with the buy state
     // of the previous day
-    dp[i][1] = Math.max(dp[i - 1][1], dp[i - 1][0] + v[i - 1]);
+    profitTable[dayIndex][1] = Math.max(
+      profitTable[dayIndex - 1][1],
+      profitTable[dayIndex - 1][0] + stockPrices[dayIndex - 1]
+    );
 
     // Sold state of the previous day
-    dp[i][2] = dp[i - 1][1];
+    profitTable[dayIndex][2] = profitTable[dayIndex - 1][1];
   }
   // Return the sold state profit of the final day
-  return dp[n][1];
+  return profitTable[totalDays][1];
 }
 
-var v = [1, 2, 3, 0, 2];
-console.log(maximumProfit(v));
+var samplePrices = [1, 2, 3, 0, 2];
+console.log(calculateMaxStockProfit(samplePrices));
 
 // This code is contributed by Tapesh(tapeshdua420)
 ```

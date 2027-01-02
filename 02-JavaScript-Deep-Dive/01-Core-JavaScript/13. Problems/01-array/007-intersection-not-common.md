@@ -1,6 +1,6 @@
 # **Find Non-Common Elements Between Two Arrays (Array Difference)**
 
-Your code finds elements from `ar1` that are **not present in&#x20;**`ar2`.
+Your code finds elements from `firstArray` that are **not present in&#x20;**`secondArray`.
 
 This operation is called **Array Difference** or **Relative Complement**, not intersection.
 
@@ -11,8 +11,8 @@ Given two arrays, return elements from the first array that do not exist in the 
 ### **Input**
 
 ```javascript
-const ar1 = [1, 2, 3, 4];
-const ar2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 ```
 
 ### **Output**
@@ -23,7 +23,7 @@ const ar2 = [2, 4];
 
 ### **Explanation**
 
-- `1` is not present in `ar2`.
+- `1` is not present in `secondArray`.
 - `2` is present, so exclude it.
 - `3` is not present, so include it.
 - `4` is present, so exclude it.
@@ -33,11 +33,11 @@ const ar2 = [2, 4];
 Your first implementation:
 
 ```javascript
-const unCommon = ar1.filter(function (i) {
-  return this.indexOf(i) < 0;
-}, ar2);
+const nonCommonElements = firstArray.filter(function (currentElement) {
+  return this.indexOf(currentElement) < 0;
+}, secondArray);
 
-console.log(unCommon); // [1, 3]
+console.log(nonCommonElements); // [1, 3]
 ```
 
 ### **How does the second argument work?**
@@ -53,16 +53,16 @@ Inside a regular callback function, `this` refers to the supplied `thisArg`.
 Therefore:
 
 ```javascript
-this.indexOf(i);
+this.indexOf(currentElement);
 ```
 
 is equivalent to:
 
 ```javascript
-ar2.indexOf(i);
+secondArray.indexOf(currentElement);
 ```
 
-For every element in `ar1`, we check whether it exists in `ar2`.
+For every element in `firstArray`, we check whether it exists in `secondArray`.
 
 **Complexity:**
 
@@ -76,17 +76,19 @@ Here, `n` and `m` are the lengths of the two arrays.
 Your second implementation is simpler:
 
 ```javascript
-const unCommon = ar1.filter((value) => {
-  return !ar2.includes(value);
+const nonCommonElements = firstArray.filter((currentValue) => {
+  return !secondArray.includes(currentValue);
 });
 
-console.log(unCommon); // [1, 3]
+console.log(nonCommonElements); // [1, 3]
 ```
 
 Or:
 
 ```javascript
-const unCommon = ar1.filter((value) => !ar2.includes(value));
+const nonCommonElements = firstArray.filter(
+  (currentValue) => !secondArray.includes(currentValue),
+);
 ```
 
 `includes()` returns:
@@ -106,22 +108,22 @@ The `!` operator reverses the result.
 For larger arrays, use a `Set` for efficient membership checking.
 
 ```javascript
-function difference(arr1, arr2) {
-  const set = new Set(arr2);
+function getArrayDifference(firstArray, secondArray) {
+  const excludedValues = new Set(secondArray);
 
-  return arr1.filter((value) => !set.has(value));
+  return firstArray.filter((currentValue) => !excludedValues.has(currentValue));
 }
 
-const ar1 = [1, 2, 3, 4];
-const ar2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 
-console.log(difference(ar1, ar2)); // [1, 3]
+console.log(getArrayDifference(firstArray, secondArray)); // [1, 3]
 ```
 
 ### **How does it work?**
 
-1. Convert `ar2` into a Set.
-2. Iterate over `ar1`.
+1. Convert `secondArray` into a Set.
+2. Iterate over `firstArray`.
 3. Check whether each value exists in the Set.
 4. Keep only values that don't exist.
 
@@ -139,8 +141,8 @@ These three operations are commonly asked in JavaScript interviews.
 **Example arrays**
 
 ```javascript
-const ar1 = [1, 2, 3, 4];
-const ar2 = [2, 4, 5, 6];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4, 5, 6];
 ```
 
 **A. Difference – Elements only in the first array**
@@ -170,38 +172,42 @@ A ∩ B
 ### **Implement all three using Set**
 
 ```javascript
-function difference(arr1, arr2) {
-  const set2 = new Set(arr2);
+function getArrayDifference(firstArray, secondArray) {
+  const secondArrayValues = new Set(secondArray);
 
-  return arr1.filter((value) => !set2.has(value));
+  return firstArray.filter(
+    (currentValue) => !secondArrayValues.has(currentValue),
+  );
 }
 
-function intersection(arr1, arr2) {
-  const set2 = new Set(arr2);
+function getArrayIntersection(firstArray, secondArray) {
+  const secondArrayValues = new Set(secondArray);
 
-  return arr1.filter((value) => set2.has(value));
+  return firstArray.filter((currentValue) =>
+    secondArrayValues.has(currentValue),
+  );
 }
 
-function symmetricDifference(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const set2 = new Set(arr2);
+function getSymmetricDifference(firstArray, secondArray) {
+  const firstArrayValues = new Set(firstArray);
+  const secondArrayValues = new Set(secondArray);
 
   return [
-    ...arr1.filter((value) => !set2.has(value)),
-    ...arr2.filter((value) => !set1.has(value)),
+    ...firstArray.filter((currentValue) => !secondArrayValues.has(currentValue)),
+    ...secondArray.filter((currentValue) => !firstArrayValues.has(currentValue)),
   ];
 }
 
-const ar1 = [1, 2, 3, 4];
-const ar2 = [2, 4, 5, 6];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4, 5, 6];
 
-console.log(difference(ar1, ar2));
+console.log(getArrayDifference(firstArray, secondArray));
 // [1, 3]
 
-console.log(intersection(ar1, ar2));
+console.log(getArrayIntersection(firstArray, secondArray));
 // [2, 4]
 
-console.log(symmetricDifference(ar1, ar2));
+console.log(getSymmetricDifference(firstArray, secondArray));
 // [1, 3, 5, 6]
 ```
 
@@ -210,22 +216,22 @@ console.log(symmetricDifference(ar1, ar2));
 ### **A. Duplicate elements**
 
 ```javascript
-const ar1 = [1, 2, 2, 3, 4];
-const ar2 = [2, 4];
+const firstArray = [1, 2, 2, 3, 4];
+const secondArray = [2, 4];
 
-console.log(difference(ar1, ar2));
+console.log(getArrayDifference(firstArray, secondArray));
 // [1, 3]
 ```
 
-Notice that duplicates of excluded values are removed because those values exist in `ar2`.
+Notice that duplicates of excluded values are removed because those values exist in `secondArray`.
 
 However:
 
 ```javascript
-const ar1 = [1, 1, 2, 3];
-const ar2 = [2];
+const firstArray = [1, 1, 2, 3];
+const secondArray = [2];
 
-console.log(difference(ar1, ar2));
+console.log(getArrayDifference(firstArray, secondArray));
 // [1, 1, 3]
 ```
 
@@ -234,17 +240,17 @@ Duplicates in the first array are preserved.
 ### **B. Empty arrays**
 
 ```javascript
-difference([], [1, 2]); // []
-difference([1, 2], []); // [1, 2]
+getArrayDifference([], [1, 2]); // []
+getArrayDifference([1, 2], []); // [1, 2]
 ```
 
 ### **C. Objects**
 
 ```javascript
-const a = [{ id: 1 }, { id: 2 }];
-const b = [{ id: 1 }];
+const firstObjects = [{ id: 1 }, { id: 2 }];
+const secondObjects = [{ id: 1 }];
 
-console.log(difference(a, b).length); // 2
+console.log(getArrayDifference(firstObjects, secondObjects).length); // 2
 ```
 
 Why?
@@ -254,16 +260,16 @@ JavaScript compares objects by reference, not by their contents. The two `{ id: 
 For object comparison by `id`:
 
 ```javascript
-function differenceById(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function getDifferenceById(firstArray, secondArray) {
+  const excludedIds = new Set(secondArray.map((currentItem) => currentItem.id));
 
-  return arr1.filter((item) => !ids.has(item.id));
+  return firstArray.filter((currentItem) => !excludedIds.has(currentItem.id));
 }
 
-const a = [{ id: 1 }, { id: 2 }];
-const b = [{ id: 1 }];
+const firstObjects = [{ id: 1 }, { id: 2 }];
+const secondObjects = [{ id: 1 }];
 
-console.log(differenceById(a, b));
+console.log(getDifferenceById(firstObjects, secondObjects));
 // [{ id: 2 }]
 ```
 
@@ -278,7 +284,7 @@ console.log(differenceById(a, b));
 7. How does `Set` handle `NaN` and duplicate values?
 8. How would you implement difference while preserving duplicate counts (multiset difference)?
 
-**Important distinction:** Your original implementation computes `ar1 − ar2`, not a symmetric difference. It checks only whether elements of the first array exist in the second array. `<MemoryCite />`
+**Important distinction:** Your original implementation computes `firstArray − secondArray`, not a symmetric difference. It checks only whether elements of the first array exist in the second array. `<MemoryCite />`
 
 # **JavaScript Array Intersection, Difference & Set – 8 Interview Questions**
 
@@ -287,8 +293,8 @@ Let's solve all eight questions with JavaScript implementations, examples, edge 
 We'll use these arrays:
 
 ```javascript
-const arr1 = [1, 2, 2, 3, 4];
-const arr2 = [2, 2, 4, 5, 6];
+const firstArray = [1, 2, 2, 3, 4];
+const secondArray = [2, 2, 4, 5, 6];
 ```
 
 ## **1. How would you implement array intersection without using&#x20;**`includes()`**?**
@@ -298,13 +304,15 @@ const arr2 = [2, 2, 4, 5, 6];
 ### **Approach 1 – Using&#x20;**`Set.has()`
 
 ```javascript
-function intersection(arr1, arr2) {
-  const set = new Set(arr2);
+function getArrayIntersection(firstArray, secondArray) {
+  const secondArrayValues = new Set(secondArray);
 
-  return arr1.filter((value) => set.has(value));
+  return firstArray.filter((currentValue) =>
+    secondArrayValues.has(currentValue),
+  );
 }
 
-console.log(intersection([1, 2, 3, 4], [2, 4, 5, 6]));
+console.log(getArrayIntersection([1, 2, 3, 4], [2, 4, 5, 6]));
 
 // [2, 4]
 ```
@@ -324,22 +332,26 @@ Explanation:
 ### **Approach 2 – Using nested loops (without&#x20;**`includes()`**&#x20;or&#x20;**`Set`**)**
 
 ```javascript
-function intersection(arr1, arr2) {
-  const result = [];
+function getArrayIntersection(firstArray, secondArray) {
+  const commonElements = [];
 
-  for (let i = 0; i < arr1.length; i++) {
-    for (let j = 0; j < arr2.length; j++) {
-      if (arr1[i] === arr2[j]) {
-        result.push(arr1[i]);
+  for (let firstIndex = 0; firstIndex < firstArray.length; firstIndex++) {
+    for (
+      let secondIndex = 0;
+      secondIndex < secondArray.length;
+      secondIndex++
+    ) {
+      if (firstArray[firstIndex] === secondArray[secondIndex]) {
+        commonElements.push(firstArray[firstIndex]);
         break;
       }
     }
   }
 
-  return result;
+  return commonElements;
 }
 
-console.log(intersection([1, 2, 3, 4], [2, 4, 5, 6]));
+console.log(getArrayIntersection([1, 2, 3, 4], [2, 4, 5, 6]));
 
 // [2, 4]
 ```
@@ -349,7 +361,7 @@ console.log(intersection([1, 2, 3, 4], [2, 4, 5, 6]));
 - Time: O(n × m).
 - Space: O(k).
 
-Note: This nested-loop implementation preserves duplicates from `arr1`. It is not a mathematical set intersection when duplicate values exist.
+Note: This nested-loop implementation preserves duplicates from `firstArray`. It is not a mathematical set intersection when duplicate values exist.
 
 ## **2. How would you find symmetric difference between two arrays?**
 
@@ -362,8 +374,8 @@ Mathematically:
 Example:
 
 ```javascript
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4, 5, 6];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4, 5, 6];
 
 // Output: [1, 3, 5, 6]
 ```
@@ -371,28 +383,28 @@ const arr2 = [2, 4, 5, 6];
 ### **Approach 1 – Using Set**
 
 ```javascript
-function symmetricDifference(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const set2 = new Set(arr2);
+function getSymmetricDifference(firstArray, secondArray) {
+  const firstArrayValues = new Set(firstArray);
+  const secondArrayValues = new Set(secondArray);
 
-  const result = [];
+  const symmetricDiffElements = [];
 
-  for (const value of set1) {
-    if (!set2.has(value)) {
-      result.push(value);
+  for (const currentValue of firstArrayValues) {
+    if (!secondArrayValues.has(currentValue)) {
+      symmetricDiffElements.push(currentValue);
     }
   }
 
-  for (const value of set2) {
-    if (!set1.has(value)) {
-      result.push(value);
+  for (const currentValue of secondArrayValues) {
+    if (!firstArrayValues.has(currentValue)) {
+      symmetricDiffElements.push(currentValue);
     }
   }
 
-  return result;
+  return symmetricDiffElements;
 }
 
-console.log(symmetricDifference([1, 2, 3, 4], [2, 4, 5, 6]));
+console.log(getSymmetricDifference([1, 2, 3, 4], [2, 4, 5, 6]));
 
 // [1, 3, 5, 6]
 ```
@@ -405,14 +417,17 @@ console.log(symmetricDifference([1, 2, 3, 4], [2, 4, 5, 6]));
 ### **Approach 2 – Reusable difference function**
 
 ```javascript
-function difference(arr1, arr2) {
-  const set = new Set(arr2);
+function getArrayDifference(firstArray, secondArray) {
+  const excludedValues = new Set(secondArray);
 
-  return arr1.filter((value) => !set.has(value));
+  return firstArray.filter((currentValue) => !excludedValues.has(currentValue));
 }
 
-function symmetricDifference(arr1, arr2) {
-  return [...difference(arr1, arr2), ...difference(arr2, arr1)];
+function getSymmetricDifference(firstArray, secondArray) {
+  return [
+    ...getArrayDifference(firstArray, secondArray),
+    ...getArrayDifference(secondArray, firstArray),
+  ];
 }
 ```
 
@@ -423,13 +438,17 @@ This is easier to maintain because we reuse the difference implementation.
 The simplest approach is using `Set`.
 
 ```javascript
-function uniqueIntersection(arr1, arr2) {
-  const set2 = new Set(arr2);
+function getUniqueIntersection(firstArray, secondArray) {
+  const secondArrayValues = new Set(secondArray);
 
-  return [...new Set(arr1.filter((value) => set2.has(value)))];
+  return [
+    ...new Set(
+      firstArray.filter((currentValue) => secondArrayValues.has(currentValue)),
+    ),
+  ];
 }
 
-console.log(uniqueIntersection([1, 2, 2, 3, 4, 4], [2, 2, 4, 5]));
+console.log(getUniqueIntersection([1, 2, 2, 3, 4, 4], [2, 2, 4, 5]));
 
 // [2, 4]
 ```
@@ -437,26 +456,26 @@ console.log(uniqueIntersection([1, 2, 2, 3, 4, 4], [2, 2, 4, 5]));
 Another approach is to use a Set while iterating:
 
 ```javascript
-function uniqueIntersection(arr1, arr2) {
-  const set2 = new Set(arr2);
-  const result = new Set();
+function getUniqueIntersection(firstArray, secondArray) {
+  const secondArrayValues = new Set(secondArray);
+  const uniqueCommonElements = new Set();
 
-  for (const value of arr1) {
-    if (set2.has(value)) {
-      result.add(value);
+  for (const currentValue of firstArray) {
+    if (secondArrayValues.has(currentValue)) {
+      uniqueCommonElements.add(currentValue);
     }
   }
 
-  return [...result];
+  return [...uniqueCommonElements];
 }
 ```
 
 ### **Difference between the two implementations**
 
-| Implementation     | Duplicate handling                   |
-| ------------------ | ------------------------------------ |
-| `filter()` + `Set` | Removes duplicates after filtering   |
-| Result `Set`       | Prevents duplicates during insertion |
+| Implementation               | Duplicate handling                   |
+| ---------------------------- | ------------------------------------ |
+| `filter()` + `Set`           | Removes duplicates after filtering   |
+| `uniqueCommonElements` `Set` | Prevents duplicates during insertion |
 
 **Complexity:**
 
@@ -468,10 +487,10 @@ function uniqueIntersection(arr1, arr2) {
 JavaScript compares objects by reference, not by their contents.
 
 ```javascript
-const a = { id: 1 };
-const b = { id: 1 };
+const firstObject = { id: 1 };
+const secondObject = { id: 1 };
 
-console.log(a === b); // false
+console.log(firstObject === secondObject); // false
 ```
 
 Although both objects have the same `id`, they are different objects.
@@ -479,24 +498,26 @@ Although both objects have the same `id`, they are different objects.
 ### **Approach – Compare using object ID**
 
 ```javascript
-function intersectionById(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function getIntersectionById(firstArray, secondArray) {
+  const secondArrayIds = new Set(
+    secondArray.map((currentItem) => currentItem.id),
+  );
 
-  return arr1.filter((item) => ids.has(item.id));
+  return firstArray.filter((currentItem) => secondArrayIds.has(currentItem.id));
 }
 
-const users1 = [
+const firstUsers = [
   { id: 1, name: "John" },
   { id: 2, name: "David" },
   { id: 3, name: "Mike" },
 ];
 
-const users2 = [
+const secondUsers = [
   { id: 2, name: "David" },
   { id: 3, name: "Mike" },
 ];
 
-console.log(intersectionById(users1, users2));
+console.log(getIntersectionById(firstUsers, secondUsers));
 ```
 
 Output:
@@ -511,25 +532,31 @@ Output:
 ### **Make it reusable with a selector**
 
 ```javascript
-function intersectionBy(arr1, arr2, getKey) {
-  const keys = new Set(arr2.map(getKey));
+function getIntersectionBy(firstArray, secondArray, getKey) {
+  const secondArrayKeys = new Set(secondArray.map(getKey));
 
-  return arr1.filter((item) => keys.has(getKey(item)));
+  return firstArray.filter((currentItem) =>
+    secondArrayKeys.has(getKey(currentItem)),
+  );
 }
 
-const result = intersectionBy(users1, users2, (user) => user.id);
+const matchingUsers = getIntersectionBy(
+  firstUsers,
+  secondUsers,
+  (currentUser) => currentUser.id,
+);
 
-console.log(result);
+console.log(matchingUsers);
 ```
 
 Now we can compare by different properties:
 
 ```javascript
 // Compare by name.
-intersectionBy(users1, users2, (user) => user.name);
+getIntersectionBy(firstUsers, secondUsers, (currentUser) => currentUser.name);
 
 // Compare by id.
-intersectionBy(users1, users2, (user) => user.id);
+getIntersectionBy(firstUsers, secondUsers, (currentUser) => currentUser.id);
 ```
 
 **Complexity:**
@@ -553,11 +580,11 @@ Both methods check whether a value exists.
 Example:
 
 ```javascript
-const arr = [10, 20, 30];
-const set = new Set(arr);
+const numbers = [10, 20, 30];
+const numberSet = new Set(numbers);
 
-console.log(arr.includes(20)); // true
-console.log(set.has(20)); // true
+console.log(numbers.includes(20)); // true
+console.log(numberSet.has(20)); // true
 ```
 
 ### **When should you use each?**
@@ -581,34 +608,34 @@ Important: Creating a Set has an O(n) construction cost. For just one lookup, co
 **Yes.** JavaScript Set preserves insertion order when iterating.
 
 ```javascript
-const set = new Set();
+const numberSet = new Set();
 
-set.add(10);
-set.add(20);
-set.add(30);
+numberSet.add(10);
+numberSet.add(20);
+numberSet.add(30);
 
-console.log([...set]);
+console.log([...numberSet]);
 // [10, 20, 30]
 ```
 
 Adding an existing value does not create another entry:
 
 ```javascript
-const set = new Set([10, 20, 10, 30, 20]);
+const numberSet = new Set([10, 20, 10, 30, 20]);
 
-console.log([...set]);
+console.log([...numberSet]);
 // [10, 20, 30]
 ```
 
 Deleting and adding a value again places it at the end:
 
 ```javascript
-const set = new Set([10, 20, 30]);
+const numberSet = new Set([10, 20, 30]);
 
-set.delete(20);
-set.add(20);
+numberSet.delete(20);
+numberSet.add(20);
 
-console.log([...set]);
+console.log([...numberSet]);
 // [10, 30, 20]
 ```
 
@@ -628,13 +655,13 @@ This means:
 ### **Example 1 – NaN**
 
 ```javascript
-const set = new Set();
+const valueSet = new Set();
 
-set.add(NaN);
-set.add(NaN);
+valueSet.add(NaN);
+valueSet.add(NaN);
 
-console.log(set.size); // 1
-console.log(set.has(NaN)); // true
+console.log(valueSet.size); // 1
+console.log(valueSet.has(NaN)); // true
 ```
 
 Interestingly:
@@ -648,21 +675,21 @@ But Set considers them equivalent.
 ### **Example 2 – Duplicate primitive values**
 
 ```javascript
-const set = new Set([1, 1, 2, 2, 3]);
+const uniqueNumbers = new Set([1, 1, 2, 2, 3]);
 
-console.log([...set]);
+console.log([...uniqueNumbers]);
 // [1, 2, 3]
 ```
 
 ### **Example 3 – Objects**
 
 ```javascript
-const obj1 = { id: 1 };
-const obj2 = { id: 1 };
+const firstObject = { id: 1 };
+const secondObject = { id: 1 };
 
-const set = new Set([obj1, obj2]);
+const objectSet = new Set([firstObject, secondObject]);
 
-console.log(set.size); // 2
+console.log(objectSet.size); // 2
 ```
 
 Although the objects have identical properties, they are different references.
@@ -678,8 +705,8 @@ But **multiset difference** considers how many times each value appears.
 Consider:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3, 4];
-const arr2 = [2, 2, 4];
+const firstArray = [1, 2, 2, 2, 3, 4];
+const secondArray = [2, 2, 4];
 ```
 
 Normal difference:
@@ -696,41 +723,44 @@ Multiset difference:
 
 Why?
 
-| Value | Count in arr1 | Count in arr2 | Remaining |
-| ----- | ------------- | ------------- | --------- |
-| 1     | 1             | 0             | 1         |
-| 2     | 3             | 2             | 1         |
-| 3     | 1             | 0             | 1         |
-| 4     | 1             | 1             | 0         |
+| Value | Count in firstArray | Count in secondArray | Remaining |
+| ----- | ------------------- | -------------------- | --------- |
+| 1     | 1                   | 0                    | 1         |
+| 2     | 3                   | 2                    | 1         |
+| 3     | 1                   | 0                    | 1         |
+| 4     | 1                   | 1                    | 0         |
 
 ### **Approach – Using Map frequency counting**
 
 ```javascript
-function multisetDifference(arr1, arr2) {
-  const frequency = new Map();
+function getMultisetDifference(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
 
-  // Count occurrences in arr2.
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  // Count occurrences in secondArray.
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
-  const result = [];
+  const remainingElements = [];
 
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
+    if (availableCount > 0) {
       // Consume one matching occurrence.
-      frequency.set(value, count - 1);
+      secondArrayCounts.set(currentValue, availableCount - 1);
     } else {
-      result.push(value);
+      remainingElements.push(currentValue);
     }
   }
 
-  return result;
+  return remainingElements;
 }
 
-console.log(multisetDifference([1, 2, 2, 2, 3, 4], [2, 2, 4]));
+console.log(getMultisetDifference([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 
 // [1, 2, 3]
 ```
@@ -746,7 +776,7 @@ Map {
 }
 ```
 
-Then we iterate through `arr1`.
+Then we iterate through `firstArray`.
 
 - `1`: Not present in the map → keep it.
 - First `2`: Count is 2 → consume one.
@@ -764,7 +794,7 @@ Final result:
 **Complexity:**
 
 - Time: O(n + m) expected.
-- Space: O(u), where `u` is the number of unique values in `arr2`, plus output space.
+- Space: O(u), where `u` is the number of unique values in `secondArray`, plus output space.
 
 This implementation also works for `NaN` and primitive values because Map uses SameValueZero equality.
 
@@ -790,7 +820,7 @@ Try implementing these without looking at the solutions:
 2. Find the intersection while preserving the minimum duplicate count.
 3. Find the difference of two arrays while preserving duplicate counts.
 4. Find symmetric difference while preserving duplicate counts.
-5. Implement `intersectionBy()` that accepts a custom comparison key.
+5. Implement `getIntersectionBy()` that accepts a custom comparison key.
 6. Implement array difference without using `Set`, `Map`, `includes()`, or `indexOf()`.
 
 **Important senior-level distinction:** Set-based operations implement mathematical set semantics (unique values). Map frequency counting implements multiset semantics (duplicate counts matter). Choosing the correct one depends on the actual requirement.&#x20;
@@ -802,8 +832,8 @@ These six problems cover both **Set-based operations** and **multiset operations
 We'll use these arrays for examples:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3, 4];
-const arr2 = [2, 2, 4, 5, 5];
+const firstArray = [1, 2, 2, 2, 3, 4];
+const secondArray = [2, 2, 4, 5, 5];
 ```
 
 ## **1. Find the union of two arrays without duplicates**
@@ -825,36 +855,39 @@ const arr2 = [2, 2, 4, 5, 5];
 ### **Approach 1 – Using Set (optimized)**
 
 ```javascript
-function union(arr1, arr2) {
-  return [...new Set([...arr1, ...arr2])];
+function getArrayUnion(firstArray, secondArray) {
+  return [...new Set([...firstArray, ...secondArray])];
 }
 
-console.log(union([1, 2, 2, 3], [2, 3, 4]));
+console.log(getArrayUnion([1, 2, 2, 3], [2, 3, 4]));
 // [1, 2, 3, 4]
 ```
 
 ### **Approach 2 – Without Set**
 
 ```javascript
-function union(arr1, arr2) {
-  const result = [];
+function getArrayUnion(firstArray, secondArray) {
+  const unionElements = [];
 
-  for (const value of [...arr1, ...arr2]) {
-    let exists = false;
+  for (const currentValue of [...firstArray, ...secondArray]) {
+    let alreadyExists = false;
 
-    for (const item of result) {
-      if (Object.is(item, value) || (item === 0 && value === 0)) {
-        exists = true;
+    for (const existingElement of unionElements) {
+      if (
+        Object.is(existingElement, currentValue) ||
+        (existingElement === 0 && currentValue === 0)
+      ) {
+        alreadyExists = true;
         break;
       }
     }
 
-    if (!exists) {
-      result.push(value);
+    if (!alreadyExists) {
+      unionElements.push(currentValue);
     }
   }
 
-  return result;
+  return unionElements;
 }
 ```
 
@@ -885,39 +918,42 @@ This version uses `Object.is()` for equality, with an extra check to treat `+0` 
 
 Why?
 
-| Value | arr1 count | arr2 count | Result count |
-| ----- | ---------- | ---------- | ------------ |
-| 1     | 1          | 0          | 0            |
-| 2     | 3          | 2          | 2            |
-| 3     | 1          | 0          | 0            |
-| 4     | 1          | 1          | 1            |
+| Value | firstArray count | secondArray count | Result count |
+| ----- | ---------------- | ----------------- | ------------ |
+| 1     | 1                | 0                 | 0            |
+| 2     | 3                | 2                 | 2            |
+| 3     | 1                | 0                 | 0            |
+| 4     | 1                | 1                 | 1            |
 
 ### **Optimized approach – Map frequency counter**
 
 ```javascript
-function intersectionMultiSet(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetIntersection(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
+  const commonElements = [];
 
-  // Count values in arr2.
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  // Count values in secondArray.
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
   // Consume matching occurrences.
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
-      result.push(value);
-      frequency.set(value, count - 1);
+    if (availableCount > 0) {
+      commonElements.push(currentValue);
+      secondArrayCounts.set(currentValue, availableCount - 1);
     }
   }
 
-  return result;
+  return commonElements;
 }
 
-console.log(intersectionMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4, 5]));
+console.log(getMultisetIntersection([1, 2, 2, 2, 3, 4], [2, 2, 4, 5]));
 
 // [2, 2, 4]
 ```
@@ -925,7 +961,7 @@ console.log(intersectionMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4, 5]));
 **Complexity:**
 
 - Time: O(n + m) expected.
-- Space: O(u + k), where `u` is the number of unique values in `arr2` and `k` is output size.
+- Space: O(u + k), where `u` is the number of unique values in `secondArray` and `k` is output size.
 
 **Interview point:** Why do we decrement the frequency?
 
@@ -933,11 +969,11 @@ Because every matching element can be consumed only once. This ensures that the 
 
 ## **3. Find difference while preserving duplicate counts**
 
-**Problem statement:** Remove matching occurrences from `arr1` according to their frequency in `arr2`.
+**Problem statement:** Remove matching occurrences from `firstArray` according to their frequency in `secondArray`.
 
 This is multiset subtraction:
 
-\\[ count\_{result}(x)=\max(0,count\_{arr1}(x)-count\_{arr2}(x)) \\]
+\\[ count\_{result}(x)=\max(0,count\_{firstArray}(x)-count\_{secondArray}(x)) \\]
 
 **Input:**
 
@@ -954,31 +990,34 @@ This is multiset subtraction:
 ### **Solution – Map frequency counter**
 
 ```javascript
-function differenceMultiSet(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetDifference(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
+  const remainingElements = [];
 
-  // Count occurrences in arr2.
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  // Count occurrences in secondArray.
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
+    if (availableCount > 0) {
       // Remove one occurrence.
-      frequency.set(value, count - 1);
+      secondArrayCounts.set(currentValue, availableCount - 1);
     } else {
       // No matching occurrence remains.
-      result.push(value);
+      remainingElements.push(currentValue);
     }
   }
 
-  return result;
+  return remainingElements;
 }
 
-console.log(differenceMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4]));
+console.log(getMultisetDifference([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 
 // [1, 2, 3]
 ```
@@ -988,7 +1027,7 @@ console.log(differenceMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 - Time: O(n + m) expected.
 - Space: O(u + k).
 
-**Important:** This operation is directional. `differenceMultiSet(arr1, arr2)` is not necessarily equal to `differenceMultiSet(arr2, arr1)`.
+**Important:** This operation is directional. `getMultisetDifference(firstArray, secondArray)` is not necessarily equal to `getMultisetDifference(secondArray, firstArray)`.
 
 ## **4. Find symmetric difference while preserving duplicate counts**
 
@@ -996,7 +1035,7 @@ console.log(differenceMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 
 For each value:
 
-\\[ count\_{result}(x)=|count\_{arr1}(x)-count\_{arr2}(x)| \\]
+\\[ count\_{result}(x)=|count\_{firstArray}(x)-count\_{secondArray}(x)| \\]
 
 **Input:**
 
@@ -1012,48 +1051,53 @@ For each value:
 
 Why?
 
-| Value | arr1 count | arr2 count | Result count |
-| ----- | ---------- | ---------- | ------------ |
-| 1     | 1          | 0          | 1            |
-| 2     | 3          | 2          | 1            |
-| 3     | 1          | 0          | 1            |
-| 4     | 1          | 1          | 0            |
-| 5     | 0          | 2          | 2            |
+| Value | firstArray count | secondArray count | Result count |
+| ----- | ---------------- | ----------------- | ------------ |
+| 1     | 1                | 0                 | 1            |
+| 2     | 3                | 2                 | 1            |
+| 3     | 1                | 0                 | 1            |
+| 4     | 1                | 1                 | 0            |
+| 5     | 0                | 2                 | 2            |
 
 ### **Solution – Map frequency counter**
 
 ```javascript
-function symmetricDifferenceMultiSet(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetSymmetricDifference(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
+  const symmetricDiffElements = [];
 
-  // Count arr2 occurrences.
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  // Count secondArray occurrences.
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
-  // Consume matching values from arr1.
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  // Consume matching values from firstArray.
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
-      frequency.set(value, count - 1);
+    if (availableCount > 0) {
+      secondArrayCounts.set(currentValue, availableCount - 1);
     } else {
-      result.push(value);
+      symmetricDiffElements.push(currentValue);
     }
   }
 
-  // Remaining values belong to arr2.
-  for (const [value, count] of frequency) {
-    for (let i = 0; i < count; i++) {
-      result.push(value);
+  // Remaining values belong to secondArray.
+  for (const [currentValue, remainingCount] of secondArrayCounts) {
+    for (let copyIndex = 0; copyIndex < remainingCount; copyIndex++) {
+      symmetricDiffElements.push(currentValue);
     }
   }
 
-  return result;
+  return symmetricDiffElements;
 }
 
-console.log(symmetricDifferenceMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4, 5, 5]));
+console.log(
+  getMultisetSymmetricDifference([1, 2, 2, 2, 3, 4], [2, 2, 4, 5, 5]),
+);
 
 // [1, 2, 3, 5, 5]
 ```
@@ -1063,42 +1107,48 @@ console.log(symmetricDifferenceMultiSet([1, 2, 2, 2, 3, 4], [2, 2, 4, 5, 5]));
 - Time: O(n + m) expected.
 - Space: O(u + k).
 
-Notice that this implementation preserves the order of unmatched elements from `arr1`, followed by the remaining values from `arr2`.
+Notice that this implementation preserves the order of unmatched elements from `firstArray`, followed by the remaining values from `secondArray`.
 
-## **5. Implement&#x20;**`intersectionBy()`**&#x20;with a custom comparison key**
+## **5. Implement&#x20;**`getIntersectionBy()`**&#x20;with a custom comparison key**
 
 **Problem statement:** Find common objects based on a selected property instead of object reference.
 
 **Input:**
 
 ```javascript
-const users1 = [
+const firstUsers = [
   { id: 1, name: "John" },
   { id: 2, name: "David" },
   { id: 3, name: "Mike" },
 ];
 
-const users2 = [
+const secondUsers = [
   { id: 2, name: "David" },
   { id: 3, name: "Mike" },
   { id: 4, name: "Alex" },
 ];
 ```
 
-**Output:** Objects from `users1` whose IDs appear in `users2`.
+**Output:** Objects from `firstUsers` whose IDs appear in `secondUsers`.
 
 ### **Solution**
 
 ```javascript
-function intersectionBy(arr1, arr2, getKey) {
-  const keys = new Set(arr2.map(getKey));
+function getIntersectionBy(firstArray, secondArray, getKey) {
+  const secondArrayKeys = new Set(secondArray.map(getKey));
 
-  return arr1.filter((item) => keys.has(getKey(item)));
+  return firstArray.filter((currentItem) =>
+    secondArrayKeys.has(getKey(currentItem)),
+  );
 }
 
-const result = intersectionBy(users1, users2, (user) => user.id);
+const matchingUsers = getIntersectionBy(
+  firstUsers,
+  secondUsers,
+  (currentUser) => currentUser.id,
+);
 
-console.log(result);
+console.log(matchingUsers);
 ```
 
 Output:
@@ -1114,13 +1164,17 @@ Output:
 
 ```javascript
 // Compare by ID.
-intersectionBy(users1, users2, (user) => user.id);
+getIntersectionBy(firstUsers, secondUsers, (currentUser) => currentUser.id);
 
 // Compare by name.
-intersectionBy(users1, users2, (user) => user.name);
+getIntersectionBy(firstUsers, secondUsers, (currentUser) => currentUser.name);
 
 // Compare by department.
-intersectionBy(employees1, employees2, (employee) => employee.department);
+getIntersectionBy(
+  firstEmployees,
+  secondEmployees,
+  (currentEmployee) => currentEmployee.department,
+);
 ```
 
 ### **Advanced: Preserve duplicate counts**
@@ -1128,27 +1182,30 @@ intersectionBy(employees1, employees2, (employee) => employee.department);
 If you want object intersection by key while preserving minimum duplicate counts, use a frequency Map:
 
 ```javascript
-function intersectionByMultiSet(arr1, arr2, getKey) {
-  const frequency = new Map();
-  const result = [];
+function getIntersectionByMultiset(firstArray, secondArray, getKey) {
+  const secondArrayKeyCounts = new Map();
+  const matchingItems = [];
 
-  for (const item of arr2) {
-    const key = getKey(item);
+  for (const currentItem of secondArray) {
+    const itemKey = getKey(currentItem);
 
-    frequency.set(key, (frequency.get(key) || 0) + 1);
+    secondArrayKeyCounts.set(
+      itemKey,
+      (secondArrayKeyCounts.get(itemKey) || 0) + 1,
+    );
   }
 
-  for (const item of arr1) {
-    const key = getKey(item);
-    const count = frequency.get(key) || 0;
+  for (const currentItem of firstArray) {
+    const itemKey = getKey(currentItem);
+    const availableCount = secondArrayKeyCounts.get(itemKey) || 0;
 
-    if (count > 0) {
-      result.push(item);
-      frequency.set(key, count - 1);
+    if (availableCount > 0) {
+      matchingItems.push(currentItem);
+      secondArrayKeyCounts.set(itemKey, availableCount - 1);
     }
   }
 
-  return result;
+  return matchingItems;
 }
 ```
 
@@ -1156,7 +1213,7 @@ function intersectionByMultiSet(arr1, arr2, getKey) {
 
 ## **6. Implement array difference without&#x20;**`Set`**,&#x20;**`Map`**,&#x20;**`includes()`**, or&#x20;**`indexOf()`
 
-**Problem statement:** Find values in `arr1` that do not exist in `arr2`, without using built-in membership lookup methods or collection types.
+**Problem statement:** Find values in `firstArray` that do not exist in `secondArray`, without using built-in membership lookup methods or collection types.
 
 **Input:**
 
@@ -1173,28 +1230,32 @@ function intersectionByMultiSet(arr1, arr2, getKey) {
 ### **Approach 1 – Nested loops**
 
 ```javascript
-function difference(arr1, arr2) {
-  const result = [];
+function getArrayDifference(firstArray, secondArray) {
+  const nonCommonElements = [];
 
-  for (let i = 0; i < arr1.length; i++) {
-    let found = false;
+  for (let firstIndex = 0; firstIndex < firstArray.length; firstIndex++) {
+    let isPresentInSecondArray = false;
 
-    for (let j = 0; j < arr2.length; j++) {
-      if (arr1[i] === arr2[j]) {
-        found = true;
+    for (
+      let secondIndex = 0;
+      secondIndex < secondArray.length;
+      secondIndex++
+    ) {
+      if (firstArray[firstIndex] === secondArray[secondIndex]) {
+        isPresentInSecondArray = true;
         break;
       }
     }
 
-    if (!found) {
-      result.push(arr1[i]);
+    if (!isPresentInSecondArray) {
+      nonCommonElements.push(firstArray[firstIndex]);
     }
   }
 
-  return result;
+  return nonCommonElements;
 }
 
-console.log(difference([1, 2, 2, 3, 4], [2, 4]));
+console.log(getArrayDifference([1, 2, 2, 3, 4], [2, 4]));
 
 // [1, 3]
 ```
@@ -1209,39 +1270,43 @@ console.log(difference([1, 2, 2, 3, 4], [2, 4]));
 This approach avoids all the prohibited methods and improves the time complexity.
 
 ```javascript
-function differenceSorted(arr1, arr2) {
-  const a = [...arr1].sort((x, y) => x - y);
-  const b = [...arr2].sort((x, y) => x - y);
+function getSortedMultisetDifference(firstArray, secondArray) {
+  const sortedFirst = [...firstArray].sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber,
+  );
+  const sortedSecond = [...secondArray].sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber,
+  );
 
-  const result = [];
+  const remainingElements = [];
 
-  let i = 0;
-  let j = 0;
+  let firstPointer = 0;
+  let secondPointer = 0;
 
-  while (i < a.length) {
-    // arr2 is exhausted.
-    if (j >= b.length) {
-      result.push(a[i]);
-      i++;
+  while (firstPointer < sortedFirst.length) {
+    // secondArray is exhausted.
+    if (secondPointer >= sortedSecond.length) {
+      remainingElements.push(sortedFirst[firstPointer]);
+      firstPointer++;
       continue;
     }
 
-    if (a[i] < b[j]) {
-      result.push(a[i]);
-      i++;
-    } else if (a[i] > b[j]) {
-      j++;
+    if (sortedFirst[firstPointer] < sortedSecond[secondPointer]) {
+      remainingElements.push(sortedFirst[firstPointer]);
+      firstPointer++;
+    } else if (sortedFirst[firstPointer] > sortedSecond[secondPointer]) {
+      secondPointer++;
     } else {
       // Matching occurrence.
-      i++;
-      j++;
+      firstPointer++;
+      secondPointer++;
     }
   }
 
-  return result;
+  return remainingElements;
 }
 
-console.log(differenceSorted([1, 2, 2, 2, 3, 4], [2, 2, 4]));
+console.log(getSortedMultisetDifference([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 
 // [1, 2, 3]
 ```
@@ -1299,29 +1364,31 @@ A JavaScript `Set` stores only **unique values**. It removes duplicates when val
 Example:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3];
-const arr2 = [2, 2, 4];
+const firstArray = [1, 2, 2, 2, 3];
+const secondArray = [2, 2, 4];
 
-const set1 = new Set(arr1);
-const set2 = new Set(arr2);
+const firstArraySet = new Set(firstArray);
+const secondArraySet = new Set(secondArray);
 
-console.log([...set1]);
+console.log([...firstArraySet]);
 // [1, 2, 3]
 
-console.log([...set2]);
+console.log([...secondArraySet]);
 // [2, 4]
 ```
 
 Now perform intersection:
 
 ```javascript
-function intersection(arr1, arr2) {
-  const set2 = new Set(arr2);
+function getUniqueIntersection(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
 
-  return [...new Set(arr1)].filter((value) => set2.has(value));
+  return [...new Set(firstArray)].filter((currentValue) =>
+    secondArraySet.has(currentValue),
+  );
 }
 
-console.log(intersection(arr1, arr2));
+console.log(getUniqueIntersection(firstArray, secondArray));
 // [2]
 ```
 
@@ -1333,10 +1400,10 @@ But the expected multiset intersection is:
 
 Why?
 
-| Array | Original count of 2 | Set count of 2 |
-| ----- | ------------------- | -------------- |
-| arr1  | 3                   | 1              |
-| arr2  | 2                   | 1              |
+| Array       | Original count of 2 | Set count of 2 |
+| ----------- | ------------------- | -------------- |
+| firstArray  | 3                   | 1              |
+| secondArray | 2                   | 1              |
 
 Set discards frequency information.
 
@@ -1353,8 +1420,8 @@ Because every occurrence in the second array can match only one occurrence in th
 Consider:
 
 ```javascript
-const arr1 = [2, 2, 2, 3];
-const arr2 = [2, 2];
+const firstArray = [2, 2, 2, 3];
+const secondArray = [2, 2];
 ```
 
 Initially:
@@ -1365,7 +1432,7 @@ Map {
 }
 ```
 
-When iterating through `arr1`:
+When iterating through `firstArray`:
 
 **Frequency tracking**
 
@@ -1381,28 +1448,31 @@ Final result: [2, 2]
 Code:
 
 ```javascript
-function intersectionMultiSet(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetIntersection(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
+  const commonElements = [];
 
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
-      result.push(value);
-      frequency.set(value, count - 1);
+    if (availableCount > 0) {
+      commonElements.push(currentValue);
+      secondArrayCounts.set(currentValue, availableCount - 1);
     }
   }
 
-  return result;
+  return commonElements;
 }
 ```
 
-Without decrementing, the same occurrence from `arr2` could incorrectly match multiple occurrences from `arr1`.
+Without decrementing, the same occurrence from `secondArray` could incorrectly match multiple occurrences from `firstArray`.
 
 **Complexity:** O(n + m) expected time, O(u + k) space.
 
@@ -1411,8 +1481,8 @@ Without decrementing, the same occurrence from `arr2` could incorrectly match mu
 Let's consider:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3];
-const arr2 = [2, 2];
+const firstArray = [1, 2, 2, 2, 3];
+const secondArray = [2, 2];
 ```
 
 ### **Set difference**
@@ -1420,13 +1490,15 @@ const arr2 = [2, 2];
 Set difference checks whether a value exists in the other array.
 
 ```javascript
-function setDifference(arr1, arr2) {
-  const set2 = new Set(arr2);
+function getUniqueSetDifference(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
 
-  return [...new Set(arr1)].filter((value) => !set2.has(value));
+  return [...new Set(firstArray)].filter(
+    (currentValue) => !secondArraySet.has(currentValue),
+  );
 }
 
-console.log(setDifference(arr1, arr2));
+console.log(getUniqueSetDifference(firstArray, secondArray));
 // [1, 3]
 ```
 
@@ -1437,28 +1509,31 @@ All copies of `2` are excluded because `2` exists in the second array.
 Multiset difference subtracts occurrence counts.
 
 ```javascript
-function multiSetDifference(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetDifference(firstArray, secondArray) {
+  const secondArrayCounts = new Map();
+  const remainingElements = [];
 
-  for (const value of arr2) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  for (const currentValue of secondArray) {
+    secondArrayCounts.set(
+      currentValue,
+      (secondArrayCounts.get(currentValue) || 0) + 1,
+    );
   }
 
-  for (const value of arr1) {
-    const count = frequency.get(value) || 0;
+  for (const currentValue of firstArray) {
+    const availableCount = secondArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
-      frequency.set(value, count - 1);
+    if (availableCount > 0) {
+      secondArrayCounts.set(currentValue, availableCount - 1);
     } else {
-      result.push(value);
+      remainingElements.push(currentValue);
     }
   }
 
-  return result;
+  return remainingElements;
 }
 
-console.log(multiSetDifference(arr1, arr2));
+console.log(getMultisetDifference(firstArray, secondArray));
 // [1, 2, 3]
 ```
 
@@ -1489,8 +1564,8 @@ Multiset difference:
 For example:
 
 ```javascript
-const arr1 = ["apple", "banana", "banana", "orange"];
-const arr2 = ["banana", "orange"];
+const firstStrings = ["apple", "banana", "banana", "orange"];
+const secondStrings = ["banana", "orange"];
 ```
 
 We can calculate multiset difference.
@@ -1498,33 +1573,37 @@ We can calculate multiset difference.
 ### **Implementation**
 
 ```javascript
-function stringDifference(arr1, arr2) {
-  const a = [...arr1].sort();
-  const b = [...arr2].sort();
+function getStringMultisetDifference(firstStrings, secondStrings) {
+  const sortedFirstStrings = [...firstStrings].sort();
+  const sortedSecondStrings = [...secondStrings].sort();
 
-  const result = [];
+  const remainingStrings = [];
 
-  let i = 0;
-  let j = 0;
+  let firstPointer = 0;
+  let secondPointer = 0;
 
-  while (i < a.length) {
-    if (j >= b.length) {
-      result.push(a[i++]);
-    } else if (a[i] < b[j]) {
-      result.push(a[i++]);
-    } else if (a[i] > b[j]) {
-      j++;
+  while (firstPointer < sortedFirstStrings.length) {
+    if (secondPointer >= sortedSecondStrings.length) {
+      remainingStrings.push(sortedFirstStrings[firstPointer++]);
+    } else if (
+      sortedFirstStrings[firstPointer] < sortedSecondStrings[secondPointer]
+    ) {
+      remainingStrings.push(sortedFirstStrings[firstPointer++]);
+    } else if (
+      sortedFirstStrings[firstPointer] > sortedSecondStrings[secondPointer]
+    ) {
+      secondPointer++;
     } else {
-      i++;
-      j++;
+      firstPointer++;
+      secondPointer++;
     }
   }
 
-  return result;
+  return remainingStrings;
 }
 
 console.log(
-  stringDifference(
+  getStringMultisetDifference(
     ["apple", "banana", "banana", "orange"],
     ["banana", "orange"],
   ),
@@ -1538,62 +1617,84 @@ console.log(
 If you want `"Apple"` and `"apple"` treated as equivalent, normalize the values before comparing.
 
 ```javascript
-function normalizeStringDifference(arr1, arr2) {
-  const a = arr1.map((x) => x.toLowerCase()).sort();
-  const b = arr2.map((x) => x.toLowerCase()).sort();
+function getNormalizedStringDifference(firstStrings, secondStrings) {
+  const sortedFirstNormalized = firstStrings
+    .map((currentString) => currentString.toLowerCase())
+    .sort();
+  const sortedSecondNormalized = secondStrings
+    .map((currentString) => currentString.toLowerCase())
+    .sort();
 
-  const result = [];
+  const remainingStrings = [];
 
-  let i = 0;
-  let j = 0;
+  let firstPointer = 0;
+  let secondPointer = 0;
 
-  while (i < a.length) {
-    if (j >= b.length) {
-      result.push(arr1[i++]);
-    } else if (a[i] < b[j]) {
-      result.push(arr1[i++]);
-    } else if (a[i] > b[j]) {
-      j++;
+  while (firstPointer < sortedFirstNormalized.length) {
+    if (secondPointer >= sortedSecondNormalized.length) {
+      remainingStrings.push(firstStrings[firstPointer++]);
+    } else if (
+      sortedFirstNormalized[firstPointer] <
+      sortedSecondNormalized[secondPointer]
+    ) {
+      remainingStrings.push(firstStrings[firstPointer++]);
+    } else if (
+      sortedFirstNormalized[firstPointer] >
+      sortedSecondNormalized[secondPointer]
+    ) {
+      secondPointer++;
     } else {
-      i++;
-      j++;
+      firstPointer++;
+      secondPointer++;
     }
   }
 
-  return result;
+  return remainingStrings;
 }
 ```
 
 One important correction: the last implementation mixes normalized arrays with original arrays using the same indices, which can return the wrong original element after sorting. To preserve original values, sort records containing both the normalized key and original value:
 
 ```javascript
-function stringDifference(arr1, arr2) {
-  const a = arr1
-    .map((value) => ({ key: value.toLowerCase(), value }))
-    .sort((x, y) => x.key.localeCompare(y.key));
+function getCaseInsensitiveStringDifference(firstStrings, secondStrings) {
+  const sortedFirstEntries = firstStrings
+    .map((currentString) => ({
+      normalizedKey: currentString.toLowerCase(),
+      originalValue: currentString,
+    }))
+    .sort((firstEntry, secondEntry) =>
+      firstEntry.normalizedKey.localeCompare(secondEntry.normalizedKey),
+    );
 
-  const b = arr2
-    .map((value) => value.toLowerCase())
-    .sort((x, y) => x.localeCompare(y));
+  const sortedSecondKeys = secondStrings
+    .map((currentString) => currentString.toLowerCase())
+    .sort((firstKey, secondKey) => firstKey.localeCompare(secondKey));
 
-  const result = [];
+  const remainingStrings = [];
 
-  let i = 0;
-  let j = 0;
+  let firstPointer = 0;
+  let secondPointer = 0;
 
-  while (i < a.length) {
-    if (j >= b.length || a[i].key < b[j]) {
-      result.push(a[i].value);
-      i++;
-    } else if (a[i].key > b[j]) {
-      j++;
+  while (firstPointer < sortedFirstEntries.length) {
+    if (
+      secondPointer >= sortedSecondKeys.length ||
+      sortedFirstEntries[firstPointer].normalizedKey <
+        sortedSecondKeys[secondPointer]
+    ) {
+      remainingStrings.push(sortedFirstEntries[firstPointer].originalValue);
+      firstPointer++;
+    } else if (
+      sortedFirstEntries[firstPointer].normalizedKey >
+      sortedSecondKeys[secondPointer]
+    ) {
+      secondPointer++;
     } else {
-      i++;
-      j++;
+      firstPointer++;
+      secondPointer++;
     }
   }
 
-  return result;
+  return remainingStrings;
 }
 ```
 
@@ -1616,44 +1717,50 @@ console.log([NaN].includes(NaN));
 To match the behavior of Set and includes, use:
 
 ```javascript
-function sameValueZero(a, b) {
-  return a === b || (a !== a && b !== b);
+function isSameValueZero(firstValue, secondValue) {
+  return (
+    firstValue === secondValue ||
+    (firstValue !== firstValue && secondValue !== secondValue)
+  );
 }
 ```
 
-Why does `a !== a` work?
+Why does `firstValue !== firstValue` work?
 
 Because `NaN` is the only JavaScript value that is not equal to itself.
 
 ### **Nested-loop difference**
 
 ```javascript
-function difference(arr1, arr2) {
-  const result = [];
+function getArrayDifference(firstArray, secondArray) {
+  const nonCommonElements = [];
 
-  for (const value of arr1) {
-    let found = false;
+  for (const firstElement of firstArray) {
+    let isMatchFound = false;
 
-    for (const item of arr2) {
-      if (sameValueZero(value, item)) {
-        found = true;
+    for (const secondElement of secondArray) {
+      if (isSameValueZero(firstElement, secondElement)) {
+        isMatchFound = true;
         break;
       }
     }
 
-    if (!found) {
-      result.push(value);
+    if (!isMatchFound) {
+      nonCommonElements.push(firstElement);
     }
   }
 
-  return result;
+  return nonCommonElements;
 }
 
-function sameValueZero(a, b) {
-  return a === b || (a !== a && b !== b);
+function isSameValueZero(firstValue, secondValue) {
+  return (
+    firstValue === secondValue ||
+    (firstValue !== firstValue && secondValue !== secondValue)
+  );
 }
 
-console.log(difference([1, NaN, 2, NaN], [NaN]));
+console.log(getArrayDifference([1, NaN, 2, NaN], [NaN]));
 
 // [1, 2]
 ```
@@ -1661,7 +1768,7 @@ console.log(difference([1, NaN, 2, NaN], [NaN]));
 It also handles positive and negative zero consistently:
 
 ```javascript
-console.log(sameValueZero(+0, -0));
+console.log(isSameValueZero(+0, -0));
 // true
 ```
 
@@ -1680,8 +1787,8 @@ Mathematically:
 Input:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3];
-const arr2 = [2, 2, 4, 4];
+const firstArray = [1, 2, 2, 2, 3];
+const secondArray = [2, 2, 4, 4];
 ```
 
 Output:
@@ -1692,42 +1799,45 @@ Output:
 
 Why?
 
-| Value | arr1 count | arr2 count | Union count |
-| ----- | ---------- | ---------- | ----------- |
-| 1     | 1          | 0          | 1           |
-| 2     | 3          | 2          | 3           |
-| 3     | 1          | 0          | 1           |
-| 4     | 0          | 2          | 2           |
+| Value | firstArray count | secondArray count | Union count |
+| ----- | ---------------- | ----------------- | ----------- |
+| 1     | 1                | 0                 | 1           |
+| 2     | 3                | 2                 | 3           |
+| 3     | 1                | 0                 | 1           |
+| 4     | 0                | 2                 | 2           |
 
 ### **Implementation using Map**
 
 ```javascript
-function multiSetUnion(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function getMultisetUnion(firstArray, secondArray) {
+  const firstArrayCounts = new Map();
+  const unionElements = [];
 
-  // Count occurrences from arr1.
-  for (const value of arr1) {
-    frequency.set(value, (frequency.get(value) || 0) + 1);
+  // Count occurrences from firstArray.
+  for (const currentValue of firstArray) {
+    firstArrayCounts.set(
+      currentValue,
+      (firstArrayCounts.get(currentValue) || 0) + 1,
+    );
 
-    result.push(value);
+    unionElements.push(currentValue);
   }
 
-  // Add only occurrences that exceed arr1's count.
-  for (const value of arr2) {
-    const count = frequency.get(value) || 0;
+  // Add only occurrences that exceed firstArray's count.
+  for (const currentValue of secondArray) {
+    const remainingCount = firstArrayCounts.get(currentValue) || 0;
 
-    if (count > 0) {
-      frequency.set(value, count - 1);
+    if (remainingCount > 0) {
+      firstArrayCounts.set(currentValue, remainingCount - 1);
     } else {
-      result.push(value);
+      unionElements.push(currentValue);
     }
   }
 
-  return result;
+  return unionElements;
 }
 
-console.log(multiSetUnion([1, 2, 2, 2, 3], [2, 2, 4, 4]));
+console.log(getMultisetUnion([1, 2, 2, 2, 3], [2, 2, 4, 4]));
 
 // [1, 2, 2, 2, 3, 4, 4]
 ```
@@ -1737,20 +1847,20 @@ console.log(multiSetUnion([1, 2, 2, 2, 3], [2, 2, 4, 4]));
 - Time: O(n + m) expected.
 - Space: O(u + n + m) including output.
 
-Notice that this implementation preserves the order of `arr1`, then appends only the extra occurrences from `arr2`.
+Notice that this implementation preserves the order of `firstArray`, then appends only the extra occurrences from `secondArray`.
 
 ## **7. How would you implement these operations for objects using a composite key?**
 
 Suppose we have users:
 
 ```javascript
-const users1 = [
+const firstUsers = [
   { id: 1, department: "IT", name: "John" },
   { id: 2, department: "HR", name: "David" },
   { id: 3, department: "IT", name: "Mike" },
 ];
 
-const users2 = [
+const secondUsers = [
   { id: 1, department: "IT", name: "John" },
   { id: 2, department: "Finance", name: "David" },
   { id: 3, department: "IT", name: "Mike" },
@@ -1772,17 +1882,19 @@ For example, these two objects are different because their departments differ:
 ### **Approach 1 – Composite string key**
 
 ```javascript
-function getCompositeKey(user) {
-  return JSON.stringify([user.id, user.department]);
+function getCompositeKey(currentUser) {
+  return JSON.stringify([currentUser.id, currentUser.department]);
 }
 
-function intersectionByCompositeKey(arr1, arr2) {
-  const keys = new Set(arr2.map(getCompositeKey));
+function getIntersectionByCompositeKey(firstUsers, secondUsers) {
+  const secondUserKeys = new Set(secondUsers.map(getCompositeKey));
 
-  return arr1.filter((user) => keys.has(getCompositeKey(user)));
+  return firstUsers.filter((currentUser) =>
+    secondUserKeys.has(getCompositeKey(currentUser)),
+  );
 }
 
-console.log(intersectionByCompositeKey(users1, users2));
+console.log(getIntersectionByCompositeKey(firstUsers, secondUsers));
 ```
 
 Output:
@@ -1799,17 +1911,21 @@ Using a JSON array for the key avoids simple delimiter-collision problems that c
 ### **Approach 2 – Generic reusable function**
 
 ```javascript
-function intersectionBy(arr1, arr2, getKey) {
-  const keys = new Set(arr2.map(getKey));
+function getIntersectionBy(firstArray, secondArray, getKey) {
+  const secondArrayKeys = new Set(secondArray.map(getKey));
 
-  return arr1.filter((item) => keys.has(getKey(item)));
+  return firstArray.filter((currentItem) =>
+    secondArrayKeys.has(getKey(currentItem)),
+  );
 }
 
-const result = intersectionBy(users1, users2, (user) =>
-  JSON.stringify([user.id, user.department]),
+const matchingUsers = getIntersectionBy(
+  firstUsers,
+  secondUsers,
+  (currentUser) => JSON.stringify([currentUser.id, currentUser.department]),
 );
 
-console.log(result);
+console.log(matchingUsers);
 ```
 
 ### **Approach 3 – Composite key with multiset intersection**
@@ -1817,31 +1933,36 @@ console.log(result);
 If duplicates matter, use a frequency Map:
 
 ```javascript
-function intersectionByMultiSet(arr1, arr2, getKey) {
-  const frequency = new Map();
-  const result = [];
+function getIntersectionByMultiset(firstArray, secondArray, getKey) {
+  const secondArrayKeyCounts = new Map();
+  const matchingItems = [];
 
-  for (const item of arr2) {
-    const key = getKey(item);
+  for (const currentItem of secondArray) {
+    const itemKey = getKey(currentItem);
 
-    frequency.set(key, (frequency.get(key) || 0) + 1);
+    secondArrayKeyCounts.set(
+      itemKey,
+      (secondArrayKeyCounts.get(itemKey) || 0) + 1,
+    );
   }
 
-  for (const item of arr1) {
-    const key = getKey(item);
-    const count = frequency.get(key) || 0;
+  for (const currentItem of firstArray) {
+    const itemKey = getKey(currentItem);
+    const availableCount = secondArrayKeyCounts.get(itemKey) || 0;
 
-    if (count > 0) {
-      result.push(item);
-      frequency.set(key, count - 1);
+    if (availableCount > 0) {
+      matchingItems.push(currentItem);
+      secondArrayKeyCounts.set(itemKey, availableCount - 1);
     }
   }
 
-  return result;
+  return matchingItems;
 }
 
-const result = intersectionByMultiSet(users1, users2, (user) =>
-  JSON.stringify([user.id, user.department]),
+const matchingUsers = getIntersectionByMultiset(
+  firstUsers,
+  secondUsers,
+  (currentUser) => JSON.stringify([currentUser.id, currentUser.department]),
 );
 ```
 
@@ -1860,21 +1981,23 @@ const result = intersectionByMultiSet(users1, users2, (user) =>
 For example, a nested Map avoids constructing a composite string:
 
 ```javascript
-function intersectionByNestedMap(arr1, arr2) {
-  const index = new Map();
+function getIntersectionByNestedMap(firstUsers, secondUsers) {
+  const departmentLookup = new Map();
 
-  for (const user of arr2) {
-    let departments = index.get(user.id);
+  for (const currentUser of secondUsers) {
+    let userDepartments = departmentLookup.get(currentUser.id);
 
-    if (!departments) {
-      departments = new Set();
-      index.set(user.id, departments);
+    if (!userDepartments) {
+      userDepartments = new Set();
+      departmentLookup.set(currentUser.id, userDepartments);
     }
 
-    departments.add(user.department);
+    userDepartments.add(currentUser.department);
   }
 
-  return arr1.filter((user) => index.get(user.id)?.has(user.department));
+  return firstUsers.filter((currentUser) =>
+    departmentLookup.get(currentUser.id)?.has(currentUser.department),
+  );
 }
 ```
 
@@ -1908,7 +2031,7 @@ Efficient comparison after sorting, without Set or Map.
 
 0/4 answered
 
-**1. For arr1 = [1,1,1] and arr2 = [1,1], what is multiset intersection?**
+**1. For firstArray = [1,1,1] and secondArray = [1,1], what is multiset intersection?**
 
 [1]
 

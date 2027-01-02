@@ -21,85 +21,97 @@
 // javascript program to find Bitwise OR of two
 // equal halves of an array after performing
 // K right circular shifts
- const MAX = 100005;
+ const MAX_ARRAY_SIZE = 100005;
 
  // Array for storing
  // the segment tree
- var seg = Array(4 * MAX).fill(0);
+ var segmentTree = Array(4 * MAX_ARRAY_SIZE).fill(0);
 
  // Function to build the segment tree
- function build(node , l , r , a) {
-  if (l == r)
-   seg[node] = a[l];
+ function buildSegmentTree(treeNodeIndex, rangeStart, rangeEnd, numbers) {
+  if (rangeStart == rangeEnd)
+   segmentTree[treeNodeIndex] = numbers[rangeStart];
 
   else {
-   var mid = parseInt((l + r) / 2);
+   var midIndex = parseInt((rangeStart + rangeEnd) / 2);
 
-   build(2 * node, l, mid, a);
-   build(2 * node + 1, mid + 1, r, a);
+   buildSegmentTree(2 * treeNodeIndex, rangeStart, midIndex, numbers);
+   buildSegmentTree(2 * treeNodeIndex + 1, midIndex + 1, rangeEnd, numbers);
 
-   seg[node] = (seg[2 * node] | seg[2 * node + 1]);
+   segmentTree[treeNodeIndex] = (segmentTree[2 * treeNodeIndex] | segmentTree[2 * treeNodeIndex + 1]);
   }
  }
 
  // Function to return the OR
- // of elements in the range [l, r]
- function query(node , l , r , start , end , a) {
+ // of elements in the range [queryStart, queryEnd]
+ function queryBitwiseOrRange(treeNodeIndex, rangeStart, rangeEnd, queryStart, queryEnd, numbers) {
 
   // Check for out of bound condition
-  if (l > end || r < start)
+  if (rangeStart > queryEnd || rangeEnd < queryStart)
    return 0;
 
-  if (start <= l && r <= end)
-   return seg[node];
+  if (queryStart <= rangeStart && rangeEnd <= queryEnd)
+   return segmentTree[treeNodeIndex];
 
   // Find middle of the range
-  var mid = parseInt((l + r) / 2);
+  var midIndex = parseInt((rangeStart + rangeEnd) / 2);
 
   // Recurse for all the elements in array
-  return ((query(2 * node, l, mid, start, end, a)) | (query(2 * node + 1, mid + 1, r, start, end, a)));
+  return (
+   queryBitwiseOrRange(2 * treeNodeIndex, rangeStart, midIndex, queryStart, queryEnd, numbers) |
+   queryBitwiseOrRange(2 * treeNodeIndex + 1, midIndex + 1, rangeEnd, queryStart, queryEnd, numbers)
+  );
  }
 
  // Function to find the OR sum
- function orsum(a , n , q , k) {
+ function computeShiftedHalvesOrSum(numbers, arrayLength, queryCount, shiftCounts) {
 
   // Function to build the segment Tree
-  build(1, 0, n - 1, a);
+  buildSegmentTree(1, 0, arrayLength - 1, numbers);
 
-  // Loop to handle q queries
-  for (j = 0; j < q; j++) {
+  // Loop to handle queryCount queries
+  for (var queryIndex = 0; queryIndex < queryCount; queryIndex++) {
 
    // Effective number of
    // right circular shifts
-   var i = k[j] % (n / 2);
+   var effectiveShift = shiftCounts[queryIndex] % (arrayLength / 2);
 
    // Calculating the OR of
    // the two halves of the
    // array from the segment tree
 
    // OR of second half of the
-   // array [n/2-i, n-1-i]
-   var sec = query(1, 0, n - 1, n / 2 - i, n - i - 1, a);
+   // array [arrayLength/2-effectiveShift, arrayLength-1-effectiveShift]
+   var secondHalfOr = queryBitwiseOrRange(
+    1,
+    0,
+    arrayLength - 1,
+    arrayLength / 2 - effectiveShift,
+    arrayLength - effectiveShift - 1,
+    numbers
+   );
 
    // OR of first half of the array
-   // [n-i, n-1]OR[0, n/2-1-i]
-   var first = (query(1, 0, n - 1, 0, n / 2 - 1 - i, a) | query(1, 0, n - 1, n - i, n - 1, a));
+   // [arrayLength-effectiveShift, arrayLength-1]OR[0, arrayLength/2-1-effectiveShift]
+   var firstHalfOr =
+    queryBitwiseOrRange(1, 0, arrayLength - 1, 0, arrayLength / 2 - 1 - effectiveShift, numbers) |
+    queryBitwiseOrRange(1, 0, arrayLength - 1, arrayLength - effectiveShift, arrayLength - 1, numbers);
 
-   var temp = sec + first;
+   var totalOrSum = secondHalfOr + firstHalfOr;
 
    // Print final answer to the query
-   document.write(temp + "<br/>");
+   document.write(totalOrSum + "<br/>");
   }
  }
 
  // Driver Code
-  var a = [ 7, 44, 19, 86, 65, 39, 75, 101 ];
-  var n = a.length;
-  var q = 2;
+  var numbers = [ 7, 44, 19, 86, 65, 39, 75, 101 ];
+  var arrayLength = numbers.length;
+  var queryCount = 2;
 
-  var k = [ 4, 2 ];
+  var shiftCounts = [ 4, 2 ];
 
-  orsum(a, n, q, k);
+  computeShiftedHalvesOrSum(numbers, arrayLength, queryCount, shiftCounts);
 
 // This code is contributed by Rajput-Ji. 
 </script>

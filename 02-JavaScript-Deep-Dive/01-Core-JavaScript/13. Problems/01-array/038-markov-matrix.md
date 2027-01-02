@@ -52,16 +52,16 @@ All rows contain non-negative values and sum to `1`.
 
 ```javascript
 function checkMarkov(matrix) {
-  const n = matrix.length;
+  const matrixSize = matrix.length;
 
-  for (let i = 0; i < n; i++) {
-    let sum = 0;
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    let rowSum = 0;
 
-    for (let j = 0; j < n; j++) {
-      sum += matrix[i][j];
+    for (let columnIndex = 0; columnIndex < matrixSize; columnIndex++) {
+      rowSum += matrix[rowIndex][columnIndex];
     }
 
-    if (sum != 1) {
+    if (rowSum != 1) {
       return false;
     }
   }
@@ -74,7 +74,7 @@ Your approach works for the given example.
 
 However, it has some limitations:
 
-- `n` should be derived from the matrix instead of being hardcoded.
+- `matrixSize` should be derived from the matrix instead of being hardcoded.
 - It does not check negative values.
 - It does not validate whether the matrix is square.
 - Floating-point comparisons should use a tolerance.
@@ -83,20 +83,20 @@ However, it has some limitations:
 
 ```javascript
 function checkMarkov(matrix, epsilon = 1e-10) {
-  const n = matrix.length;
+  const matrixSize = matrix.length;
 
-  if (n === 0) return false;
+  if (matrixSize === 0) return false;
 
   // Validate square matrix
   for (const row of matrix) {
-    if (!Array.isArray(row) || row.length !== n) {
+    if (!Array.isArray(row) || row.length !== matrixSize) {
       return false;
     }
   }
 
   // Check every row
   for (const row of matrix) {
-    let sum = 0;
+    let rowSum = 0;
 
     for (const value of row) {
       // Check valid non-negative probabilities
@@ -104,11 +104,11 @@ function checkMarkov(matrix, epsilon = 1e-10) {
         return false;
       }
 
-      sum += value;
+      rowSum += value;
     }
 
     // Floating-point comparison
-    if (Math.abs(sum - 1) > epsilon) {
+    if (Math.abs(rowSum - 1) > epsilon) {
       return false;
     }
   }
@@ -128,7 +128,7 @@ console.log(checkMarkov(matrix)); // true
 ### **Explanation**
 
 1. Check whether the matrix is non-empty.
-2. Verify that every row has exactly `n` elements.
+2. Verify that every row has exactly `matrixSize` elements.
 3. Reject negative, non-numeric, `NaN`, and infinite values.
 4. Calculate each row's sum.
 5. Check whether the sum is approximately equal to `1`.
@@ -156,20 +156,21 @@ A functional approach:
 
 ```javascript
 function checkMarkov(matrix, epsilon = 1e-10) {
-  const n = matrix.length;
+  const matrixSize = matrix.length;
 
   return (
-    n > 0 &&
-    matrix.length === n &&
+    matrixSize > 0 &&
+    matrix.length === matrixSize &&
     matrix.every(
       (row) =>
         Array.isArray(row) &&
-        row.length === n &&
+        row.length === matrixSize &&
         row.every(
           (value) =>
             typeof value === "number" && Number.isFinite(value) && value >= 0,
         ) &&
-        Math.abs(row.reduce((sum, value) => sum + value, 0) - 1) <= epsilon,
+        Math.abs(row.reduce((rowSum, value) => rowSum + value, 0) - 1) <=
+          epsilon,
     )
   );
 }
@@ -254,7 +255,8 @@ First, remember these three definitions:
 We'll use this helper for floating-point comparisons:
 
 ```javascript
-const isEqual = (a, b, epsilon = 1e-10) => Math.abs(a - b) <= epsilon;
+const isEqual = (firstValue, secondValue, epsilon = 1e-10) =>
+  Math.abs(firstValue - secondValue) <= epsilon;
 ```
 
 ## **1. How would you check whether a matrix is column-stochastic?**
@@ -285,16 +287,16 @@ true
 
 ```javascript
 function isColumnStochastic(matrix, epsilon = 1e-10) {
-  const rows = matrix.length;
+  const rowCount = matrix.length;
 
-  if (rows === 0) return false;
+  if (rowCount === 0) return false;
 
-  const cols = matrix[0].length;
+  const columnCount = matrix[0].length;
 
-  if (cols === 0) return false;
+  if (columnCount === 0) return false;
 
   for (const row of matrix) {
-    if (!Array.isArray(row) || row.length !== cols) {
+    if (!Array.isArray(row) || row.length !== columnCount) {
       return false;
     }
 
@@ -305,14 +307,14 @@ function isColumnStochastic(matrix, epsilon = 1e-10) {
     }
   }
 
-  for (let j = 0; j < cols; j++) {
-    let sum = 0;
+  for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+    let columnSum = 0;
 
-    for (let i = 0; i < rows; i++) {
-      sum += matrix[i][j];
+    for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+      columnSum += matrix[rowIndex][columnIndex];
     }
 
-    if (!isEqual(sum, 1, epsilon)) {
+    if (!isEqual(columnSum, 1, epsilon)) {
       return false;
     }
   }
@@ -356,13 +358,13 @@ true
 
 ```javascript
 function isDoublyStochastic(matrix, epsilon = 1e-10) {
-  const n = matrix.length;
+  const matrixSize = matrix.length;
 
-  if (n === 0) return false;
+  if (matrixSize === 0) return false;
 
   // Doubly stochastic matrices must be square.
   for (const row of matrix) {
-    if (!Array.isArray(row) || row.length !== n) {
+    if (!Array.isArray(row) || row.length !== matrixSize) {
       return false;
     }
 
@@ -374,25 +376,25 @@ function isDoublyStochastic(matrix, epsilon = 1e-10) {
   }
 
   // Check row sums.
-  for (let i = 0; i < n; i++) {
-    let sum = 0;
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    let rowSum = 0;
 
-    for (let j = 0; j < n; j++) {
-      sum += matrix[i][j];
+    for (let columnIndex = 0; columnIndex < matrixSize; columnIndex++) {
+      rowSum += matrix[rowIndex][columnIndex];
     }
 
-    if (!isEqual(sum, 1, epsilon)) return false;
+    if (!isEqual(rowSum, 1, epsilon)) return false;
   }
 
   // Check column sums.
-  for (let j = 0; j < n; j++) {
-    let sum = 0;
+  for (let columnIndex = 0; columnIndex < matrixSize; columnIndex++) {
+    let columnSum = 0;
 
-    for (let i = 0; i < n; i++) {
-      sum += matrix[i][j];
+    for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+      columnSum += matrix[rowIndex][columnIndex];
     }
 
-    if (!isEqual(sum, 1, epsilon)) return false;
+    if (!isEqual(columnSum, 1, epsilon)) return false;
   }
 
   return true;
@@ -429,26 +431,26 @@ true
 
 ```javascript
 function isRowStochastic(matrix, epsilon = 1e-10) {
-  const n = matrix.length;
+  const matrixSize = matrix.length;
 
-  if (n === 0) return false;
+  if (matrixSize === 0) return false;
 
   for (const row of matrix) {
-    if (!Array.isArray(row) || row.length !== n) {
+    if (!Array.isArray(row) || row.length !== matrixSize) {
       return false;
     }
 
-    let sum = 0;
+    let rowSum = 0;
 
     for (const value of row) {
       if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
         return false;
       }
 
-      sum += value;
+      rowSum += value;
     }
 
-    if (Math.abs(sum - 1) > epsilon) {
+    if (Math.abs(rowSum - 1) > epsilon) {
       return false;
     }
   }
@@ -470,13 +472,13 @@ console.log(0.1 + 0.2 === 0.3);
 Floating-point calculations are approximate. Therefore:
 
 ```javascript
-Math.abs(sum - 1) <= epsilon;
+Math.abs(rowSum - 1) <= epsilon;
 ```
 
 is safer than:
 
 ```javascript
-sum === 1;
+rowSum === 1;
 ```
 
 **Complexity:**
@@ -518,26 +520,26 @@ function isRectangularProbabilityMatrix(matrix, epsilon = 1e-10) {
     return false;
   }
 
-  const cols = matrix[0].length;
+  const columnCount = matrix[0].length;
 
-  if (cols === 0) return false;
+  if (columnCount === 0) return false;
 
   for (const row of matrix) {
-    if (!Array.isArray(row) || row.length !== cols) {
+    if (!Array.isArray(row) || row.length !== columnCount) {
       return false;
     }
 
-    let sum = 0;
+    let rowSum = 0;
 
     for (const value of row) {
       if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
         return false;
       }
 
-      sum += value;
+      rowSum += value;
     }
 
-    if (Math.abs(sum - 1) > epsilon) {
+    if (Math.abs(rowSum - 1) > epsilon) {
       return false;
     }
   }
@@ -588,23 +590,27 @@ function findMaximumProbability(matrix) {
   }
 
   let maxProbability = -Infinity;
-  let rowIndex = -1;
-  let columnIndex = -1;
+  let maxRowIndex = -1;
+  let maxColumnIndex = -1;
 
-  for (let i = 0; i < matrix.length; i++) {
-    for (let j = 0; j < matrix[i].length; j++) {
-      if (matrix[i][j] > maxProbability) {
-        maxProbability = matrix[i][j];
-        rowIndex = i;
-        columnIndex = j;
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    for (
+      let columnIndex = 0;
+      columnIndex < matrix[rowIndex].length;
+      columnIndex++
+    ) {
+      if (matrix[rowIndex][columnIndex] > maxProbability) {
+        maxProbability = matrix[rowIndex][columnIndex];
+        maxRowIndex = rowIndex;
+        maxColumnIndex = columnIndex;
       }
     }
   }
 
   return {
-    rowIndex,
+    rowIndex: maxRowIndex,
     probability: maxProbability,
-    columnIndex,
+    columnIndex: maxColumnIndex,
   };
 }
 ```
@@ -648,18 +654,18 @@ const matrix = [
 function columnSums(matrix) {
   if (!matrix.length) return [];
 
-  const rows = matrix.length;
-  const cols = matrix[0].length;
+  const rowCount = matrix.length;
+  const columnCount = matrix[0].length;
 
-  const result = Array(cols).fill(0);
+  const columnTotals = Array(columnCount).fill(0);
 
-  for (let j = 0; j < cols; j++) {
-    for (let i = 0; i < rows; i++) {
-      result[j] += matrix[i][j];
+  for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+    for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+      columnTotals[columnIndex] += matrix[rowIndex][columnIndex];
     }
   }
 
-  return result;
+  return columnTotals;
 }
 
 console.log(columnSums(matrix));
@@ -702,17 +708,17 @@ Find the probability of transitioning from state `A` to state `B`.
 **Solution:**
 
 ```javascript
-function transitionProbability(matrix, from, to) {
+function transitionProbability(matrix, fromStateIndex, toStateIndex) {
   if (
-    from < 0 ||
-    from >= matrix.length ||
-    to < 0 ||
-    to >= matrix[from].length
+    fromStateIndex < 0 ||
+    fromStateIndex >= matrix.length ||
+    toStateIndex < 0 ||
+    toStateIndex >= matrix[fromStateIndex].length
   ) {
     return null;
   }
 
-  return matrix[from][to];
+  return matrix[fromStateIndex][toStateIndex];
 }
 
 console.log(transitionProbability(matrix, 0, 1));
@@ -751,12 +757,12 @@ If A has dimensions \\(m \times n\\) and B has dimensions \\(n \times p\\), the 
 **Input:**
 
 ```javascript
-const A = [
+const firstMatrix = [
   [1, 2],
   [3, 4],
 ];
 
-const B = [
+const secondMatrix = [
   [5, 6],
   [7, 8],
 ];
@@ -784,48 +790,56 @@ For the second:
 **Optimized standard solution:**
 
 ```javascript
-function multiplyMatrices(A, B) {
-  if (!A.length || !B.length) {
+function multiplyMatrices(firstMatrix, secondMatrix) {
+  if (!firstMatrix.length || !secondMatrix.length) {
     throw new Error("Matrices cannot be empty");
   }
 
-  const rowsA = A.length;
-  const colsA = A[0].length;
-  const rowsB = B.length;
-  const colsB = B[0].length;
+  const firstMatrixRows = firstMatrix.length;
+  const firstMatrixColumns = firstMatrix[0].length;
+  const secondMatrixRows = secondMatrix.length;
+  const secondMatrixColumns = secondMatrix[0].length;
 
   // Validate matrix dimensions
   if (
-    A.some((row) => row.length !== colsA) ||
-    B.some((row) => row.length !== colsB)
+    firstMatrix.some((row) => row.length !== firstMatrixColumns) ||
+    secondMatrix.some((row) => row.length !== secondMatrixColumns)
   ) {
     throw new Error("Invalid matrix shape");
   }
 
-  if (colsA !== rowsB) {
+  if (firstMatrixColumns !== secondMatrixRows) {
     throw new Error("Matrix multiplication not possible");
   }
 
-  const result = Array.from({ length: rowsA }, () => Array(colsB).fill(0));
+  const productMatrix = Array.from({ length: firstMatrixRows }, () =>
+    Array(secondMatrixColumns).fill(0),
+  );
 
-  for (let i = 0; i < rowsA; i++) {
-    for (let k = 0; k < colsA; k++) {
-      for (let j = 0; j < colsB; j++) {
-        result[i][j] += A[i][k] * B[k][j];
+  for (let rowIndex = 0; rowIndex < firstMatrixRows; rowIndex++) {
+    for (let innerIndex = 0; innerIndex < firstMatrixColumns; innerIndex++) {
+      for (
+        let columnIndex = 0;
+        columnIndex < secondMatrixColumns;
+        columnIndex++
+      ) {
+        productMatrix[rowIndex][columnIndex] +=
+          firstMatrix[rowIndex][innerIndex] *
+          secondMatrix[innerIndex][columnIndex];
       }
     }
   }
 
-  return result;
+  return productMatrix;
 }
 
-console.log(multiplyMatrices(A, B));
+console.log(multiplyMatrices(firstMatrix, secondMatrix));
 // [[19, 22], [43, 50]]
 ```
 
 **Why use the&#x20;**`i-k-j`**&#x20;loop order?**
 
-It reuses `A[i][k]` while updating multiple result columns. This can improve memory access patterns compared with the conventional `i-j-k` order.
+It reuses `firstMatrix[rowIndex][innerIndex]` while updating multiple result columns. This can improve memory access patterns compared with the conventional `i-j-k` order.
 
 **Complexity:**
 
@@ -849,9 +863,9 @@ Where:
 **Input:**
 
 ```javascript
-const initial = [1, 0];
+const initialDistribution = [1, 0];
 
-const transition = [
+const transitionMatrix = [
   [0.7, 0.3],
   [0.4, 0.6],
 ];
@@ -882,32 +896,39 @@ Final output
 **Solution:**
 
 ```javascript
-function multiplyVector(vector, matrix) {
-  const result = Array(matrix[0].length).fill(0);
+function multiplyVector(distributionVector, matrix) {
+  const nextDistribution = Array(matrix[0].length).fill(0);
 
-  for (let j = 0; j < matrix[0].length; j++) {
-    for (let i = 0; i < vector.length; i++) {
-      result[j] += vector[i] * matrix[i][j];
+  for (let columnIndex = 0; columnIndex < matrix[0].length; columnIndex++) {
+    for (
+      let rowIndex = 0;
+      rowIndex < distributionVector.length;
+      rowIndex++
+    ) {
+      nextDistribution[columnIndex] +=
+        distributionVector[rowIndex] * matrix[rowIndex][columnIndex];
     }
   }
 
-  return result;
+  return nextDistribution;
 }
 
-function probabilityAfterTwoTransitions(initial, matrix) {
-  const afterOne = multiplyVector(initial, matrix);
+function probabilityAfterTwoTransitions(initialDistribution, matrix) {
+  const afterOneTransition = multiplyVector(initialDistribution, matrix);
 
-  return multiplyVector(afterOne, matrix);
+  return multiplyVector(afterOneTransition, matrix);
 }
 
-const initial = [1, 0];
+const initialDistribution = [1, 0];
 
-const transition = [
+const transitionMatrix = [
   [0.7, 0.3],
   [0.4, 0.6],
 ];
 
-console.log(probabilityAfterTwoTransitions(initial, transition));
+console.log(
+  probabilityAfterTwoTransitions(initialDistribution, transitionMatrix),
+);
 // [0.61, 0.39]
 ```
 
@@ -980,52 +1001,63 @@ function stationaryDistribution(
   epsilon = 1e-12,
   maxIterations = 10000,
 ) {
-  const n = matrix.length;
+  const stateCount = matrix.length;
 
   if (
-    n === 0 ||
-    matrix.some((row) => !Array.isArray(row) || row.length !== n)
+    stateCount === 0 ||
+    matrix.some((row) => !Array.isArray(row) || row.length !== stateCount)
   ) {
     throw new Error("Expected a non-empty square matrix");
   }
 
   // Validate row-stochastic matrix
   for (const row of matrix) {
-    let sum = 0;
+    let rowSum = 0;
 
     for (const value of row) {
       if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
         throw new Error("Invalid probability");
       }
 
-      sum += value;
+      rowSum += value;
     }
 
-    if (Math.abs(sum - 1) > 1e-10) {
+    if (Math.abs(rowSum - 1) > 1e-10) {
       throw new Error("Matrix must be row-stochastic");
     }
   }
 
   // Start with a uniform distribution
-  let distribution = Array(n).fill(1 / n);
+  let distribution = Array(stateCount).fill(1 / stateCount);
 
   for (let iteration = 0; iteration < maxIterations; iteration++) {
-    const next = Array(n).fill(0);
+    const nextDistribution = Array(stateCount).fill(0);
 
-    // next = distribution * matrix
-    for (let j = 0; j < n; j++) {
-      for (let i = 0; i < n; i++) {
-        next[j] += distribution[i] * matrix[i][j];
+    // nextDistribution = distribution * matrix
+    for (
+      let targetStateIndex = 0;
+      targetStateIndex < stateCount;
+      targetStateIndex++
+    ) {
+      for (
+        let sourceStateIndex = 0;
+        sourceStateIndex < stateCount;
+        sourceStateIndex++
+      ) {
+        nextDistribution[targetStateIndex] +=
+          distribution[sourceStateIndex] *
+          matrix[sourceStateIndex][targetStateIndex];
       }
     }
 
     // Calculate difference
-    const difference = next.reduce(
-      (sum, value, i) => sum + Math.abs(value - distribution[i]),
+    const difference = nextDistribution.reduce(
+      (totalDifference, probability, stateIndex) =>
+        totalDifference + Math.abs(probability - distribution[stateIndex]),
       0,
     );
 
-    distribution = next;
+    distribution = nextDistribution;
 
     if (difference < epsilon) {
       return {

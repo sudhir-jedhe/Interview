@@ -13,31 +13,31 @@ Output:
 [2, 4, 5, 9]
 
 
-const quadruplets = (arr, sum) => {
+const printFourSumQuadruplets = (numbers, targetSum) => {
     //sort the array in increasing order
-    arr = arr.sort((a, b) => a - b);
+    numbers = numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
     
     //explore all quadruplets
-    for(let i = 0; i <= arr.length - 4; i++){
-      for(let j = i + 1; j <= arr.length - 3; j++){
+    for(let firstIndex = 0; firstIndex <= numbers.length - 4; firstIndex++){
+      for(let secondIndex = firstIndex + 1; secondIndex <= numbers.length - 3; secondIndex++){
         
         //store pending target from the current pair
-        let k = sum - (arr[i] + arr[j]);
+        let remainingTarget = targetSum - (numbers[firstIndex] + numbers[secondIndex]);
         
         //check for pending target in subarray
-        let low = j + 1; 
-        let high = arr.length - 1;
+        let leftPointer = secondIndex + 1; 
+        let rightPointer = numbers.length - 1;
         
-        while(low < high){
-          if(arr[low] + arr[high] < k){
-            low++;
-          }else if(arr[low] + arr[high] > k){
-            high--;
+        while(leftPointer < rightPointer){
+          if(numbers[leftPointer] + numbers[rightPointer] < remainingTarget){
+            leftPointer++;
+          }else if(numbers[leftPointer] + numbers[rightPointer] > remainingTarget){
+            rightPointer--;
           }else{
             //if a quadruplet is found, print it
-            console.log(arr[i], arr[j], arr[low], arr[high]);
-            low++;
-            high--;
+            console.log(numbers[firstIndex], numbers[secondIndex], numbers[leftPointer], numbers[rightPointer]);
+            leftPointer++;
+            rightPointer--;
           }
         }
       }
@@ -46,9 +46,9 @@ const quadruplets = (arr, sum) => {
 
 
   Input:
-const arr = [1, 2, 3, 5, 6, 11, 15, 16, 17, 18];
-const sum = 20;
-quadruplets(arr, sum);
+const inputNumbers = [1, 2, 3, 5, 6, 11, 15, 16, 17, 18];
+const desiredSum = 20;
+printFourSumQuadruplets(inputNumbers, desiredSum);
 
 Output:
 [1, 2, 6, 11]

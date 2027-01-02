@@ -16,73 +16,90 @@
 // represented as sum of subsets of a given sorted array
 
 // Returns the smallest number that cannot be represented as sum
-// of subset of elements from set represented by sorted array arr[0..n-1]
-function findSmallest(arr, n) {
-  var res = 1; // Initialize result
+// of subset of elements from set represented by sorted array sortedNumbers[0..arrayLength-1]
+function findSmallestUnrepresentableSum(sortedNumbers, arrayLength) {
+  var smallestUnreachableSum = 1; // Initialize result
 
-  // Traverse the array and increment 'res' if arr[i] is
-  // smaller than or equal to 'res'.
-  for (i = 0; i < n && arr[i] <= res; i++) res = res + arr[i];
+  // Traverse the array and increment 'smallestUnreachableSum' if sortedNumbers[index] is
+  // smaller than or equal to 'smallestUnreachableSum'.
+  for (
+    let index = 0;
+    index < arrayLength && sortedNumbers[index] <= smallestUnreachableSum;
+    index++
+  )
+    smallestUnreachableSum = smallestUnreachableSum + sortedNumbers[index];
 
-  return res;
+  return smallestUnreachableSum;
 }
 
 // Driver program to test above functions
 
-var arr1 = [1, 3, 4, 5];
-var n1 = arr1.length;
-document.write(findSmallest(arr1, n1) + "<br/>");
+var firstTestArray = [1, 3, 4, 5];
+var firstArrayLength = firstTestArray.length;
+document.write(
+  findSmallestUnrepresentableSum(firstTestArray, firstArrayLength) + "<br/>"
+);
 
-var arr2 = [1, 2, 6, 10, 11, 15];
-var n2 = arr2.length;
-document.write(findSmallest(arr2, n2) + "<br/>");
+var secondTestArray = [1, 2, 6, 10, 11, 15];
+var secondArrayLength = secondTestArray.length;
+document.write(
+  findSmallestUnrepresentableSum(secondTestArray, secondArrayLength) + "<br/>"
+);
 
-var arr3 = [1, 1, 1, 1];
-var n3 = arr3.length;
-document.write(findSmallest(arr3, n3) + "<br/>");
+var thirdTestArray = [1, 1, 1, 1];
+var thirdArrayLength = thirdTestArray.length;
+document.write(
+  findSmallestUnrepresentableSum(thirdTestArray, thirdArrayLength) + "<br/>"
+);
 
-var arr4 = [1, 1, 3, 4];
-var n4 = arr4.length;
-document.write(findSmallest(arr4, n4) + "<br/>");
+var fourthTestArray = [1, 1, 3, 4];
+var fourthArrayLength = fourthTestArray.length;
+document.write(
+  findSmallestUnrepresentableSum(fourthTestArray, fourthArrayLength) + "<br/>"
+);
 
 // This code is contributed by aashish1995
 
 /*************************************** */
-function smallestPositiveInteger(arr) {
-  const n = arr.length;
-  let s = 0;
-  for (let i = 0; i < n; i++) {
-    s += arr[i]; // compute sum of all elements
+function findSmallestUnrepresentablePositiveInteger(numbers) {
+  const arrayLength = numbers.length;
+  let totalSum = 0;
+  for (let elementIndex = 0; elementIndex < arrayLength; elementIndex++) {
+    totalSum += numbers[elementIndex]; // compute sum of all elements
   }
-  const dp = new Array(s + 1).fill(false); // initialize dp array with false values
-  dp[0] = true; // a subset with sum 0 can always be formed
-  for (let i = 0; i < n; i++) {
-    for (let j = s; j >= arr[i]; j--) {
-      if (dp[j - arr[i]]) {
-        // if it's possible to form a subset with sum j-arr[i]
-        dp[j] = true; // then it's also possible to form a subset with sum j
+  const isSumReachable = new Array(totalSum + 1).fill(false); // initialize dp array with false values
+  isSumReachable[0] = true; // a subset with sum 0 can always be formed
+  for (let elementIndex = 0; elementIndex < arrayLength; elementIndex++) {
+    for (
+      let targetSum = totalSum;
+      targetSum >= numbers[elementIndex];
+      targetSum--
+    ) {
+      if (isSumReachable[targetSum - numbers[elementIndex]]) {
+        // if it's possible to form a subset with sum targetSum - numbers[elementIndex]
+        isSumReachable[targetSum] = true; // then it's also possible to form a subset with sum targetSum
       }
     }
   }
-  for (let i = 1; i <= s; i++) {
-    if (!dp[i]) {
+  for (let candidateSum = 1; candidateSum <= totalSum; candidateSum++) {
+    if (!isSumReachable[candidateSum]) {
       // find the smallest positive integer that cannot be formed
-      return i;
+      return candidateSum;
     }
   }
-  return s + 1; // if all integers can be formed, then the answer is s+1
+  return totalSum + 1; // if all integers can be formed, then the answer is totalSum + 1
 }
 
 // Driver code
-const arr1 = [1, 3, 4, 5];
-console.log(smallestPositiveInteger(arr1));
+const sampleArrayOne = [1, 3, 4, 5];
+console.log(findSmallestUnrepresentablePositiveInteger(sampleArrayOne));
 
-const arr2 = [1, 2, 6, 10, 11, 15];
-console.log(smallestPositiveInteger(arr2));
+const sampleArrayTwo = [1, 2, 6, 10, 11, 15];
+console.log(findSmallestUnrepresentablePositiveInteger(sampleArrayTwo));
 
-const arr3 = [1, 1, 1, 1];
-console.log(smallestPositiveInteger(arr3));
+const sampleArrayThree = [1, 1, 1, 1];
+console.log(findSmallestUnrepresentablePositiveInteger(sampleArrayThree));
 
-const arr4 = [1, 1, 3, 4];
-console.log(smallestPositiveInteger(arr4));
+const sampleArrayFour = [1, 1, 3, 4];
+console.log(findSmallestUnrepresentablePositiveInteger(sampleArrayFour));
 ```

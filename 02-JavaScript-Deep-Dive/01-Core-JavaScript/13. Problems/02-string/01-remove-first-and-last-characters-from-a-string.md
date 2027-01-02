@@ -3,13 +3,13 @@ Both JavaScript approaches correctly remove the **first and last characters** fr
 ## 1. Using `slice()`
 
 ```js
-function removeFirstLast(str) {
-  return str.slice(1, -1);
+function removeFirstAndLastCharacters(inputText) {
+  return inputText.slice(1, -1);
 }
 
-const str = "GeeksforGeeks";
+const inputText = "GeeksforGeeks";
 
-console.log(removeFirstLast(str));
+console.log(removeFirstAndLastCharacters(inputText));
 ```
 
 **Output:**
@@ -24,13 +24,13 @@ eeksforGeek
 ## 2. Using `substring()`
 
 ```js
-function removeFirstLast(str) {
-  return str.substring(1, str.length - 1);
+function removeFirstAndLastCharacters(inputText) {
+  return inputText.substring(1, inputText.length - 1);
 }
 
-const str = "GeeksforGeeks";
+const inputText = "GeeksforGeeks";
 
-console.log(removeFirstLast(str));
+console.log(removeFirstAndLastCharacters(inputText));
 ```
 
 **Output:**
@@ -40,7 +40,7 @@ eeksforGeek
 ```
 
 - `1` starts from the second character.
-- `str.length - 1` excludes the last character.
+- `inputText.length - 1` excludes the last character.
 
 ## Difference between `slice()` and `substring()`
 
@@ -56,7 +56,7 @@ eeksforGeek
 I recommend using **`slice()`** because it is shorter and more readable.
 
 ```js
-const removeFirstLast = str => str.slice(1, -1);
+const removeFirstAndLastCharacters = (inputText) => inputText.slice(1, -1);
 ```
 
 **Note:** Both approaches return an empty string for a one-character input. For an empty string, they also return an empty string.

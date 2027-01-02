@@ -34,14 +34,14 @@ function calculateTax(brackets, income) {
   let totalTax = 0;
   let remainingIncome = income;
 
-  for (let i = 0; i < brackets.length; i++) {
-    const [upperBound, taxRate] = brackets[i];
+  for (let bracketIndex = 0; bracketIndex < brackets.length; bracketIndex++) {
+    const [upperBound, taxRate] = brackets[bracketIndex];
     if (remainingIncome <= 0) break;
 
     // Calculate the taxable income for this bracket
     const taxableIncome = Math.min(
       remainingIncome,
-      upperBound - (i > 0 ? brackets[i - 1][0] : 0),
+      upperBound - (bracketIndex > 0 ? brackets[bracketIndex - 1][0] : 0),
     );
     const taxForBracket = (taxableIncome * taxRate) / 100;
     totalTax += taxForBracket;
@@ -163,14 +163,14 @@ function calculateTax(brackets, income) {
   let totalTax = 0;
   let remainingIncome = income;
 
-  for (let i = 0; i < brackets.length; i++) {
-    const [upperBound, taxRate] = brackets[i];
+  for (let bracketIndex = 0; bracketIndex < brackets.length; bracketIndex++) {
+    const [upperBound, taxRate] = brackets[bracketIndex];
 
     if (remainingIncome <= 0) break;
 
     const taxableIncome = Math.min(
       remainingIncome,
-      upperBound - (i > 0 ? brackets[i - 1][0] : 0)
+      upperBound - (bracketIndex > 0 ? brackets[bracketIndex - 1][0] : 0)
     );
 
     const taxForBracket = (taxableIncome * taxRate) / 100;
@@ -206,8 +206,8 @@ remainingIncome = 25000;
 ### **B. Iterate through tax brackets**
 
 ```javascript
-for (let i = 0; i < brackets.length; i++) {
-  const [upperBound, taxRate] = brackets[i];
+for (let bracketIndex = 0; bracketIndex < brackets.length; bracketIndex++) {
+  const [upperBound, taxRate] = brackets[bracketIndex];
 }
 ```
 
@@ -237,7 +237,7 @@ If all income has already been allocated to previous brackets, there is no need 
 ```javascript
 const taxableIncome = Math.min(
   remainingIncome,
-  upperBound - (i > 0 ? brackets[i - 1][0] : 0)
+  upperBound - (bracketIndex > 0 ? brackets[bracketIndex - 1][0] : 0)
 );
 ```
 
@@ -598,9 +598,9 @@ function getEffectiveTaxRate(income, totalTax) {
 }
 
 const income = 25000;
-const tax = calculateTax(brackets, income);
+const totalTax = calculateTax(brackets, income);
 
-console.log(getEffectiveTaxRate(income, tax));
+console.log(getEffectiveTaxRate(income, totalTax));
 // 18
 ```
 

@@ -1,7 +1,7 @@
 # loop-through-a-plain-object-with-the-objects-as-members
 
 ```js
-let person = {
+let personProfile = {
   name: "John",
   age: 30,
   address: {
@@ -11,28 +11,28 @@ let person = {
     zip: "12345",
   },
 };
-for (let key in person) {
-  console.log(key + ": " + person[key]);
+for (let propertyKey in personProfile) {
+  console.log(propertyKey + ": " + personProfile[propertyKey]);
 }
 
 /****************************** */
 
-const myObj = {
+const peopleByKey = {
   prop1: { name: "John", age: 25 },
   prop2: { name: "Sarah", age: 30 },
   prop3: { name: "Tom", age: 20 },
 };
 
-const newArray = Object.keys(myObj).map((key) => {
-  const obj = myObj[key];
-  return { ...obj, id: key };
+const peopleWithIds = Object.keys(peopleByKey).map((entryKey) => {
+  const personDetails = peopleByKey[entryKey];
+  return { ...personDetails, id: entryKey };
   // Adding an id property to the object
 });
 
-console.log(newArray);
+console.log(peopleWithIds);
 
 /************************ */
-let person = {
+let detailedPerson = {
   name: "John",
   age: 30,
   address: {
@@ -42,18 +42,18 @@ let person = {
     zip: "12345",
   },
 };
-Object.entries(person).forEach(([key, value]) => {
-  console.log(key + ": " + value);
+Object.entries(detailedPerson).forEach(([propertyKey, propertyValue]) => {
+  console.log(propertyKey + ": " + propertyValue);
 });
 
 /*************************************** */
-const person = {
+const peopleDirectory = {
   obj1: { name: "John", age: 30 },
   obj2: { name: "Jane", age: 25 },
   obj3: { name: "Bob", age: 40 },
 };
 
-Object.values(person).forEach((obj) => {
-  console.log("name :" + obj.name, "age :" + obj.age);
+Object.values(peopleDirectory).forEach((personRecord) => {
+  console.log("name :" + personRecord.name, "age :" + personRecord.age);
 });
 ```

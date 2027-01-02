@@ -10,17 +10,17 @@ We will recursively find out the depth of the left sub tree and right sub tree.
 Then get the max of both sides depth and return it.
 
 
-const bstHeight = (node) => {
+const getBinaryTreeHeight = (currentNode) => {
     //If null return 0
-    if(node === null){
+    if(currentNode === null){
       return 0;
     }
     
     //Get left sub tree height
-    const leftHeight = bstHeight(node.left);
+    const leftHeight = getBinaryTreeHeight(currentNode.left);
     
     //Get right sub tree height
-    const rightHeight = bstHeight(node.right);
+    const rightHeight = getBinaryTreeHeight(currentNode.right);
     
     //Return the max of them
     return leftHeight > rightHeight ? leftHeight + 1 : rightHeight + 1;
@@ -28,17 +28,17 @@ const bstHeight = (node) => {
 
 
   Input:
-const tree = new BinarySearchTree();
-tree.insert(10);
-tree.insert(7);
-tree.insert(11);
-tree.insert(8);
-tree.insert(20);
-tree.insert(12);
-tree.insert(5);
+const binarySearchTree = new BinarySearchTree();
+binarySearchTree.insert(10);
+binarySearchTree.insert(7);
+binarySearchTree.insert(11);
+binarySearchTree.insert(8);
+binarySearchTree.insert(20);
+binarySearchTree.insert(12);
+binarySearchTree.insert(5);
 
-const root = tree.getRoot();
-console.log(bstHeight(root));
+const rootNode = binarySearchTree.getRoot();
+console.log(getBinaryTreeHeight(rootNode));
 
 Output:
 4
@@ -51,34 +51,34 @@ We will use two different methods to find the width of BST.
 Find width at each level and the return the max among them.
 We will first get the height of the tree and then find the width by recursively checking number of nodes at every level.
 
-const bstWidth = (node, level) => {
+const getLevelWidth = (currentNode, targetLevel) => {
     //If null return 0
-    if(node === null){
+    if(currentNode === null){
       return 0;
     }
     
     //If at root level return 1
-    if(level === 1) return 1;
+    if(targetLevel === 1) return 1;
     
     //Else recursively find the width at each level
-    if(level > 1){
-      return bstWidth(node.left, level - 1)  + bstWidth(node.right, level - 1);
+    if(targetLevel > 1){
+      return getLevelWidth(currentNode.left, targetLevel - 1)  + getLevelWidth(currentNode.right, targetLevel - 1);
     };
     
     return 0;
   }
 
-  const maxBSTWidth = (node) => {
+  const getMaxBinaryTreeWidth = (rootNode) => {
     let maxWidth = 0;
-    let width, height = bstHeight(node);
+    let levelWidth, treeHeight = getBinaryTreeHeight(rootNode);
     
     /* Get width of each level and compare  
     the width with maximum width so far */
-    for(let i = 1; i <= height; i++)  
+    for(let levelIndex = 1; levelIndex <= treeHeight; levelIndex++)  
     { 
-      width = bstWidth(node, i); 
-      if (width > maxWidth) {
-        maxWidth = width; 
+      levelWidth = getLevelWidth(rootNode, levelIndex); 
+      if (levelWidth > maxWidth) {
+        maxWidth = levelWidth; 
       }
     } 
   
@@ -86,17 +86,17 @@ const bstWidth = (node, level) => {
   }
 
   Input:
-const tree = new BinarySearchTree();
-tree.insert(10);
-tree.insert(7);
-tree.insert(11);
-tree.insert(8);
-tree.insert(20);
-tree.insert(12);
-tree.insert(5);
+const binarySearchTree = new BinarySearchTree();
+binarySearchTree.insert(10);
+binarySearchTree.insert(7);
+binarySearchTree.insert(11);
+binarySearchTree.insert(8);
+binarySearchTree.insert(20);
+binarySearchTree.insert(12);
+binarySearchTree.insert(5);
 
-const root = tree.getRoot();
-console.log(maxBSTWidth(root));
+const rootNode = binarySearchTree.getRoot();
+console.log(getMaxBinaryTreeWidth(rootNode));
 
 Output:
 3
@@ -104,53 +104,53 @@ Output:
 
 /***************************** */
 
-const maxWidthUsingQueue = (node) => { 
+const getMaxWidthUsingQueue = (rootNode) => { 
     // Base case 
-    if (node === null){ 
+    if (rootNode === null){ 
       return 0; 
     }
   
     // Initialize result 
-    let maxwidth = 0; 
+    let maxWidth = 0; 
   
     // Do Level order traversal keeping  
     // track of number of nodes at every level 
-    const q = new Queue(); 
-    q.enqueue(node); 
+    const levelQueue = new Queue(); 
+    levelQueue.enqueue(rootNode); 
   
-    while (!q.isEmpty())  
+    while (!levelQueue.isEmpty())  
     { 
       // Get the size of queue when the level order 
       // traversal for one level finishes 
-      let count = q.size(); 
+      let levelNodeCount = levelQueue.size(); 
   
       // Update the maximum node count value 
-      maxwidth = Math.max(maxwidth, count); 
+      maxWidth = Math.max(maxWidth, levelNodeCount); 
   
       // Iterate for all the nodes in  
       // the queue currently 
-      while (count > 0)  
+      while (levelNodeCount > 0)  
       { 
         // Dequeue an node from queue 
-        let temp = q.dequeue(); 
+        let dequeuedNode = levelQueue.dequeue(); 
   
         // Enqueue left and right children  
         // of dequeued node 
-        if (temp.left !== null)  
+        if (dequeuedNode.left !== null)  
         { 
-          q.enqueue(temp.left); 
+          levelQueue.enqueue(dequeuedNode.left); 
         } 
   
-        if (temp.right !== null)  
+        if (dequeuedNode.right !== null)  
         { 
-          q.enqueue(temp.right); 
+          levelQueue.enqueue(dequeuedNode.right); 
         } 
   
-        count--;
+        levelNodeCount--;
       } 
     } 
   
-    return maxwidth; 
+    return maxWidth; 
   }
 
   

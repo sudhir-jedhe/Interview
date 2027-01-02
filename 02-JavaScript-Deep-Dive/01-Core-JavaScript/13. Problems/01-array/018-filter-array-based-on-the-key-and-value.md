@@ -11,7 +11,7 @@ Given an array containing primitive values, `null`, and objects, remove objects 
 **Input:**
 
 ```javascript
-const arr = [
+const mixedItems = [
   123,
   "Prashant Yadav",
   "India",
@@ -33,8 +33,8 @@ filterObjects("pqr", "stu");
 
 ```javascript
 let filterObjects = (key, value) => {
-  return arr.filter((e) => {
-    if (e && e.hasOwnProperty(key) && e[key] === value) {
+  return mixedItems.filter((element) => {
+    if (element && element.hasOwnProperty(key) && element[key] === value) {
       return false;
     }
 
@@ -46,14 +46,14 @@ let filterObjects = (key, value) => {
 Let's understand the condition:
 
 ```javascript
-e && e.hasOwnProperty(key) && e[key] === value;
+element && element.hasOwnProperty(key) && element[key] === value;
 ```
 
-| Condition               | Purpose                                                                      |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| `e`                     | Excludes null, undefined, 0, false, and empty strings from property checking |
-| `e.hasOwnProperty(key)` | Checks whether the object directly owns the property                         |
-| `e[key] === value`      | Checks whether the property value matches                                    |
+| Condition                     | Purpose                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `element`                     | Excludes null, undefined, 0, false, and empty strings from property checking |
+| `element.hasOwnProperty(key)` | Checks whether the object directly owns the property                         |
+| `element[key] === value`      | Checks whether the property value matches                                    |
 
 If all conditions are true, the callback returns `false`, so `filter()` excludes that element.
 
@@ -75,24 +75,24 @@ Otherwise, it returns `true`, so the element remains.
 One issue with your implementation is using:
 
 ```javascript
-e.hasOwnProperty(key);
+element.hasOwnProperty(key);
 ```
 
 An object can override `hasOwnProperty`, so a safer approach is `Object.hasOwn()`.
 
 ```javascript
-function filterObjects(arr, key, value) {
-  return arr.filter((item) => {
+function filterObjects(items, key, value) {
+  return items.filter((currentItem) => {
     return !(
-      item !== null &&
-      typeof item === "object" &&
-      Object.hasOwn(item, key) &&
-      item[key] === value
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.hasOwn(currentItem, key) &&
+      currentItem[key] === value
     );
   });
 }
 
-const arr = [
+const mixedItems = [
   123,
   "Prashant Yadav",
   "India",
@@ -101,7 +101,7 @@ const arr = [
   { pqr: "stu" },
 ];
 
-console.log(filterObjects(arr, "pqr", "stu"));
+console.log(filterObjects(mixedItems, "pqr", "stu"));
 ```
 
 This version:
@@ -121,19 +121,21 @@ Note: This implementation also considers arrays and other non-null objects. If y
 Useful when filtering based on multiple key-value conditions.
 
 ```javascript
-function filterObjects(arr, conditions) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterObjects(items, conditions) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
     return !Object.entries(conditions).every(
-      ([key, value]) => Object.hasOwn(item, key) && item[key] === value,
+      ([conditionKey, expectedValue]) =>
+        Object.hasOwn(currentItem, conditionKey) &&
+        currentItem[conditionKey] === expectedValue,
     );
   });
 }
 
-const arr = [
+const mixedItems = [
   { name: "John", age: 25 },
   { name: "David", age: 30 },
   { name: "John", age: 30 },
@@ -141,7 +143,7 @@ const arr = [
   null,
 ];
 
-console.log(filterObjects(arr, { name: "John", age: 25 }));
+console.log(filterObjects(mixedItems, { name: "John", age: 25 }));
 ```
 
 Output:
@@ -157,13 +159,13 @@ This removes objects matching **all** supplied conditions.
 Sometimes the requirement is the opposite: return only objects matching the key and value.
 
 ```javascript
-function findObjects(arr, key, value) {
-  return arr.filter(
-    (item) =>
-      item !== null &&
-      typeof item === "object" &&
-      Object.hasOwn(item, key) &&
-      item[key] === value,
+function findObjects(items, key, value) {
+  return items.filter(
+    (currentItem) =>
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.hasOwn(currentItem, key) &&
+      currentItem[key] === value,
   );
 }
 ```
@@ -263,17 +265,19 @@ const conditions = { name: "John", age: 25 };
 **Solution:**
 
 ```javascript
-function filterObjects(arr, conditions) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterObjects(items, conditions) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    const matches = Object.entries(conditions).every(
-      ([key, value]) => Object.hasOwn(item, key) && item[key] === value,
+    const matchesAllConditions = Object.entries(conditions).every(
+      ([conditionKey, expectedValue]) =>
+        Object.hasOwn(currentItem, conditionKey) &&
+        currentItem[conditionKey] === expectedValue,
     );
 
-    return !matches;
+    return !matchesAllConditions;
   });
 }
 ```
@@ -282,7 +286,7 @@ function filterObjects(arr, conditions) {
 
 - `Object.entries()` converts conditions into key-value pairs.
 - `every()` checks whether all conditions match.
-- `!matches` removes matching objects.
+- `!matchesAllConditions` removes matching objects.
 - Primitive values and null are preserved.
 
 **Complexity:**
@@ -320,20 +324,20 @@ const users = [
 **Solution:**
 
 ```javascript
-function getNestedValue(obj, path) {
-  return path.split(".").reduce((current, key) => {
-    if (current == null) return undefined;
-    return current[key];
-  }, obj);
+function getNestedValue(sourceObject, propertyPath) {
+  return propertyPath.split(".").reduce((currentLevel, propertyKey) => {
+    if (currentLevel == null) return undefined;
+    return currentLevel[propertyKey];
+  }, sourceObject);
 }
 
-function filterNested(arr, path, value) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterNested(items, propertyPath, targetValue) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    return getNestedValue(item, path) !== value;
+    return getNestedValue(currentItem, propertyPath) !== targetValue;
   });
 }
 ```
@@ -357,7 +361,7 @@ Then `reduce()` accesses one property at a time.
 Optional chaining is another approach for a fixed path:
 
 ```javascript
-item?.address?.city;
+currentItem?.address?.city;
 ```
 
 **Complexity:**
@@ -401,13 +405,15 @@ But there is an important difference:
 **Solution:**
 
 ```javascript
-function filterByValue(arr, key, value) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterByValue(items, key, targetValue) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    return !(Object.hasOwn(item, key) && item[key] === value);
+    return !(
+      Object.hasOwn(currentItem, key) && currentItem[key] === targetValue
+    );
   });
 }
 ```
@@ -428,12 +434,12 @@ Only John is removed.
 
 ### **Compare these checks**
 
-| Expression                  | Meaning                                    |
-| --------------------------- | ------------------------------------------ |
-| `obj.key === undefined`     | Value is undefined or property is missing  |
-| `Object.hasOwn(obj, "key")` | Object directly owns the property          |
-| `"key" in obj`              | Property exists on object or its prototype |
-| `obj.key == null`           | Value is null or undefined                 |
+| Expression                           | Meaning                                    |
+| ------------------------------------ | ------------------------------------------ |
+| `sampleObject.key === undefined`     | Value is undefined or property is missing  |
+| `Object.hasOwn(sampleObject, "key")` | Object directly owns the property          |
+| `"key" in sampleObject`              | Property exists on object or its prototype |
+| `sampleObject.key == null`           | Value is null or undefined                 |
 
 **Interview takeaway:** Never confuse a missing property with a property explicitly containing `undefined`.
 
@@ -455,20 +461,20 @@ const users = [
 **Solution:**
 
 ```javascript
-function filterCaseInsensitive(arr, key, value) {
-  const target = String(value).toLowerCase();
+function filterCaseInsensitive(items, key, targetText) {
+  const normalizedTarget = String(targetText).toLowerCase();
 
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    const current = item[key];
+    const propertyValue = currentItem[key];
 
     return !(
-      Object.hasOwn(item, key) &&
-      typeof current === "string" &&
-      current.toLowerCase() === target
+      Object.hasOwn(currentItem, key) &&
+      typeof propertyValue === "string" &&
+      propertyValue.toLowerCase() === normalizedTarget
     );
   });
 }
@@ -487,7 +493,7 @@ Output:
 For locale-sensitive comparisons, use:
 
 ```javascript
-current.localeCompare(target, "en", {
+propertyValue.localeCompare(normalizedTarget, "en", {
   sensitivity: "accent",
 }) === 0;
 ```
@@ -514,25 +520,33 @@ const users = [
   { id: 3, name: "Peter" },
 ];
 
-const target = { id: 2, name: "Someone else" };
+const targetUser = { id: 2, name: "Someone else" };
 ```
 
 **Solution:**
 
 ```javascript
-function filterWithComparator(arr, key, target, comparator) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterWithComparator(items, key, targetValue, comparator) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    return !(Object.hasOwn(item, key) && comparator(item[key], target));
+    return !(
+      Object.hasOwn(currentItem, key) &&
+      comparator(currentItem[key], targetValue)
+    );
   });
 }
 
-const result = filterWithComparator(users, "id", 2, (a, b) => a === b);
+const filteredUsers = filterWithComparator(
+  users,
+  "id",
+  2,
+  (firstValue, secondValue) => firstValue === secondValue,
+);
 
-console.log(result);
+console.log(filteredUsers);
 ```
 
 Output:
@@ -549,22 +563,22 @@ Output:
 **Case-insensitive comparison:**
 
 ```javascript
-(a, b) =>
-  typeof a === "string" &&
-  typeof b === "string" &&
-  a.toLowerCase() === b.toLowerCase();
+(firstValue, secondValue) =>
+  typeof firstValue === "string" &&
+  typeof secondValue === "string" &&
+  firstValue.toLowerCase() === secondValue.toLowerCase();
 ```
 
 **Numeric comparison with tolerance:**
 
 ```javascript
-(a, b) => Math.abs(a - b) < 0.001;
+(firstNumber, secondNumber) => Math.abs(firstNumber - secondNumber) < 0.001;
 ```
 
 **Compare objects by ID:**
 
 ```javascript
-(a, b) => a?.id === b?.id;
+(firstObject, secondObject) => firstObject?.id === secondObject?.id;
 ```
 
 **Complexity:** O(n × c), where `c` is the comparator cost.
@@ -601,17 +615,19 @@ const conditions = {
 **Solution:**
 
 ```javascript
-function filterAnyCondition(arr, conditions) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterAnyCondition(items, conditions) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    const matches = Object.entries(conditions).some(
-      ([key, value]) => Object.hasOwn(item, key) && item[key] === value,
+    const matchesAnyCondition = Object.entries(conditions).some(
+      ([conditionKey, expectedValue]) =>
+        Object.hasOwn(currentItem, conditionKey) &&
+        currentItem[conditionKey] === expectedValue,
     );
 
-    return !matches;
+    return !matchesAnyCondition;
   });
 }
 ```
@@ -664,13 +680,15 @@ user.role; // "admin"
 ### **Option 1: Only own properties**
 
 ```javascript
-function filterOwnProperty(arr, key, value) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterOwnProperty(items, key, targetValue) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    return !(Object.hasOwn(item, key) && item[key] === value);
+    return !(
+      Object.hasOwn(currentItem, key) && currentItem[key] === targetValue
+    );
   });
 }
 ```
@@ -678,13 +696,13 @@ function filterOwnProperty(arr, key, value) {
 ### **Option 2: Include inherited properties**
 
 ```javascript
-function filterIncludingInherited(arr, key, value) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterIncludingInherited(items, key, targetValue) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    return !(key in item && item[key] === value);
+    return !(key in currentItem && currentItem[key] === targetValue);
   });
 }
 ```
@@ -706,25 +724,25 @@ function filterIncludingInherited(arr, key, value) {
 **Solution:**
 
 ```javascript
-function filterObjects(arr, key, value) {
-  const result = [];
+function filterObjects(items, key, targetValue) {
+  const filteredItems = [];
 
-  for (let i = 0; i < arr.length; i++) {
-    const item = arr[i];
+  for (let index = 0; index < items.length; index++) {
+    const currentItem = items[index];
 
     if (
-      item !== null &&
-      typeof item === "object" &&
-      Object.hasOwn(item, key) &&
-      item[key] === value
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.hasOwn(currentItem, key) &&
+      currentItem[key] === targetValue
     ) {
       continue;
     }
 
-    result.push(item);
+    filteredItems.push(currentItem);
   }
 
-  return result;
+  return filteredItems;
 }
 ```
 
@@ -744,19 +762,19 @@ function filterObjects(arr, key, value) {
 ### **Bonus: Using reduce()**
 
 ```javascript
-function filterObjects(arr, key, value) {
-  return arr.reduce((result, item) => {
-    const matches =
-      item !== null &&
-      typeof item === "object" &&
-      Object.hasOwn(item, key) &&
-      item[key] === value;
+function filterObjects(items, key, targetValue) {
+  return items.reduce((filteredItems, currentItem) => {
+    const isMatchingObject =
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.hasOwn(currentItem, key) &&
+      currentItem[key] === targetValue;
 
-    if (!matches) {
-      result.push(item);
+    if (!isMatchingObject) {
+      filteredItems.push(currentItem);
     }
 
-    return result;
+    return filteredItems;
   }, []);
 }
 ```
@@ -781,7 +799,7 @@ const users = [
   },
 ];
 
-const target = {
+const targetAddress = {
   city: "Pune",
   pin: 411001,
 };
@@ -792,31 +810,34 @@ const target = {
 For plain JSON-like objects, we can use recursive equality:
 
 ```javascript
-function deepEqual(a, b) {
-  if (Object.is(a, b)) return true;
+function deepEqual(firstValue, secondValue) {
+  if (Object.is(firstValue, secondValue)) return true;
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
-  if (Array.isArray(a) !== Array.isArray(b)) {
+  if (Array.isArray(firstValue) !== Array.isArray(secondValue)) {
     return false;
   }
 
-  const keysA = Object.keys(a);
-  const keysB = Object.keys(b);
+  const firstKeys = Object.keys(firstValue);
+  const secondKeys = Object.keys(secondValue);
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  for (const key of keysA) {
-    if (!Object.hasOwn(b, key) || !deepEqual(a[key], b[key])) {
+  for (const propertyKey of firstKeys) {
+    if (
+      !Object.hasOwn(secondValue, propertyKey) ||
+      !deepEqual(firstValue[propertyKey], secondValue[propertyKey])
+    ) {
       return false;
     }
   }
@@ -824,20 +845,21 @@ function deepEqual(a, b) {
   return true;
 }
 
-function filterNestedObjects(arr, path, target) {
-  return arr.filter((item) => {
-    if (item === null || typeof item !== "object") {
+function filterNestedObjects(items, propertyPath, targetValue) {
+  return items.filter((currentItem) => {
+    if (currentItem === null || typeof currentItem !== "object") {
       return true;
     }
 
-    const value = path
+    const nestedValue = propertyPath
       .split(".")
       .reduce(
-        (current, key) => (current == null ? undefined : current[key]),
-        item,
+        (currentLevel, propertyKey) =>
+          currentLevel == null ? undefined : currentLevel[propertyKey],
+        currentItem,
       );
 
-    return !deepEqual(value, target);
+    return !deepEqual(nestedValue, targetValue);
   });
 }
 ```
@@ -892,23 +914,23 @@ const users = [
 ### **Approach 1: Single-pass filtering**
 
 ```javascript
-function filterObjects(arr, key, value) {
-  const result = [];
+function filterObjects(items, key, targetValue) {
+  const filteredItems = [];
 
-  for (const item of arr) {
+  for (const currentItem of items) {
     if (
-      item !== null &&
-      typeof item === "object" &&
-      Object.hasOwn(item, key) &&
-      item[key] === value
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.hasOwn(currentItem, key) &&
+      currentItem[key] === targetValue
     ) {
       continue;
     }
 
-    result.push(item);
+    filteredItems.push(currentItem);
   }
 
-  return result;
+  return filteredItems;
 }
 ```
 
@@ -921,7 +943,7 @@ Suppose you need to remove objects whose status belongs to a list:
 ```javascript
 const excludedStatuses = new Set(["inactive", "blocked", "pending"]);
 
-const result = users.filter((user) => !excludedStatuses.has(user.status));
+const allowedUsers = users.filter((user) => !excludedStatuses.has(user.status));
 ```
 
 Expected complexity:
@@ -936,27 +958,27 @@ Expected complexity:
 If the input is too large to process all at once, process it in batches.
 
 ```javascript
-async function* filterInChunks(arr, key, value, chunkSize = 10000) {
-  for (let start = 0; start < arr.length; start += chunkSize) {
-    const end = Math.min(start + chunkSize, arr.length);
+async function* filterInChunks(items, key, targetValue, chunkSize = 10000) {
+  for (let startIndex = 0; startIndex < items.length; startIndex += chunkSize) {
+    const endIndex = Math.min(startIndex + chunkSize, items.length);
 
-    const chunk = [];
+    const filteredChunk = [];
 
-    for (let i = start; i < end; i++) {
-      const item = arr[i];
+    for (let index = startIndex; index < endIndex; index++) {
+      const currentItem = items[index];
 
-      const matches =
-        item !== null &&
-        typeof item === "object" &&
-        Object.hasOwn(item, key) &&
-        item[key] === value;
+      const isMatchingObject =
+        currentItem !== null &&
+        typeof currentItem === "object" &&
+        Object.hasOwn(currentItem, key) &&
+        currentItem[key] === targetValue;
 
-      if (!matches) {
-        chunk.push(item);
+      if (!isMatchingObject) {
+        filteredChunk.push(currentItem);
       }
     }
 
-    yield chunk;
+    yield filteredChunk;
   }
 }
 ```
@@ -964,8 +986,8 @@ async function* filterInChunks(arr, key, value, chunkSize = 10000) {
 Usage:
 
 ```javascript
-for await (const chunk of filterInChunks(users, "status", "inactive")) {
-  console.log(chunk);
+for await (const filteredChunk of filterInChunks(users, "status", "inactive")) {
+  console.log(filteredChunk);
 }
 ```
 

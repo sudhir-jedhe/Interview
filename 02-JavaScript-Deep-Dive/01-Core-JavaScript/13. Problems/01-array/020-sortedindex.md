@@ -17,7 +17,7 @@ Given a sorted array and a target value, find the index where the target should 
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const sortedNumbers = [10, 20, 30, 40, 50];
 ```
 
 | Target | Output | Explanation              |
@@ -28,45 +28,45 @@ const arr = [10, 20, 30, 40, 50];
 | 50     | 4      | Existing value           |
 | 60     | 5      | Insert at the end        |
 
-**Correction:** In your example, `value2 = 35` should return **3**, not 4.
+**Correction:** In your example, `targetValue = 35` should return **3**, not 4.
 
 ## **3. Explanation of Your Code**
 
 ```javascript
-export const sortedIndex = (arr, value) => {
-  let low = 0;
-  let high = arr.length;
+export const sortedIndex = (sortedNumbers, targetValue) => {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] < value) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] < targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 };
 ```
 
 ### **Step 1: Initialize boundaries**
 
 ```javascript
-let low = 0;
-let high = arr.length;
+let lowIndex = 0;
+let highIndex = sortedNumbers.length;
 ```
 
-- `low`: First possible insertion index.
-- `high`: Exclusive upper boundary.
+- `lowIndex`: First possible insertion index.
+- `highIndex`: Exclusive upper boundary.
 
-We use `arr.length` rather than `arr.length - 1` because insertion at the end is valid.
+We use `sortedNumbers.length` rather than `sortedNumbers.length - 1` because insertion at the end is valid.
 
 ### **Step 2: Calculate middle index**
 
 ```javascript
-const mid = Math.floor((low + high) / 2);
+const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 ```
 
 Find the middle element of the current search range.
@@ -74,46 +74,46 @@ Find the middle element of the current search range.
 ### **Step 3: Compare the middle element**
 
 ```javascript
-if (arr[mid] < value) {
-  low = mid + 1;
+if (sortedNumbers[middleIndex] < targetValue) {
+  lowIndex = middleIndex + 1;
 } else {
-  high = mid;
+  highIndex = middleIndex;
 }
 ```
 
 There are two possibilities:
 
-- If `arr[mid]` is smaller than the target, the insertion position must be after `mid`.
-- Otherwise, `mid` could be the correct insertion position, so keep searching the left half.
+- If `sortedNumbers[middleIndex]` is smaller than the target, the insertion position must be after `middleIndex`.
+- Otherwise, `middleIndex` could be the correct insertion position, so keep searching the left half.
 
 ### **Step 4: Return insertion index**
 
 ```javascript
-return low;
+return lowIndex;
 ```
 
-When `low === high`, the correct insertion position has been found.
+When `lowIndex === highIndex`, the correct insertion position has been found.
 
 ## **4. Step-by-step dry run**
 
 Input:
 
 ```javascript
-arr = [10, 20, 30, 40, 50];
-value = 35;
+sortedNumbers = [10, 20, 30, 40, 50];
+targetValue = 35;
 ```
 
-| Iteration | low | high | mid | arr[mid] | Decision |
-| --------- | --- | ---- | --- | -------- | -------- |
-| 1         | 0   | 5    | 2   | 30       | low = 3  |
-| 2         | 3   | 5    | 4   | 50       | high = 4 |
-| 3         | 3   | 4    | 3   | 40       | high = 3 |
+| Iteration | lowIndex | highIndex | middleIndex | sortedNumbers[middleIndex] | Decision      |
+| --------- | -------- | --------- | ----------- | -------------------------- | ------------- |
+| 1         | 0        | 5         | 2           | 30                         | lowIndex = 3  |
+| 2         | 3        | 5         | 4           | 50                         | highIndex = 4 |
+| 3         | 3        | 4         | 3           | 40                         | highIndex = 3 |
 
 Now:
 
 ```javascript
-low = 3;
-high = 3;
+lowIndex = 3;
+highIndex = 3;
 ```
 
 Return:
@@ -155,31 +155,31 @@ Your implementation finds the first element greater than or equal to the target.
 Sometimes we need the first element strictly greater than the target. This is called the **upper bound**.
 
 ```javascript
-function sortedIndexAfter(arr, value) {
-  let low = 0;
-  let high = arr.length;
+function sortedIndexAfter(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] <= value) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] <= targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 ```
 
 Example:
 
 ```javascript
-const arr = [10, 20, 20, 20, 30];
+const sortedNumbers = [10, 20, 20, 20, 30];
 
-sortedIndex(arr, 20); // 1
-sortedIndexAfter(arr, 20); // 4
+sortedIndex(sortedNumbers, 20); // 1
+sortedIndexAfter(sortedNumbers, 20); // 4
 ```
 
 | Method                           | Returns                             |
@@ -190,10 +190,14 @@ sortedIndexAfter(arr, 20); // 4
 ## **6. Alternative: Insert the value into a new array**
 
 ```javascript
-function insertSorted(arr, value) {
-  const index = sortedIndex(arr, value);
+function insertSorted(sortedNumbers, targetValue) {
+  const insertionIndex = sortedIndex(sortedNumbers, targetValue);
 
-  return [...arr.slice(0, index), value, ...arr.slice(index)];
+  return [
+    ...sortedNumbers.slice(0, insertionIndex),
+    targetValue,
+    ...sortedNumbers.slice(insertionIndex),
+  ];
 }
 
 console.log(insertSorted([10, 20, 30, 40], 25));
@@ -241,7 +245,7 @@ This does not mutate the original array.
 7. Implement binary search recursively.
 8. Find the insertion position in a descending sorted array.
 9. Find the insertion position of objects using a key, such as `age`.
-10. Explain why binary search uses `low < high` instead of `low <= high`.
+10. Explain why binary search uses `lowIndex < highIndex` instead of `lowIndex <= highIndex`.
 
 **Key interview takeaway:** Your implementation is a lower-bound binary search. It runs in O(log n) time and handles duplicate values by returning the first valid insertion position.&#x20;
 
@@ -251,8 +255,8 @@ These problems build on your `sortedIndex()` implementation.
 
 First, remember two important concepts:
 
-- **Lower bound:** First index where `arr[i] >= target`.
-- **Upper bound:** First index where `arr[i] > target`.
+- **Lower bound:** First index where `sortedNumbers[index] >= targetValue`.
+- **Upper bound:** First index where `sortedNumbers[index] > targetValue`.
 
 Both can be implemented using binary search in O(log n).
 
@@ -265,8 +269,8 @@ Find the position after the last occurrence of the target in a sorted array.
 **Input:**
 
 ```javascript
-const arr = [10, 20, 20, 20, 30, 40];
-const target = 20;
+const sortedNumbers = [10, 20, 20, 20, 30, 40];
+const targetValue = 20;
 ```
 
 **Output:**
@@ -278,21 +282,21 @@ const target = 20;
 ### **Solution**
 
 ```javascript
-function sortedLastIndex(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function sortedLastIndex(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] <= target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] <= targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
 console.log(sortedLastIndex([10, 20, 20, 20, 30, 40], 20));
@@ -304,10 +308,10 @@ console.log(sortedLastIndex([10, 20, 20, 20, 30, 40], 20));
 The key difference from `sortedIndex()` is:
 
 ```javascript
-arr[mid] <= target;
+sortedNumbers[middleIndex] <= targetValue;
 ```
 
-This moves `low` past equal values, finding the position after the last occurrence.
+This moves `lowIndex` past equal values, finding the position after the last occurrence.
 
 **Complexity:** O(log n) time, O(1) space.
 
@@ -320,8 +324,8 @@ Find the first and last indexes of a target in a sorted array containing duplica
 **Input:**
 
 ```javascript
-const arr = [1, 2, 2, 2, 2, 3, 4];
-const target = 2;
+const sortedNumbers = [1, 2, 2, 2, 2, 3, 4];
+const targetValue = 2;
 ```
 
 **Output:**
@@ -335,50 +339,53 @@ const target = 2;
 Reuse lower-bound and upper-bound searches.
 
 ```javascript
-function lowerBound(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function lowerBound(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] < target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] < targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
-function upperBound(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function upperBound(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] <= target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] <= targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
-function searchRange(arr, target) {
-  const first = lowerBound(arr, target);
+function searchRange(sortedNumbers, targetValue) {
+  const firstOccurrenceIndex = lowerBound(sortedNumbers, targetValue);
 
-  if (first === arr.length || arr[first] !== target) {
+  if (
+    firstOccurrenceIndex === sortedNumbers.length ||
+    sortedNumbers[firstOccurrenceIndex] !== targetValue
+  ) {
     return [-1, -1];
   }
 
-  const last = upperBound(arr, target) - 1;
+  const lastOccurrenceIndex = upperBound(sortedNumbers, targetValue) - 1;
 
-  return [first, last];
+  return [firstOccurrenceIndex, lastOccurrenceIndex];
 }
 
 console.log(searchRange([1, 2, 2, 2, 2, 3, 4], 2));
@@ -405,8 +412,8 @@ Count how many times a target appears in a sorted array.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 2, 2, 2, 3, 4];
-const target = 2;
+const sortedNumbers = [1, 2, 2, 2, 2, 3, 4];
+const targetValue = 2;
 ```
 
 **Output:**
@@ -418,11 +425,11 @@ const target = 2;
 ### **Solution**
 
 ```javascript
-function countOccurrences(arr, target) {
-  const first = lowerBound(arr, target);
-  const last = upperBound(arr, target);
+function countOccurrences(sortedNumbers, targetValue) {
+  const firstOccurrenceIndex = lowerBound(sortedNumbers, targetValue);
+  const upperBoundIndex = upperBound(sortedNumbers, targetValue);
 
-  return last - first;
+  return upperBoundIndex - firstOccurrenceIndex;
 }
 ```
 
@@ -433,8 +440,8 @@ This uses the `lowerBound()` and `upperBound()` functions from problem 2.
 For the input:
 
 ```javascript
-lowerBound(arr, 2); // 1
-upperBound(arr, 2); // 5
+lowerBound(sortedNumbers, 2); // 1
+upperBound(sortedNumbers, 2); // 5
 ```
 
 Therefore:
@@ -457,8 +464,8 @@ An ascending sorted array is rotated at an unknown position. Find the target ind
 **Input:**
 
 ```javascript
-const arr = [40, 50, 60, 10, 20, 30];
-const target = 20;
+const rotatedNumbers = [40, 50, 60, 10, 20, 30];
+const targetValue = 20;
 ```
 
 **Output:**
@@ -470,32 +477,38 @@ const target = 20;
 ### **Solution: Modified binary search**
 
 ```javascript
-function searchRotated(arr, target) {
-  let low = 0;
-  let high = arr.length - 1;
+function searchRotated(rotatedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = rotatedNumbers.length - 1;
 
-  while (low <= high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex <= highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] === target) {
-      return mid;
+    if (rotatedNumbers[middleIndex] === targetValue) {
+      return middleIndex;
     }
 
     // Left half is sorted
-    if (arr[low] <= arr[mid]) {
-      if (target >= arr[low] && target < arr[mid]) {
-        high = mid - 1;
+    if (rotatedNumbers[lowIndex] <= rotatedNumbers[middleIndex]) {
+      if (
+        targetValue >= rotatedNumbers[lowIndex] &&
+        targetValue < rotatedNumbers[middleIndex]
+      ) {
+        highIndex = middleIndex - 1;
       } else {
-        low = mid + 1;
+        lowIndex = middleIndex + 1;
       }
     }
 
     // Right half is sorted
     else {
-      if (target > arr[mid] && target <= arr[high]) {
-        low = mid + 1;
+      if (
+        targetValue > rotatedNumbers[middleIndex] &&
+        targetValue <= rotatedNumbers[highIndex]
+      ) {
+        lowIndex = middleIndex + 1;
       } else {
-        high = mid - 1;
+        highIndex = middleIndex - 1;
       }
     }
   }
@@ -533,8 +546,8 @@ Find the smallest value in a sorted array that is greater than or equal to the t
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
-const target = 25;
+const sortedNumbers = [10, 20, 30, 40, 50];
+const targetValue = 25;
 ```
 
 **Output:**
@@ -548,21 +561,21 @@ const target = 25;
 This is exactly the lower-bound problem.
 
 ```javascript
-function findCeiling(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function findCeiling(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] < target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] < targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low < arr.length ? arr[low] : -1;
+  return lowIndex < sortedNumbers.length ? sortedNumbers[lowIndex] : -1;
 }
 
 console.log(findCeiling([10, 20, 30, 40, 50], 25));
@@ -586,8 +599,8 @@ Find the largest value that is less than or equal to the target.
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
-const target = 35;
+const sortedNumbers = [10, 20, 30, 40, 50];
+const targetValue = 35;
 ```
 
 **Output:**
@@ -601,21 +614,21 @@ const target = 35;
 Use upper bound and subtract one from the resulting index.
 
 ```javascript
-function findFloor(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function findFloor(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] <= target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] <= targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low > 0 ? arr[low - 1] : -1;
+  return lowIndex > 0 ? sortedNumbers[lowIndex - 1] : -1;
 }
 
 console.log(findFloor([10, 20, 30, 40, 50], 35));
@@ -650,8 +663,8 @@ Search for a target in a sorted array using recursion instead of a loop.
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
-const target = 30;
+const sortedNumbers = [10, 20, 30, 40, 50];
+const targetValue = 30;
 ```
 
 **Output:**
@@ -663,26 +676,26 @@ const target = 30;
 ### **Solution**
 
 ```javascript
-function binarySearchRecursive(arr, target) {
-  function search(low, high) {
-    if (low > high) {
+function binarySearchRecursive(sortedNumbers, targetValue) {
+  function searchRangeRecursive(lowIndex, highIndex) {
+    if (lowIndex > highIndex) {
       return -1;
     }
 
-    const mid = Math.floor((low + high) / 2);
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] === target) {
-      return mid;
+    if (sortedNumbers[middleIndex] === targetValue) {
+      return middleIndex;
     }
 
-    if (arr[mid] < target) {
-      return search(mid + 1, high);
+    if (sortedNumbers[middleIndex] < targetValue) {
+      return searchRangeRecursive(middleIndex + 1, highIndex);
     }
 
-    return search(low, mid - 1);
+    return searchRangeRecursive(lowIndex, middleIndex - 1);
   }
 
-  return search(0, arr.length - 1);
+  return searchRangeRecursive(0, sortedNumbers.length - 1);
 }
 
 console.log(binarySearchRecursive([10, 20, 30, 40, 50], 30));
@@ -698,7 +711,7 @@ For example:
 ```plaintext
 [10, 20, 30, 40, 50]
           |
-        mid = 2
+    middleIndex = 2
 ```
 
 The middle element is `30`, so the search returns index `2`.
@@ -729,8 +742,8 @@ Find the correct insertion position when the array is sorted in descending order
 **Input:**
 
 ```javascript
-const arr = [50, 40, 30, 20, 10];
-const target = 35;
+const descendingNumbers = [50, 40, 30, 20, 10];
+const targetValue = 35;
 ```
 
 **Output:**
@@ -748,21 +761,21 @@ The resulting array would be:
 ### **Solution**
 
 ```javascript
-function sortedIndexDescending(arr, target) {
-  let low = 0;
-  let high = arr.length;
+function sortedIndexDescending(descendingNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = descendingNumbers.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] > target) {
-      low = mid + 1;
+    if (descendingNumbers[middleIndex] > targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
 console.log(sortedIndexDescending([50, 40, 30, 20, 10], 35));
@@ -774,13 +787,13 @@ console.log(sortedIndexDescending([50, 40, 30, 20, 10], 35));
 For ascending order, we use:
 
 ```javascript
-arr[mid] < target;
+sortedNumbers[middleIndex] < targetValue;
 ```
 
 For descending order, we reverse the comparison:
 
 ```javascript
-arr[mid] > target;
+descendingNumbers[middleIndex] > targetValue;
 ```
 
 This implementation returns the first position where the existing element is less than or equal to the target.
@@ -827,21 +840,21 @@ const newUser = {
 ### **Solution: Generic lower-bound function**
 
 ```javascript
-function sortedIndexBy(arr, value, key) {
-  let low = 0;
-  let high = arr.length;
+function sortedIndexBy(sortedItems, targetItem, propertyKey) {
+  let lowIndex = 0;
+  let highIndex = sortedItems.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid][key] < value[key]) {
-      low = mid + 1;
+    if (sortedItems[middleIndex][propertyKey] < targetItem[propertyKey]) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
 const users = [
@@ -853,9 +866,9 @@ const users = [
 
 const newUser = { name: "E", age: 28 };
 
-const index = sortedIndexBy(users, newUser, "age");
+const insertionIndex = sortedIndexBy(users, newUser, "age");
 
-console.log(index);
+console.log(insertionIndex);
 // 2
 ```
 
@@ -866,13 +879,13 @@ console.log(index);
 Instead of comparing complete objects:
 
 ```javascript
-arr[mid] < value;
+sortedItems[middleIndex] < targetItem;
 ```
 
 We compare a specific property:
 
 ```javascript
-arr[mid][key] < value[key];
+sortedItems[middleIndex][propertyKey] < targetItem[propertyKey];
 ```
 
 ### **Generic version using a selector**
@@ -880,35 +893,39 @@ arr[mid][key] < value[key];
 A selector function makes this reusable for different properties.
 
 ```javascript
-function sortedIndexBy(arr, value, selector) {
-  let low = 0;
-  let high = arr.length;
+function sortedIndexBy(sortedItems, targetItem, valueSelector) {
+  let lowIndex = 0;
+  let highIndex = sortedItems.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (selector(arr[mid]) < selector(value)) {
-      low = mid + 1;
+    if (valueSelector(sortedItems[middleIndex]) < valueSelector(targetItem)) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  return low;
+  return lowIndex;
 }
 
-const index = sortedIndexBy(users, newUser, (user) => user.age);
+const insertionIndex = sortedIndexBy(users, newUser, (user) => user.age);
 
-console.log(index); // 2
+console.log(insertionIndex); // 2
 ```
 
 To insert without mutating the original:
 
 ```javascript
-function insertSortedBy(arr, value, selector) {
-  const index = sortedIndexBy(arr, value, selector);
+function insertSortedBy(sortedItems, targetItem, valueSelector) {
+  const insertionIndex = sortedIndexBy(sortedItems, targetItem, valueSelector);
 
-  return [...arr.slice(0, index), value, ...arr.slice(index)];
+  return [
+    ...sortedItems.slice(0, insertionIndex),
+    targetItem,
+    ...sortedItems.slice(insertionIndex),
+  ];
 }
 ```
 
@@ -920,7 +937,7 @@ function insertSortedBy(arr, value, selector) {
 
 **Important:** The array must already be sorted using the same selector and comparison logic.
 
-## **10. Explain why binary search uses&#x20;**`low < high`**&#x20;instead of&#x20;**`low <= high`
+## **10. Explain why binary search uses&#x20;**`lowIndex < highIndex`**&#x20;instead of&#x20;**`lowIndex <= highIndex`
 
 This is an important senior interview question.
 
@@ -931,33 +948,33 @@ The answer depends on the binary search variant.
 Your original implementation uses:
 
 ```javascript
-while (low < high)
+while (lowIndex < highIndex)
 ```
 
-Because `high` is an **exclusive boundary**.
+Because `highIndex` is an **exclusive boundary**.
 
 Initially:
 
 ```javascript
-let low = 0;
-let high = arr.length;
+let lowIndex = 0;
+let highIndex = sortedNumbers.length;
 ```
 
 The search interval is:
 
 ```plaintext
-[low, high)
+[lowIndex, highIndex)
 ```
 
 This means:
 
-- `low` is included.
-- `high` is excluded.
+- `lowIndex` is included.
+- `highIndex` is excluded.
 
 When:
 
 ```javascript
-low === high;
+lowIndex === highIndex;
 ```
 
 The search interval is empty, and the insertion position has been found.
@@ -965,15 +982,15 @@ The search interval is empty, and the insertion position has been found.
 Example:
 
 ```javascript
-arr = [10, 20, 30];
-target = 25;
+sortedNumbers = [10, 20, 30];
+targetValue = 25;
 ```
 
 Eventually:
 
 ```javascript
-low = 2;
-high = 2;
+lowIndex = 2;
+highIndex = 2;
 ```
 
 The loop stops and returns `2`.
@@ -983,27 +1000,27 @@ The loop stops and returns `2`.
 Traditional binary search commonly uses:
 
 ```javascript
-while (low <= high)
+while (lowIndex <= highIndex)
 ```
 
-Because `high` is an **inclusive boundary**.
+Because `highIndex` is an **inclusive boundary**.
 
 ```javascript
-function binarySearch(arr, target) {
-  let low = 0;
-  let high = arr.length - 1;
+function binarySearch(sortedNumbers, targetValue) {
+  let lowIndex = 0;
+  let highIndex = sortedNumbers.length - 1;
 
-  while (low <= high) {
-    const mid = Math.floor((low + high) / 2);
+  while (lowIndex <= highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
 
-    if (arr[mid] === target) {
-      return mid;
+    if (sortedNumbers[middleIndex] === targetValue) {
+      return middleIndex;
     }
 
-    if (arr[mid] < target) {
-      low = mid + 1;
+    if (sortedNumbers[middleIndex] < targetValue) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid - 1;
+      highIndex = middleIndex - 1;
     }
   }
 
@@ -1014,7 +1031,7 @@ function binarySearch(arr, target) {
 When:
 
 ```javascript
-low === high;
+lowIndex === highIndex;
 ```
 
 There is still one element left to check.
@@ -1023,17 +1040,17 @@ Therefore, the loop must execute.
 
 ### **Comparison**
 
-| Feature             | Lower bound     | Traditional binary search |
-| ------------------- | --------------- | ------------------------- |
-| Loop                | `low < high`    | `low <= high`             |
-| High initialization | `arr.length`    | `arr.length - 1`          |
-| High boundary       | Exclusive       | Inclusive                 |
-| Empty range         | `low === high`  | `low > high`              |
-| Typical result      | Insertion index | Found index or -1         |
+| Feature             | Lower bound                | Traditional binary search  |
+| ------------------- | -------------------------- | -------------------------- |
+| Loop                | `lowIndex < highIndex`     | `lowIndex <= highIndex`    |
+| High initialization | `sortedNumbers.length`     | `sortedNumbers.length - 1` |
+| High boundary       | Exclusive                  | Inclusive                  |
+| Empty range         | `lowIndex === highIndex`   | `lowIndex > highIndex`     |
+| Typical result      | Insertion index            | Found index or -1          |
 
 **Visual difference**
 
-Lower bound: `[low, high)`
+Lower bound: `[lowIndex, highIndex)`
 
 Included
 
@@ -1041,9 +1058,9 @@ Included
 
 Excluded
 
-When low equals high, no search elements remain.
+When lowIndex equals highIndex, no search elements remain.
 
-Traditional: `[low, high]`
+Traditional: `[lowIndex, highIndex]`
 
 Included
 
@@ -1051,7 +1068,7 @@ Included
 
 Included
 
-When low equals high, one element remains to check.
+When lowIndex equals highIndex, one element remains to check.
 
 **Interview takeaway:** Neither condition is universally better. Choose the loop condition based on whether your upper boundary is inclusive or exclusive, and keep the boundary updates consistent.
 
@@ -1060,15 +1077,15 @@ When low equals high, one element remains to check.
 You can use these to validate your implementations.
 
 ```javascript
-const arr = [10, 20, 20, 20, 30, 40];
+const sortedNumbers = [10, 20, 20, 20, 30, 40];
 
-console.log(sortedIndex(arr, 20)); // 1
-console.log(sortedLastIndex(arr, 20)); // 4
-console.log(searchRange(arr, 20)); // [1, 3]
-console.log(countOccurrences(arr, 20)); // 3
+console.log(sortedIndex(sortedNumbers, 20)); // 1
+console.log(sortedLastIndex(sortedNumbers, 20)); // 4
+console.log(searchRange(sortedNumbers, 20)); // [1, 3]
+console.log(countOccurrences(sortedNumbers, 20)); // 3
 
-console.log(findCeiling(arr, 25)); // 30
-console.log(findFloor(arr, 25)); // 20
+console.log(findCeiling(sortedNumbers, 25)); // 30
+console.log(findFloor(sortedNumbers, 25)); // 20
 
 console.log(sortedIndexDescending([50, 40, 30, 20, 10], 35)); // 2
 ```

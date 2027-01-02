@@ -41,11 +41,11 @@ The key architectural principle for this problem is separating the grid data mod
 
 1. **State Shape**: Keep the coordinate positions `{ row, col }` and score in state rather than maintaining a 2D array.
 
-2. **Boundary Clamping**: Bound moves to `[0, SIZE - 1]` using `Math.max(0, Math.min(val, SIZE - 1))`. Moving into a perimeter boundary is a safe no-op.
+2. **Boundary Clamping**: Bound moves to `[0, GRID_SIZE - 1]` using `Math.max(0, Math.min(targetCoordinate, GRID_SIZE - 1))`. Moving into a perimeter boundary is a safe no-op.
 
 3. **Collision & Respawn Invariant**: When coordinates match, increment the score and respawn the candy onto an unoccupied cell.
 
-4. **Window Event Listener**: Attach the key listener inside a `useEffect` with appropriate cleanup and `e.preventDefault()` to prevent arrow keys from scrolling the viewport.
+4. **Window Event Listener**: Attach the key listener inside a `useEffect` with appropriate cleanup and `event.preventDefault()` to prevent arrow keys from scrolling the viewport.
 
 ---
 
@@ -62,17 +62,17 @@ interface Position {
 const GRID_SIZE = 5;
 
 // Coordinate helper to check equality
-const isSamePosition = (a: Position, b: Position): boolean =>
-  a.row === b.row && a.col === b.col;
+const isSamePosition = (firstPosition: Position, secondPosition: Position): boolean =>
+  firstPosition.row === secondPosition.row && firstPosition.col === secondPosition.col;
 
 // Random unoccupied cell generator
-const getRandomEmptyCell = (occupied: Position[]): Position => {
+const getRandomEmptyCell = (occupiedPositions: Position[]): Position => {
   const emptyCells: Position[] = [];
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE; c++) {
-      const cell = { row: r, col: c };
-      if (!occupied.some((p) => isSamePosition(p, cell))) {
-        emptyCells.push(cell);
+  for (let rowIndex = 0; rowIndex < GRID_SIZE; rowIndex++) {
+    for (let colIndex = 0; colIndex < GRID_SIZE; colIndex++) {
+      const candidateCell = { row: rowIndex, col: colIndex };
+      if (!occupiedPositions.some((occupiedCell) => isSamePosition(occupiedCell, candidateCell))) {
+        emptyCells.push(candidateCell);
       }
     }
   }
@@ -87,11 +87,11 @@ export const GridGame: React.FC = () => {
   );
   const [score, setScore] = useState<number>(0);
 
-  const moveRobot = useCallback((dRow: number, dCol: number) => {
+  const moveRobot = useCallback((rowDelta: number, colDelta: number) => {
     setRobot((prevRobot) => {
       // 1. Clamp boundary check
-      const nextRow = Math.max(0, Math.min(GRID_SIZE - 1, prevRobot.row + dRow));
-      const nextCol = Math.max(0, Math.min(GRID_SIZE - 1, prevRobot.col + dCol));
+      const nextRow = Math.max(0, Math.min(GRID_SIZE - 1, prevRobot.row + rowDelta));
+      const nextCol = Math.max(0, Math.min(GRID_SIZE - 1, prevRobot.col + colDelta));
       const nextRobot = { row: nextRow, col: nextCol };
 
       // No-op if bumping into walls
@@ -102,7 +102,7 @@ export const GridGame: React.FC = () => {
       // 2. Collision detection against candy
       setCandy((prevCandy) => {
         if (isSamePosition(nextRobot, prevCandy)) {
-          setScore((s) => s + 1);
+          setScore((prevScore) => prevScore + 1);
           return getRandomEmptyCell([nextRobot]);
         }
         return prevCandy;
@@ -114,22 +114,22 @@ export const GridGame: React.FC = () => {
 
   // Keyboard navigation listener with cleanup
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      switch (e.key) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      switch (event.key) {
         case 'ArrowUp':
-          e.preventDefault();
+          event.preventDefault();
           moveRobot(-1, 0);
           break;
         case 'ArrowDown':
-          e.preventDefault();
+          event.preventDefault();
           moveRobot(1, 0);
           break;
         case 'ArrowLeft':
-          e.preventDefault();
+          event.preventDefault();
           moveRobot(0, -1);
           break;
         case 'ArrowRight':
-          e.preventDefault();
+          event.preventDefault();
           moveRobot(0, 1);
           break;
         default:
@@ -158,9 +158,9 @@ export const GridGame: React.FC = () => {
           borderRadius: 16,
         }}
       >
-        {Array.from({ length: GRID_SIZE * GRID_SIZE }).map((_, index) => {
-          const row = Math.floor(index / GRID_SIZE);
-          const col = index % GRID_SIZE;
+        {Array.from({ length: GRID_SIZE * GRID_SIZE }).map((_unusedCell, cellIndex) => {
+          const row = Math.floor(cellIndex / GRID_SIZE);
+          const col = cellIndex % GRID_SIZE;
           const currentCell = { row, col };
 
           const isRobot = isSamePosition(robot, currentCell);

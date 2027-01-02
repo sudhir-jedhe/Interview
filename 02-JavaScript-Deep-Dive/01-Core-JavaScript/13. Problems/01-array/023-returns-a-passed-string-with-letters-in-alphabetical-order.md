@@ -41,11 +41,11 @@ For the second input:
 Let's understand each operation.
 
 ```javascript
-function alpha(str) {
-  var arr = str.split("");
-  res = arr.sort().join("");
-  rws = res.replace(/\s+/g, "");
-  return rws;
+function sortStringAlphabetically(inputText) {
+  var characters = inputText.split("");
+  sortedText = characters.sort().join("");
+  sortedWithoutSpaces = sortedText.replace(/\s+/g, "");
+  return sortedWithoutSpaces;
 }
 ```
 
@@ -54,9 +54,9 @@ function alpha(str) {
 Converts the string into an array of characters.
 
 ```javascript
-const arr = "geeksforgeeks portal".split("");
+const characters = "geeksforgeeks portal".split("");
 
-console.log(arr);
+console.log(characters);
 ```
 
 Output:
@@ -91,7 +91,7 @@ Output:
 Sorts the array using JavaScript's default UTF-16 string ordering.
 
 ```javascript
-arr.sort();
+characters.sort();
 ```
 
 **Step 3:&#x20;**`join("")`
@@ -99,7 +99,7 @@ arr.sort();
 Combines array elements into a single string.
 
 ```javascript
-arr.sort().join("");
+characters.sort().join("");
 ```
 
 **Step 4:&#x20;**`replace(/\s+/g, "")`
@@ -124,16 +124,16 @@ abc
 
 Your code has two issues:
 
-- `res` and `rws` are undeclared variables, which can accidentally create global variables in non-strict mode.
+- `sortedText` and `sortedWithoutSpaces` are undeclared variables, which can accidentally create global variables in non-strict mode.
 - `var` can be replaced with `const` because the variables are not reassigned.
 
 ```javascript
-function alpha(str) {
-  return str.replace(/\s+/g, "").split("").sort().join("");
+function sortStringAlphabetically(inputText) {
+  return inputText.replace(/\s+/g, "").split("").sort().join("");
 }
 
-console.log(alpha("geeksforgeeks portal"));
-console.log(alpha("geeksforgeeks"));
+console.log(sortStringAlphabetically("geeksforgeeks portal"));
+console.log(sortStringAlphabetically("geeksforgeeks"));
 ```
 
 This implementation does not modify the original string.
@@ -143,9 +143,9 @@ This implementation does not modify the original string.
 ### **Approach 1: Using spread operator**
 
 ```javascript
-function alpha(str) {
-  return [...str]
-    .filter((char) => !/\s/.test(char))
+function sortStringAlphabetically(inputText) {
+  return [...inputText]
+    .filter((character) => !/\s/.test(character))
     .sort()
     .join("");
 }
@@ -156,9 +156,9 @@ Unlike `split("")`, spreading a string iterates Unicode code points rather than 
 ### **Approach 2: Using&#x20;**`Array.from()`
 
 ```javascript
-function alpha(str) {
-  return Array.from(str)
-    .filter((char) => !/\s/.test(char))
+function sortStringAlphabetically(inputText) {
+  return Array.from(inputText)
+    .filter((character) => !/\s/.test(character))
     .sort()
     .join("");
 }
@@ -169,10 +169,10 @@ function alpha(str) {
 If you want locale-aware alphabetical sorting:
 
 ```javascript
-function alpha(str) {
-  return [...str]
-    .filter((char) => !/\s/.test(char))
-    .sort((a, b) => a.localeCompare(b))
+function sortStringAlphabetically(inputText) {
+  return [...inputText]
+    .filter((character) => !/\s/.test(character))
+    .sort((firstChar, secondChar) => firstChar.localeCompare(secondChar))
     .join("");
 }
 ```
@@ -191,10 +191,14 @@ This is useful when handling different languages and accented characters.
 For example:
 
 ```javascript
-const chars = ["b", "A", "a", "B"];
+const characters = ["b", "A", "a", "B"];
 
-console.log([...chars].sort());
-console.log([...chars].sort((a, b) => a.localeCompare(b)));
+console.log([...characters].sort());
+console.log(
+  [...characters].sort((firstChar, secondChar) =>
+    firstChar.localeCompare(secondChar),
+  ),
+);
 ```
 
 The results can differ depending on the locale and comparison options.
@@ -249,7 +253,7 @@ Note that default sorting is case-sensitive and does not necessarily follow dict
 We'll use this string for examples:
 
 ```javascript
-const str = "geeksforgeeks portal";
+const sampleText = "geeksforgeeks portal";
 ```
 
 ## **1. How would you sort characters without using the built-in&#x20;**`sort()`**&#x20;method?**
@@ -263,21 +267,28 @@ Sort all characters alphabetically without using `Array.prototype.sort()`.
 Compare adjacent characters and swap them when they are in the wrong order.
 
 ```javascript
-function alpha(str) {
-  const arr = [...str];
+function sortStringAlphabetically(inputText) {
+  const characters = [...inputText];
 
-  for (let i = 0; i < arr.length - 1; i++) {
-    for (let j = 0; j < arr.length - i - 1; j++) {
-      if (arr[j] > arr[j + 1]) {
-        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+  for (let passIndex = 0; passIndex < characters.length - 1; passIndex++) {
+    for (
+      let currentIndex = 0;
+      currentIndex < characters.length - passIndex - 1;
+      currentIndex++
+    ) {
+      if (characters[currentIndex] > characters[currentIndex + 1]) {
+        [characters[currentIndex], characters[currentIndex + 1]] = [
+          characters[currentIndex + 1],
+          characters[currentIndex],
+        ];
       }
     }
   }
 
-  return arr.join("");
+  return characters.join("");
 }
 
-console.log(alpha("geeksforgeeks"));
+console.log(sortStringAlphabetically("geeksforgeeks"));
 ```
 
 **Output:**
@@ -291,23 +302,25 @@ eeeefggkkorss
 For lowercase English letters, counting sort is more efficient.
 
 ```javascript
-function alpha(str) {
-  const frequency = Array(26).fill(0);
+function sortStringAlphabetically(inputText) {
+  const letterCounts = Array(26).fill(0);
 
-  for (const char of str) {
-    frequency[char.charCodeAt(0) - 97]++;
+  for (const character of inputText) {
+    letterCounts[character.charCodeAt(0) - 97]++;
   }
 
-  let result = "";
+  let sortedText = "";
 
-  for (let i = 0; i < 26; i++) {
-    result += String.fromCharCode(i + 97).repeat(frequency[i]);
+  for (let letterIndex = 0; letterIndex < 26; letterIndex++) {
+    sortedText += String.fromCharCode(letterIndex + 97).repeat(
+      letterCounts[letterIndex],
+    );
   }
 
-  return result;
+  return sortedText;
 }
 
-console.log(alpha("geeksforgeeks"));
+console.log(sortStringAlphabetically("geeksforgeeks"));
 ```
 
 This version assumes the input contains only lowercase English letters.
@@ -326,11 +339,13 @@ This version assumes the input contains only lowercase English letters.
 Sort characters in reverse order.
 
 ```javascript
-function descendingAlpha(str) {
-  return [...str].sort((a, b) => b.localeCompare(a)).join("");
+function sortAlphabeticallyDescending(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) => secondChar.localeCompare(firstChar))
+    .join("");
 }
 
-console.log(descendingAlpha("geeksforgeeks"));
+console.log(sortAlphabeticallyDescending("geeksforgeeks"));
 ```
 
 **Output:**
@@ -344,11 +359,11 @@ The exact locale-aware ordering depends on the locale.
 For basic lowercase English letters, use:
 
 ```javascript
-function descendingAlpha(str) {
-  return [...str]
-    .sort((a, b) => {
-      if (a < b) return 1;
-      if (a > b) return -1;
+function sortAlphabeticallyDescending(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) => {
+      if (firstChar < secondChar) return 1;
+      if (firstChar > secondChar) return -1;
       return 0;
     })
     .join("");
@@ -364,11 +379,11 @@ function descendingAlpha(str) {
 Keep spaces as normal characters during sorting.
 
 ```javascript
-function alphaWithSpaces(str) {
-  return [...str].sort().join("");
+function sortStringKeepingSpaces(inputText) {
+  return [...inputText].sort().join("");
 }
 
-console.log(alphaWithSpaces("geeksforgeeks portal"));
+console.log(sortStringKeepingSpaces("geeksforgeeks portal"));
 ```
 
 **Output:**
@@ -384,19 +399,21 @@ Whitespace is retained and sorted according to its character ordering.
 If the requirement is to sort letters but keep spaces at their original positions:
 
 ```javascript
-function sortLettersPreserveSpaces(str) {
-  const letters = [...str].filter((char) => char !== " ").sort();
+function sortLettersPreservingSpaces(inputText) {
+  const sortedLetters = [...inputText]
+    .filter((character) => character !== " ")
+    .sort();
 
-  let index = 0;
+  let letterIndex = 0;
 
-  return [...str]
-    .map((char) => {
-      return char === " " ? " " : letters[index++];
+  return [...inputText]
+    .map((character) => {
+      return character === " " ? " " : sortedLetters[letterIndex++];
     })
     .join("");
 }
 
-console.log(sortLettersPreserveSpaces("geeks forgeeks"));
+console.log(sortLettersPreservingSpaces("geeks forgeeks"));
 ```
 
 **Output:**
@@ -430,22 +447,24 @@ Expected output under case-insensitive grouping:
 ### **Solution: Case-insensitive sorting with stable ties**
 
 ```javascript
-function sortPreserveCase(str) {
-  return [...str]
-    .sort((a, b) => {
-      const comparison = a.toLowerCase().localeCompare(b.toLowerCase());
+function sortPreservingCase(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) => {
+      const comparison = firstChar
+        .toLowerCase()
+        .localeCompare(secondChar.toLowerCase());
 
       if (comparison !== 0) return comparison;
 
       // Keep uppercase before lowercase for equal letters.
-      if (a === b) return 0;
+      if (firstChar === secondChar) return 0;
 
-      return a === a.toUpperCase() ? -1 : 1;
+      return firstChar === firstChar.toUpperCase() ? -1 : 1;
     })
     .join("");
 }
 
-console.log(sortPreserveCase("bAcD"));
+console.log(sortPreservingCase("bAcD"));
 ```
 
 **Output:**
@@ -465,23 +484,23 @@ Here, the original case of each character is preserved; only positions change.
 Treat uppercase and lowercase versions of the same letter as equivalent for sorting.
 
 ```javascript
-const str = "bAcDaB";
+const mixedCaseText = "bAcDaB";
 ```
 
 ### **Solution**
 
 ```javascript
-function caseInsensitiveSort(str) {
-  return [...str]
-    .sort((a, b) =>
-      a.localeCompare(b, undefined, {
+function sortCaseInsensitively(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) =>
+      firstChar.localeCompare(secondChar, undefined, {
         sensitivity: "base",
       }),
     )
     .join("");
 }
 
-console.log(caseInsensitiveSort(str));
+console.log(sortCaseInsensitively(mixedCaseText));
 ```
 
 **Explanation:**
@@ -507,17 +526,17 @@ Input:
 ### **Solution: Using Map**
 
 ```javascript
-function characterFrequency(str) {
-  const frequency = new Map();
+function getCharacterFrequency(inputText) {
+  const characterCounts = new Map();
 
-  for (const char of str) {
-    frequency.set(char, (frequency.get(char) ?? 0) + 1);
+  for (const character of inputText) {
+    characterCounts.set(character, (characterCounts.get(character) ?? 0) + 1);
   }
 
-  return frequency;
+  return characterCounts;
 }
 
-console.log([...characterFrequency("geeksforgeeks")]);
+console.log([...getCharacterFrequency("geeksforgeeks")]);
 ```
 
 **Output:**
@@ -575,20 +594,20 @@ aaannb
 ### **Solution**
 
 ```javascript
-function sortByFrequency(str) {
-  const frequency = new Map();
+function sortCharactersByFrequency(inputText) {
+  const characterCounts = new Map();
 
-  for (const char of str) {
-    frequency.set(char, (frequency.get(char) ?? 0) + 1);
+  for (const character of inputText) {
+    characterCounts.set(character, (characterCounts.get(character) ?? 0) + 1);
   }
 
-  return [...frequency.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([char, count]) => char.repeat(count))
+  return [...characterCounts.entries()]
+    .sort((firstEntry, secondEntry) => secondEntry[1] - firstEntry[1])
+    .map(([character, frequency]) => character.repeat(frequency))
     .join("");
 }
 
-console.log(sortByFrequency("banana"));
+console.log(sortCharactersByFrequency("banana"));
 ```
 
 **Output:**
@@ -600,18 +619,21 @@ aaannb
 ### **Alternative: Add alphabetical tie-breaking**
 
 ```javascript
-function sortByFrequency(str) {
-  const frequency = new Map();
+function sortCharactersByFrequency(inputText) {
+  const characterCounts = new Map();
 
-  for (const char of str) {
-    frequency.set(char, (frequency.get(char) ?? 0) + 1);
+  for (const character of inputText) {
+    characterCounts.set(character, (characterCounts.get(character) ?? 0) + 1);
   }
 
-  return [...frequency.entries()]
-    .sort((a, b) => {
-      return b[1] - a[1] || a[0].localeCompare(b[0]);
+  return [...characterCounts.entries()]
+    .sort((firstEntry, secondEntry) => {
+      return (
+        secondEntry[1] - firstEntry[1] ||
+        firstEntry[0].localeCompare(secondEntry[0])
+      );
     })
-    .map(([char, count]) => char.repeat(count))
+    .map(([character, frequency]) => character.repeat(frequency))
     .join("");
 }
 ```
@@ -641,27 +663,30 @@ efgkors
 ### **Solution: Using Set**
 
 ```javascript
-function uniqueSorted(str) {
-  return [...new Set([...str].sort())].join("");
+function getUniqueSortedCharacters(inputText) {
+  return [...new Set([...inputText].sort())].join("");
 }
 
-console.log(uniqueSorted("geeksforgeeks"));
+console.log(getUniqueSortedCharacters("geeksforgeeks"));
 ```
 
 ### **Alternative: Without Set**
 
 ```javascript
-function uniqueSorted(str) {
-  const sorted = [...str].sort();
-  const result = [];
+function getUniqueSortedCharacters(inputText) {
+  const sortedCharacters = [...inputText].sort();
+  const uniqueCharacters = [];
 
-  for (const char of sorted) {
-    if (result.length === 0 || result[result.length - 1] !== char) {
-      result.push(char);
+  for (const character of sortedCharacters) {
+    if (
+      uniqueCharacters.length === 0 ||
+      uniqueCharacters[uniqueCharacters.length - 1] !== character
+    ) {
+      uniqueCharacters.push(character);
     }
   }
 
-  return result.join("");
+  return uniqueCharacters.join("");
 }
 ```
 
@@ -681,9 +706,9 @@ JavaScript strings use UTF-16 encoding.
 This means:
 
 ```javascript
-const str = "A😊B";
+const emojiText = "A😊B";
 
-console.log(str.split(""));
+console.log(emojiText.split(""));
 ```
 
 The emoji is split into two UTF-16 code units.
@@ -691,11 +716,13 @@ The emoji is split into two UTF-16 code units.
 ### **Approach 1: Use spread syntax**
 
 ```javascript
-function sortUnicode(str) {
-  return [...str].sort((a, b) => a.localeCompare(b)).join("");
+function sortUnicodeCodePoints(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) => firstChar.localeCompare(secondChar))
+    .join("");
 }
 
-console.log(sortUnicode("B😊A"));
+console.log(sortUnicodeCodePoints("B😊A"));
 ```
 
 Spread syntax handles Unicode code points correctly, unlike `split("")`.
@@ -709,15 +736,21 @@ For example, a family emoji can contain several code points joined together.
 For sorting user-perceived characters (grapheme clusters), use `Intl.Segmenter`.
 
 ```javascript
-function sortGraphemes(str) {
+function sortGraphemeClusters(inputText) {
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-  const characters = [...segmenter.segment(str)].map((item) => item.segment);
+  const graphemes = [...segmenter.segment(inputText)].map(
+    (segmentEntry) => segmentEntry.segment,
+  );
 
-  return characters.sort((a, b) => a.localeCompare(b)).join("");
+  return graphemes
+    .sort((firstGrapheme, secondGrapheme) =>
+      firstGrapheme.localeCompare(secondGrapheme),
+    )
+    .join("");
 }
 
-console.log(sortGraphemes("B😊A"));
+console.log(sortGraphemeClusters("B😊A"));
 ```
 
 ### **Important differences**
@@ -725,8 +758,8 @@ console.log(sortGraphemes("B😊A"));
 | Method            | What it handles                  |
 | ----------------- | -------------------------------- |
 | `split("")`       | UTF-16 code units                |
-| `[...str]`        | Unicode code points              |
-| `Array.from(str)` | Unicode code points              |
+| `[...inputText]`        | Unicode code points              |
+| `Array.from(inputText)` | Unicode code points              |
 | `Intl.Segmenter`  | User-perceived grapheme clusters |
 
 **Interview takeaway:** Unicode code points and visible characters are not always the same thing.
@@ -748,31 +781,35 @@ We can use counting sort.
 ### **Optimized solution**
 
 ```javascript
-function optimizedAlpha(str) {
-  const frequency = new Uint32Array(26);
+function sortLowercaseLettersOptimized(inputText) {
+  const letterCounts = new Uint32Array(26);
 
-  for (let i = 0; i < str.length; i++) {
-    const index = str.charCodeAt(i) - 97;
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    const alphabetIndex = inputText.charCodeAt(charIndex) - 97;
 
-    if (index < 0 || index >= 26) {
+    if (alphabetIndex < 0 || alphabetIndex >= 26) {
       throw new Error("Only lowercase English letters allowed");
     }
 
-    frequency[index]++;
+    letterCounts[alphabetIndex]++;
   }
 
-  const result = [];
+  const sortedSegments = [];
 
-  for (let i = 0; i < 26; i++) {
-    if (frequency[i] > 0) {
-      result.push(String.fromCharCode(97 + i).repeat(frequency[i]));
+  for (let alphabetIndex = 0; alphabetIndex < 26; alphabetIndex++) {
+    if (letterCounts[alphabetIndex] > 0) {
+      sortedSegments.push(
+        String.fromCharCode(97 + alphabetIndex).repeat(
+          letterCounts[alphabetIndex],
+        ),
+      );
     }
   }
 
-  return result.join("");
+  return sortedSegments.join("");
 }
 
-console.log(optimizedAlpha("geeksforgeeks"));
+console.log(sortLowercaseLettersOptimized("geeksforgeeks"));
 ```
 
 ### **Why is this faster?**
@@ -881,94 +918,100 @@ class MinHeap {
     this.heap = [];
   }
 
-  getParent(i) {
-    return Math.floor((i - 1) / 2);
+  getParentIndex(childIndex) {
+    return Math.floor((childIndex - 1) / 2);
   }
 
-  getLeft(i) {
-    return 2 * i + 1;
+  getLeftChildIndex(parentIndex) {
+    return 2 * parentIndex + 1;
   }
 
-  getRight(i) {
-    return 2 * i + 2;
+  getRightChildIndex(parentIndex) {
+    return 2 * parentIndex + 2;
   }
 
-  insert(value) {
-    this.heap.push(value);
+  insert(character) {
+    this.heap.push(character);
     this.heapifyUp(this.heap.length - 1);
   }
 
-  heapifyUp(index) {
-    while (index > 0) {
-      const parent = this.getParent(index);
+  heapifyUp(currentIndex) {
+    while (currentIndex > 0) {
+      const parentIndex = this.getParentIndex(currentIndex);
 
-      if (this.heap[parent] <= this.heap[index]) break;
+      if (this.heap[parentIndex] <= this.heap[currentIndex]) break;
 
-      [this.heap[parent], this.heap[index]] = [
-        this.heap[index],
-        this.heap[parent],
+      [this.heap[parentIndex], this.heap[currentIndex]] = [
+        this.heap[currentIndex],
+        this.heap[parentIndex],
       ];
 
-      index = parent;
+      currentIndex = parentIndex;
     }
   }
 
   extractMin() {
     if (this.heap.length === 0) return null;
 
-    const min = this.heap[0];
-    const last = this.heap.pop();
+    const minCharacter = this.heap[0];
+    const lastCharacter = this.heap.pop();
 
     if (this.heap.length > 0) {
-      this.heap[0] = last;
+      this.heap[0] = lastCharacter;
       this.heapifyDown(0);
     }
 
-    return min;
+    return minCharacter;
   }
 
-  heapifyDown(index) {
-    const n = this.heap.length;
+  heapifyDown(currentIndex) {
+    const heapSize = this.heap.length;
 
     while (true) {
-      let smallest = index;
-      const left = this.getLeft(index);
-      const right = this.getRight(index);
+      let smallestIndex = currentIndex;
+      const leftChildIndex = this.getLeftChildIndex(currentIndex);
+      const rightChildIndex = this.getRightChildIndex(currentIndex);
 
-      if (left < n && this.heap[left] < this.heap[smallest]) {
-        smallest = left;
+      if (
+        leftChildIndex < heapSize &&
+        this.heap[leftChildIndex] < this.heap[smallestIndex]
+      ) {
+        smallestIndex = leftChildIndex;
       }
 
-      if (right < n && this.heap[right] < this.heap[smallest]) {
-        smallest = right;
+      if (
+        rightChildIndex < heapSize &&
+        this.heap[rightChildIndex] < this.heap[smallestIndex]
+      ) {
+        smallestIndex = rightChildIndex;
       }
 
-      if (smallest === index) break;
+      if (smallestIndex === currentIndex) break;
 
-      [this.heap[index], this.heap[smallest]] = [
-        this.heap[smallest],
-        this.heap[index],
+      [this.heap[currentIndex], this.heap[smallestIndex]] = [
+        this.heap[smallestIndex],
+        this.heap[currentIndex],
       ];
 
-      index = smallest;
+      currentIndex = smallestIndex;
     }
   }
 }
 
-function heapSortCharacters(str) {
-  const heap = new MinHeap();
+function heapSortCharacters(inputText) {
+  const minHeap = new MinHeap();
 
-  for (const char of str) {
-    heap.insert(char);
+  for (const character of inputText) {
+    minHeap.insert(character);
   }
 
-  const result = [];
+  const sortedCharacters = [];
 
-  while (heap.heap.length > 0) {
-    result.push(heap.extractMin());
+  while (minHeap.heap.length > 0) {
+    sortedCharacters.push(minHeap.extractMin());
   }
 
-  return result.join("");
+  return sortedCharacters.join("");
 }
 
 console.log(heapSortCharacters("geeksforgeeks"));
@@ -994,8 +1037,8 @@ Find the K characters that occur most frequently.
 **Input:**
 
 ```javascript
-const str = "banana";
-const k = 2;
+const sampleText = "banana";
+const topCount = 2;
 ```
 
 **Output:**
@@ -1017,58 +1060,72 @@ class MinHeap {
     this.heap = [];
   }
 
-  insert(item) {
-    this.heap.push(item);
-    this.up(this.heap.length - 1);
+  insert(frequencyEntry) {
+    this.heap.push(frequencyEntry);
+    this.bubbleUp(this.heap.length - 1);
   }
 
-  up(i) {
-    while (i > 0) {
-      const p = Math.floor((i - 1) / 2);
+  bubbleUp(currentIndex) {
+    while (currentIndex > 0) {
+      const parentIndex = Math.floor((currentIndex - 1) / 2);
 
-      if (this.heap[p].count <= this.heap[i].count) break;
+      if (this.heap[parentIndex].frequency <= this.heap[currentIndex].frequency) {
+        break;
+      }
 
-      [this.heap[p], this.heap[i]] = [this.heap[i], this.heap[p]];
+      [this.heap[parentIndex], this.heap[currentIndex]] = [
+        this.heap[currentIndex],
+        this.heap[parentIndex],
+      ];
 
-      i = p;
+      currentIndex = parentIndex;
     }
   }
 
   extractMin() {
     if (!this.heap.length) return null;
 
-    const min = this.heap[0];
-    const last = this.heap.pop();
+    const minEntry = this.heap[0];
+    const lastEntry = this.heap.pop();
 
     if (this.heap.length) {
-      this.heap[0] = last;
-      this.down(0);
+      this.heap[0] = lastEntry;
+      this.sinkDown(0);
     }
 
-    return min;
+    return minEntry;
   }
 
-  down(i) {
-    const n = this.heap.length;
+  sinkDown(currentIndex) {
+    const heapSize = this.heap.length;
 
     while (true) {
-      let smallest = i;
-      const left = 2 * i + 1;
-      const right = 2 * i + 2;
+      let smallestIndex = currentIndex;
+      const leftChildIndex = 2 * currentIndex + 1;
+      const rightChildIndex = 2 * currentIndex + 2;
 
-      if (left < n && this.heap[left].count < this.heap[smallest].count) {
-        smallest = left;
+      if (
+        leftChildIndex < heapSize &&
+        this.heap[leftChildIndex].frequency < this.heap[smallestIndex].frequency
+      ) {
+        smallestIndex = leftChildIndex;
       }
 
-      if (right < n && this.heap[right].count < this.heap[smallest].count) {
-        smallest = right;
+      if (
+        rightChildIndex < heapSize &&
+        this.heap[rightChildIndex].frequency < this.heap[smallestIndex].frequency
+      ) {
+        smallestIndex = rightChildIndex;
       }
 
-      if (smallest === i) break;
+      if (smallestIndex === currentIndex) break;
 
-      [this.heap[i], this.heap[smallest]] = [this.heap[smallest], this.heap[i]];
+      [this.heap[currentIndex], this.heap[smallestIndex]] = [
+        this.heap[smallestIndex],
+        this.heap[currentIndex],
+      ];
 
-      i = smallest;
+      currentIndex = smallestIndex;
     }
   }
 
@@ -1081,39 +1138,39 @@ class MinHeap {
   }
 }
 
-function topKFrequent(str, k) {
-  if (k <= 0) return [];
+function findTopKFrequentCharacters(inputText, topCount) {
+  if (topCount <= 0) return [];
 
-  const frequency = new Map();
+  const characterCounts = new Map();
 
-  for (const char of str) {
-    frequency.set(char, (frequency.get(char) ?? 0) + 1);
+  for (const character of inputText) {
+    characterCounts.set(character, (characterCounts.get(character) ?? 0) + 1);
   }
 
-  const heap = new MinHeap();
+  const minHeap = new MinHeap();
 
-  for (const [char, count] of frequency) {
-    const item = { char, count };
+  for (const [character, frequency] of characterCounts) {
+    const frequencyEntry = { character, frequency };
 
-    if (heap.size < k) {
-      heap.insert(item);
-    } else if (count > heap.peek().count) {
-      heap.extractMin();
-      heap.insert(item);
+    if (minHeap.size < topCount) {
+      minHeap.insert(frequencyEntry);
+    } else if (frequency > minHeap.peek().frequency) {
+      minHeap.extractMin();
+      minHeap.insert(frequencyEntry);
     }
   }
 
-  const result = [];
+  const topCharacters = [];
 
-  while (heap.size) {
-    const { char, count } = heap.extractMin();
-    result.push([char, count]);
+  while (minHeap.size) {
+    const { character, frequency } = minHeap.extractMin();
+    topCharacters.push([character, frequency]);
   }
 
-  return result.reverse();
+  return topCharacters.reverse();
 }
 
-console.log(topKFrequent("banana", 2));
+console.log(findTopKFrequentCharacters("banana", 2));
 ```
 
 **Output:**
@@ -1175,33 +1232,33 @@ eeeefggkkorss
 Instead of storing every character, maintain a frequency count.
 
 ```javascript
-function createCharacterSorter() {
-  const frequency = new Map();
+function createStreamingCharacterSorter() {
+  const characterCounts = new Map();
 
-  function addChunk(chunk) {
-    for (const char of chunk) {
-      frequency.set(char, (frequency.get(char) ?? 0) + 1);
+  function addChunk(textChunk) {
+    for (const character of textChunk) {
+      characterCounts.set(character, (characterCounts.get(character) ?? 0) + 1);
     }
   }
 
   function getSortedResult() {
-    return [...frequency.keys()]
-      .sort((a, b) => a.localeCompare(b))
-      .map((char) => char.repeat(frequency.get(char)))
+    return [...characterCounts.keys()]
+      .sort((firstChar, secondChar) => firstChar.localeCompare(secondChar))
+      .map((character) => character.repeat(characterCounts.get(character)))
       .join("");
   }
 
   return { addChunk, getSortedResult };
 }
 
-const sorter = createCharacterSorter();
+const characterSorter = createStreamingCharacterSorter();
 
-sorter.addChunk("gee");
-sorter.addChunk("ksf");
-sorter.addChunk("orge");
-sorter.addChunk("eks");
+characterSorter.addChunk("gee");
+characterSorter.addChunk("ksf");
+characterSorter.addChunk("orge");
+characterSorter.addChunk("eks");
 
-console.log(sorter.getSortedResult());
+console.log(characterSorter.getSortedResult());
 ```
 
 **Output:**
@@ -1250,9 +1307,9 @@ These strings can look identical but have different underlying code points.
 Combines characters into a composed form when possible.
 
 ```javascript
-const value = "e\u0301";
+const decomposedText = "e\u0301";
 
-console.log(value.normalize("NFC"));
+console.log(decomposedText.normalize("NFC"));
 // é
 ```
 
@@ -1261,28 +1318,32 @@ console.log(value.normalize("NFC"));
 Decomposes composed characters into their canonical components.
 
 ```javascript
-const value = "\u00E9";
+const composedText = "\u00E9";
 
-console.log(value.normalize("NFD"));
+console.log(composedText.normalize("NFD"));
 // e + combining acute accent
 ```
 
 ### **Solution: Normalize before sorting**
 
 ```javascript
-function sortUnicode(str) {
-  const normalized = str.normalize("NFC");
+function sortNormalizedUnicode(inputText) {
+  const normalizedText = inputText.normalize("NFC");
 
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-  const characters = [...segmenter.segment(normalized)].map(
-    (item) => item.segment,
+  const graphemes = [...segmenter.segment(normalizedText)].map(
+    (segmentEntry) => segmentEntry.segment,
   );
 
-  return characters.sort((a, b) => a.localeCompare(b)).join("");
+  return graphemes
+    .sort((firstGrapheme, secondGrapheme) =>
+      firstGrapheme.localeCompare(secondGrapheme),
+    )
+    .join("");
 }
 
-console.log(sortUnicode("cafe\u0301"));
+console.log(sortNormalizedUnicode("cafe\u0301"));
 ```
 
 **Why normalize first?**
@@ -1307,9 +1368,9 @@ const collator = new Intl.Collator("en", {
   sensitivity: "base",
 });
 
-const sorted = ["é", "a", "e", "b"].sort(collator.compare);
+const sortedCharacters = ["é", "a", "e", "b"].sort(collator.compare);
 
-console.log(sorted);
+console.log(sortedCharacters);
 ```
 
 This comparison treats case and accent differences as insignificant for the selected locale.
@@ -1352,23 +1413,23 @@ The original order of `A` and `a` is preserved, as is the original order of `b` 
 Attach each character's original index.
 
 ```javascript
-function stableCharacterSort(str) {
-  return [...str]
-    .map((char, index) => ({
-      char,
-      index,
-      key: char.toLowerCase(),
+function sortCharactersStably(inputText) {
+  return [...inputText]
+    .map((character, originalIndex) => ({
+      character,
+      originalIndex,
+      sortKey: character.toLowerCase(),
     }))
-    .sort((a, b) => {
-      const comparison = a.key.localeCompare(b.key);
+    .sort((firstEntry, secondEntry) => {
+      const comparison = firstEntry.sortKey.localeCompare(secondEntry.sortKey);
 
-      return comparison || a.index - b.index;
+      return comparison || firstEntry.originalIndex - secondEntry.originalIndex;
     })
-    .map((item) => item.char)
+    .map((entry) => entry.character)
     .join("");
 }
 
-console.log(stableCharacterSort("bAaB"));
+console.log(sortCharactersStably("bAaB"));
 ```
 
 **Output:**
@@ -1382,9 +1443,11 @@ AabB
 Modern JavaScript guarantees stable `Array.prototype.sort()`.
 
 ```javascript
-function stableCharacterSort(str) {
-  return [...str]
-    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
+function sortCharactersStably(inputText) {
+  return [...inputText]
+    .sort((firstChar, secondChar) =>
+      firstChar.toLowerCase().localeCompare(secondChar.toLowerCase()),
+    )
     .join("");
 }
 ```
@@ -1495,39 +1558,39 @@ The merge algorithm:
 This example demonstrates the algorithm in memory. A real external sorter would replace the arrays with file or stream readers and a streaming output writer.
 
 ```javascript
-function mergeSortedChunks(chunks) {
-  const positions = Array(chunks.length).fill(0);
-  const result = [];
+function mergeSortedChunks(sortedChunks) {
+  const chunkOffsets = Array(sortedChunks.length).fill(0);
+  const mergedCharacters = [];
 
   while (true) {
-    let smallest = null;
-    let smallestChunk = -1;
+    let smallestChar = null;
+    let smallestChunkIndex = -1;
 
-    for (let i = 0; i < chunks.length; i++) {
-      const position = positions[i];
+    for (let chunkIndex = 0; chunkIndex < sortedChunks.length; chunkIndex++) {
+      const currentOffset = chunkOffsets[chunkIndex];
 
-      if (position >= chunks[i].length) continue;
+      if (currentOffset >= sortedChunks[chunkIndex].length) continue;
 
-      const char = chunks[i][position];
+      const candidateChar = sortedChunks[chunkIndex][currentOffset];
 
-      if (smallest === null || char < smallest) {
-        smallest = char;
-        smallestChunk = i;
+      if (smallestChar === null || candidateChar < smallestChar) {
+        smallestChar = candidateChar;
+        smallestChunkIndex = chunkIndex;
       }
     }
 
-    if (smallestChunk === -1) break;
+    if (smallestChunkIndex === -1) break;
 
-    result.push(smallest);
-    positions[smallestChunk]++;
+    mergedCharacters.push(smallestChar);
+    chunkOffsets[smallestChunkIndex]++;
   }
 
-  return result.join("");
+  return mergedCharacters.join("");
 }
 
-const chunks = ["eegks", "efgor", "aekloprst"];
+const sortedChunks = ["eegks", "efgor", "aekloprst"];
 
-console.log(mergeSortedChunks(chunks));
+console.log(mergeSortedChunks(sortedChunks));
 ```
 
 **Output:**

@@ -13,12 +13,12 @@ Output:
 function mergeUsingSpread(...inputArrays) {
   let uniqueValues = new Set();
 
-  // Using loop to go thofugh each array
-  inputArrays.forEach((arr) => {
+  // Using loop to go through each array
+  inputArrays.forEach((currentArray) => {
     // Here, adding the element of current
     // array into the Set of uniqueValues
-    arr.forEach((ele) => {
-      uniqueValues.add(ele);
+    currentArray.forEach((element) => {
+      uniqueValues.add(element);
     });
   });
 
@@ -27,32 +27,32 @@ function mergeUsingSpread(...inputArrays) {
 }
 
 // Multiple Input arrays
-let inputArray1 = [1, 2, 3, 4, 5];
-let inputArray2 = [4, 5, 6, 7, 8];
-let inputArray3 = [7, 8, 9, 10, 11];
-let outputArray = mergeUsingSpread(inputArray1, inputArray2, inputArray3);
-console.log(outputArray);
+let spreadArray1 = [1, 2, 3, 4, 5];
+let spreadArray2 = [4, 5, 6, 7, 8];
+let spreadArray3 = [7, 8, 9, 10, 11];
+let spreadMergedOutput = mergeUsingSpread(spreadArray1, spreadArray2, spreadArray3);
+console.log(spreadMergedOutput);
 
 /*********************** */
 function mergeUsingConcat() {
   // We are merging all arrays
   // in one array
-  let allMergedArr = Array.prototype.concat.apply([], arguments);
+  let mergedArrays = Array.prototype.concat.apply([], arguments);
 
   // We are Removing the duplicate
   // using Set and converting it to array
-  return Array.from(new Set(allMergedArr));
+  return Array.from(new Set(mergedArrays));
 }
 
-// Multiple input arrys. You can
+// Multiple input arrays. You can
 // increase and pass to the function
-let inputArray1 = [1, 2, 3, 4, 5];
-let inputArray2 = [4, 5, 6, 7, 8];
-let inputArray3 = [7, 8, 9, 10, 11];
-let outputArray = mergeUsingConcat(inputArray1, inputArray2, inputArray3);
+let concatArray1 = [1, 2, 3, 4, 5];
+let concatArray2 = [4, 5, 6, 7, 8];
+let concatArray3 = [7, 8, 9, 10, 11];
+let concatMergedOutput = mergeUsingConcat(concatArray1, concatArray2, concatArray3);
 
 //Output is displayed
-console.log(outputArray);
+console.log(concatMergedOutput);
 
 /*********************************************************** */
 
@@ -61,27 +61,27 @@ function mergeUsingReduce() {
   // multiple input arrays in single set here.
   return Array.prototype.reduce.call(
     arguments,
-    function (res, currentArr) {
+    function (uniqueSet, currentArray) {
       // Iterate over each element
       // in the currentArray.
-      currentArr.forEach(function (ele) {
-        res.add(ele);
+      currentArray.forEach(function (element) {
+        uniqueSet.add(element);
       });
-      return res;
+      return uniqueSet;
     },
     new Set()
   );
 }
 
-// Multiple input arrys. You can increase
-// and pass to the function
-let inputArray1 = [1, 2, 3, 4, 5];
-let inputArray2 = [4, 5, 6, 7, 8];
-let inputArray3 = [7, 8, 9, 10, 11];
-let tempresult = mergeUsingReduce(inputArray1, inputArray2, inputArray3);
+// Multiple input arrays. You can
+// increase and pass to the function
+let reduceArray1 = [1, 2, 3, 4, 5];
+let reduceArray2 = [4, 5, 6, 7, 8];
+let reduceArray3 = [7, 8, 9, 10, 11];
+let uniqueValuesSet = mergeUsingReduce(reduceArray1, reduceArray2, reduceArray3);
 
 // We are converting Set to the array
 // and printing it.
-let outputArray = Array.from(tempresult);
-console.log(outputArray);
+let reduceMergedOutput = Array.from(uniqueValuesSet);
+console.log(reduceMergedOutput);
 ```

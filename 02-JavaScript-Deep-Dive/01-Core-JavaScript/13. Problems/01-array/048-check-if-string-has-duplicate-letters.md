@@ -1,21 +1,21 @@
 # check-if-string-has-duplicate-letters
 
 ```js
-let containsDuplicates = (str) => {
-  let set = new Set();
+let hasDuplicateLetters = (inputText) => {
+  let seenCharacters = new Set();
 
-  //convert str to lowercase
+  //convert inputText to lowercase
   //Remove this if you want to check for incase-sensitive strings
-  str = str.toLowerCase();
+  inputText = inputText.toLowerCase();
 
   //If it is not whitespace the check if aplhabet is present or not
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] != " ") {
-      if (set.has(str[i])) {
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    if (inputText[charIndex] != " ") {
+      if (seenCharacters.has(inputText[charIndex])) {
         return true;
       }
 
-      set.add(str[i]);
+      seenCharacters.add(inputText[charIndex]);
     }
   }
 
@@ -33,17 +33,17 @@ true;
 
 /************************** */
 For case-sensitive letters
-let containsDuplicates = (str) => {
-  let set = new Set();
+let hasDuplicateLetters = (inputText) => {
+  let seenCharacters = new Set();
 
   //If it is not whitespace the check if aplhabet is present or not
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] != " ") {
-      if (set.has(str[i])) {
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    if (inputText[charIndex] != " ") {
+      if (seenCharacters.has(inputText[charIndex])) {
         return true;
       }
 
-      set.add(str[i]);
+      seenCharacters.add(inputText[charIndex]);
     }
   }
 

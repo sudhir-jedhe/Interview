@@ -11,42 +11,43 @@ Output:
 sum = 32, product = 3510
 
 
-let sumAndProduct = (head, k) => {
+let calculateSumAndProductBelowLimit = (headNode, threshold) => {
     //calculate sum and product separately
-    let sum = 0;
-    let product = 1;
+    let totalSum = 0;
+    let totalProduct = 1;
+    let currentNode = headNode;
     
     //Loop the list
-    while(head){
-      let elm = head.element;
+    while(currentNode){
+      let nodeValue = currentNode.element;
       
-      //Check if element is less than k
+      //Check if element is less than threshold
       //Add and Multiply it
-      if(elm < k){
-        sum += elm;
-        product *= elm;
+      if(nodeValue < threshold){
+        totalSum += nodeValue;
+        totalProduct *= nodeValue;
       }
       
-      head = head.next;
+      currentNode = currentNode.next;
     }
    
    //Print the output
-   console.log(`sum = ${sum}`, `product = ${product}`); 
+   console.log(`sum = ${totalSum}`, `product = ${totalProduct}`); 
   }
 
 
   Input:
-let ll = new LinkedList();
-ll.append(5);
-ll.append(15);
-ll.append(17);
-ll.append(3);
-ll.append(22);
-ll.append(9);
-ll.append(2);
-ll.append(13);
-let head = ll.getHead();
-sumAndProduct(head, 15);
+let linkedList = new LinkedList();
+linkedList.append(5);
+linkedList.append(15);
+linkedList.append(17);
+linkedList.append(3);
+linkedList.append(22);
+linkedList.append(9);
+linkedList.append(2);
+linkedList.append(13);
+let listHead = linkedList.getHead();
+calculateSumAndProductBelowLimit(listHead, 15);
 
 Output:
 "sum = 32, product = 3510"

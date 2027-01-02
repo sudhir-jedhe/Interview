@@ -11,22 +11,22 @@ Input : arr[] = {1, 2, 3, 4, 5}
 Output : No duplicate found
 */
 
-function dupLastIndex(arr, n) 
+function findLastDuplicate(sortedNumbers, arrayLength) 
 {
     // if array is null or size is less 
     // than equal to 0 return
-    if (arr == null || n <= 0) 
+    if (sortedNumbers == null || arrayLength <= 0) 
         return;
        
     // compare elements and return last
     // duplicate and its index
-    for (let i = n - 1; i > 0; i--) 
+    for (let index = arrayLength - 1; index > 0; index--) 
     {
-        if (arr[i] == arr[i - 1]) 
+        if (sortedNumbers[index] == sortedNumbers[index - 1]) 
         {
-        document.write("Last index:" + i + "<br/>");
+        document.write("Last index:" + index + "<br/>");
         document.write("Last duplicate item: "
-                          + arr[i] + "<br/>");
+                          + sortedNumbers[index] + "<br/>");
         return;
         }
     }
@@ -38,23 +38,23 @@ function dupLastIndex(arr, n)
 
 // Driver code
 
-    let arr = [1, 5, 5, 6, 6, 7, 9];
-    let n = arr.length;
-    dupLastIndex(arr, n);
+    let sortedNumbers = [1, 5, 5, 6, 6, 7, 9];
+    let arrayLength = sortedNumbers.length;
+    findLastDuplicate(sortedNumbers, arrayLength);
 
     /***************************************** */
-    var arr = [1, 5, 5, 6, 6, 7];
+    var sampleNumbers = [1, 5, 5, 6, 6, 7];
  
-    function dupLastIndex(arr) {
-        var unique = arr.reduce((acc, iter,  i)=> 
-                    arr.indexOf(iter)!= i ? i : acc, -1);
-        return unique;
+    function findLastDuplicateIndex(numbers) {
+        var lastDuplicateIndex = numbers.reduce((lastFoundIndex, currentValue, currentIndex)=> 
+                    numbers.indexOf(currentValue)!= currentIndex ? currentIndex : lastFoundIndex, -1);
+        return lastDuplicateIndex;
     }
  
-    let temp =     dupLastIndex(arr);
-    if( temp != -1){
-        console.log('Last index: ',temp);
-        console.log('Last duplicate item : ',arr[temp])
+    let duplicateIndex = findLastDuplicateIndex(sampleNumbers);
+    if( duplicateIndex != -1){
+        console.log('Last index: ',duplicateIndex);
+        console.log('Last duplicate item : ',sampleNumbers[duplicateIndex])
     }
     else{
         console.log('no duplicate found')

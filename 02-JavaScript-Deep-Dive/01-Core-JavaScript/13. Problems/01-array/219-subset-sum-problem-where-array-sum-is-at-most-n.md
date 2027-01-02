@@ -21,57 +21,72 @@
 
 // Function to find if the queries
 // are possible or not
-function findSol(arr, queries) {
-  let s = 0;
+function checkSubsetSumQueries(numbers, targetQueries) {
+  let totalArraySum = 0;
 
   // Calculating sum of array
-  for (let item of arr) {
-    s += item;
+  for (let currentNumber of numbers) {
+    totalArraySum += currentNumber;
   }
 
   // Coordinate compression,
   // make frequency-value pairs
-  let mp = new Map();
-  for (let item of arr) {
-    if (mp.has(item)) mp.set(item, mp.get(item) + 1);
-    else mp.set(item, 1);
+  let numberFrequencies = new Map();
+  for (let currentNumber of numbers) {
+    if (numberFrequencies.has(currentNumber))
+      numberFrequencies.set(
+        currentNumber,
+        numberFrequencies.get(currentNumber) + 1
+      );
+    else numberFrequencies.set(currentNumber, 1);
   }
 
-  let val = [],
-    freq = [];
+  let uniqueValues = [],
+    valueCounts = [];
 
   // Frequency mapping
-  for (let [x, y] of mp) {
-    val.push(x);
-    freq.push(y);
+  for (let [value, occurrenceCount] of numberFrequencies) {
+    uniqueValues.push(value);
+    valueCounts.push(occurrenceCount);
   }
 
-  let len = val.length;
-  let dp = new Array(len + 1).fill(0).map(() => new Array(s + 1).fill(0));
+  let uniqueCount = uniqueValues.length;
+  let subsetCountTable = new Array(uniqueCount + 1)
+    .fill(0)
+    .map(() => new Array(totalArraySum + 1).fill(0));
 
-  for (let j = 1; j <= s; ++j) {
-    dp[0][j] = -1;
+  for (let currentSum = 1; currentSum <= totalArraySum; ++currentSum) {
+    subsetCountTable[0][currentSum] = -1;
   }
 
-  // Loop to build the dp[][]
-  for (let i = 1; i <= len; ++i) {
-    for (let j = 1; j <= s; ++j) {
-      let v = val[i - 1];
-      let f = freq[i - 1];
+  // Loop to build the subsetCountTable[][]
+  for (let valueIndex = 1; valueIndex <= uniqueCount; ++valueIndex) {
+    for (let currentSum = 1; currentSum <= totalArraySum; ++currentSum) {
+      let currentValue = uniqueValues[valueIndex - 1];
+      let maxOccurrences = valueCounts[valueIndex - 1];
 
-      if (dp[i - 1][j] != -1) {
-        dp[i][j] = 0;
-      } else if (j >= v && dp[i][j - v] != -1 && dp[i][j - v] + 1 <= f) {
-        dp[i][j] = dp[i][j - v] + 1;
+      if (subsetCountTable[valueIndex - 1][currentSum] != -1) {
+        subsetCountTable[valueIndex][currentSum] = 0;
+      } else if (
+        currentSum >= currentValue &&
+        subsetCountTable[valueIndex][currentSum - currentValue] != -1 &&
+        subsetCountTable[valueIndex][currentSum - currentValue] + 1 <=
+          maxOccurrences
+      ) {
+        subsetCountTable[valueIndex][currentSum] =
+          subsetCountTable[valueIndex][currentSum - currentValue] + 1;
       } else {
-        dp[i][j] = -1;
+        subsetCountTable[valueIndex][currentSum] = -1;
       }
     }
   }
 
   // Answer queries
-  for (let q of queries) {
-    if (q > s || dp[len][q] == -1) {
+  for (let querySum of targetQueries) {
+    if (
+      querySum > totalArraySum ||
+      subsetCountTable[uniqueCount][querySum] == -1
+    ) {
       console.log("Not Possible");
     } else {
       console.log("Possible");
@@ -81,11 +96,11 @@ function findSol(arr, queries) {
 
 // Driver Code
 
-let arr = [1, 0, 0, 0, 0, 2, 3];
-let queries = [3, 7, 6];
+let inputNumbers = [1, 0, 0, 0, 0, 2, 3];
+let targetQueries = [3, 7, 6];
 
 // Function call
-findSol(arr, queries);
+checkSubsetSumQueries(inputNumbers, targetQueries);
 
 // This code is contributed by shinjanpatra
 // Possible

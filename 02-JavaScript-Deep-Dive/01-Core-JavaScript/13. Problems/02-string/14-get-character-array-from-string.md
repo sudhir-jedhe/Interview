@@ -1,37 +1,37 @@
 # get-character-array-from-string-
 
 ```js
-// Input array
-let str = "GeeksforGeeks: A computer science portal";
+// Input string
+const portalDescription = "GeeksforGeeks: A computer science portal";
 
 // Getting char array
-let arr = Array.from(str);
+const portalCharacters = Array.from(portalDescription);
 
 // Display output
-console.log(arr);
+console.log(portalCharacters);
 
 /*************************** */
 // Input string
-let str = "GeeksforGeeks";
+const brandName = "GeeksforGeeks";
 
 // Use string.split() to Get Character Array
-let arr = str.split("");
+const brandCharacters = brandName.split("");
 
 // Display output
-console.log(arr);
+console.log(brandCharacters);
 
 /********************************************************* */
-//Input array
-let str = "GeeksforGeeks";
+// Input string
+const sourceWord = "GeeksforGeeks";
 
-//Display output using spread operator
-console.log([...str]);
+// Display output using spread operator
+console.log([...sourceWord]);
 
 /************************************ */
-const s = "12345";
-const a = [];
-for (const s1 of s) {
-  a.push(s1);
+const digitString = "12345";
+const digitCharacters = [];
+for (const currentCharacter of digitString) {
+  digitCharacters.push(currentCharacter);
 }
-console.log(a);
+console.log(digitCharacters);
 ```

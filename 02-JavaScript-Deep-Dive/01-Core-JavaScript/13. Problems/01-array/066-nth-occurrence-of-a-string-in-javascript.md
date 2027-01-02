@@ -2,55 +2,69 @@
 
 ```js
 // Input string
-let string = "Geeks gfg Geeks Geek Geeks gfg";
+let sourceText = "Geeks gfg Geeks Geek Geeks gfg";
 
 // String to search
 let searchString = "Geeks";
 
 // occurrence number
-let occurrence = 3;
+let targetOccurrence = 3;
 console.log(
-  occurrence + "rd occurrence of a '" + searchString + "' in " + string + "'."
+  targetOccurrence +
+    "rd occurrence of a '" +
+    searchString +
+    "' in " +
+    sourceText +
+    "'."
 );
 
 // Function to get index of occurrence
-function getPos(str, subStr, i) {
-  return str.split(subStr, i).join(subStr).length;
+function getOccurrencePosition(inputText, substring, occurrenceNumber) {
+  return inputText.split(substring, occurrenceNumber).join(substring).length;
 }
 
-function GFG_Fun() {
-  console.log(getPos(string, searchString, occurrence));
+function logSplitOccurrencePosition() {
+  console.log(
+    getOccurrencePosition(sourceText, searchString, targetOccurrence)
+  );
 }
 
-GFG_Fun();
+logSplitOccurrencePosition();
 
 /************************************ */
 // Input string
-let string = "Geeks gfg Geeks Geek Geeks gfg";
+let sampleText = "Geeks gfg Geeks Geek Geeks gfg";
 
 // String to search
-let searchString = "Geeks";
+let targetSubstring = "Geeks";
 
 // occurrence number
-let occurrence = 3;
+let occurrenceRank = 3;
 console.log(
-  occurrence + "rd occurrence of a '" + searchString + "' in " + string + "'."
+  occurrenceRank +
+    "rd occurrence of a '" +
+    targetSubstring +
+    "' in " +
+    sampleText +
+    "'."
 );
 
 // Function to get index of occurrence
-function getIndex(str, substr, ind) {
-  let Len = str.length,
-    i = -1;
-  while (ind-- && i++ < Len) {
-    i = str.indexOf(substr, i);
-    if (i < 0) break;
+function getOccurrenceIndex(inputText, substring, occurrenceNumber) {
+  let textLength = inputText.length,
+    matchIndex = -1;
+  while (occurrenceNumber-- && matchIndex++ < textLength) {
+    matchIndex = inputText.indexOf(substring, matchIndex);
+    if (matchIndex < 0) break;
   }
-  return i;
+  return matchIndex;
 }
 
-function GFG_Fun() {
-  console.log(getIndex(string, searchString, occurrence));
+function logIndexOfOccurrencePosition() {
+  console.log(
+    getOccurrenceIndex(sampleText, targetSubstring, occurrenceRank)
+  );
 }
 
-GFG_Fun();
+logIndexOfOccurrencePosition();
 ```

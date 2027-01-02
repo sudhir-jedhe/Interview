@@ -1,26 +1,26 @@
 # haveSameElements
 
 ```js
-export const haveSameElements = (array1, array2) => {
-  if (array1.length !== array2.length) {
+export const haveSameElements = (firstArray, secondArray) => {
+  if (firstArray.length !== secondArray.length) {
     return false;
   }
 
-  const frequencyCounter1 = {};
-  for (const item of array1) {
-    frequencyCounter1[item] = (frequencyCounter1[item] || 0) + 1;
+  const firstFrequencyMap = {};
+  for (const element of firstArray) {
+    firstFrequencyMap[element] = (firstFrequencyMap[element] || 0) + 1;
   }
 
-  const frequencyCounter2 = {};
-  for (const item of array2) {
-    frequencyCounter2[item] = (frequencyCounter2[item] || 0) + 1;
+  const secondFrequencyMap = {};
+  for (const element of secondArray) {
+    secondFrequencyMap[element] = (secondFrequencyMap[element] || 0) + 1;
   }
 
-  for (const key in frequencyCounter1) {
-    if (!frequencyCounter2[key]) {
+  for (const elementKey in firstFrequencyMap) {
+    if (!secondFrequencyMap[elementKey]) {
       return false;
     }
-    if (frequencyCounter2[key] !== frequencyCounter1[key]) {
+    if (secondFrequencyMap[elementKey] !== firstFrequencyMap[elementKey]) {
       return false;
     }
   }
@@ -28,14 +28,14 @@ export const haveSameElements = (array1, array2) => {
 };
 
 /********************************* */
-export const haveSameElements = (array1, array2) => {
-  if (array1.length !== array2.length) {
+export const haveSameElements = (firstArray, secondArray) => {
+  if (firstArray.length !== secondArray.length) {
     return false;
   }
-  const sortArray1 = array1.sort();
-  const sortArray2 = array2.sort();
-  for (let i = 0; i < sortArray1.length; i++) {
-    if (sortArray1[i] !== sortArray2[i]) {
+  const sortedFirstArray = firstArray.sort();
+  const sortedSecondArray = secondArray.sort();
+  for (let index = 0; index < sortedFirstArray.length; index++) {
+    if (sortedFirstArray[index] !== sortedSecondArray[index]) {
       return false;
     }
   }

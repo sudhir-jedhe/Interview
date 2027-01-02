@@ -1,28 +1,28 @@
 # check-two-given-strings-are-isomorphic
 
 ```js
-// str1 = 'ABCA'
-// str2 = 'XYZX'
+// firstString = 'ABCA'
+// secondString = 'XYZX'
 // 'A' maps to 'X'
 // 'B' maps to 'Y'
 // 'C' maps to 'Z'
 
-// str1 = 'ABCA'
-// str2 = 'WXYZ'
+// firstString = 'ABCA'
+// secondString = 'WXYZ'
 // 'A' maps to 'W'
 // 'B' maps to 'X'
 // 'C' maps to 'Y'
 // 'A' again maps to 'Z'
 
-function isStringIsomorphic(str1, str2) {
-  if (str1.length !== str2.length) {
+function isStringIsomorphic(firstString, secondString) {
+  if (firstString.length !== secondString.length) {
     return false;
   }
-  for (let i = 0; i < str1.length; i++) {
-    for (let j = i + 1; j < str1.length; j++) {
+  for (let firstIndex = 0; firstIndex < firstString.length; firstIndex++) {
+    for (let secondIndex = firstIndex + 1; secondIndex < firstString.length; secondIndex++) {
       if (
-        (str1[i] === str1[j] && str2[i] !== str2[j]) ||
-        (str1[i] !== str1[j] && str2[i] === str2[j])
+        (firstString[firstIndex] === firstString[secondIndex] && secondString[firstIndex] !== secondString[secondIndex]) ||
+        (firstString[firstIndex] !== firstString[secondIndex] && secondString[firstIndex] === secondString[secondIndex])
       ) {
         return false;
       }
@@ -31,90 +31,90 @@ function isStringIsomorphic(str1, str2) {
   return true;
 }
 
-str1 = "ABCA";
-str2 = "XYZX";
-console.log(isStringIsomorphic(str1, str2));
+const firstSampleString = "ABCA";
+const secondSampleString = "XYZX";
+console.log(isStringIsomorphic(firstSampleString, secondSampleString));
 
 /******************************************** */
 
 // JavaScript program for above approach
 
 // Function to check isomorphic strings
-function isIsomorphic(str1, str2) {
+function isIsomorphic(firstString, secondString) {
   // If length of strings are not equal then
   // they are not isomorphic
-  if (str1.length !== str2.length) {
+  if (firstString.length !== secondString.length) {
     return false;
   }
 
   // Map to store the mapping between
   // characters of first string to second
-  const map = new Map();
+  const characterMapping = new Map();
 
   // Set to store the already mapped
   // character of second string
-  const set = new Set();
+  const mappedSecondCharacters = new Set();
 
-  for (let i = 0; i < str1.length; i++) {
-    // Taking ith char from both strings
-    char1 = str1.charAt(i);
-    char2 = str2.charAt(i);
+  for (let charIndex = 0; charIndex < firstString.length; charIndex++) {
+    // Taking character at charIndex from both strings
+    const firstCharacter = firstString.charAt(charIndex);
+    const secondCharacter = secondString.charAt(charIndex);
 
-    // If char1 has already been mapped
-    if (map.has(char1) == true) {
+    // If firstCharacter has already been mapped
+    if (characterMapping.has(firstCharacter) == true) {
       // Then we have to check that
-      // mapped char should be same
-      if (map.get(char1) !== char2) {
+      // mapped character should be same
+      if (characterMapping.get(firstCharacter) !== secondCharacter) {
         return false;
       }
     }
 
-    // If char1 is appearing for the first time
+    // If firstCharacter is appearing for the first time
     else {
-      // Check in the set that the char2
+      // Check in mappedSecondCharacters that secondCharacter
       // is already there or not
-      if (set.has(char2)) {
+      if (mappedSecondCharacters.has(secondCharacter)) {
         return false;
       }
 
       // If none of above condition is true
-      // it means both char1 and char2 are
+      // it means both firstCharacter and secondCharacter are
       // appearing for the first time
-      // insert them into the map
-      map.set(char1, char2);
-      set.add(char2);
+      // insert them into characterMapping
+      characterMapping.set(firstCharacter, secondCharacter);
+      mappedSecondCharacters.add(secondCharacter);
     }
   }
   return true;
 }
-str1 = "ABCA";
-str2 = "XYZX";
-console.log(isIsomorphic(str1, str2));
+const firstTestString = "ABCA";
+const secondTestString = "XYZX";
+console.log(isIsomorphic(firstTestString, secondTestString));
 
 
 /************************* */
 
-function areIsomorphic(str1, str2) {
-  if (str1.length !== str2.length) return false;
+function areIsomorphic(firstString, secondString) {
+  if (firstString.length !== secondString.length) return false;
 
-  const map1 = new Map();
-  const map2 = new Map();
+  const firstToSecondMap = new Map();
+  const secondToFirstMap = new Map();
 
-  for (let i = 0; i < str1.length; i++) {
-      const char1 = str1[i];
-      const char2 = str2[i];
+  for (let charIndex = 0; charIndex < firstString.length; charIndex++) {
+      const firstCharacter = firstString[charIndex];
+      const secondCharacter = secondString[charIndex];
 
-      // Check mapping from str1 to str2
-      if (!map1.has(char1)) {
-          map1.set(char1, char2);
-      } else if (map1.get(char1) !== char2) {
+      // Check mapping from firstString to secondString
+      if (!firstToSecondMap.has(firstCharacter)) {
+          firstToSecondMap.set(firstCharacter, secondCharacter);
+      } else if (firstToSecondMap.get(firstCharacter) !== secondCharacter) {
           return false; // Mismatch in mapping
       }
 
-      // Check mapping from str2 to str1
-      if (!map2.has(char2)) {
-          map2.set(char2, char1);
-      } else if (map2.get(char2) !== char1) {
+      // Check mapping from secondString to firstString
+      if (!secondToFirstMap.has(secondCharacter)) {
+          secondToFirstMap.set(secondCharacter, firstCharacter);
+      } else if (secondToFirstMap.get(secondCharacter) !== firstCharacter) {
           return false; // Mismatch in mapping
       }
   }

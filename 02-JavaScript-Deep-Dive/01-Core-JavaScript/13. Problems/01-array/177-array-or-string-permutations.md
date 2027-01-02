@@ -17,39 +17,45 @@ Using recursion, we can generate all permutations of an array's elements, includ
 
 For all other cases, we use Array.prototype.reduce() to iterate over the array's elements, creating all the partial permutations for the rest of the elements. We then use Array.prototype.map() to combine the current element with each partial permutation, and Array.prototype.reduce() to combine all permutations in one array.
 
-const permutations = arr => {
-  if (arr.length <= 2) return arr.length === 2 ? [arr, [arr[1], arr[0]]] : arr;
-  return arr.reduce(
-    (acc, item, i) =>
-      acc.concat(
-        permutations([...arr.slice(0, i), ...arr.slice(i + 1)]).map(val => [
-          item,
-          ...val,
-        ])
+const generateArrayPermutations = items => {
+  if (items.length <= 2) {
+    return items.length === 2 ? [items, [items[1], items[0]]] : items;
+  }
+  return items.reduce(
+    (accumulatedPermutations, currentItem, currentIndex) =>
+      accumulatedPermutations.concat(
+        generateArrayPermutations([
+          ...items.slice(0, currentIndex),
+          ...items.slice(currentIndex + 1),
+        ]).map(partialPermutation => [currentItem, ...partialPermutation])
       ),
     []
   );
 };
 
-permutations([1, 33, 5]);
+generateArrayPermutations([1, 33, 5]);
 // [ [1, 33, 5], [1, 5, 33], [33, 1, 5], [33, 5, 1], [5, 1, 33], [5, 33, 1] ]
 String permutations
 A similar technique can be used for a string. The base cases are identical and the algorithm is generally the same. The only significant difference is the use of String.prototype.split() to convert the string into an array of characters, and String.prototype.join() to convert the array of characters back into a string.
 
-const stringPermutations = str => {
-  if (str.length <= 2) return str.length === 2 ? [str, str[1] + str[0]] : [str];
-  return str
+const generateStringPermutations = inputString => {
+  if (inputString.length <= 2) {
+    return inputString.length === 2
+      ? [inputString, inputString[1] + inputString[0]]
+      : [inputString];
+  }
+  return inputString
     .split('')
     .reduce(
-      (acc, letter, i) =>
-        acc.concat(
-          stringPermutations(str.slice(0, i) + str.slice(i + 1)).map(
-            val => letter + val
-          )
+      (accumulatedPermutations, currentCharacter, charIndex) =>
+        accumulatedPermutations.concat(
+          generateStringPermutations(
+            inputString.slice(0, charIndex) + inputString.slice(charIndex + 1)
+          ).map(partialPermutation => currentCharacter + partialPermutation)
         ),
       []
     );
 };
 
-stringPermutations('abc'); // ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']
+generateStringPermutations('abc'); // ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']
 ```

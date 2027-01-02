@@ -2,60 +2,60 @@
 
 ```js
 // Input String
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
 // Getting last character using char at
-let res = str.charAt(str.length - 1);
+let lastCharacter = inputString.charAt(inputString.length - 1);
 
 // Display output
-console.log(res);
+console.log(lastCharacter);
 
 /********************************************** */
 // Input string
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
 // Getting last character using slice method
-let res = str.slice(-1);
+let lastCharacter = inputString.slice(-1);
 
 // Display output
-console.log(res);
+console.log(lastCharacter);
 
 /********************************************** */
 // Input string
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
 // Getting last character using substr method
-let res = str.substr(-1);
+let lastCharacter = inputString.substr(-1);
 
 // Display Output
-console.log(res);
+console.log(lastCharacter);
 
 /****************************************** */
 // Input string
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
-// Getting last character using str.length
-let res = str[str.length - 1];
+// Getting last character using inputString.length
+let lastCharacter = inputString[inputString.length - 1];
 
 // Display output
-console.log(res);
+console.log(lastCharacter);
 
 /******************************** */
 // Input string
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
 // Getting last character using string.at method
-let res = str.at(-1);
+let lastCharacter = inputString.at(-1);
 
 // Display output
-console.log(res);
+console.log(lastCharacter);
 /****************************** */
 // Input string
-let str = "GeeksforGeeks";
+let inputString = "GeeksforGeeks";
 
 // Getting last charcter using match method
-let res = str.match(/.$/g);
+let lastCharacterMatch = inputString.match(/.$/g);
 
 // Display output
-console.log(res);
+console.log(lastCharacterMatch);
 ```

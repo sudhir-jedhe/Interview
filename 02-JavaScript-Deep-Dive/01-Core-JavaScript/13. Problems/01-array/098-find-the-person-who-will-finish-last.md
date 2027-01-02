@@ -17,33 +17,33 @@
 
 // Function to find the person
 // who will finish last
-function findLast(mat) {
-  let m = mat.length;
-  let n = mat[0].length;
+function findLastFinishingPlayer(grid) {
+  let rowCount = grid.length;
+  let columnCount = grid[0].length;
 
   // To keep track of rows
   // and columns having 1
-  let rows = new Set();
-  let cols = new Set();
+  let occupiedRows = new Set();
+  let occupiedColumns = new Set();
 
-  for (let i = 0; i < m; i++) {
-    for (let j = 0; j < n; j++) {
-      if (mat[i][j]) {
-        rows.add(i);
-        cols.add(j);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (grid[rowIndex][columnIndex]) {
+        occupiedRows.add(rowIndex);
+        occupiedColumns.add(columnIndex);
       }
     }
   }
 
   // Available rows and columns
-  let avRows = m - rows.size;
-  let avCols = n - cols.size;
+  let availableRowCount = rowCount - occupiedRows.size;
+  let availableColumnCount = columnCount - occupiedColumns.size;
 
   // Minimum number of choices we have
-  let choices = Math.min(avRows, avCols);
+  let remainingMoves = Math.min(availableRowCount, availableColumnCount);
 
   // If number of choices are odd
-  if (choices & 1)
+  if (remainingMoves & 1)
     // P1 will finish last
     document.write("P1");
   // Otherwise, P2 will finish last
@@ -52,13 +52,13 @@ function findLast(mat) {
 
 // Given matrix
 
-let mat = [
+let gameBoard = [
   [1, 0, 0],
   [0, 0, 0],
   [0, 0, 1],
 ];
 
-findLast(mat);
+findLastFinishingPlayer(gameBoard);
 
 // This code is contributed by Hritik
 ```

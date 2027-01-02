@@ -41,29 +41,29 @@ Your implementation is logically correct for ordinary integer inputs, but there 
 ### **Improved JavaScript**
 
 ```javascript
-function singleNumber(nums) {
-  const track = {};
+function findSingleNumber(numbers) {
+  const numberFrequencies = {};
 
   // Count frequencies
-  for (const num of nums) {
-    if (Object.hasOwn(track, num)) {
-      track[num]++;
+  for (const currentNumber of numbers) {
+    if (Object.hasOwn(numberFrequencies, currentNumber)) {
+      numberFrequencies[currentNumber]++;
     } else {
-      track[num] = 1;
+      numberFrequencies[currentNumber] = 1;
     }
   }
 
   // Find the element with odd frequency
-  for (const key in track) {
-    if (track[key] % 2 !== 0) {
-      return Number(key);
+  for (const numberKey in numberFrequencies) {
+    if (numberFrequencies[numberKey] % 2 !== 0) {
+      return Number(numberKey);
     }
   }
 
   return undefined;
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 **Complexity:**
@@ -78,18 +78,18 @@ Your second approach combines `reduce()` and `filter()`.
 ### **Improved JavaScript**
 
 ```javascript
-function singleNumber(nums) {
-  const track = nums.reduce((acc, num) => {
-    acc[num] = (acc[num] || 0) + 1;
-    return acc;
+function findSingleNumber(numbers) {
+  const numberFrequencies = numbers.reduce((frequencyCounts, currentNumber) => {
+    frequencyCounts[currentNumber] = (frequencyCounts[currentNumber] || 0) + 1;
+    return frequencyCounts;
   }, {});
 
-  return Object.keys(track)
-    .filter((key) => track[key] % 2 !== 0)
+  return Object.keys(numberFrequencies)
+    .filter((numberKey) => numberFrequencies[numberKey] % 2 !== 0)
     .map(Number)[0];
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 ### **Explanation**
@@ -123,23 +123,26 @@ Note: This implementation creates additional intermediate arrays. Also, an ordin
 `Map` supports keys without converting them to strings and avoids inherited object properties.
 
 ```javascript
-function singleNumber(nums) {
-  const frequency = new Map();
+function findSingleNumber(numbers) {
+  const numberFrequencyMap = new Map();
 
-  for (const num of nums) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of numbers) {
+    numberFrequencyMap.set(
+      currentNumber,
+      (numberFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
-  for (const [num, count] of frequency) {
-    if (count % 2 !== 0) {
-      return num;
+  for (const [number, occurrenceCount] of numberFrequencyMap) {
+    if (occurrenceCount % 2 !== 0) {
+      return number;
     }
   }
 
   return undefined;
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 **Complexity:**
@@ -162,17 +165,17 @@ XOR is a bitwise operator with three important properties:
 ### **JavaScript**
 
 ```javascript
-function singleNumber(nums) {
-  let result = 0;
+function findSingleNumber(numbers) {
+  let xorAccumulator = 0;
 
-  for (const num of nums) {
-    result ^= num;
+  for (const currentNumber of numbers) {
+    xorAccumulator ^= currentNumber;
   }
 
-  return result;
+  return xorAccumulator;
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 ### **Dry Run**
@@ -222,17 +225,23 @@ All duplicate pairs cancel each other.
 If every duplicate occurs exactly twice and only one number occurs once, we can use a Set and arithmetic.
 
 ```javascript
-function singleNumber(nums) {
-  const unique = new Set(nums);
+function findSingleNumber(numbers) {
+  const uniqueNumbers = new Set(numbers);
 
-  const uniqueSum = [...unique].reduce((sum, num) => sum + num, 0);
+  const uniqueNumbersSum = [...uniqueNumbers].reduce(
+    (runningSum, currentNumber) => runningSum + currentNumber,
+    0,
+  );
 
-  const originalSum = nums.reduce((sum, num) => sum + num, 0);
+  const totalNumbersSum = numbers.reduce(
+    (runningSum, currentNumber) => runningSum + currentNumber,
+    0,
+  );
 
-  return 2 * uniqueSum - originalSum;
+  return 2 * uniqueNumbersSum - totalNumbersSum;
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 ### **Explanation**
@@ -307,12 +316,15 @@ Use `reduce()` to combine all numbers using XOR.
 ### **JavaScript**
 
 ```javascript
-function singleNumber(nums) {
-  return nums.reduce((result, num) => result ^ num, 0);
+function findSingleNumber(numbers) {
+  return numbers.reduce(
+    (xorAccumulator, currentNumber) => xorAccumulator ^ currentNumber,
+    0,
+  );
 }
 
-console.log(singleNumber([2, 2, 1])); // 1
-console.log(singleNumber([4, 1, 2, 1, 2])); // 4
+console.log(findSingleNumber([2, 2, 1])); // 1
+console.log(findSingleNumber([4, 1, 2, 1, 2])); // 4
 ```
 
 ### **Explanation**
@@ -393,31 +405,31 @@ The two unique numbers will fall into different groups.
 ### **JavaScript implementation**
 
 ```javascript
-function twoSingleNumbers(nums) {
-  let xor = 0;
+function findTwoSingleNumbers(numbers) {
+  let combinedXor = 0;
 
-  for (const num of nums) {
-    xor ^= num;
+  for (const currentNumber of numbers) {
+    combinedXor ^= currentNumber;
   }
 
   // Isolate rightmost set bit
-  const bit = xor & -xor;
+  const rightmostSetBitMask = combinedXor & -combinedXor;
 
-  let first = 0;
-  let second = 0;
+  let firstUniqueNumber = 0;
+  let secondUniqueNumber = 0;
 
-  for (const num of nums) {
-    if (num & bit) {
-      first ^= num;
+  for (const currentNumber of numbers) {
+    if (currentNumber & rightmostSetBitMask) {
+      firstUniqueNumber ^= currentNumber;
     } else {
-      second ^= num;
+      secondUniqueNumber ^= currentNumber;
     }
   }
 
-  return [first, second];
+  return [firstUniqueNumber, secondUniqueNumber];
 }
 
-console.log(twoSingleNumbers([2, 4, 6, 2, 3, 4]));
+console.log(findTwoSingleNumbers([2, 4, 6, 2, 3, 4]));
 // [6, 3]
 ```
 
@@ -443,27 +455,27 @@ For each bit position:
 ### **JavaScript implementation**
 
 ```javascript
-function singleNumber(nums) {
-  let result = 0;
+function findSingleNumberFromTriples(numbers) {
+  let uniqueNumberBits = 0;
 
-  for (let bit = 0; bit < 32; bit++) {
-    let count = 0;
+  for (let bitPosition = 0; bitPosition < 32; bitPosition++) {
+    let setBitCount = 0;
 
-    for (const num of nums) {
-      count += (num >>> bit) & 1;
+    for (const currentNumber of numbers) {
+      setBitCount += (currentNumber >>> bitPosition) & 1;
     }
 
-    if (count % 3 !== 0) {
-      result |= 1 << bit;
+    if (setBitCount % 3 !== 0) {
+      uniqueNumberBits |= 1 << bitPosition;
     }
   }
 
-  return result | 0;
+  return uniqueNumberBits | 0;
 }
 
-console.log(singleNumber([2, 2, 2, 5])); // 5
-console.log(singleNumber([7, 7, 7, 4])); // 4
-console.log(singleNumber([-2, -2, -2, -5])); // -5
+console.log(findSingleNumberFromTriples([2, 2, 2, 5])); // 5
+console.log(findSingleNumberFromTriples([7, 7, 7, 4])); // 4
+console.log(findSingleNumberFromTriples([-2, -2, -2, -5])); // -5
 ```
 
 ### **Explanation**
@@ -508,24 +520,27 @@ Use a frequency Map and return the first number with an odd frequency.
 ### **JavaScript**
 
 ```javascript
-function findOddFrequency(nums) {
-  const frequency = new Map();
+function findOddFrequencyNumber(numbers) {
+  const numberFrequencyMap = new Map();
 
-  for (const num of nums) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of numbers) {
+    numberFrequencyMap.set(
+      currentNumber,
+      (numberFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
-  for (const [num, count] of frequency) {
-    if (count % 2 !== 0) {
-      return num;
+  for (const [number, occurrenceCount] of numberFrequencyMap) {
+    if (occurrenceCount % 2 !== 0) {
+      return number;
     }
   }
 
   return undefined;
 }
 
-console.log(findOddFrequency([2, 2, 1, 1, 1])); // 1
-console.log(findOddFrequency([4, 4, 3, 3, 3])); // 3
+console.log(findOddFrequencyNumber([2, 2, 1, 1, 1])); // 1
+console.log(findOddFrequencyNumber([4, 4, 3, 3, 3])); // 3
 ```
 
 ### **Explanation**
@@ -561,29 +576,32 @@ One option is to sort the array in place and count consecutive occurrences.
 ### **JavaScript**
 
 ```javascript
-function singleNumber(nums) {
-  nums.sort((a, b) => a - b);
+function findSingleNumber(numbers) {
+  numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
 
-  let i = 0;
+  let groupStartIndex = 0;
 
-  while (i < nums.length) {
-    let j = i + 1;
+  while (groupStartIndex < numbers.length) {
+    let groupEndIndex = groupStartIndex + 1;
 
-    while (j < nums.length && nums[i] === nums[j]) {
-      j++;
+    while (
+      groupEndIndex < numbers.length &&
+      numbers[groupStartIndex] === numbers[groupEndIndex]
+    ) {
+      groupEndIndex++;
     }
 
-    if ((j - i) % 2 !== 0) {
-      return nums[i];
+    if ((groupEndIndex - groupStartIndex) % 2 !== 0) {
+      return numbers[groupStartIndex];
     }
 
-    i = j;
+    groupStartIndex = groupEndIndex;
   }
 
   return undefined;
 }
 
-console.log(singleNumber([2, 2, 1, 1, 1])); // 1
+console.log(findSingleNumber([2, 2, 1, 1, 1])); // 1
 ```
 
 ### **Explanation**
@@ -619,25 +637,28 @@ Use a Map to count frequencies, then filter elements whose frequency equals one.
 ### **JavaScript**
 
 ```javascript
-function findAllUnique(nums) {
-  const frequency = new Map();
+function findAllUniqueNumbers(numbers) {
+  const numberFrequencyMap = new Map();
 
-  for (const num of nums) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of numbers) {
+    numberFrequencyMap.set(
+      currentNumber,
+      (numberFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
-  const result = [];
+  const uniqueNumbers = [];
 
-  for (const [num, count] of frequency) {
-    if (count === 1) {
-      result.push(num);
+  for (const [number, occurrenceCount] of numberFrequencyMap) {
+    if (occurrenceCount === 1) {
+      uniqueNumbers.push(number);
     }
   }
 
-  return result;
+  return uniqueNumbers;
 }
 
-console.log(findAllUnique([2, 2, 1, 3, 4, 4, 5, 5]));
+console.log(findAllUniqueNumbers([2, 2, 1, 3, 4, 4, 5, 5]));
 
 // [1, 3]
 ```
@@ -674,30 +695,30 @@ Use a Map to maintain frequencies and track the maximum frequency.
 ### **JavaScript**
 
 ```javascript
-function mostFrequent(nums) {
-  const frequency = new Map();
+function findMostFrequentNumber(numbers) {
+  const numberFrequencyMap = new Map();
 
-  let maxCount = 0;
-  let result;
+  let highestFrequency = 0;
+  let mostFrequentNumber;
 
-  for (const num of nums) {
-    const count = (frequency.get(num) || 0) + 1;
+  for (const currentNumber of numbers) {
+    const currentFrequency = (numberFrequencyMap.get(currentNumber) || 0) + 1;
 
-    frequency.set(num, count);
+    numberFrequencyMap.set(currentNumber, currentFrequency);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = num;
+    if (currentFrequency > highestFrequency) {
+      highestFrequency = currentFrequency;
+      mostFrequentNumber = currentNumber;
     }
   }
 
   return {
-    number: result,
-    frequency: maxCount,
+    number: mostFrequentNumber,
+    frequency: highestFrequency,
   };
 }
 
-console.log(mostFrequent([1, 2, 2, 3, 3, 3, 4]));
+console.log(findMostFrequentNumber([1, 2, 2, 3, 3, 3, 4]));
 
 // { number: 3, frequency: 3 }
 ```
@@ -727,25 +748,28 @@ The first non-repeating element is the first element whose frequency is exactly 
 ### **JavaScript**
 
 ```javascript
-function firstNonRepeating(nums) {
-  const frequency = new Map();
+function findFirstNonRepeatingNumber(numbers) {
+  const numberFrequencyMap = new Map();
 
   // First pass: count frequencies
-  for (const num of nums) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of numbers) {
+    numberFrequencyMap.set(
+      currentNumber,
+      (numberFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
   // Second pass: preserve original order
-  for (const num of nums) {
-    if (frequency.get(num) === 1) {
-      return num;
+  for (const currentNumber of numbers) {
+    if (numberFrequencyMap.get(currentNumber) === 1) {
+      return currentNumber;
     }
   }
 
   return undefined;
 }
 
-console.log(firstNonRepeating([4, 5, 1, 2, 1, 4, 5])); // 2
+console.log(findFirstNonRepeatingNumber([4, 5, 1, 2, 1, 4, 5])); // 2
 ```
 
 ### **Explanation**
@@ -785,11 +809,14 @@ There are two important considerations.
 XOR works with negative integers too, provided they fit within the signed 32-bit range.
 
 ```javascript
-function singleNumber(nums) {
-  return nums.reduce((result, num) => result ^ num, 0);
+function findSingleNumber(numbers) {
+  return numbers.reduce(
+    (xorAccumulator, currentNumber) => xorAccumulator ^ currentNumber,
+    0,
+  );
 }
 
-console.log(singleNumber([-2, 3, 3])); // -2
+console.log(findSingleNumber([-2, 3, 3])); // -2
 ```
 
 ### **B. Large integers**
@@ -799,11 +826,14 @@ JavaScript bitwise operators convert `Number` values to signed 32-bit integers.
 For large integers, use `BigInt`.
 
 ```javascript
-function singleNumberBigInt(nums) {
-  return nums.reduce((result, num) => result ^ num, 0n);
+function findSingleNumberBigInt(numbers) {
+  return numbers.reduce(
+    (xorAccumulator, currentNumber) => xorAccumulator ^ currentNumber,
+    0n,
+  );
 }
 
-console.log(singleNumberBigInt([9007199254740993n, 5n, 5n])); // 9007199254740993n
+console.log(findSingleNumberBigInt([9007199254740993n, 5n, 5n])); // 9007199254740993n
 ```
 
 BigInt supports arbitrary-size integers and bitwise XOR.
@@ -833,16 +863,19 @@ The main difference is how both approaches store information.
 ### **Frequency Map**
 
 ```javascript
-function singleNumber(nums) {
-  const frequency = new Map();
+function findSingleNumber(numbers) {
+  const numberFrequencyMap = new Map();
 
-  for (const num of nums) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of numbers) {
+    numberFrequencyMap.set(
+      currentNumber,
+      (numberFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
-  for (const [num, count] of frequency) {
-    if (count % 2 !== 0) {
-      return num;
+  for (const [number, occurrenceCount] of numberFrequencyMap) {
+    if (occurrenceCount % 2 !== 0) {
+      return number;
     }
   }
 }
@@ -861,25 +894,25 @@ Space complexity:
 ### **XOR**
 
 ```javascript
-function singleNumber(nums) {
-  let result = 0;
+function findSingleNumber(numbers) {
+  let xorAccumulator = 0;
 
-  for (const num of nums) {
-    result ^= num;
+  for (const currentNumber of numbers) {
+    xorAccumulator ^= currentNumber;
   }
 
-  return result;
+  return xorAccumulator;
 }
 ```
 
 XOR only maintains one accumulator:
 
 ```plaintext
-result = 0
+xorAccumulator = 0
 
-result = result ^ num1
-result = result ^ num2
-result = result ^ num3
+xorAccumulator = xorAccumulator ^ currentNumber1
+xorAccumulator = xorAccumulator ^ currentNumber2
+xorAccumulator = xorAccumulator ^ currentNumber3
 ...
 ```
 

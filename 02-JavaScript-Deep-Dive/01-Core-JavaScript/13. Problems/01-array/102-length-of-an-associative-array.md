@@ -4,41 +4,41 @@
 // an associative array does not have a length property
 // Function to calculate the
 // length of an array
-sizeOfArray = function (array) {
+getAssociativeArrayLength = function (associativeArray) {
   // A variable to store
   // the size of arrays
-  let size = 0;
+  let entryCount = 0;
 
   // Traversing the array
-  for (let key in array) {
+  for (let propertyKey in associativeArray) {
     // Checking if key is present
     // in arrays or not
-    if (array.hasOwnProperty(key)) {
-      size++;
+    if (associativeArray.hasOwnProperty(propertyKey)) {
+      entryCount++;
     }
   }
 
   // Return the size
-  return size;
+  return entryCount;
 };
 
 // Driver code
-let arr = { apple: 10, grapes: 20 };
-arr["guava"] = 30;
-arr["banana"] = 40;
+let fruitPrices = { apple: 10, grapes: 20 };
+fruitPrices["guava"] = 30;
+fruitPrices["banana"] = 40;
 
 // Printing the array
-console.log(arr);
+console.log(fruitPrices);
 
 // Printing the size
-console.log("size = " + sizeOfArray(arr));
+console.log("size = " + getAssociativeArrayLength(fruitPrices));
 
 // Adding another element to array
-arr["fruits"] = 100;
+fruitPrices["fruits"] = 100;
 
 // Printing the array and size again
-console.log(arr);
-console.log("Size = " + sizeOfArray(arr));
+console.log(fruitPrices);
+console.log("Size = " + getAssociativeArrayLength(fruitPrices));
 /*
 { apple: 10, grapes: 20, guava: 30, banana: 40 }
 size = 4
@@ -48,23 +48,23 @@ Size = 5
 
 /**************************************************** */
 
-let arr = { apple: 10, grapes: 20 };
-arr["guava"] = 30;
-arr["banana"] = 40;
+let fruitInventory = { apple: 10, grapes: 20 };
+fruitInventory["guava"] = 30;
+fruitInventory["banana"] = 40;
 
 // Printing the array
 // returned by keys() method
-console.log(Object.keys(arr));
+console.log(Object.keys(fruitInventory));
 
 // printing the size
-console.log("Size = " + Object.keys(arr).length);
+console.log("Size = " + Object.keys(fruitInventory).length);
 
 /********************************************** */
-let obj = {
+let sampleObject = {
   key1: "1",
   key2: "2",
   key3: "3",
 };
-let length = Object.entries(obj).length;
-console.log(length);
+let objectLength = Object.entries(sampleObject).length;
+console.log(objectLength);
 ```

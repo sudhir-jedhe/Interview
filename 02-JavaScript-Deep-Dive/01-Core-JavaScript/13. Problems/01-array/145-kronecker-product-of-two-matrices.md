@@ -29,39 +29,42 @@
 // Javascript code to find the Kronecker Product of
 // two matrices and stores it as matrix C
 
-// rowa and cola are no of rows and columns
-// of matrix A
-// rowb and colb are no of rows and columns
-// of matrix B
-let cola = 2,
-  rowa = 3,
-  colb = 3,
-  rowb = 2;
+// firstMatrixRows and firstMatrixCols are no of rows and columns
+// of firstMatrix
+// secondMatrixRows and secondMatrixCols are no of rows and columns
+// of secondMatrix
+let firstMatrixCols = 2,
+  firstMatrixRows = 3,
+  secondMatrixCols = 3,
+  secondMatrixRows = 2;
 
-// Function to computes the Kronecker Product
+// Function to compute the Kronecker Product
 // of two matrices
-function Kroneckerproduct(A, B) {
-  let C = new Array(rowa * rowb);
-  for (let i = 0; i < rowa * rowb; i++) {
-    C[i] = new Array(cola * colb);
-    for (let j = 0; j < cola * colb; j++) {
-      C[i][j] = 0;
+function computeKroneckerProduct(firstMatrix, secondMatrix) {
+  let productMatrix = new Array(firstMatrixRows * secondMatrixRows);
+  for (let rowIndex = 0; rowIndex < firstMatrixRows * secondMatrixRows; rowIndex++) {
+    productMatrix[rowIndex] = new Array(firstMatrixCols * secondMatrixCols);
+    for (let colIndex = 0; colIndex < firstMatrixCols * secondMatrixCols; colIndex++) {
+      productMatrix[rowIndex][colIndex] = 0;
     }
   }
 
-  // i loops till rowa
-  for (let i = 0; i < rowa; i++) {
-    // k loops till rowb
-    for (let k = 0; k < rowb; k++) {
-      // j loops till cola
-      for (let j = 0; j < cola; j++) {
-        // l loops till colb
-        for (let l = 0; l < colb; l++) {
-          // Each element of matrix A is
-          // multiplied by whole Matrix B
-          // resp and stored as Matrix C
-          C[i + l + 1][j + k + 1] = A[i][j] * B[k][l];
-          document.write(C[i + l + 1][j + k + 1] + " ");
+  // firstRowIndex loops till firstMatrixRows
+  for (let firstRowIndex = 0; firstRowIndex < firstMatrixRows; firstRowIndex++) {
+    // secondRowIndex loops till secondMatrixRows
+    for (let secondRowIndex = 0; secondRowIndex < secondMatrixRows; secondRowIndex++) {
+      // firstColIndex loops till firstMatrixCols
+      for (let firstColIndex = 0; firstColIndex < firstMatrixCols; firstColIndex++) {
+        // secondColIndex loops till secondMatrixCols
+        for (let secondColIndex = 0; secondColIndex < secondMatrixCols; secondColIndex++) {
+          // Each element of firstMatrix is
+          // multiplied by whole secondMatrix
+          // resp and stored as productMatrix
+          productMatrix[firstRowIndex + secondColIndex + 1][firstColIndex + secondRowIndex + 1] =
+            firstMatrix[firstRowIndex][firstColIndex] * secondMatrix[secondRowIndex][secondColIndex];
+          document.write(
+            productMatrix[firstRowIndex + secondColIndex + 1][firstColIndex + secondRowIndex + 1] + " "
+          );
         }
       }
       document.write("</br>");
@@ -69,16 +72,16 @@ function Kroneckerproduct(A, B) {
   }
 }
 
-let A = [
+let firstMatrix = [
   [1, 2],
   [3, 4],
   [1, 0],
 ];
 
-let B = [
+let secondMatrix = [
   [0, 5, 2],
   [6, 7, 3],
 ];
 
-Kroneckerproduct(A, B);
+computeKroneckerProduct(firstMatrix, secondMatrix);
 ```

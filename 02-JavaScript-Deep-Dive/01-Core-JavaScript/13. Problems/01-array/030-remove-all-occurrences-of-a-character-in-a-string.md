@@ -11,8 +11,8 @@ JavaScript strings are immutable, so the original string will not be modified.
 **Example 1**
 
 ```javascript
-const inputStr = "Geeks-for-Geeks";
-const charToRemove = "-";
+const inputText = "Geeks-for-Geeks";
+const characterToRemove = "-";
 ```
 
 Output:
@@ -24,8 +24,8 @@ Output:
 **Example 2**
 
 ```javascript
-const inputStr = "Hello, Geeks!";
-const charToRemove = "e";
+const inputText = "Hello, Geeks!";
+const characterToRemove = "e";
 ```
 
 Output:
@@ -37,8 +37,8 @@ Output:
 **Example 3**
 
 ```javascript
-const inputStr = "banana";
-const charToRemove = "a";
+const inputText = "banana";
+const characterToRemove = "a";
 ```
 
 Output:
@@ -52,14 +52,14 @@ Output:
 ### **Approach 1: Using&#x20;**`replace()`**&#x20;with Regex**
 
 ```javascript
-let inputStr = "Geeks-for-Geeks";
-let charToRemove = "-";
+let inputText = "Geeks-for-Geeks";
+let characterToRemove = "-";
 
-let regex = new RegExp(charToRemove, "g");
+let characterPattern = new RegExp(characterToRemove, "g");
 
-let result = inputStr.replace(regex, "");
+let filteredText = inputText.replace(characterPattern, "");
 
-console.log(result);
+console.log(filteredText);
 // GeeksforGeeks
 ```
 
@@ -76,12 +76,12 @@ For removing a literal string, `replaceAll()` is often simpler.
 ### **Approach 2: Using&#x20;**`split()`**&#x20;and&#x20;**`join()`
 
 ```javascript
-const inputStr = "Hello, Geeks!";
-const removeStr = "e";
+const inputText = "Hello, Geeks!";
+const characterToRemove = "e";
 
-const result = inputStr.split(removeStr).join("");
+const filteredText = inputText.split(characterToRemove).join("");
 
-console.log(result);
+console.log(filteredText);
 // Hllo, Gks!
 ```
 
@@ -102,16 +102,16 @@ Then:
 ### **Approach 3: Using a Loop**
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  let result = "";
+function removeCharacter(inputText, characterToRemove) {
+  let filteredText = "";
 
-  for (let index = 0; index < str.length; index++) {
-    if (str[index] !== charToRemove) {
-      result += str[index];
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    if (inputText[charIndex] !== characterToRemove) {
+      filteredText += inputText[charIndex];
     }
   }
 
-  return result;
+  return filteredText;
 }
 
 console.log(removeCharacter("Geeks", "e"));
@@ -127,8 +127,8 @@ The loop checks each character and appends it only if it doesn't match the chara
 For a literal string, this is the simplest solution.
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  return str.replaceAll(charToRemove, "");
+function removeCharacter(inputText, characterToRemove) {
+  return inputText.replaceAll(characterToRemove, "");
 }
 
 console.log(removeCharacter("Geeks-for-Geeks", "-"));
@@ -141,8 +141,10 @@ console.log(removeCharacter("banana", "a"));
 ### **Solution 2: Using&#x20;**`filter()`**&#x20;and&#x20;**`join()`
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  return [...str].filter((char) => char !== charToRemove).join("");
+function removeCharacter(inputText, characterToRemove) {
+  return [...inputText]
+    .filter((currentCharacter) => currentCharacter !== characterToRemove)
+    .join("");
 }
 
 console.log(removeCharacter("Geeks", "e"));
@@ -154,16 +156,16 @@ This approach iterates over Unicode code points rather than UTF-16 code units.
 ### **Solution 3: Using&#x20;**`for...of`
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  let result = "";
+function removeCharacter(inputText, characterToRemove) {
+  let filteredText = "";
 
-  for (const char of str) {
-    if (char !== charToRemove) {
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (currentCharacter !== characterToRemove) {
+      filteredText += currentCharacter;
     }
   }
 
-  return result;
+  return filteredText;
 }
 
 console.log(removeCharacter("Geeks-for-Geeks", "-"));
@@ -250,8 +252,8 @@ Be aware that some visually single characters contain multiple Unicode code poin
 Input:
 
 ```javascript
-const str = "Hello, Geeks! 123";
-const charsToRemove = ["e", "o", "1", "2"];
+const inputText = "Hello, Geeks! 123";
+const charactersToRemove = ["e", "o", "1", "2"];
 ```
 
 Output:
@@ -263,10 +265,12 @@ Output:
 ### **Using Set**
 
 ```javascript
-function removeCharacters(str, charsToRemove) {
-  const removeSet = new Set(charsToRemove);
+function removeCharacters(inputText, charactersToRemove) {
+  const excludedCharacters = new Set(charactersToRemove);
 
-  return [...str].filter((char) => !removeSet.has(char)).join("");
+  return [...inputText]
+    .filter((currentCharacter) => !excludedCharacters.has(currentCharacter))
+    .join("");
 }
 
 console.log(removeCharacters("Hello, Geeks! 123", ["e", "o", "1", "2"]));
@@ -300,8 +304,8 @@ console.log(removeCharacters("Hello, Geeks! 123", ["e", "o", "1", "2"]));
 **Input:**
 
 ```javascript
-const str = "JavaScript is great. JavaScript is powerful.";
-const target = "JavaScript";
+const inputText = "JavaScript is great. JavaScript is powerful.";
+const targetSubstring = "JavaScript";
 ```
 
 **Output:**
@@ -313,10 +317,10 @@ const target = "JavaScript";
 ### **Approach 1: Using&#x20;**`replaceAll()`
 
 ```javascript
-function removeSubstring(str, target) {
-  if (target === "") return str;
+function removeSubstring(inputText, targetSubstring) {
+  if (targetSubstring === "") return inputText;
 
-  return str.replaceAll(target, "");
+  return inputText.replaceAll(targetSubstring, "");
 }
 
 console.log(
@@ -327,19 +331,21 @@ console.log(
 ### **Approach 2: Using&#x20;**`indexOf()`**&#x20;and a loop**
 
 ```javascript
-function removeSubstring(str, target) {
-  if (target === "") return str;
+function removeSubstring(inputText, targetSubstring) {
+  if (targetSubstring === "") return inputText;
 
-  let result = "";
-  let start = 0;
-  let index;
+  let filteredText = "";
+  let searchStartIndex = 0;
+  let matchIndex;
 
-  while ((index = str.indexOf(target, start)) !== -1) {
-    result += str.slice(start, index);
-    start = index + target.length;
+  while (
+    (matchIndex = inputText.indexOf(targetSubstring, searchStartIndex)) !== -1
+  ) {
+    filteredText += inputText.slice(searchStartIndex, matchIndex);
+    searchStartIndex = matchIndex + targetSubstring.length;
   }
 
-  return result + str.slice(start);
+  return filteredText + inputText.slice(searchStartIndex);
 }
 
 console.log(removeSubstring("banana", "ana"));
@@ -357,8 +363,8 @@ console.log(removeSubstring("banana", "ana"));
 **Input:**
 
 ```javascript
-const str = "Hello, Geeks! 123";
-const chars = ["e", "o", "1", "2"];
+const inputText = "Hello, Geeks! 123";
+const charactersToRemove = ["e", "o", "1", "2"];
 ```
 
 **Output:**
@@ -370,14 +376,14 @@ Hll, Gks! 3
 ### **Solution using a character class**
 
 ```javascript
-function removeCharacters(str, chars) {
-  const escaped = chars.map((char) =>
-    char.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+function removeCharacters(inputText, charactersToRemove) {
+  const escapedCharacters = charactersToRemove.map((character) =>
+    character.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
   );
 
-  const regex = new RegExp(`[${escaped.join("")}]`, "g");
+  const removalPattern = new RegExp(`[${escapedCharacters.join("")}]`, "g");
 
-  return str.replace(regex, "");
+  return inputText.replace(removalPattern, "");
 }
 
 console.log(removeCharacters("Hello, Geeks! 123", ["e", "o", "1", "2"]));
@@ -393,7 +399,7 @@ console.log(removeCharacters("Hello, Geeks! 123", ["e", "o", "1", "2"]));
 **Alternative:**
 
 ```javascript
-const result = "Hello, Geeks! 123".replace(/[eo12]/g, "");
+const filteredText = "Hello, Geeks! 123".replace(/[eo12]/g, "");
 ```
 
 **Complexity:** O(n + m), approximately, where `n` is the string length and `m` is the number of characters to remove.
@@ -417,32 +423,32 @@ progamin
 ### **Solution using Set**
 
 ```javascript
-function removeDuplicates(str) {
-  return [...new Set(str)].join("");
+function removeDuplicateCharacters(inputText) {
+  return [...new Set(inputText)].join("");
 }
 
-console.log(removeDuplicates("programming"));
+console.log(removeDuplicateCharacters("programming"));
 // progamin
 ```
 
 ### **Alternative: Using a loop**
 
 ```javascript
-function removeDuplicates(str) {
-  const seen = new Set();
-  let result = "";
+function removeDuplicateCharacters(inputText) {
+  const seenCharacters = new Set();
+  let uniqueText = "";
 
-  for (const char of str) {
-    if (!seen.has(char)) {
-      seen.add(char);
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (!seenCharacters.has(currentCharacter)) {
+      seenCharacters.add(currentCharacter);
+      uniqueText += currentCharacter;
     }
   }
 
-  return result;
+  return uniqueText;
 }
 
-console.log(removeDuplicates("banana"));
+console.log(removeDuplicateCharacters("banana"));
 // ban
 ```
 
@@ -462,8 +468,8 @@ A `Set` stores unique values and preserves insertion order.
 **Input:**
 
 ```javascript
-str = "Geeks";
-charToRemove = "e";
+const inputText = "Geeks";
+const characterToRemove = "e";
 ```
 
 **Output:**
@@ -475,16 +481,16 @@ Gks
 ### **Solution using&#x20;**`for...of`
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  let result = "";
+function removeCharacter(inputText, characterToRemove) {
+  let filteredText = "";
 
-  for (const char of str) {
-    if (char !== charToRemove) {
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (currentCharacter !== characterToRemove) {
+      filteredText += currentCharacter;
     }
   }
 
-  return result;
+  return filteredText;
 }
 
 console.log(removeCharacter("Geeks", "e"));
@@ -494,16 +500,16 @@ console.log(removeCharacter("Geeks", "e"));
 ### **Alternative: Using an array and&#x20;**`push()`
 
 ```javascript
-function removeCharacter(str, charToRemove) {
-  const result = [];
+function removeCharacter(inputText, characterToRemove) {
+  const retainedCharacters = [];
 
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] !== charToRemove) {
-      result.push(str[i]);
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    if (inputText[charIndex] !== characterToRemove) {
+      retainedCharacters.push(inputText[charIndex]);
     }
   }
 
-  return result.join("");
+  return retainedCharacters.join("");
 }
 ```
 
@@ -519,8 +525,8 @@ function removeCharacter(str, charToRemove) {
 **Input:**
 
 ```javascript
-str = "JavaScript JAVASCRIPT javascript";
-charToRemove = "a";
+const inputText = "JavaScript JAVASCRIPT javascript";
+const characterToRemove = "a";
 ```
 
 **Output:**
@@ -532,30 +538,35 @@ JvScript JVScript jvscript
 ### **Solution**
 
 ```javascript
-function removeCaseInsensitive(str, charToRemove) {
-  const target = charToRemove.toLowerCase();
+function removeCharacterCaseInsensitive(inputText, characterToRemove) {
+  const normalizedTarget = characterToRemove.toLowerCase();
 
-  let result = "";
+  let filteredText = "";
 
-  for (const char of str) {
-    if (char.toLowerCase() !== target) {
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (currentCharacter.toLowerCase() !== normalizedTarget) {
+      filteredText += currentCharacter;
     }
   }
 
-  return result;
+  return filteredText;
 }
 
-console.log(removeCaseInsensitive("JavaScript JAVASCRIPT javascript", "a"));
+console.log(
+  removeCharacterCaseInsensitive("JavaScript JAVASCRIPT javascript", "a"),
+);
 ```
 
 ### **Alternative: Using regular expression**
 
 ```javascript
-function removeCaseInsensitive(str, charToRemove) {
-  const escaped = charToRemove.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function removeCharacterCaseInsensitive(inputText, characterToRemove) {
+  const escapedCharacter = characterToRemove.replace(
+    /[.*+?^${}()|[\]\\]/g,
+    "\\$&",
+  );
 
-  return str.replace(new RegExp(escaped, "gi"), "");
+  return inputText.replace(new RegExp(escapedCharacter, "gi"), "");
 }
 ```
 
@@ -582,8 +593,8 @@ HelloGeeks
 ### **Solution using regex**
 
 ```javascript
-function keepOnlyAlphabets(str) {
-  return str.replace(/[^a-z]/gi, "");
+function keepOnlyAlphabets(inputText) {
+  return inputText.replace(/[^a-z]/gi, "");
 }
 
 console.log(keepOnlyAlphabets("Hello123, Geeks! @2027"));
@@ -600,8 +611,8 @@ Explanation:
 ### **Unicode-aware solution**
 
 ```javascript
-function keepOnlyAlphabets(str) {
-  return str.replace(/[^\p{L}]/gu, "");
+function keepOnlyAlphabets(inputText) {
+  return inputText.replace(/[^\p{L}]/gu, "");
 }
 
 console.log(keepOnlyAlphabets("Hello नमस्ते 123"));
@@ -611,8 +622,8 @@ console.log(keepOnlyAlphabets("Hello नमस्ते 123"));
 `\p{L}` matches Unicode letters. Note that combining marks used in some writing systems may also need to be retained:
 
 ```javascript
-function keepUnicodeLetters(str) {
-  return str.replace(/[^\p{L}\p{M}]/gu, "");
+function keepUnicodeLetters(inputText) {
+  return inputText.replace(/[^\p{L}\p{M}]/gu, "");
 }
 ```
 
@@ -637,8 +648,8 @@ HelloWorldJavaScript
 ### **Solution using regex**
 
 ```javascript
-function removeWhitespace(str) {
-  return str.replace(/\s/g, "");
+function removeWhitespace(inputText) {
+  return inputText.replace(/\s/g, "");
 }
 
 console.log(removeWhitespace("Hello   World \t JavaScript"));
@@ -672,37 +683,37 @@ However, you can modify an array of characters in place.
 ### **Solution using two pointers**
 
 ```javascript
-function removeCharacterInPlace(chars, target) {
-  let write = 0;
+function removeCharacterInPlace(characters, targetCharacter) {
+  let writeIndex = 0;
 
-  for (let read = 0; read < chars.length; read++) {
-    if (chars[read] !== target) {
-      chars[write] = chars[read];
-      write++;
+  for (let readIndex = 0; readIndex < characters.length; readIndex++) {
+    if (characters[readIndex] !== targetCharacter) {
+      characters[writeIndex] = characters[readIndex];
+      writeIndex++;
     }
   }
 
-  chars.length = write;
+  characters.length = writeIndex;
 
-  return chars;
+  return characters;
 }
 
-const chars = ["G", "e", "e", "k", "s"];
+const characters = ["G", "e", "e", "k", "s"];
 
-removeCharacterInPlace(chars, "e");
+removeCharacterInPlace(characters, "e");
 
-console.log(chars);
+console.log(characters);
 // ["G", "k", "s"]
 ```
 
 **How it works:**
 
-- `read` scans every element.
-- `write` tracks the position where the next retained character belongs.
+- `readIndex` scans every element.
+- `writeIndex` tracks the position where the next retained character belongs.
 - Matching characters are skipped.
 - The array is shortened at the end.
 
-The input array is mutated. The retained elements occupy its first `write` positions.
+The input array is mutated. The retained elements occupy its first `writeIndex` positions.
 
 **Complexity:**
 
@@ -720,8 +731,8 @@ JavaScript strings use UTF-16 internally. A `for` loop using numeric indexes can
 **Input:**
 
 ```javascript
-const str = "Hello 😊 World 😊";
-const target = "😊";
+const inputText = "Hello 😊 World 😊";
+const targetCharacter = "😊";
 ```
 
 **Output:**
@@ -733,16 +744,16 @@ Hello  World
 ### **Approach 1: Using&#x20;**`for...of`
 
 ```javascript
-function removeUnicodeCharacter(str, target) {
-  let result = "";
+function removeUnicodeCharacter(inputText, targetCharacter) {
+  let filteredText = "";
 
-  for (const char of str) {
-    if (char !== target) {
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (currentCharacter !== targetCharacter) {
+      filteredText += currentCharacter;
     }
   }
 
-  return result;
+  return filteredText;
 }
 
 console.log(removeUnicodeCharacter("Hello 😊 World 😊", "😊"));
@@ -754,9 +765,9 @@ console.log(removeUnicodeCharacter("Hello 😊 World 😊", "😊"));
 ### **Approach 2: Using&#x20;**`Array.from()`
 
 ```javascript
-function removeUnicodeCharacter(str, target) {
-  return Array.from(str)
-    .filter((char) => char !== target)
+function removeUnicodeCharacter(inputText, targetCharacter) {
+  return Array.from(inputText)
+    .filter((currentCharacter) => currentCharacter !== targetCharacter)
     .join("");
 }
 
@@ -773,20 +784,20 @@ For example, an emoji with a skin-tone modifier or a family emoji may contain se
 Use `Intl.Segmenter` to work with user-perceived characters (grapheme clusters):
 
 ```javascript
-function removeGrapheme(str, target) {
-  const segmenter = new Intl.Segmenter(undefined, {
+function removeGrapheme(inputText, targetGrapheme) {
+  const graphemeSegmenter = new Intl.Segmenter(undefined, {
     granularity: "grapheme",
   });
 
-  let result = "";
+  let filteredText = "";
 
-  for (const { segment } of segmenter.segment(str)) {
-    if (segment !== target) {
-      result += segment;
+  for (const { segment } of graphemeSegmenter.segment(inputText)) {
+    if (segment !== targetGrapheme) {
+      filteredText += segment;
     }
   }
 
-  return result;
+  return filteredText;
 }
 
 console.log(removeGrapheme("Hi 👨‍👩‍👧‍👦 there", "👨‍👩‍👧‍👦"));
@@ -795,12 +806,12 @@ console.log(removeGrapheme("Hi 👨‍👩‍👧‍👦 there", "👨‍👩‍
 
 **Remember:**
 
-| Approach          | Iteration unit     |
-| ----------------- | ------------------ |
-| `str[i]`          | UTF-16 code unit   |
-| `for...of`        | Unicode code point |
-| `Array.from(str)` | Unicode code point |
-| `Intl.Segmenter`  | Grapheme cluster   |
+| Approach                | Iteration unit     |
+| ----------------------- | ------------------ |
+| `inputText[charIndex]`  | UTF-16 code unit   |
+| `for...of`              | Unicode code point |
+| `Array.from(inputText)` | Unicode code point |
+| `Intl.Segmenter`        | Grapheme cluster   |
 
 ## **10. How would you remove all occurrences of a character from a very large string efficiently?**
 
@@ -816,16 +827,16 @@ For large inputs, consider:
 ### **Approach 1: Single-pass processing**
 
 ```javascript
-function removeCharacter(str, target) {
-  let result = "";
+function removeCharacter(inputText, targetCharacter) {
+  let filteredText = "";
 
-  for (const char of str) {
-    if (char !== target) {
-      result += char;
+  for (const currentCharacter of inputText) {
+    if (currentCharacter !== targetCharacter) {
+      filteredText += currentCharacter;
     }
   }
 
-  return result;
+  return filteredText;
 }
 ```
 
@@ -834,16 +845,16 @@ This is simple and requires only one traversal. JavaScript engines can optimize 
 ### **Approach 2: Build an array and join once**
 
 ```javascript
-function removeCharacter(str, target) {
-  const result = [];
+function removeCharacter(inputText, targetCharacter) {
+  const retainedCharacters = [];
 
-  for (const char of str) {
-    if (char !== target) {
-      result.push(char);
+  for (const currentCharacter of inputText) {
+    if (currentCharacter !== targetCharacter) {
+      retainedCharacters.push(currentCharacter);
     }
   }
 
-  return result.join("");
+  return retainedCharacters.join("");
 }
 ```
 
@@ -859,17 +870,17 @@ This avoids repeatedly constructing intermediate result strings in application c
 If the input comes from a file or network stream, process each chunk independently.
 
 ```javascript
-async function* removeCharacterFromChunks(chunks, target) {
-  for await (const chunk of chunks) {
-    let result = "";
+async function* removeCharacterFromChunks(textChunks, targetCharacter) {
+  for await (const currentChunk of textChunks) {
+    let filteredChunk = "";
 
-    for (const char of chunk) {
-      if (char !== target) {
-        result += char;
+    for (const currentCharacter of currentChunk) {
+      if (currentCharacter !== targetCharacter) {
+        filteredChunk += currentCharacter;
       }
     }
 
-    yield result;
+    yield filteredChunk;
   }
 }
 ```
@@ -877,10 +888,13 @@ async function* removeCharacterFromChunks(chunks, target) {
 Usage:
 
 ```javascript
-async function processChunks(chunks) {
-  for await (const result of removeCharacterFromChunks(chunks, "e")) {
+async function processTextChunks(textChunks) {
+  for await (const filteredChunk of removeCharacterFromChunks(
+    textChunks,
+    "e",
+  )) {
     // Write each result to a file or output stream.
-    console.log(result);
+    console.log(filteredChunk);
   }
 }
 ```

@@ -1,54 +1,54 @@
 # Remove empty elements from an array
 
 ```js
-let array = ["GFG_1", "GFG_2", null, "GFG_3",
+let rawItems = ["GFG_1", "GFG_2", null, "GFG_3",
     "", "GFG_4", undefined, "GFG_5", , , , , ,
     "GFG_6", , 4, , 5, , 6, , , ,];
-console.log("original array: " + array)
+console.log("original array: " + rawItems)
  
-function myGeeks() {
-    let filtered = array.filter(function (el) {
-        return el != null;
+function logNonNullItems() {
+    let nonNullItems = rawItems.filter(function (element) {
+        return element != null;
     });
-    console.log(filtered);
+    console.log(nonNullItems);
 }
-myGeeks()
+logNonNullItems()
 
 /************************************************* */
 
-let array = ["GFG_1", "GFG_2", null, "GFG_3",
+let sparseItems = ["GFG_1", "GFG_2", null, "GFG_3",
     "", "GFG_4", undefined, "GFG_5",
     , , , , , "GFG_6", , 4, , 5, , 6, , , ,];
  
-console.log("original array: " + array)
+console.log("original array: " + sparseItems)
  
-function myGeeks() {
-    let filtered = array.reduce((acc, i) => i ? [...acc, i] : acc, []);
-    console.log("new array: " + filtered)
+function logTruthyItems() {
+    let truthyItems = sparseItems.reduce((accumulator, currentItem) => currentItem ? [...accumulator, currentItem] : accumulator, []);
+    console.log("new array: " + truthyItems)
 }
-myGeeks()
+logTruthyItems()
 
 
 /********************************** */
-const arr = ["GFG_1", "GFG_2", null, "GFG_3",
+const sourceItems = ["GFG_1", "GFG_2", null, "GFG_3",
     "", "GFG_4", undefined, "GFG_5", , , , , ,
     "GFG_6", , 4, , 5, , 6, , , ,];
  
 // make a new array
 // to hold non-empty values
-const result = [];
+const nonEmptyItems = [];
  
-for (let i = 0; i < arr.length; i++) {
-    if (arr[i]) {
-        result.push(arr[i]);
+for (let index = 0; index < sourceItems.length; index++) {
+    if (sourceItems[index]) {
+        nonEmptyItems.push(sourceItems[index]);
     }
 }
  
-console.log(result);
+console.log(nonEmptyItems);
 
 /*************************************** */
 
-let arr = [1, 2, 3, , 4];
-let newArr = arr.flat();
-console.log(newArr);
+let sparseNumbers = [1, 2, 3, , 4];
+let flattenedNumbers = sparseNumbers.flat();
+console.log(flattenedNumbers);
 ```

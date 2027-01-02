@@ -1,7 +1,7 @@
 # create-an-array-of-objects-from-multiple-arrays
 
 ```js
-let books_details = [
+let booksCatalog = [
   {
     book_id: 1,
     book_name: "Live Life Happily..!!",
@@ -21,43 +21,43 @@ let books_details = [
     book_copies: 30,
   },
 ];
-console.log(books_details);
+console.log(booksCatalog);
 
 /************************************************** */
 
-let book_ids = [1, 2, 3];
+let bookIds = [1, 2, 3];
 
-let book_names = [
+let bookNames = [
   "Live Life Happily..!!",
   "Be Energetic Always..!!",
   "Earn Respect..!!",
 ];
 
-let book_authors = ["Aman", "Ram", "Shyam"];
+let bookAuthors = ["Aman", "Ram", "Shyam"];
 
-let book_copies = [10, 20, 30];
+let bookCopies = [10, 20, 30];
 
-let books_details = book_ids.map((id, index_value) => {
+let mappedBooks = bookIds.map((bookId, bookIndex) => {
   return {
-    id: id,
-    book_name: book_names[index_value],
-    book_author: book_authors[index_value],
-    book_copies: book_copies[index_value],
+    id: bookId,
+    book_name: bookNames[bookIndex],
+    book_author: bookAuthors[bookIndex],
+    book_copies: bookCopies[bookIndex],
   };
 });
-console.log(books_details);
+console.log(mappedBooks);
 
 /********************************************************** */
-const no = [1, 2, 3];
-const player = ["Virat kohli", "Ab de villiers", "Glenn Maxwell"];
-const country = ["India", "South africa", "Australia"];
+const playerNumbers = [1, 2, 3];
+const playerNames = ["Virat kohli", "Ab de villiers", "Glenn Maxwell"];
+const playerCountries = ["India", "South africa", "Australia"];
 
-for (let i = 0; i < no.length; i++) {
-  const newArray = {
-    no: no[i],
-    Player_name: player[i],
-    country_name: country[i],
+for (let playerIndex = 0; playerIndex < playerNumbers.length; playerIndex++) {
+  const playerRecord = {
+    no: playerNumbers[playerIndex],
+    Player_name: playerNames[playerIndex],
+    country_name: playerCountries[playerIndex],
   };
-  console.log(newArray);
+  console.log(playerRecord);
 }
 ```

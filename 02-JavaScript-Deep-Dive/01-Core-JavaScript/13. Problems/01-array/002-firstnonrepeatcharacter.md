@@ -23,26 +23,26 @@ If no character appears exactly once, return `null`.
 ## **2. Your implementation**
 
 ```javascript
-export const firstCharacter = (str) => {
-  const charCount = {};
+export const findFirstNonRepeatingCharacter = (inputText) => {
+  const characterCounts = {};
 
   // First pass: Count character frequency
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i];
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    const currentChar = inputText[charIndex];
 
-    if (charCount[char] === undefined) {
-      charCount[char] = 1;
+    if (characterCounts[currentChar] === undefined) {
+      characterCounts[currentChar] = 1;
     } else {
-      charCount[char]++;
+      characterCounts[currentChar]++;
     }
   }
 
   // Second pass: Find first non-repeating character
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i];
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    const currentChar = inputText[charIndex];
 
-    if (charCount[char] === 1) {
-      return char;
+    if (characterCounts[currentChar] === 1) {
+      return currentChar;
     }
   }
 
@@ -55,7 +55,7 @@ export const firstCharacter = (str) => {
 Consider:
 
 ```javascript
-firstCharacter("hello");
+findFirstNonRepeatingCharacter("hello");
 ```
 
 **Step 1: Count character frequencies**
@@ -114,27 +114,27 @@ For a fixed-size alphabet, auxiliary space is O(1).
 This is a good alternative for interviews because `Map` avoids ordinary object-property key issues.
 
 ```javascript
-function firstCharacter(str) {
-  const charCount = new Map();
+function findFirstNonRepeatingCharacter(inputText) {
+  const characterCounts = new Map();
 
   // First pass
-  for (const char of str) {
-    charCount.set(char, (charCount.get(char) || 0) + 1);
+  for (const currentChar of inputText) {
+    characterCounts.set(currentChar, (characterCounts.get(currentChar) || 0) + 1);
   }
 
   // Second pass
-  for (const char of str) {
-    if (charCount.get(char) === 1) {
-      return char;
+  for (const currentChar of inputText) {
+    if (characterCounts.get(currentChar) === 1) {
+      return currentChar;
     }
   }
 
   return null;
 }
 
-console.log(firstCharacter("hello")); // h
-console.log(firstCharacter("dad")); // a
-console.log(firstCharacter("racecar")); // null
+console.log(findFirstNonRepeatingCharacter("hello")); // h
+console.log(findFirstNonRepeatingCharacter("dad")); // a
+console.log(findFirstNonRepeatingCharacter("racecar")); // null
 ```
 
 **Why use Map?**
@@ -151,10 +151,10 @@ Complexity: O(n) time and O(k) space.
 A shorter implementation:
 
 ```javascript
-function firstCharacter(str) {
-  for (const char of str) {
-    if (str.indexOf(char) === str.lastIndexOf(char)) {
-      return char;
+function findFirstNonRepeatingCharacter(inputText) {
+  for (const currentChar of inputText) {
+    if (inputText.indexOf(currentChar) === inputText.lastIndexOf(currentChar)) {
+      return currentChar;
     }
   }
 
@@ -165,13 +165,13 @@ function firstCharacter(str) {
 ### **Explanation**
 
 ```javascript
-const str = "hello";
+const inputText = "hello";
 
-console.log(str.indexOf("h")); // 0
-console.log(str.lastIndexOf("h")); // 0
+console.log(inputText.indexOf("h")); // 0
+console.log(inputText.lastIndexOf("h")); // 0
 
-console.log(str.indexOf("l")); // 2
-console.log(str.lastIndexOf("l")); // 3
+console.log(inputText.indexOf("l")); // 2
+console.log(inputText.lastIndexOf("l")); // 3
 ```
 
 If the first and last positions are equal, the character appears only once.
@@ -186,21 +186,21 @@ This is concise but less efficient for large strings.
 ## **5. Alternative approach 3: Using&#x20;**`filter()`
 
 ```javascript
-function firstCharacter(str) {
-  const uniqueChars = [...str].filter(
-    (char) => str.indexOf(char) === str.lastIndexOf(char),
+function findFirstNonRepeatingCharacter(inputText) {
+  const nonRepeatingChars = [...inputText].filter(
+    (currentChar) => inputText.indexOf(currentChar) === inputText.lastIndexOf(currentChar),
   );
 
-  return uniqueChars[0] ?? null;
+  return nonRepeatingChars[0] ?? null;
 }
 ```
 
 Example:
 
 ```javascript
-console.log(firstCharacter("hello")); // h
-console.log(firstCharacter("dad")); // a
-console.log(firstCharacter("aabb")); // null
+console.log(findFirstNonRepeatingCharacter("hello")); // h
+console.log(findFirstNonRepeatingCharacter("dad")); // a
+console.log(findFirstNonRepeatingCharacter("aabb")); // null
 ```
 
 Complexity:
@@ -215,7 +215,7 @@ The filter approach creates an intermediate array, so it is not the most efficie
 ### **Case 1: Empty string**
 
 ```javascript
-console.log(firstCharacter(""));
+console.log(findFirstNonRepeatingCharacter(""));
 // null
 ```
 
@@ -224,7 +224,7 @@ Both loops execute zero times, so the function returns `null`.
 ### **Case 2: Single character**
 
 ```javascript
-console.log(firstCharacter("a"));
+console.log(findFirstNonRepeatingCharacter("a"));
 // "a"
 ```
 
@@ -233,7 +233,7 @@ Frequency is one.
 ### **Case 3: All characters repeated**
 
 ```javascript
-console.log(firstCharacter("aabbcc"));
+console.log(findFirstNonRepeatingCharacter("aabbcc"));
 // null
 ```
 
@@ -242,7 +242,7 @@ Every character has frequency greater than one.
 ### **Case 4: Spaces**
 
 ```javascript
-console.log(firstCharacter("a b a"));
+console.log(findFirstNonRepeatingCharacter("a b a"));
 // " "
 ```
 
@@ -251,7 +251,7 @@ A space is also a character and is counted.
 ### **Case 5: Case sensitivity**
 
 ```javascript
-console.log(firstCharacter("aAbB"));
+console.log(findFirstNonRepeatingCharacter("aAbB"));
 // "a"
 ```
 
@@ -260,7 +260,7 @@ JavaScript treats uppercase and lowercase characters as different characters.
 ### **Case 6: Special characters**
 
 ```javascript
-console.log(firstCharacter("@@@##$"));
+console.log(findFirstNonRepeatingCharacter("@@@##$"));
 // "$"
 ```
 
@@ -271,16 +271,16 @@ Special characters are also counted.
 Consider:
 
 ```javascript
-const charCount = {};
+const characterCounts = {};
 
-console.log(charCount["constructor"]); // inherited function
-console.log(charCount["toString"]); // inherited function
+console.log(characterCounts["constructor"]); // inherited function
+console.log(characterCounts["toString"]); // inherited function
 ```
 
 Your condition:
 
 ```javascript
-if (charCount[char] === undefined)
+if (characterCounts[currentChar] === undefined)
 ```
 
 works for ordinary single-character inputs, but using an object as a frequency dictionary can introduce prototype-related issues with arbitrary keys.
@@ -288,16 +288,16 @@ works for ordinary single-character inputs, but using an object as a frequency d
 A safer object-based implementation uses `Object.create(null)`:
 
 ```javascript
-function firstCharacter(str) {
-  const charCount = Object.create(null);
+function findFirstNonRepeatingCharacter(inputText) {
+  const characterCounts = Object.create(null);
 
-  for (const char of str) {
-    charCount[char] = (charCount[char] ?? 0) + 1;
+  for (const currentChar of inputText) {
+    characterCounts[currentChar] = (characterCounts[currentChar] ?? 0) + 1;
   }
 
-  for (const char of str) {
-    if (charCount[char] === 1) {
-      return char;
+  for (const currentChar of inputText) {
+    if (characterCounts[currentChar] === 1) {
+      return currentChar;
     }
   }
 
@@ -314,7 +314,7 @@ This creates an object without a prototype.
 Your implementation uses:
 
 ```javascript
-str[i];
+inputText[charIndex];
 ```
 
 JavaScript string indexing works with UTF-16 code units, not necessarily complete Unicode characters.
@@ -322,9 +322,9 @@ JavaScript string indexing works with UTF-16 code units, not necessarily complet
 For example:
 
 ```javascript
-const str = "😀a😀b";
+const emojiText = "😀a😀b";
 
-console.log(str.length); // 6
+console.log(emojiText.length); // 6
 ```
 
 The emoji occupies two UTF-16 code units.
@@ -332,23 +332,23 @@ The emoji occupies two UTF-16 code units.
 Using `for...of` iterates Unicode code points:
 
 ```javascript
-function firstCharacter(str) {
-  const count = new Map();
+function findFirstNonRepeatingCharacter(inputText) {
+  const characterCounts = new Map();
 
-  for (const char of str) {
-    count.set(char, (count.get(char) ?? 0) + 1);
+  for (const currentChar of inputText) {
+    characterCounts.set(currentChar, (characterCounts.get(currentChar) ?? 0) + 1);
   }
 
-  for (const char of str) {
-    if (count.get(char) === 1) {
-      return char;
+  for (const currentChar of inputText) {
+    if (characterCounts.get(currentChar) === 1) {
+      return currentChar;
     }
   }
 
   return null;
 }
 
-console.log(firstCharacter("😀a😀b")); // a
+console.log(findFirstNonRepeatingCharacter("😀a😀b")); // a
 ```
 
 Note that even `for...of` does not group every user-perceived character into one unit. Some accented characters and combined emoji sequences contain multiple code points. For that, consider `Intl.Segmenter` with grapheme segmentation.
@@ -385,7 +385,7 @@ Try these scenarios to understand the deeper concepts.
 
 **1. What is the output?**
 
-firstCharacter('swiss')
+findFirstNonRepeatingCharacter('swiss')
 
 s
 
@@ -397,7 +397,7 @@ null
 
 **2. What is the output?**
 
-firstCharacter('aabbcdd')
+findFirstNonRepeatingCharacter('aabbcdd')
 
 a
 
@@ -409,7 +409,7 @@ null
 
 **3. What is the output?**
 
-firstCharacter('AaBB')
+findFirstNonRepeatingCharacter('AaBB')
 
 A
 
@@ -421,7 +421,7 @@ null
 
 **4. What is the output?**
 
-firstCharacter(' a ')
+findFirstNonRepeatingCharacter(' a ')
 
 ' '
 
@@ -435,21 +435,21 @@ Check answers
 
 **My recommendation for interviews:** Master the two-pass `Map` solution first. It demonstrates frequency counting, insertion-independent lookup, traversal order, and efficient O(n) complexity.
 
-Let's understand what this statement means using the `firstCharacter()` problem.
+Let's understand what this statement means using the `findFirstNonRepeatingCharacter()` problem.
 
 ## **1. Frequency counting**
 
 Frequency counting means storing how many times each character appears.
 
 ```javascript
-const str = "hello";
-const charCount = new Map();
+const inputText = "hello";
+const characterCounts = new Map();
 
-for (const char of str) {
-  charCount.set(char, (charCount.get(char) || 0) + 1);
+for (const currentChar of inputText) {
+  characterCounts.set(currentChar, (characterCounts.get(currentChar) || 0) + 1);
 }
 
-console.log(charCount);
+console.log(characterCounts);
 ```
 
 Output:
@@ -470,8 +470,8 @@ Each character is stored as a key, and its occurrence count is stored as a value
 This means we can look up a character's frequency using its key without searching through the entire Map.
 
 ```javascript
-charCount.get("h"); // 1
-charCount.get("l"); // 2
+characterCounts.get("h"); // 1
+characterCounts.get("l"); // 2
 ```
 
 Map provides efficient average-case lookup, insertion and deletion.
@@ -483,9 +483,9 @@ Map provides efficient average-case lookup, insertion and deletion.
 After counting frequencies, we traverse the original string again.
 
 ```javascript
-for (const char of str) {
-  if (charCount.get(char) === 1) {
-    return char;
+for (const currentChar of inputText) {
+  if (characterCounts.get(currentChar) === 1) {
+    return currentChar;
   }
 }
 ```
@@ -528,14 +528,14 @@ There are two loops:
 
 ```javascript
 // First loop: O(n)
-for (const char of str) {
-  charCount.set(char, (charCount.get(char) || 0) + 1);
+for (const currentChar of inputText) {
+  characterCounts.set(currentChar, (characterCounts.get(currentChar) || 0) + 1);
 }
 
 // Second loop: O(n)
-for (const char of str) {
-  if (charCount.get(char) === 1) {
-    return char;
+for (const currentChar of inputText) {
+  if (characterCounts.get(currentChar) === 1) {
+    return currentChar;
   }
 }
 ```
@@ -577,18 +577,18 @@ Give feedback
 ### **Final optimized implementation**
 
 ```javascript
-function firstCharacter(str) {
-  const map = new Map();
+function findFirstNonRepeatingCharacter(inputText) {
+  const characterCounts = new Map();
 
   // Count frequencies
-  for (const char of str) {
-    map.set(char, (map.get(char) || 0) + 1);
+  for (const currentChar of inputText) {
+    characterCounts.set(currentChar, (characterCounts.get(currentChar) || 0) + 1);
   }
 
   // Find first non-repeating character
-  for (const char of str) {
-    if (map.get(char) === 1) {
-      return char;
+  for (const currentChar of inputText) {
+    if (characterCounts.get(currentChar) === 1) {
+      return currentChar;
     }
   }
 

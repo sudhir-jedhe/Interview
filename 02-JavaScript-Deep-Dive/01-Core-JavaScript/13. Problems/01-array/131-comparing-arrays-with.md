@@ -25,17 +25,23 @@ Because string coercion produces counter-intuitive results for numbers, **direct
 To check if elements of one array are greater than corresponding elements in another:
 
 ```javascript
-const a = [10, 20, 30];
-const b = [5, 15, 25];
+const firstArray = [10, 20, 30];
+const secondArray = [5, 15, 25];
 
 // Returns an array of booleans: [true, true, true]
-const elementWise = a.map((val, i) => val > b[i]);
+const elementComparisons = firstArray.map(
+  (firstValue, index) => firstValue > secondArray[index]
+);
 
-// Check if EVERY element in 'a' is greater than in 'b'
-const isAllGreater = a.every((val, i) => val > b[i]); // true
+// Check if EVERY element in 'firstArray' is greater than in 'secondArray'
+const isAllGreater = firstArray.every(
+  (firstValue, index) => firstValue > secondArray[index]
+); // true
 
-// Check if AT LEAST ONE element in 'a' is greater than in 'b'
-const isSomeGreater = a.some((val, i) => val > b[i]); // true
+// Check if AT LEAST ONE element in 'firstArray' is greater than in 'secondArray'
+const isSomeGreater = firstArray.some(
+  (firstValue, index) => firstValue > secondArray[index]
+); // true
 
 ```
 
@@ -46,7 +52,7 @@ const isSomeGreater = a.some((val, i) => val > b[i]); // true
 ```javascript
 const numbers = [12, 4, 55, 3, 19, 8];
 
-const greaterThanTen = numbers.filter((num) => num > 10);
+const greaterThanTen = numbers.filter((currentNumber) => currentNumber > 10);
 // [12, 55, 19]
 
 ```
@@ -59,7 +65,9 @@ const greaterThanTen = numbers.filter((num) => num > 10);
 const scores = [40, 100, 1, 5, 25];
 
 // Using comparison logic
-scores.sort((a, b) => (b > a ? 1 : b < a ? -1 : 0));
+scores.sort((firstScore, secondScore) =>
+  secondScore > firstScore ? 1 : secondScore < firstScore ? -1 : 0
+);
 // Output: [100, 40, 25, 5, 1]
 
 ```

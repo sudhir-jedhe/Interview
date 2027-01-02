@@ -1,104 +1,111 @@
 # Find Duplicate Elements in an Array
 
 ```js
-let check_duplicate_in_array = (input_array) => {
-  let duplicate_elements = [];
-  for (num in input_array) {
-    for (num2 in input_array) {
-      if (num === num2) {
+let findDuplicatesNestedLoop = (numbers) => {
+  let duplicateNumbers = [];
+  for (let outerIndex in numbers) {
+    for (let innerIndex in numbers) {
+      if (outerIndex === innerIndex) {
         continue;
       } else {
-        if (input_array[num] === input_array[num2]) {
-          duplicate_elements.push(input_array[num]);
+        if (numbers[outerIndex] === numbers[innerIndex]) {
+          duplicateNumbers.push(numbers[outerIndex]);
         }
       }
     }
   }
-  return [...new Set(duplicate_elements)];
+  return [...new Set(duplicateNumbers)];
 };
-let arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+let nestedLoopSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesNestedLoop(nestedLoopSample));
 
 /****************************************************** */
 
-let check_duplicate_in_array = (input_array) => {
-  input_array = input_array.sort((a, b) => a - b);
-  let duplicate_elements = [];
-  for (index in input_array) {
-    if (input_array[index] === input_array[index - 1]) {
-      duplicate_elements.push(input_array[index]);
+let findDuplicatesBySorting = (numbers) => {
+  numbers = numbers.sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber
+  );
+  let duplicateNumbers = [];
+  for (let currentIndex in numbers) {
+    if (numbers[currentIndex] === numbers[currentIndex - 1]) {
+      duplicateNumbers.push(numbers[currentIndex]);
     }
   }
-  return [...new Set(duplicate_elements)];
+  return [...new Set(duplicateNumbers)];
 };
-let arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+let sortingSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesBySorting(sortingSample));
 
 /********************************** */
 
-const check_duplicate_in_array = (input_array) => {
-  const duplicates = input_array.filter(
-    (item, index) => input_array.indexOf(item) !== index
+const findDuplicatesWithFilter = (numbers) => {
+  const duplicateNumbers = numbers.filter(
+    (currentNumber, currentIndex) =>
+      numbers.indexOf(currentNumber) !== currentIndex
   );
-  return Array.from(new Set(duplicates));
+  return Array.from(new Set(duplicateNumbers));
 };
-const arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+const filterSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesWithFilter(filterSample));
 
 /************************************************** */
-let check_duplicate_in_array = (input_array) => {
-  let duplicate_elements = [];
-  for (element of input_array) {
-    if (input_array.indexOf(element) !== input_array.lastIndexOf(element)) {
-      duplicate_elements.push(element);
+let findDuplicatesWithIndexCheck = (numbers) => {
+  let duplicateNumbers = [];
+  for (let currentNumber of numbers) {
+    if (numbers.indexOf(currentNumber) !== numbers.lastIndexOf(currentNumber)) {
+      duplicateNumbers.push(currentNumber);
     }
   }
-  return [...new Set(duplicate_elements)];
+  return [...new Set(duplicateNumbers)];
 };
-let arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+let indexCheckSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesWithIndexCheck(indexCheckSample));
 
 /************************************************* */
-let check_duplicate_in_array = (input_array) => {
-  let unique = new Set();
-  let duplicated_element = [];
-  for (let i = 0; i < input_array.length; i++) {
-    if (unique.has(input_array[i])) {
-      duplicated_element.push(input_array[i]);
+let findDuplicatesWithSet = (numbers) => {
+  let seenNumbers = new Set();
+  let duplicateNumbers = [];
+  for (let index = 0; index < numbers.length; index++) {
+    if (seenNumbers.has(numbers[index])) {
+      duplicateNumbers.push(numbers[index]);
     }
-    unique.add(input_array[i]);
+    seenNumbers.add(numbers[index]);
   }
-  return Array.from(new Set(duplicated_element));
+  return Array.from(new Set(duplicateNumbers));
 };
-let arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+let setSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesWithSet(setSample));
 
 /************************************************** */
-let check_duplicate_in_array = (input_array) => {
-  input_array = input_array.sort((a, b) => a - b);
-  return input_array.reduce(
-    (duplicated_elements, current_element, current_index) => {
-      if (input_array[current_index] === input_array[current_index - 1]) {
-        duplicated_elements.push(current_element);
+let findDuplicatesWithReduce = (numbers) => {
+  numbers = numbers.sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber
+  );
+  return numbers.reduce(
+    (duplicateNumbers, currentNumber, currentIndex) => {
+      if (numbers[currentIndex] === numbers[currentIndex - 1]) {
+        duplicateNumbers.push(currentNumber);
       }
-      return Array.from(new Set(duplicated_elements));
+      return Array.from(new Set(duplicateNumbers));
     },
     []
   );
 };
-let arr = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
-console.log(check_duplicate_in_array(arr));
+let reduceSample = [1, 1, 2, 2, 3, 3, 4, 5, 6, 1];
+console.log(findDuplicatesWithReduce(reduceSample));
 
 /**************************************** */
-let arr = [1, 2, 3, 4, 5, 2, 6, 3, 7, 8, 8];
-let duplicates = [];
- 
-arr.forEach(function (value, index, array) {
-    if (array.indexOf(value, index + 1) !== -1
-        && duplicates.indexOf(value) === -1) {
-        duplicates.push(value);
-    }
+let forEachSample = [1, 2, 3, 4, 5, 2, 6, 3, 7, 8, 8];
+let duplicateValues = [];
+
+forEachSample.forEach(function (currentNumber, currentIndex, sourceNumbers) {
+  if (
+    sourceNumbers.indexOf(currentNumber, currentIndex + 1) !== -1 &&
+    duplicateValues.indexOf(currentNumber) === -1
+  ) {
+    duplicateValues.push(currentNumber);
+  }
 });
- 
-console.log("Duplicate values:", duplicates);
+
+console.log("Duplicate values:", duplicateValues);
 ```

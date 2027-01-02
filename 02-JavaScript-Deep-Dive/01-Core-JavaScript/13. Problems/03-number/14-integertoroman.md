@@ -1,7 +1,7 @@
 # integerToRoman
 
 ```js
-const lookup = [
+const romanNumeralTable = [
     { symbol: 'M', value: 1000 },
     { symbol: 'CM', value: 900 },
     { symbol: 'D', value: 500 },
@@ -16,12 +16,12 @@ const lookup = [
     { symbol: 'IV', value: 4 },
     { symbol: 'I', value: 1 },
   ]
-  const integerToRoman = (num, res = '') => {
-    if (num > 0) {
-      const { symbol, value } = lookup.find(({ value }) => num >= value)
-      return integerToRoman(num - value, `${res}${symbol}`)
+  const integerToRoman = (remainingInteger, romanNumeral = '') => {
+    if (remainingInteger > 0) {
+      const { symbol, value } = romanNumeralTable.find(({ value }) => remainingInteger >= value)
+      return integerToRoman(remainingInteger - value, `${romanNumeral}${symbol}`)
     }
-    return res
+    return romanNumeral
   }
   
 
@@ -29,12 +29,12 @@ const lookup = [
 
   
 /**
- * @param {number} integer
- * @returns {string} str - roman numeral string
+ * @param {number} integerValue
+ * @returns {string} romanNumeral - roman numeral string
  */
-function romanToInteger(num) {
+function romanToInteger(integerValue) {
     // your code here
-    const mapping = [
+    const romanValuePairs = [
       [1000, 'M'],
       [900, 'CM'],
       [500, 'D'],
@@ -49,19 +49,19 @@ function romanToInteger(num) {
       [4, 'IV'],
       [1, 'I'],
     ];
-    let current = num;
-    let res = '';
-    for (let i = 0; i < mapping.length; ++i) {
-      if (current <= 0) {
+    let remainingValue = integerValue;
+    let romanNumeral = '';
+    for (let pairIndex = 0; pairIndex < romanValuePairs.length; ++pairIndex) {
+      if (remainingValue <= 0) {
         break;
       }
-      const [value, ch] = mapping[i];
-      while (current >= value) {
-        current = current - value;
-        res = `${res}${ch}`;
+      const [romanValue, romanSymbol] = romanValuePairs[pairIndex];
+      while (remainingValue >= romanValue) {
+        remainingValue = remainingValue - romanValue;
+        romanNumeral = `${romanNumeral}${romanSymbol}`;
       }
     }
-    return res;
+    return romanNumeral;
   }
   
 
@@ -69,11 +69,11 @@ function romanToInteger(num) {
   /**************************** */
 
   /**
- * @param {number} integer
- * @returns {string} str - roman numeral string
+ * @param {number} remainingInteger
+ * @returns {string} romanNumeral - roman numeral string
  */
-function romanToInteger(num) {
-    const map = {
+function romanToInteger(remainingInteger) {
+    const romanSymbolValues = {
       'M': 1000,
       'CM': 900,
       'D': 500,
@@ -88,32 +88,32 @@ function romanToInteger(num) {
       'IV': 4,
       'I': 1,
     };
-    let res = '';
-    for (let key in map) {
-      let repeatCount = Math.floor(num / map[key]);
+    let romanNumeral = '';
+    for (let romanSymbol in romanSymbolValues) {
+      let repeatCount = Math.floor(remainingInteger / romanSymbolValues[romanSymbol]);
       if (repeatCount) {
-        res += key.repeat(repeatCount);
+        romanNumeral += romanSymbol.repeat(repeatCount);
       }
-      num %= map[key];
-      if (!num) return res;
+      remainingInteger %= romanSymbolValues[romanSymbol];
+      if (!remainingInteger) return romanNumeral;
     }
-    return res;
+    return romanNumeral;
   }
 
   
-  let str = "";
-  for(let i in table){
-    let q = Math.floor(num / table[i]);
-    num %= table[i];
-    str += i.repeat(q);
+  let romanOutput = "";
+  for(let romanSymbol in romanLookupTable){
+    let repeatCount = Math.floor(remainingInteger / romanLookupTable[romanSymbol]);
+    remainingInteger %= romanLookupTable[romanSymbol];
+    romanOutput += romanSymbol.repeat(repeatCount);
   }
-  return str;
+  return romanOutput;
 }
 
 /********************* */
 
-function romanToInteger(num) {
-    const digits = [
+function romanToInteger(remainingInteger) {
+    const romanNumeralPairs = [
       ['M', 1000],
       ['CM', 900],
       ['D', 500],
@@ -128,16 +128,16 @@ function romanToInteger(num) {
       ['IV', 4],
       ['I', 1],
     ];
-    let res = '';
-    for (const [symbol, value] of digits) {
-      if (!num) {
+    let romanNumeral = '';
+    for (const [romanSymbol, romanValue] of romanNumeralPairs) {
+      if (!remainingInteger) {
         break;
       }
-      const count = Math.floor(num / value);
-      res += symbol.repeat(count);
-      num %= value;
+      const repeatCount = Math.floor(remainingInteger / romanValue);
+      romanNumeral += romanSymbol.repeat(repeatCount);
+      remainingInteger %= romanValue;
     }
-    return res;
+    return romanNumeral;
   }
   
 ```

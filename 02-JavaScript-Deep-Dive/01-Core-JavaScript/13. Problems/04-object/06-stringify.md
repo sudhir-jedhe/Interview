@@ -23,15 +23,16 @@ export const stringify = (value) => {
   }
 
   if (typeof value === "object") {
-    let result = "";
-    let keys = Object.keys(value);
-    keys.forEach((key, index) => {
-      let val = stringify(value[key]);
-      if (val !== undefined) {
-        result += '"' + key + '":' + val + ",";
+    let serializedEntries = "";
+    let propertyKeys = Object.keys(value);
+    propertyKeys.forEach((propertyKey, propertyIndex) => {
+      let serializedPropertyValue = stringify(value[propertyKey]);
+      if (serializedPropertyValue !== undefined) {
+        serializedEntries +=
+          '"' + propertyKey + '":' + serializedPropertyValue + ",";
       }
     });
-    return "{" + result.slice(0, -1) + "}";
+    return "{" + serializedEntries.slice(0, -1) + "}";
   }
 
   return value.toString();

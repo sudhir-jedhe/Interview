@@ -30,68 +30,69 @@
 // JavaScript program to print a square
 // matrix in Z form
 
-function printZform(mat, n) {
-  var i, j;
+function printMatrixInZForm(squareMatrix, matrixSize) {
+  var rowIndex, colIndex;
 
   // print first row
-  for (i = 0; i < n; i++) {
-    document.write(mat[0][i] + " ");
+  for (colIndex = 0; colIndex < matrixSize; colIndex++) {
+    document.write(squareMatrix[0][colIndex] + " ");
   }
   // Print diagonal
-  i = 1;
-  j = n - 2;
+  rowIndex = 1;
+  colIndex = matrixSize - 2;
 
-  while (i < n && j >= 0) {
+  while (rowIndex < matrixSize && colIndex >= 0) {
     // print diagonal
-    document.write(mat[i][j] + " ");
-    i++;
-    j--;
+    document.write(squareMatrix[rowIndex][colIndex] + " ");
+    rowIndex++;
+    colIndex--;
   }
 
   // Print last row
-  for (i = 1; i < n; i++) document.write(mat[n - 1][i] + " ");
+  for (colIndex = 1; colIndex < matrixSize; colIndex++)
+    document.write(squareMatrix[matrixSize - 1][colIndex] + " ");
 }
 // Driver code
-var mat = [
+var squareMatrix = [
   [4, 5, 6, 8],
   [1, 2, 3, 1],
   [7, 8, 9, 4],
   [1, 8, 7, 5],
 ];
-printZform(mat, 4);
+printMatrixInZForm(squareMatrix, 4);
 
 /****************************** */
 // JavaScript program to print a square
 // matrix in Z form
 
-function printZform(mat, n) {
-  var i = 0,
-    j;
+function printMatrixInZForm(squareMatrix, matrixSize) {
+  var rowIndex = 0,
+    colIndex;
 
   // print first row except last element
-  for (i = 0; i < n - 1; i++) {
-    document.write(mat[0][i] + " ");
+  for (colIndex = 0; colIndex < matrixSize - 1; colIndex++) {
+    document.write(squareMatrix[0][colIndex] + " ");
   }
 
   // Print second diagonal except last element
-  for (i = 0; i < n - 1; i++) {
-    document.write(mat[i][n - i - 1] + " ");
+  for (rowIndex = 0; rowIndex < matrixSize - 1; rowIndex++) {
+    document.write(squareMatrix[rowIndex][matrixSize - rowIndex - 1] + " ");
   }
 
   // Print last row
-  for (i = 0; i < n; i++) {
-    document.write(mat[n - 1][i] + " ");
+  for (colIndex = 0; colIndex < matrixSize; colIndex++) {
+    document.write(squareMatrix[matrixSize - 1][colIndex] + " ");
   }
 }
 
 // Driver code
-var mat = [
+var squareMatrix = [
   [4, 5, 6, 8],
   [1, 2, 3, 1],
   [7, 8, 9, 4],
   [1, 8, 7, 5],
 ];
-printZform(mat, 4);
+printMatrixInZForm(squareMatrix, 4);
 
 // This code is contributed by Aarti_Rathi
 ```

@@ -19,13 +19,13 @@
 // Javascript implementation of the approach
 
 // Function to print the Upper Hessenberg
-// matrix of order n
-function UpperHessenbergMatrix(n) {
-  for (var i = 1; i <= n; i++) {
-    for (var j = 1; j <= n; j++) {
+// matrix of order matrixOrder
+function printUpperHessenbergMatrix(matrixOrder) {
+  for (var rowIndex = 1; rowIndex <= matrixOrder; rowIndex++) {
+    for (var columnIndex = 1; columnIndex <= matrixOrder; columnIndex++) {
       // If element is below sub-diagonal
       // then print 0
-      if (i > j + 1) document.write("0" + " ");
+      if (rowIndex > columnIndex + 1) document.write("0" + " ");
       // Print a random digit for
       // every non-zero element
       else document.write(Math.floor(Math.random() * 10) + " ");
@@ -35,6 +35,6 @@ function UpperHessenbergMatrix(n) {
 }
 
 // Driver code
-var n = 4;
-UpperHessenbergMatrix(n);
+var matrixOrder = 4;
+printUpperHessenbergMatrix(matrixOrder);
 ```

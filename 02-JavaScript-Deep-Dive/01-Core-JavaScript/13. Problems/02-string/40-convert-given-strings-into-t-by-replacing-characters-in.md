@@ -17,46 +17,56 @@
 
 // Function to check if it possible
 // to make all the strings equal to
-// the string T
-function checkIfPossible(N, arr, T) {
+// the targetString
+function canFormTargetStrings(stringCount, strings, targetString) {
   // Stores the frequency of all
-  // the strings in the array arr[]
-  let freqS = new Array(256).fill(0);
+  // the strings in the array strings[]
+  let sourceCharCounts = new Array(256).fill(0);
 
   // Stores the frequency of the
-  // string T
-  let freqT = new Array(256).fill(0);
+  // targetString
+  let targetCharCounts = new Array(256).fill(0);
 
   // Iterate over the characters
-  // of the string T
-  for (let ch of T) {
-    freqT[ch.charCodeAt(0) - "a".charCodeAt(0)]++;
+  // of the targetString
+  for (let currentChar of targetString) {
+    targetCharCounts[currentChar.charCodeAt(0) - "a".charCodeAt(0)]++;
   }
 
-  // Iterate in the range [0, N-1]
-  for (let i = 0; i < N; i++) {
+  // Iterate in the range [0, stringCount-1]
+  for (let stringIndex = 0; stringIndex < stringCount; stringIndex++) {
     // Iterate over the characters
-    // of the string arr[i]
-    for (let ch of arr[i]) {
-      freqS[ch.charCodeAt(0) - "a".charCodeAt(0)]++;
+    // of the string strings[stringIndex]
+    for (let currentChar of strings[stringIndex]) {
+      sourceCharCounts[currentChar.charCodeAt(0) - "a".charCodeAt(0)]++;
     }
   }
 
-  for (let i = 0; i < 256; i++) {
-    // If freqT[i] is 0 and
-    // freqS[i] is not 0
-    if (freqT[i] == 0 && freqS[i] != 0) {
+  for (let charCodeIndex = 0; charCodeIndex < 256; charCodeIndex++) {
+    // If targetCharCounts[charCodeIndex] is 0 and
+    // sourceCharCounts[charCodeIndex] is not 0
+    if (
+      targetCharCounts[charCodeIndex] == 0 &&
+      sourceCharCounts[charCodeIndex] != 0
+    ) {
       return "No";
     }
 
-    // If freqS[i] is 0 and
-    // freqT[i] is not 0
-    else if (freqS[i] == 0 && freqT[i] != 0) {
+    // If sourceCharCounts[charCodeIndex] is 0 and
+    // targetCharCounts[charCodeIndex] is not 0
+    else if (
+      sourceCharCounts[charCodeIndex] == 0 &&
+      targetCharCounts[charCodeIndex] != 0
+    ) {
       return "No";
     }
 
-    // If freqS[i] is not freqT[i]*N
-    else if (freqT[i] != 0 && freqS[i] != freqT[i] * N) {
+    // If sourceCharCounts[charCodeIndex] is not targetCharCounts[charCodeIndex]*stringCount
+    else if (
+      targetCharCounts[charCodeIndex] != 0 &&
+      sourceCharCounts[charCodeIndex] !=
+        targetCharCounts[charCodeIndex] * stringCount
+    ) {
       return "No";
     }
   }
@@ -67,8 +77,8 @@ function checkIfPossible(N, arr, T) {
 
 // Driver Code
 
-let arr = ["abc", "abb", "acc"];
-let T = "abc";
-let N = arr.length;
-document.write(checkIfPossible(N, arr, T));
+let inputStrings = ["abc", "abb", "acc"];
+let targetWord = "abc";
+let totalStrings = inputStrings.length;
+document.write(canFormTargetStrings(totalStrings, inputStrings, targetWord));
 ```

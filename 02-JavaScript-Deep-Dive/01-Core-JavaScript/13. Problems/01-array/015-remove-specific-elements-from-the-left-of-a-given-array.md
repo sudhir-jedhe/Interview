@@ -2,13 +2,13 @@
 
 ## **1. Problem Statement**
 
-Given an array and a target element `n`, remove the **first occurrence of that element**, searching from left to right.
+Given an array and a target element `targetElement`, remove the **first occurrence of that element**, searching from left to right.
 
 For example:
 
 ```javascript
-Input: arr = [2, 4, 5, 3, 6];
-n = 5;
+Input: numbers = [2, 4, 5, 3, 6];
+targetElement = 5;
 
 Output: [2, 4, 3, 6];
 ```
@@ -16,29 +16,29 @@ Output: [2, 4, 3, 6];
 ## **2. Explanation of the Given Code**
 
 ```javascript
-function fun(n) {
-  var arr = [2, 4, 5, 3, 6];
+function removeFirstFromArray(targetElement) {
+  var numbers = [2, 4, 5, 3, 6];
 
-  var ind = arr.indexOf(n);
+  var targetIndex = numbers.indexOf(targetElement);
 
-  arr.splice(ind, 1);
+  numbers.splice(targetIndex, 1);
 
-  console.log(arr);
+  console.log(numbers);
 }
 
-fun(5);
+removeFirstFromArray(5);
 
 // [2, 4, 3, 6]
 ```
 
 **Step-by-step execution:**
 
-| Step | Operation          | Result            |
-| ---- | ------------------ | ----------------- |
-| 1    | Original array     | `[2, 4, 5, 3, 6]` |
-| 2    | `arr.indexOf(5)`   | `2`               |
-| 3    | `arr.splice(2, 1)` | Removes `5`       |
-| 4    | Final array        | `[2, 4, 3, 6]`    |
+| Step | Operation              | Result            |
+| ---- | ---------------------- | ----------------- |
+| 1    | Original array         | `[2, 4, 5, 3, 6]` |
+| 2    | `numbers.indexOf(5)`   | `2`               |
+| 3    | `numbers.splice(2, 1)` | Removes `5`       |
+| 4    | Final array            | `[2, 4, 3, 6]`    |
 
 ### **Important methods**
 
@@ -56,11 +56,11 @@ Returns the first matching element's index.
 Modifies the original array by removing elements.
 
 ```javascript
-const arr = [2, 4, 5, 3, 6];
+const numbers = [2, 4, 5, 3, 6];
 
-arr.splice(2, 1);
+numbers.splice(2, 1);
 
-console.log(arr);
+console.log(numbers);
 // [2, 4, 3, 6]
 ```
 
@@ -69,16 +69,16 @@ console.log(arr);
 What happens if the element does not exist?
 
 ```javascript
-const arr = [2, 4, 5, 3, 6];
+const numbers = [2, 4, 5, 3, 6];
 
-const ind = arr.indexOf(10);
+const targetIndex = numbers.indexOf(10);
 
-console.log(ind);
+console.log(targetIndex);
 // -1
 
-arr.splice(ind, 1);
+numbers.splice(targetIndex, 1);
 
-console.log(arr);
+console.log(numbers);
 // [2, 4, 5, 3]
 ```
 
@@ -87,20 +87,20 @@ console.log(arr);
 ### **Correct implementation**
 
 ```javascript
-function removeElement(arr, n) {
-  const index = arr.indexOf(n);
+function removeFirstOccurrence(numbers, targetElement) {
+  const targetIndex = numbers.indexOf(targetElement);
 
-  if (index !== -1) {
-    arr.splice(index, 1);
+  if (targetIndex !== -1) {
+    numbers.splice(targetIndex, 1);
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(removeElement([2, 4, 5, 3, 6], 5));
+console.log(removeFirstOccurrence([2, 4, 5, 3, 6], 5));
 // [2, 4, 3, 6]
 
-console.log(removeElement([2, 4, 5, 3, 6], 10));
+console.log(removeFirstOccurrence([2, 4, 5, 3, 6], 10));
 // [2, 4, 5, 3, 6]
 ```
 
@@ -109,12 +109,12 @@ console.log(removeElement([2, 4, 5, 3, 6], 10));
 ### **Approach 1: Using&#x20;**`filter()`**&#x20;– Non-mutating**
 
 ```javascript
-function removeElement(arr, n) {
-  let removed = false;
+function removeFirstOccurrence(numbers, targetElement) {
+  let isRemoved = false;
 
-  return arr.filter((item) => {
-    if (!removed && item === n) {
-      removed = true;
+  return numbers.filter((currentNumber) => {
+    if (!isRemoved && currentNumber === targetElement) {
+      isRemoved = true;
       return false;
     }
 
@@ -122,7 +122,7 @@ function removeElement(arr, n) {
   });
 }
 
-console.log(removeElement([2, 4, 5, 3, 6], 5));
+console.log(removeFirstOccurrence([2, 4, 5, 3, 6], 5));
 // [2, 4, 3, 6]
 ```
 
@@ -131,37 +131,39 @@ This removes only the first occurrence and returns a new array.
 ### **Approach 2: Using a loop – Without array methods**
 
 ```javascript
-function removeElement(arr, n) {
-  const result = [];
-  let removed = false;
+function removeFirstOccurrence(numbers, targetElement) {
+  const filteredNumbers = [];
+  let isRemoved = false;
 
-  for (let i = 0; i < arr.length; i++) {
-    if (!removed && arr[i] === n) {
-      removed = true;
+  for (let index = 0; index < numbers.length; index++) {
+    if (!isRemoved && numbers[index] === targetElement) {
+      isRemoved = true;
       continue;
     }
 
-    result.push(arr[i]);
+    filteredNumbers.push(numbers[index]);
   }
 
-  return result;
+  return filteredNumbers;
 }
 
-console.log(removeElement([2, 4, 5, 3, 6], 5));
+console.log(removeFirstOccurrence([2, 4, 5, 3, 6], 5));
 // [2, 4, 3, 6]
 ```
 
 ### **Approach 3: Using&#x20;**`findIndex()`**&#x20;and&#x20;**`splice()`
 
 ```javascript
-function removeElement(arr, n) {
-  const index = arr.findIndex((item) => item === n);
+function removeFirstOccurrence(numbers, targetElement) {
+  const targetIndex = numbers.findIndex(
+    (currentNumber) => currentNumber === targetElement,
+  );
 
-  if (index !== -1) {
-    arr.splice(index, 1);
+  if (targetIndex !== -1) {
+    numbers.splice(targetIndex, 1);
   }
 
-  return arr;
+  return numbers;
 }
 ```
 
@@ -172,7 +174,7 @@ This is similar to `indexOf()` but allows a custom condition.
 Consider:
 
 ```javascript
-const arr = [2, 4, 5, 3, 5, 6, 5];
+const numbers = [2, 4, 5, 3, 5, 6, 5];
 ```
 
 **Remove first occurrence**
@@ -190,9 +192,9 @@ Target: 5
 Remove all occurrences:
 
 ```javascript
-const result = arr.filter((item) => item !== 5);
+const remainingNumbers = numbers.filter((currentNumber) => currentNumber !== 5);
 
-console.log(result);
+console.log(remainingNumbers);
 // [2, 4, 3, 6]
 ```
 
@@ -235,8 +237,8 @@ Remove every occurrence of a target element from an array.
 **Input:**
 
 ```javascript
-const arr = [2, 4, 5, 3, 5, 6, 5];
-const target = 5;
+const numbers = [2, 4, 5, 3, 5, 6, 5];
+const targetElement = 5;
 ```
 
 **Output:**
@@ -248,27 +250,27 @@ const target = 5;
 ### **Approach 1: Using&#x20;**`filter()`**&#x20;(Recommended)**
 
 ```javascript
-function removeAll(arr, target) {
-  return arr.filter((item) => item !== target);
+function removeAllOccurrences(numbers, targetElement) {
+  return numbers.filter((currentNumber) => currentNumber !== targetElement);
 }
 
-console.log(removeAll([2, 4, 5, 3, 5, 6, 5], 5));
+console.log(removeAllOccurrences([2, 4, 5, 3, 5, 6, 5], 5));
 // [2, 4, 3, 6]
 ```
 
 ### **Approach 2: Using a loop**
 
 ```javascript
-function removeAll(arr, target) {
-  const result = [];
+function removeAllOccurrences(numbers, targetElement) {
+  const filteredNumbers = [];
 
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] !== target) {
-      result.push(arr[i]);
+  for (let index = 0; index < numbers.length; index++) {
+    if (numbers[index] !== targetElement) {
+      filteredNumbers.push(numbers[index]);
     }
   }
 
-  return result;
+  return filteredNumbers;
 }
 ```
 
@@ -283,8 +285,8 @@ Remove only the last occurrence of the target, searching from right to left.
 **Input:**
 
 ```javascript
-const arr = [2, 5, 3, 5, 6, 5];
-const target = 5;
+const numbers = [2, 5, 3, 5, 6, 5];
+const targetElement = 5;
 ```
 
 **Output:**
@@ -296,32 +298,32 @@ const target = 5;
 ### **Approach 1: Using&#x20;**`lastIndexOf()`
 
 ```javascript
-function removeLast(arr, target) {
-  const index = arr.lastIndexOf(target);
+function removeLastOccurrence(numbers, targetElement) {
+  const targetIndex = numbers.lastIndexOf(targetElement);
 
-  if (index !== -1) {
-    arr.splice(index, 1);
+  if (targetIndex !== -1) {
+    numbers.splice(targetIndex, 1);
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(removeLast([2, 5, 3, 5, 6, 5], 5));
+console.log(removeLastOccurrence([2, 5, 3, 5, 6, 5], 5));
 // [2, 5, 3, 5, 6]
 ```
 
 ### **Approach 2: Using a backward loop**
 
 ```javascript
-function removeLast(arr, target) {
-  for (let i = arr.length - 1; i >= 0; i--) {
-    if (arr[i] === target) {
-      arr.splice(i, 1);
+function removeLastOccurrence(numbers, targetElement) {
+  for (let index = numbers.length - 1; index >= 0; index--) {
+    if (numbers[index] === targetElement) {
+      numbers.splice(index, 1);
       break;
     }
   }
 
-  return arr;
+  return numbers;
 }
 ```
 
@@ -336,33 +338,36 @@ Remove the first occurrence of a target while keeping the original array unchang
 **Approach:**
 
 ```javascript
-function removeElement(arr, target) {
-  const index = arr.indexOf(target);
+function removeFirstOccurrenceImmutable(numbers, targetElement) {
+  const targetIndex = numbers.indexOf(targetElement);
 
-  if (index === -1) {
-    return [...arr];
+  if (targetIndex === -1) {
+    return [...numbers];
   }
 
-  return [...arr.slice(0, index), ...arr.slice(index + 1)];
+  return [
+    ...numbers.slice(0, targetIndex),
+    ...numbers.slice(targetIndex + 1),
+  ];
 }
 
-const original = [2, 4, 5, 3, 6];
+const originalNumbers = [2, 4, 5, 3, 6];
 
-const result = removeElement(original, 5);
+const updatedNumbers = removeFirstOccurrenceImmutable(originalNumbers, 5);
 
-console.log(result); // [2, 4, 3, 6]
-console.log(original); // [2, 4, 5, 3, 6]
+console.log(updatedNumbers); // [2, 4, 3, 6]
+console.log(originalNumbers); // [2, 4, 5, 3, 6]
 ```
 
 Another simpler solution:
 
 ```javascript
-function removeElement(arr, target) {
-  let removed = false;
+function removeFirstOccurrenceImmutable(numbers, targetElement) {
+  let isRemoved = false;
 
-  return arr.filter((item) => {
-    if (!removed && item === target) {
-      removed = true;
+  return numbers.filter((currentNumber) => {
+    if (!isRemoved && currentNumber === targetElement) {
+      isRemoved = true;
       return false;
     }
 
@@ -382,8 +387,8 @@ Remove the element at a specified index.
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
-const index = 2;
+const numbers = [10, 20, 30, 40, 50];
+const removalIndex = 2;
 ```
 
 **Output:**
@@ -395,29 +400,36 @@ const index = 2;
 ### **Approach 1: Using&#x20;**`splice()`
 
 ```javascript
-function removeAtIndex(arr, index) {
-  if (index < 0 || index >= arr.length) {
-    return arr;
+function removeElementAtIndex(numbers, removalIndex) {
+  if (removalIndex < 0 || removalIndex >= numbers.length) {
+    return numbers;
   }
 
-  arr.splice(index, 1);
+  numbers.splice(removalIndex, 1);
 
-  return arr;
+  return numbers;
 }
 ```
 
 ### **Approach 2: Immutable approach**
 
 ```javascript
-function removeAtIndex(arr, index) {
-  if (!Number.isInteger(index) || index < 0 || index >= arr.length) {
-    return [...arr];
+function removeElementAtIndex(numbers, removalIndex) {
+  if (
+    !Number.isInteger(removalIndex) ||
+    removalIndex < 0 ||
+    removalIndex >= numbers.length
+  ) {
+    return [...numbers];
   }
 
-  return [...arr.slice(0, index), ...arr.slice(index + 1)];
+  return [
+    ...numbers.slice(0, removalIndex),
+    ...numbers.slice(removalIndex + 1),
+  ];
 }
 
-console.log(removeAtIndex([10, 20, 30, 40, 50], 2));
+console.log(removeElementAtIndex([10, 20, 30, 40, 50], 2));
 // [10, 20, 40, 50]
 ```
 
@@ -432,8 +444,8 @@ Remove all occurrences of values listed in another array.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6, 3, 4];
-const remove = [3, 4];
+const numbers = [1, 2, 3, 4, 5, 6, 3, 4];
+const valuesToRemove = [3, 4];
 ```
 
 **Output:**
@@ -445,13 +457,15 @@ const remove = [3, 4];
 ### **Approach 1: Using&#x20;**`Set`**&#x20;(Recommended)**
 
 ```javascript
-function removeMultiple(arr, valuesToRemove) {
-  const removeSet = new Set(valuesToRemove);
+function removeMultipleElements(numbers, valuesToRemove) {
+  const excludedValues = new Set(valuesToRemove);
 
-  return arr.filter((item) => !removeSet.has(item));
+  return numbers.filter(
+    (currentNumber) => !excludedValues.has(currentNumber),
+  );
 }
 
-console.log(removeMultiple([1, 2, 3, 4, 5, 6, 3, 4], [3, 4]));
+console.log(removeMultipleElements([1, 2, 3, 4, 5, 6, 3, 4], [3, 4]));
 
 // [1, 2, 5, 6]
 ```
@@ -459,8 +473,10 @@ console.log(removeMultiple([1, 2, 3, 4, 5, 6, 3, 4], [3, 4]));
 ### **Approach 2: Using&#x20;**`includes()`
 
 ```javascript
-function removeMultiple(arr, valuesToRemove) {
-  return arr.filter((item) => !valuesToRemove.includes(item));
+function removeMultipleElements(numbers, valuesToRemove) {
+  return numbers.filter(
+    (currentNumber) => !valuesToRemove.includes(currentNumber),
+  );
 }
 ```
 
@@ -480,15 +496,15 @@ This is an important JavaScript interview question.
 Consider:
 
 ```javascript
-const arr = [1, 2, NaN, 3];
+const values = [1, 2, NaN, 3];
 
-console.log(arr.indexOf(NaN));
+console.log(values.indexOf(NaN));
 // -1
 
-console.log(arr.includes(NaN));
+console.log(values.includes(NaN));
 // true
 
-console.log(arr.lastIndexOf(NaN));
+console.log(values.lastIndexOf(NaN));
 // -1
 ```
 
@@ -511,21 +527,22 @@ NaN === NaN; // false
 For first-occurrence removal:
 
 ```javascript
-function removeElement(arr, target) {
-  const index = arr.findIndex(
-    (item) => Object.is(item, target) || item === target,
+function removeFirstOccurrenceWithNaN(values, targetValue) {
+  const targetIndex = values.findIndex(
+    (currentValue) =>
+      Object.is(currentValue, targetValue) || currentValue === targetValue,
   );
 
-  if (index === -1) return arr;
+  if (targetIndex === -1) return values;
 
-  return [...arr.slice(0, index), ...arr.slice(index + 1)];
+  return [...values.slice(0, targetIndex), ...values.slice(targetIndex + 1)];
 }
 
-console.log(removeElement([1, 2, NaN, 3], NaN));
+console.log(removeFirstOccurrenceWithNaN([1, 2, NaN, 3], NaN));
 // [1, 2, 3]
 ```
 
-The comparison `Object.is(item, target) || item === target` implements SameValueZero for these primitive values, including treating `+0` and `-0` as equal.
+The comparison `Object.is(currentValue, targetValue) || currentValue === targetValue` implements SameValueZero for these primitive values, including treating `+0` and `-0` as equal.
 
 ## **7. What is the difference between&#x20;**`splice()`**&#x20;and&#x20;**`slice()`**?**
 
@@ -540,28 +557,28 @@ The comparison `Object.is(item, target) || item === target` implements SameValue
 ### `splice()`**&#x20;example**
 
 ```javascript
-const arr = [10, 20, 30, 40];
+const numbers = [10, 20, 30, 40];
 
-const removed = arr.splice(1, 2);
+const removedElements = numbers.splice(1, 2);
 
-console.log(removed);
+console.log(removedElements);
 // [20, 30]
 
-console.log(arr);
+console.log(numbers);
 // [10, 40]
 ```
 
 ### `slice()`**&#x20;example**
 
 ```javascript
-const arr = [10, 20, 30, 40];
+const numbers = [10, 20, 30, 40];
 
-const result = arr.slice(1, 3);
+const extractedSlice = numbers.slice(1, 3);
 
-console.log(result);
+console.log(extractedSlice);
 // [20, 30]
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 30, 40]
 ```
 
@@ -600,12 +617,12 @@ const targetId = 2;
 ### **Approach 1: Using&#x20;**`filter()`
 
 ```javascript
-function removeById(users, targetId) {
-  let removed = false;
+function removeUserById(users, targetId) {
+  let isRemoved = false;
 
-  return users.filter((user) => {
-    if (!removed && user.id === targetId) {
-      removed = true;
+  return users.filter((currentUser) => {
+    if (!isRemoved && currentUser.id === targetId) {
+      isRemoved = true;
       return false;
     }
 
@@ -613,17 +630,19 @@ function removeById(users, targetId) {
   });
 }
 
-console.log(removeById(users, 2));
+console.log(removeUserById(users, 2));
 ```
 
 ### **Approach 2: Using&#x20;**`findIndex()`**&#x20;and&#x20;**`splice()`
 
 ```javascript
-function removeById(users, targetId) {
-  const index = users.findIndex((user) => user.id === targetId);
+function removeUserById(users, targetId) {
+  const targetIndex = users.findIndex(
+    (currentUser) => currentUser.id === targetId,
+  );
 
-  if (index !== -1) {
-    users.splice(index, 1);
+  if (targetIndex !== -1) {
+    users.splice(targetIndex, 1);
   }
 
   return users;
@@ -641,35 +660,35 @@ Remove the first occurrence of a target using only a loop.
 ### **Solution: Using a two-pointer approach**
 
 ```javascript
-function removeElement(arr, target) {
-  let write = 0;
-  let removed = false;
+function removeFirstOccurrenceInPlace(numbers, targetElement) {
+  let writeIndex = 0;
+  let isRemoved = false;
 
-  for (let read = 0; read < arr.length; read++) {
-    if (!removed && arr[read] === target) {
-      removed = true;
+  for (let readIndex = 0; readIndex < numbers.length; readIndex++) {
+    if (!isRemoved && numbers[readIndex] === targetElement) {
+      isRemoved = true;
       continue;
     }
 
-    arr[write] = arr[read];
-    write++;
+    numbers[writeIndex] = numbers[readIndex];
+    writeIndex++;
   }
 
-  arr.length = write;
+  numbers.length = writeIndex;
 
-  return arr;
+  return numbers;
 }
 
-const arr = [2, 4, 5, 3, 6];
+const numbers = [2, 4, 5, 3, 6];
 
-console.log(removeElement(arr, 5));
+console.log(removeFirstOccurrenceInPlace(numbers, 5));
 // [2, 4, 3, 6]
 ```
 
 ### **How does it work?**
 
-- `read` scans the original array.
-- `write` tracks where the next retained element belongs.
+- `readIndex` scans the original array.
+- `writeIndex` tracks where the next retained element belongs.
 - When the first target is found, skip it.
 - Copy all other elements forward.
 - Reduce the array length.
@@ -731,59 +750,59 @@ Result after compaction
 A sparse array contains empty slots (holes).
 
 ```javascript
-const arr = [10, , 30, 40];
+const sparseNumbers = [10, , 30, 40];
 
-console.log(arr.length);
+console.log(sparseNumbers.length);
 // 4
 
-console.log(1 in arr);
+console.log(1 in sparseNumbers);
 // false
 ```
 
 A hole is different from an explicit `undefined`.
 
 ```javascript
-const a = [,];
-const b = [undefined];
+const arrayWithHole = [,];
+const arrayWithUndefined = [undefined];
 
-console.log(0 in a); // false
-console.log(0 in b); // true
+console.log(0 in arrayWithHole); // false
+console.log(0 in arrayWithUndefined); // true
 ```
 
 ### **Approach: Remove first occurrence while preserving holes**
 
 ```javascript
-function removeFirstSparse(arr, target) {
-  const result = [];
-  let removed = false;
+function removeFirstSparseOccurrence(sparseArray, targetValue) {
+  const compactedResult = [];
+  let isRemoved = false;
 
-  for (let i = 0; i < arr.length; i++) {
-    if (!(i in arr)) {
-      if (removed) {
-        result.length++;
+  for (let index = 0; index < sparseArray.length; index++) {
+    if (!(index in sparseArray)) {
+      if (isRemoved) {
+        compactedResult.length++;
       }
       continue;
     }
 
-    if (!removed && Object.is(arr[i], target)) {
-      removed = true;
+    if (!isRemoved && Object.is(sparseArray[index], targetValue)) {
+      isRemoved = true;
       continue;
     }
 
-    result.push(arr[i]);
+    compactedResult.push(sparseArray[index]);
   }
 
-  return result;
+  return compactedResult;
 }
 
-const arr = [10, , 30, 40];
+const sparseNumbers = [10, , 30, 40];
 
-const result = removeFirstSparse(arr, 30);
+const updatedSparseNumbers = removeFirstSparseOccurrence(sparseNumbers, 30);
 
-console.log(result);
+console.log(updatedSparseNumbers);
 // [10, <empty>, 40]
 
-console.log(1 in result);
+console.log(1 in updatedSparseNumbers);
 // false
 ```
 
@@ -798,7 +817,7 @@ console.log(1 in result);
 | `splice()`   | Shifts elements and preserves relevant holes |
 | `slice()`    | Preserves holes in the copied range          |
 
-**Important correction:** The two-pointer implementation in question 9 is designed for dense arrays. It can turn holes into explicit `undefined` values or otherwise change sparse-array structure. Use property-presence checks (`i in arr`) when hole preservation matters.
+**Important correction:** The two-pointer implementation in question 9 is designed for dense arrays. It can turn holes into explicit `undefined` values or otherwise change sparse-array structure. Use property-presence checks (`index in sparseArray`) when hole preservation matters.
 
 ## **Final interview revision**
 
@@ -817,7 +836,7 @@ console.log(1 in result);
 
 ## **Additional senior-level follow-ups**
 
-1. How would you implement `removeOccurrences(arr, target, count)`?
+1. How would you implement `removeOccurrences(numbers, targetValue, maxRemovals)`?
 2. How would you remove elements based on a custom comparator?
 3. How would you remove duplicates while preserving the original order?
 4. How would you implement an immutable array update utility?
@@ -828,18 +847,18 @@ console.log(1 in result);
 
 # **Advanced JavaScript Array Removal – 8 Senior-Level Follow-ups**
 
-## **1. How would you implement&#x20;**`removeOccurrences(arr, target, count)`**?**
+## **1. How would you implement&#x20;**`removeOccurrences(numbers, targetValue, maxRemovals)`**?**
 
 ### **Problem Statement**
 
-Remove a maximum of `count` occurrences of a target element from an array, starting from the left.
+Remove a maximum of `maxRemovals` occurrences of a target element from an array, starting from the left.
 
 **Input:**
 
 ```javascript
-const arr = [2, 5, 3, 5, 4, 5, 6];
-const target = 5;
-const count = 2;
+const numbers = [2, 5, 3, 5, 4, 5, 6];
+const targetValue = 5;
+const maxRemovals = 2;
 ```
 
 **Output:**
@@ -851,16 +870,16 @@ const count = 2;
 ### **Solution: Using a loop**
 
 ```javascript
-function removeOccurrences(arr, target, count) {
-  if (!Number.isInteger(count) || count <= 0) {
-    return [...arr];
+function removeOccurrences(numbers, targetValue, maxRemovals) {
+  if (!Number.isInteger(maxRemovals) || maxRemovals <= 0) {
+    return [...numbers];
   }
 
-  let removed = 0;
+  let removedCount = 0;
 
-  return arr.filter((item) => {
-    if (removed < count && item === target) {
-      removed++;
+  return numbers.filter((currentNumber) => {
+    if (removedCount < maxRemovals && currentNumber === targetValue) {
+      removedCount++;
       return false;
     }
 
@@ -876,25 +895,25 @@ console.log(removeOccurrences([2, 5, 3, 5, 4, 5, 6], 5, 2));
 ### **Alternative: In-place approach**
 
 ```javascript
-function removeOccurrencesInPlace(arr, target, count) {
-  if (!Number.isInteger(count) || count <= 0) {
-    return arr;
+function removeOccurrencesInPlace(numbers, targetValue, maxRemovals) {
+  if (!Number.isInteger(maxRemovals) || maxRemovals <= 0) {
+    return numbers;
   }
 
-  let write = 0;
-  let removed = 0;
+  let writeIndex = 0;
+  let removedCount = 0;
 
-  for (let read = 0; read < arr.length; read++) {
-    if (removed < count && arr[read] === target) {
-      removed++;
+  for (let readIndex = 0; readIndex < numbers.length; readIndex++) {
+    if (removedCount < maxRemovals && numbers[readIndex] === targetValue) {
+      removedCount++;
       continue;
     }
 
-    arr[write++] = arr[read];
+    numbers[writeIndex++] = numbers[readIndex];
   }
 
-  arr.length = write;
-  return arr;
+  numbers.length = writeIndex;
+  return numbers;
 }
 ```
 
@@ -906,10 +925,10 @@ function removeOccurrencesInPlace(arr, target, count) {
 
 **Interview edge cases:**
 
-- `count = 0`: remove nothing.
-- `count > occurrences`: remove all matching elements.
-- Negative count: reject or treat as zero, depending on the API contract.
-- `count` greater than array length: safely remove available matches only.
+- `maxRemovals = 0`: remove nothing.
+- `maxRemovals > occurrences`: remove all matching elements.
+- Negative `maxRemovals`: reject or treat as zero, depending on the API contract.
+- `maxRemovals` greater than array length: safely remove available matches only.
 
 ## **2. How would you remove elements based on a custom comparator?**
 
@@ -929,7 +948,7 @@ const users = [
   { id: 2, name: "Peter" },
 ];
 
-const target = { id: 2 };
+const targetUser = { id: 2 };
 ```
 
 **Output:**
@@ -944,17 +963,17 @@ const target = { id: 2 };
 ### **Solution**
 
 ```javascript
-function removeByComparator(arr, target, comparator) {
-  return arr.filter((item) => !comparator(item, target));
+function removeByComparator(items, targetItem, isMatch) {
+  return items.filter((currentItem) => !isMatch(currentItem, targetItem));
 }
 
-const result = removeByComparator(
+const remainingUsers = removeByComparator(
   users,
   { id: 2 },
-  (item, target) => item.id === target.id,
+  (currentUser, candidateTarget) => currentUser.id === candidateTarget.id,
 );
 
-console.log(result);
+console.log(remainingUsers);
 ```
 
 ### **More examples**
@@ -964,23 +983,25 @@ console.log(result);
 ```javascript
 const names = ["John", "DAVID", "Alex", "david"];
 
-const result = removeByComparator(
+const filteredNames = removeByComparator(
   names,
   "David",
-  (a, b) => a.toLowerCase() === b.toLowerCase(),
+  (firstName, secondName) =>
+    firstName.toLowerCase() === secondName.toLowerCase(),
 );
 
-console.log(result);
+console.log(filteredNames);
 // ["John", "Alex"]
 ```
 
 **Compare objects by multiple properties:**
 
 ```javascript
-const result = removeByComparator(
+const filteredUsers = removeByComparator(
   users,
   { id: 2, name: "David" },
-  (a, b) => a.id === b.id && a.name === b.name,
+  (firstUser, secondUser) =>
+    firstUser.id === secondUser.id && firstUser.name === secondUser.name,
 );
 ```
 
@@ -997,7 +1018,7 @@ Remove duplicate values while retaining the first occurrence of each value.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 2, 4, 1, 5];
+const numbers = [1, 2, 3, 2, 4, 1, 5];
 ```
 
 **Output:**
@@ -1009,8 +1030,8 @@ const arr = [1, 2, 3, 2, 4, 1, 5];
 ### **Approach 1: Using&#x20;**`Set`**&#x20;(Recommended)**
 
 ```javascript
-function removeDuplicates(arr) {
-  return [...new Set(arr)];
+function removeDuplicates(numbers) {
+  return [...new Set(numbers)];
 }
 
 console.log(removeDuplicates([1, 2, 3, 2, 4, 1, 5]));
@@ -1022,26 +1043,29 @@ A Set preserves insertion order and uses SameValueZero equality.
 ### **Approach 2: Using&#x20;**`filter()`**&#x20;and&#x20;**`indexOf()`
 
 ```javascript
-function removeDuplicates(arr) {
-  return arr.filter((item, index) => arr.indexOf(item) === index);
+function removeDuplicates(numbers) {
+  return numbers.filter(
+    (currentNumber, currentIndex) =>
+      numbers.indexOf(currentNumber) === currentIndex,
+  );
 }
 ```
 
 ### **Approach 3: Using a loop and Set**
 
 ```javascript
-function removeDuplicates(arr) {
-  const seen = new Set();
-  const result = [];
+function removeDuplicates(numbers) {
+  const seenNumbers = new Set();
+  const uniqueNumbers = [];
 
-  for (const item of arr) {
-    if (!seen.has(item)) {
-      seen.add(item);
-      result.push(item);
+  for (const currentNumber of numbers) {
+    if (!seenNumbers.has(currentNumber)) {
+      seenNumbers.add(currentNumber);
+      uniqueNumbers.push(currentNumber);
     }
   }
 
-  return result;
+  return uniqueNumbers;
 }
 ```
 
@@ -1056,22 +1080,22 @@ function removeDuplicates(arr) {
 **Important:** Objects are compared by reference.
 
 ```javascript
-const arr = [{ id: 1 }, { id: 1 }];
+const records = [{ id: 1 }, { id: 1 }];
 
-console.log([...new Set(arr)].length);
+console.log([...new Set(records)].length);
 // 2
 ```
 
 To remove duplicate objects by ID:
 
 ```javascript
-function uniqueById(arr) {
-  const seen = new Set();
+function getUniqueRecordsById(records) {
+  const seenIds = new Set();
 
-  return arr.filter((item) => {
-    if (seen.has(item.id)) return false;
+  return records.filter((currentRecord) => {
+    if (seenIds.has(currentRecord.id)) return false;
 
-    seen.add(item.id);
+    seenIds.add(currentRecord.id);
     return true;
   });
 }
@@ -1106,20 +1130,20 @@ const users = [
 ### **Solution**
 
 ```javascript
-function updateArrayItem(arr, predicate, updater) {
-  return arr.map((item, index) => {
-    if (predicate(item, index)) {
-      return updater(item, index);
+function updateArrayItem(items, shouldUpdate, transformItem) {
+  return items.map((currentItem, currentIndex) => {
+    if (shouldUpdate(currentItem, currentIndex)) {
+      return transformItem(currentItem, currentIndex);
     }
 
-    return item;
+    return currentItem;
   });
 }
 
 const updatedUsers = updateArrayItem(
   users,
-  (user) => user.id === 2,
-  (user) => ({ ...user, name: "Alex" }),
+  (currentUser) => currentUser.id === 2,
+  (currentUser) => ({ ...currentUser, name: "Alex" }),
 );
 
 console.log(updatedUsers);
@@ -1130,24 +1154,30 @@ console.log(updatedUsers);
 **Insert at index:**
 
 ```javascript
-function insertAt(arr, index, value) {
-  return [...arr.slice(0, index), value, ...arr.slice(index)];
+function insertAtIndex(items, targetIndex, newValue) {
+  return [
+    ...items.slice(0, targetIndex),
+    newValue,
+    ...items.slice(targetIndex),
+  ];
 }
 ```
 
 **Remove at index:**
 
 ```javascript
-function removeAt(arr, index) {
-  return [...arr.slice(0, index), ...arr.slice(index + 1)];
+function removeAtIndex(items, targetIndex) {
+  return [...items.slice(0, targetIndex), ...items.slice(targetIndex + 1)];
 }
 ```
 
 **Replace at index:**
 
 ```javascript
-function replaceAt(arr, index, value) {
-  return arr.map((item, i) => (i === index ? value : item));
+function replaceAtIndex(items, targetIndex, replacementValue) {
+  return items.map((currentItem, currentIndex) =>
+    currentIndex === targetIndex ? replacementValue : currentItem,
+  );
 }
 ```
 
@@ -1156,8 +1186,10 @@ function replaceAt(arr, index, value) {
 React state should be updated immutably so that reference changes can help React detect updates.
 
 ```javascript
-setUsers((previous) =>
-  previous.map((user) => (user.id === 2 ? { ...user, name: "Alex" } : user)),
+setUsers((previousUsers) =>
+  previousUsers.map((currentUser) =>
+    currentUser.id === 2 ? { ...currentUser, name: "Alex" } : currentUser,
+  ),
 );
 ```
 
@@ -1197,9 +1229,9 @@ const idsToRemove = [2, 4];
 
 ```javascript
 function removeUsersByIds(users, idsToRemove) {
-  const idSet = new Set(idsToRemove);
+  const excludedIds = new Set(idsToRemove);
 
-  return users.filter((user) => !idSet.has(user.id));
+  return users.filter((currentUser) => !excludedIds.has(currentUser.id));
 }
 
 console.log(removeUsersByIds(users, [2, 4]));
@@ -1210,7 +1242,7 @@ console.log(removeUsersByIds(users, [2, 4]));
 Without Set:
 
 ```javascript
-users.filter((user) => !idsToRemove.includes(user.id));
+users.filter((currentUser) => !idsToRemove.includes(currentUser.id));
 ```
 
 For every user, `includes()` potentially scans the entire ID list.
@@ -1218,9 +1250,9 @@ For every user, `includes()` potentially scans the entire ID list.
 With Set:
 
 ```javascript
-const idSet = new Set(idsToRemove);
+const excludedIds = new Set(idsToRemove);
 
-users.filter((user) => !idSet.has(user.id));
+users.filter((currentUser) => !excludedIds.has(currentUser.id));
 ```
 
 Membership lookup is expected O(1).
@@ -1245,20 +1277,20 @@ Remove all even numbers from an array.
 ### **Incorrect approach**
 
 ```javascript
-const arr = [2, 4, 6, 8, 10];
+const numbers = [2, 4, 6, 8, 10];
 
-for (let i = 0; i < arr.length; i++) {
-  if (arr[i] % 2 === 0) {
-    arr.splice(i, 1);
+for (let index = 0; index < numbers.length; index++) {
+  if (numbers[index] % 2 === 0) {
+    numbers.splice(index, 1);
   }
 }
 
-console.log(arr);
+console.log(numbers);
 ```
 
 Why can this fail?
 
-When `splice()` removes an element, the remaining elements shift left. But the loop increments `i`, so the next element can be skipped.
+When `splice()` removes an element, the remaining elements shift left. But the loop increments `index`, so the next element can be skipped.
 
 For example:
 
@@ -1274,17 +1306,17 @@ The value `4` was skipped.
 ### **Approach 1: Iterate backward**
 
 ```javascript
-function removeEven(arr) {
-  for (let i = arr.length - 1; i >= 0; i--) {
-    if (arr[i] % 2 === 0) {
-      arr.splice(i, 1);
+function removeEvenNumbers(numbers) {
+  for (let index = numbers.length - 1; index >= 0; index--) {
+    if (numbers[index] % 2 === 0) {
+      numbers.splice(index, 1);
     }
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(removeEven([2, 4, 6, 8, 10]));
+console.log(removeEvenNumbers([2, 4, 6, 8, 10]));
 // []
 ```
 
@@ -1295,26 +1327,26 @@ Removing an element at a higher index doesn't change the indexes of elements bef
 ### **Approach 2: Use&#x20;**`filter()`**&#x20;(Recommended)**
 
 ```javascript
-function removeEven(arr) {
-  return arr.filter((item) => item % 2 !== 0);
+function removeEvenNumbers(numbers) {
+  return numbers.filter((currentNumber) => currentNumber % 2 !== 0);
 }
 ```
 
 ### **Approach 3: Two pointers**
 
 ```javascript
-function removeEven(arr) {
-  let write = 0;
+function removeEvenNumbers(numbers) {
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr.length; read++) {
-    if (arr[read] % 2 !== 0) {
-      arr[write++] = arr[read];
+  for (let readIndex = 0; readIndex < numbers.length; readIndex++) {
+    if (numbers[readIndex] % 2 !== 0) {
+      numbers[writeIndex++] = numbers[readIndex];
     }
   }
 
-  arr.length = write;
+  numbers.length = writeIndex;
 
-  return arr;
+  return numbers;
 }
 ```
 
@@ -1335,8 +1367,8 @@ Return elements from the first array that do not match any element in the second
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 ```
 
 **Output:**
@@ -1348,42 +1380,55 @@ const arr2 = [2, 4];
 ### **Approach 1: Generic comparator**
 
 ```javascript
-function difference(arr1, arr2, comparator = Object.is) {
-  return arr1.filter((item) => !arr2.some((other) => comparator(item, other)));
+function difference(firstArray, secondArray, isEqual = Object.is) {
+  return firstArray.filter(
+    (firstItem) =>
+      !secondArray.some((secondItem) => isEqual(firstItem, secondItem)),
+  );
 }
 ```
 
 Primitive example:
 
 ```javascript
-console.log(difference([1, 2, 3, 4], [2, 4], (a, b) => a === b));
+console.log(
+  difference(
+    [1, 2, 3, 4],
+    [2, 4],
+    (firstNumber, secondNumber) => firstNumber === secondNumber,
+  ),
+);
 // [1, 3]
 ```
 
 Object example:
 
 ```javascript
-const users1 = [
+const primaryUsers = [
   { id: 1, name: "John" },
   { id: 2, name: "David" },
   { id: 3, name: "Alex" },
 ];
 
-const users2 = [{ id: 2 }, { id: 3 }];
+const excludedUsers = [{ id: 2 }, { id: 3 }];
 
-const result = difference(users1, users2, (a, b) => a.id === b.id);
+const remainingUsers = difference(
+  primaryUsers,
+  excludedUsers,
+  (firstUser, secondUser) => firstUser.id === secondUser.id,
+);
 
-console.log(result);
+console.log(remainingUsers);
 // [{ id: 1, name: "John" }]
 ```
 
 ### **Approach 2: Optimized primitive difference using Set**
 
 ```javascript
-function difference(arr1, arr2) {
-  const set = new Set(arr2);
+function difference(firstArray, secondArray) {
+  const excludedValues = new Set(secondArray);
 
-  return arr1.filter((item) => !set.has(item));
+  return firstArray.filter((currentItem) => !excludedValues.has(currentItem));
 }
 ```
 
@@ -1413,34 +1458,34 @@ Remove all occurrences of a target from an existing array without creating anoth
 ### **Solution: In-place two-pointer technique**
 
 ```javascript
-function removeAllInPlace(arr, target) {
-  let write = 0;
+function removeAllInPlace(numbers, targetValue) {
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr.length; read++) {
-    if (arr[read] !== target) {
-      arr[write] = arr[read];
-      write++;
+  for (let readIndex = 0; readIndex < numbers.length; readIndex++) {
+    if (numbers[readIndex] !== targetValue) {
+      numbers[writeIndex] = numbers[readIndex];
+      writeIndex++;
     }
   }
 
-  arr.length = write;
+  numbers.length = writeIndex;
 
-  return arr;
+  return numbers;
 }
 
-const arr = [1, 2, 3, 2, 4, 2, 5];
+const numbers = [1, 2, 3, 2, 4, 2, 5];
 
-console.log(removeAllInPlace(arr, 2));
+console.log(removeAllInPlace(numbers, 2));
 // [1, 3, 4, 5]
 ```
 
 ### **How does it work?**
 
-- `read` scans every element.
-- `write` points to the next available position for a retained element.
+- `readIndex` scans every element.
+- `writeIndex` points to the next available position for a retained element.
 - Matching elements are skipped.
 - Nonmatching elements are copied to the front.
-- Finally, `arr.length = write` removes the leftover tail.
+- Finally, `numbers.length = writeIndex` removes the leftover tail.
 
 **Two-pointer visualization**
 
@@ -1510,7 +1555,7 @@ For large datasets, consider:
 4. Use database-side filtering when the dataset is stored in a database.
 5. Use in-place compaction when the array must remain in memory and mutation is allowed.
 
-**Important:** In-place compaction is not automatically safe for sparse arrays. The implementation above assumes a dense array. For sparse arrays, use `i in arr` and preserve holes deliberately.
+**Important:** In-place compaction is not automatically safe for sparse arrays. The implementation above assumes a dense array. For sparse arrays, use `index in sparseArray` and preserve holes deliberately.
 
 ## **Final complexity revision**
 

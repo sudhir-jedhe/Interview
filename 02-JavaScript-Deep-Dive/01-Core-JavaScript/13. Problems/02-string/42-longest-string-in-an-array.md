@@ -2,57 +2,57 @@
 
 ```js
 // Input array of strings
-let arr = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
+let sortInputStrings = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
 
 // It compares the length of an element with
 // every other element and after sorting
 // them in decreasing order it returns the
 // first element.
-function gfg_Run() {
-  return arr.sort(function (a, b) {
-    return b.length - a.length;
+function findLongestStringBySort() {
+  return sortInputStrings.sort(function (firstString, secondString) {
+    return secondString.length - firstString.length;
   })[0];
 }
 
 // Display output
-console.log(gfg_Run());
+console.log(findLongestStringBySort());
 
 /******************************************** */
 
 // Input array of strings
-let arr = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
+let reduceInputStrings = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
 
 // It compares the length of a element with
 // every other element and return it if its
 // greater than every other element.
-function gfg_Run() {
-  return arr.reduce(function (a, b) {
-    return a.length > b.length ? a : b;
+function findLongestStringByReduce() {
+  return reduceInputStrings.reduce(function (longestString, currentString) {
+    return longestString.length > currentString.length ? longestString : currentString;
   });
 }
 
 // Display output
-console.log(gfg_Run());
+console.log(findLongestStringByReduce());
 
 /**************************************************************** */
 // Input array of strings
-let arr = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
+let loopInputStrings = ["A_Copmuter_Science_Portal", "GeeksforGeeks", "GFG", "geeks"];
 
 // It compares the length of a string with
 // every other string and return it if its
 // greater than every other string.
-function gfg_Run() {
+function findLongestStringByLoop() {
   let longestString = "";
-  for (let i = 0; i < arr.length; i++) {
-    if (typeof arr[i] === "string" && arr[i].length > longestString.length) {
-      longestString = arr[i];
+  for (let index = 0; index < loopInputStrings.length; index++) {
+    if (typeof loopInputStrings[index] === "string" && loopInputStrings[index].length > longestString.length) {
+      longestString = loopInputStrings[index];
     }
   }
   return longestString;
 }
 
 // Display output
-console.log(gfg_Run());
+console.log(findLongestStringByLoop());
 
 export const findLongestWord = (sentence) => {
   if (!sentence) return null;
@@ -79,20 +79,20 @@ findLongest(["apple", "banana", "pear"]); // Output: 'banana'
 findLongest(["", "a", "aa", "aaa"]); // Output: 'aaa'
 findLongest([]); // Output: null
 
-export const findLongest = (array) => {
-  if (array.length === 0) return "";
-  let longest = null;
-  for (let i = 0; i < array.length; i++) {
-    if (longest === null || array[i].length > longest.length) {
-      longest = array[i];
+export const findLongest = (strings) => {
+  if (strings.length === 0) return "";
+  let longestString = null;
+  for (let index = 0; index < strings.length; index++) {
+    if (longestString === null || strings[index].length > longestString.length) {
+      longestString = strings[index];
     }
   }
-  return longest;
+  return longestString;
 };
 
-export const findLongest = (array) => {
-  return array.reduce((longest, current) => {
-    return current.length > longest.length ? current : longest;
+export const findLongest = (strings) => {
+  return strings.reduce((longestString, currentString) => {
+    return currentString.length > longestString.length ? currentString : longestString;
   }, "");
 };
 ```

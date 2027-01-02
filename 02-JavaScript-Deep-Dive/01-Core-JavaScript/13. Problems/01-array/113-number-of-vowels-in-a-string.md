@@ -7,63 +7,65 @@
 // Input: Hello Geeks
 // Output:  4
 
-function getVowels(string) {
-  let Vowels = "aAeEiIoOuU";
-  let vowelsCount = 0;
-  for (let i = 0; i < string.length; i++) {
-    if (Vowels.indexOf(string[i]) !== -1) {
-      vowelsCount += 1;
+function countVowels(inputString) {
+  let vowelCharacters = "aAeEiIoOuU";
+  let vowelCount = 0;
+  for (let charIndex = 0; charIndex < inputString.length; charIndex++) {
+    if (vowelCharacters.indexOf(inputString[charIndex]) !== -1) {
+      vowelCount += 1;
     }
   }
-  return vowelsCount;
+  return vowelCount;
 }
 console.log(
   "The Number of vowels in -" +
     " A Computer Science Portal for Geeks:" +
-    getVowels("A Computer Science Portal for Geeks")
+    countVowels("A Computer Science Portal for Geeks")
 );
 
 /********************************** */
-function vowelCount(str) {
-  const vowelRegex = /[aeiou]/gi;
-  const strMatches = str.match(vowelRegex);
+function countVowelsWithRegex(inputText) {
+  const vowelPattern = /[aeiou]/gi;
+  const matchedVowels = inputText.match(vowelPattern);
 
-  if (strMatches) {
-    return strMatches.length;
+  if (matchedVowels) {
+    return matchedVowels.length;
   } else {
     return 0;
   }
 }
-const string = "Geeksforgeeks";
-const len = vowelCount(string);
-console.log("Number of vowels:", len);
+const sampleText = "Geeksforgeeks";
+const totalVowels = countVowelsWithRegex(sampleText);
+console.log("Number of vowels:", totalVowels);
 
 /************************************* */
-function countVowelsReduce(str) {
-  const vowels = "aeiouAEIOU";
-  return str.split("").reduce(function (count, char) {
-    return vowels.indexOf(char) !== -1 ? count + 1 : count;
+function countVowelsWithReduce(inputText) {
+  const vowelCharacters = "aeiouAEIOU";
+  return inputText.split("").reduce(function (vowelTotal, currentChar) {
+    return vowelCharacters.indexOf(currentChar) !== -1
+      ? vowelTotal + 1
+      : vowelTotal;
   }, 0);
 }
-const result = countVowelsReduce("Hello, World!");
-console.log(result); // Output: 3
+const reducedVowelCount = countVowelsWithReduce("Hello, World!");
+console.log(reducedVowelCount); // Output: 3
 
 /****************************************** */
-function findVowels(str) {
-  const vowels = 'aeiouAEIOU';
-  let vowelsFound = '';
+function extractVowels(inputText) {
+  const vowelCharacters = 'aeiouAEIOU';
+  let collectedVowels = '';
 
-  for (let char of str) {
-    if (vowels.includes(char)) {
-      vowelsFound += char;
+  for (let currentChar of inputText) {
+    if (vowelCharacters.includes(currentChar)) {
+      collectedVowels += currentChar;
     }
   }
 
-  return vowelsFound;
+  return collectedVowels;
 }
 
 // Example usage:
-const inputString = 'Hello World';
-const result = findVowels(inputString);
-console.log("Vowels found:", result); // Output: eoO
+const sampleSentence = 'Hello World';
+const extractedVowels = extractVowels(sampleSentence);
+console.log("Vowels found:", extractedVowels); // Output: eoO
 ```

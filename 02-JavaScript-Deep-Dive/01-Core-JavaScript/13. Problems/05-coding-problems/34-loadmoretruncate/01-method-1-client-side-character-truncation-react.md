@@ -23,7 +23,7 @@ export const ReadMoreText: React.FC<ReadMoreProps> = ({
     return <p>{text}</p>;
   }
 
-  const toggleReadMore = () => setIsExpanded((prev) => !prev);
+  const toggleReadMore = () => setIsExpanded((wasExpanded) => !wasExpanded);
 
   return (
     <div className="read-more-container">

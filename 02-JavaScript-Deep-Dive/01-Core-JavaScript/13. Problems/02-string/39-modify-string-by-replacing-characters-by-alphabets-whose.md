@@ -21,44 +21,55 @@ Output: “kbbb”
 // Function to modify string by replacing
 // characters by the alphabet present at
 // distance equal to frequency of the string
-function addFrequencyToCharacter(s) {
+function shiftCharactersByFrequency(characters) {
   // Stores frequency of characters
-  var frequency = new Array(26).fill(0);
+  var charFrequencies = new Array(26).fill(0);
 
   // Stores length of the string
-  var n = s.length;
+  var textLength = characters.length;
 
-  // Traverse the given string S
-  for (var i = 0; i < n; i++) {
+  // Traverse the given string
+  for (var charIndex = 0; charIndex < textLength; charIndex++) {
     // Increment frequency of
     // current character by 1
-    frequency[s[i].charCodeAt(0) - "a".charCodeAt(0)] += 1;
+    charFrequencies[characters[charIndex].charCodeAt(0) - "a".charCodeAt(0)] += 1;
   }
 
   // Traverse the string
-  for (var i = 0; i < n; i++) {
+  for (var charIndex = 0; charIndex < textLength; charIndex++) {
     // Store the value to be added
     // to the current character
-    var add = frequency[s[i].charCodeAt(0) - "a".charCodeAt(0)] % 26;
+    var shiftOffset =
+      charFrequencies[
+        characters[charIndex].charCodeAt(0) - "a".charCodeAt(0)
+      ] % 26;
 
     // Check if after adding the
     // frequency, the character is
     // less than 'z' or not
-    if (s[i].charCodeAt(0) + add <= "z".charCodeAt(0))
-      s[i] = String.fromCharCode(s[i].charCodeAt(0) + add);
+    if (
+      characters[charIndex].charCodeAt(0) + shiftOffset <=
+      "z".charCodeAt(0)
+    )
+      characters[charIndex] = String.fromCharCode(
+        characters[charIndex].charCodeAt(0) + shiftOffset
+      );
     // Otherwise, update the value of
-    // add so that s[i] doesn't exceed 'z'
+    // shiftOffset so that characters[charIndex] doesn't exceed 'z'
     else {
-      add = s[i].charCodeAt(0) + add - "z".charCodeAt(0);
-      s[i] = String.fromCharCode("a".charCodeAt(0) + add - 1);
+      shiftOffset =
+        characters[charIndex].charCodeAt(0) + shiftOffset - "z".charCodeAt(0);
+      characters[charIndex] = String.fromCharCode(
+        "a".charCodeAt(0) + shiftOffset - 1
+      );
     }
   }
 
   // Print the modified string
-  document.write(s.join("") + "<br>");
+  document.write(characters.join("") + "<br>");
 }
 
 // Driver Code
-var str = "geeks";
-addFrequencyToCharacter(str.split(""));
+var sampleText = "geeks";
+shiftCharactersByFrequency(sampleText.split(""));
 ```

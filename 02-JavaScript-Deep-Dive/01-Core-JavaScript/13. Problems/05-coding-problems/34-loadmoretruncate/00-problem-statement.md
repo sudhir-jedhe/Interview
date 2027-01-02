@@ -26,7 +26,7 @@ Show full content.
 import { useState } from "react";
 
 export default function App() {
-  const [expanded, setExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const content = `React is a JavaScript library for building user interfaces.
      It allows developers to create reusable components and
@@ -36,10 +36,10 @@ export default function App() {
 
   return (
     <div>
-      <p>{expanded ? content : `${truncatedText}...`}</p>
+      <p>{isExpanded ? content : `${truncatedText}...`}</p>
 
-      <button onClick={() => setExpanded(!expanded)}>
-        {expanded ? "Show Less" : "Load More"}
+      <button onClick={() => setIsExpanded(!isExpanded)}>
+        {isExpanded ? "Show Less" : "Load More"}
       </button>
     </div>
   );
@@ -53,15 +53,15 @@ export default function App() {
 ```js
 import { useState } from "react";
 
-function Post({ text }) {
-  const [expanded, setExpanded] = useState(false);
+function Post({ postText }) {
+  const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <div>
-      <p>{expanded ? text : text.slice(0, 50)}</p>
+      <p>{isExpanded ? postText : postText.slice(0, 50)}</p>
 
-      <button onClick={() => setExpanded(!expanded)}>
-        {expanded ? "Less" : "More"}
+      <button onClick={() => setIsExpanded(!isExpanded)}>
+        {isExpanded ? "Less" : "More"}
       </button>
     </div>
   );
@@ -123,7 +123,7 @@ Frequently asked in React interviews.
 ```js
 import React, { useState } from "react";
 
-const data = [
+const technologies = [
   "React",
   "Angular",
   "Vue",
@@ -135,16 +135,16 @@ const data = [
 ];
 
 export default function App() {
-  const [visible, setVisible] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(3);
 
   return (
     <>
-      {data.slice(0, visible).map((item) => (
-        <p key={item}>{item}</p>
+      {technologies.slice(0, visibleCount).map((technology) => (
+        <p key={technology}>{technology}</p>
       ))}
 
-      {visible < data.length && (
-        <button onClick={() => setVisible((prev) => prev + 3)}>
+      {visibleCount < technologies.length && (
+        <button onClick={() => setVisibleCount((previousCount) => previousCount + 3)}>
           Load More
         </button>
       )}
@@ -243,14 +243,14 @@ Only 3 lines are shown.
 import { useState } from "react";
 
 export default function Post() {
-  const [expanded, setExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <>
-      <p className={expanded ? "" : "truncate-3"}>Long article content...</p>
+      <p className={isExpanded ? "" : "truncate-3"}>Long article content...</p>
 
-      <button onClick={() => setExpanded((prev) => !prev)}>
-        {expanded ? "Show Less" : "Read More"}
+      <button onClick={() => setIsExpanded((wasExpanded) => !wasExpanded)}>
+        {isExpanded ? "Show Less" : "Read More"}
       </button>
     </>
   );
@@ -316,19 +316,19 @@ Render only 20 rows.
 # 2. Load More Pattern
 
 ```js
-const [visibleItems,
-       setVisibleItems] =
+const [visibleItemCount,
+       setVisibleItemCount] =
   useState(20);
 
 users
-  .slice(0, visibleItems)
+  .slice(0, visibleItemCount)
   .map(...);
 ```
 
 Button:
 
 ```js
-<button onClick={() => setVisibleItems((prev) => prev + 20)}>Load More</button>
+<button onClick={() => setVisibleItemCount((previousCount) => previousCount + 20)}>Load More</button>
 ```
 
 ---
@@ -447,8 +447,8 @@ Creates thousands of functions.
 ✅
 
 ```js
-const handleDelete = useCallback((id) => {
-  deleteUser(id);
+const handleDelete = useCallback((userId) => {
+  deleteUser(userId);
 }, []);
 ```
 
@@ -487,8 +487,8 @@ Instagram
 
 ```javascript
 function* employeeGenerator(employees) {
-  for (const emp of employees) {
-    yield emp;
+  for (const employee of employees) {
+    yield employee;
   }
 }
 ```

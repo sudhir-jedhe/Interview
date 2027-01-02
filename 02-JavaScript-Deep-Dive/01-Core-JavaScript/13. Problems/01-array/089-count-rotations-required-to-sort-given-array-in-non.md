@@ -13,34 +13,37 @@
 // Function to count minimum anti-
 // clockwise rotations required to
 // sort the array in non-increasing order
-function minMovesToSort(arr, N) {
-  // Stores count of arr[i + 1] > arr[i]
-  let count = 0;
+function countRotationsToSortDescending(numbers, arrayLength) {
+  // Stores count of numbers[currentIndex + 1] > numbers[currentIndex]
+  let increasingPairCount = 0;
 
-  // Store last index of arr[i+1] > arr[i]
-  let index = 0;
+  // Store last index of numbers[currentIndex + 1] > numbers[currentIndex]
+  let lastIncreasingIndex = 0;
 
   // Traverse the given array
-  for (let i = 0; i < N - 1; i++) {
+  for (let currentIndex = 0; currentIndex < arrayLength - 1; currentIndex++) {
     // If the adjacent elements are
     // in increasing order
-    if (arr[i] < arr[i + 1]) {
+    if (numbers[currentIndex] < numbers[currentIndex + 1]) {
       // Increment count
-      count++;
+      increasingPairCount++;
 
       // Update index
-      index = i;
+      lastIncreasingIndex = currentIndex;
     }
   }
 
   // Print result according
   // to the following conditions
-  if (count == 0) {
+  if (increasingPairCount == 0) {
     document.write("0");
-  } else if (count == N - 1) {
-    document.write(N - 1);
-  } else if (count == 1 && arr[0] <= arr[N - 1]) {
-    document.write(index + 1);
+  } else if (increasingPairCount == arrayLength - 1) {
+    document.write(arrayLength - 1);
+  } else if (
+    increasingPairCount == 1 &&
+    numbers[0] <= numbers[arrayLength - 1]
+  ) {
+    document.write(lastIncreasingIndex + 1);
   }
 
   // Otherwise, it is not
@@ -53,9 +56,9 @@ function minMovesToSort(arr, N) {
 // Driver Code
 
 // Given array
-let arr = [2, 1, 5, 4, 2];
-let N = arr.length;
+let inputNumbers = [2, 1, 5, 4, 2];
+let inputLength = inputNumbers.length;
 
 // Function Call
-minMovesToSort(arr, N);
+countRotationsToSortDescending(inputNumbers, inputLength);
 ```

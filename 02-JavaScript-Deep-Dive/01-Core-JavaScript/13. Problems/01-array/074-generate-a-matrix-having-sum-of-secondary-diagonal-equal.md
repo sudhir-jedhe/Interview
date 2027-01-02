@@ -27,13 +27,13 @@
 // Function to print the matrix whose sum
 // of element in secondary diagonal is a
 // perfect square
-function diagonalSumPerfectSquare(arr, N) {
-  // Iterate for next N - 1 rows
-  for (let i = 0; i < N; i++) {
+function printSecondaryDiagonalPerfectSquareMatrix(baseRow, matrixSize) {
+  // Iterate for next matrixSize - 1 rows
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
     // Print the current row after
     // the left shift
-    for (let j = 0; j < N; j++) {
-      document.write(arr[(j + i) % 7] + " ");
+    for (let colIndex = 0; colIndex < matrixSize; colIndex++) {
+      document.write(baseRow[(colIndex + rowIndex) % 7] + " ");
     }
     document.write("<br/>");
   }
@@ -41,19 +41,19 @@ function diagonalSumPerfectSquare(arr, N) {
 
 // Driver Code
 
-// Given N
-let N = 7;
+// Given matrixSize
+let matrixSize = 7;
 
-let arr = new Array(N).fill(0);
+let baseRow = new Array(matrixSize).fill(0);
 
 // Fill the array with elements
-// ranging from 1 to N
-for (let i = 0; i < N; i++) {
-  arr[i] = i + 1;
+// ranging from 1 to matrixSize
+for (let index = 0; index < matrixSize; index++) {
+  baseRow[index] = index + 1;
 }
 
 // Function Call
-diagonalSumPerfectSquare(arr, N);
+printSecondaryDiagonalPerfectSquareMatrix(baseRow, matrixSize);
 
 /********************************************************* */
 ```

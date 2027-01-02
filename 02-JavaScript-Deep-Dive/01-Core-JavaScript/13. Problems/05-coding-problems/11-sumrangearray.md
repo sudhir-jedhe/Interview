@@ -10,12 +10,12 @@ Let's break it down step-by-step:
 
 The **prefix sum** is a common technique used to quickly calculate the sum of any subarray within an array.
 
-Given an array `nums`, the **prefix sum array** `prefixSum` is an array where each element at index `i` represents the sum of all elements in `nums` from index 0 to `i-1`.
+Given an array `numbers`, the **prefix sum array** `prefixSum` is an array where each element at index `index` represents the sum of all elements in `numbers` from index 0 to `index-1`.
 
 For example, given the array:
 
 ```text
-nums = [-2, 0, 3, -5, 2, -1]
+numbers = [-2, 0, 3, -5, 2, -1]
 ```
 
 The prefix sum array will look like this:
@@ -35,44 +35,44 @@ prefixSum = [0, -2, -2, 1, -4, -2, -3]
 ### **Constructor of the `NumArray` class**
 
 ```javascript
-constructor(nums) {
+constructor(numbers) {
   this.prefixSum = [0]; // Initialize prefix sum array with a zero at the beginning
 
   // Calculate prefix sum
-  for (let i = 0; i < nums.length; i++) {
-    this.prefixSum[i + 1] = this.prefixSum[i] + nums[i];
+  for (let index = 0; index < numbers.length; index++) {
+    this.prefixSum[index + 1] = this.prefixSum[index] + numbers[index];
   }
 }
 ```
 
-- The constructor takes an array `nums` and initializes `this.prefixSum` with `[0]`. This initial zero accounts for the base case of an empty prefix sum.
-- It then calculates the prefix sum by iterating over the `nums` array, updating `this.prefixSum` as it goes.
+- The constructor takes an array `numbers` and initializes `this.prefixSum` with `[0]`. This initial zero accounts for the base case of an empty prefix sum.
+- It then calculates the prefix sum by iterating over the `numbers` array, updating `this.prefixSum` as it goes.
 
 ### **`sumRange` Method**
 
 ```javascript
-sumRange(left, right) {
-  return this.prefixSum[right + 1] - this.prefixSum[left]; // Calculate sum using prefix sum
+sumRange(leftIndex, rightIndex) {
+  return this.prefixSum[rightIndex + 1] - this.prefixSum[leftIndex]; // Calculate sum using prefix sum
 }
 ```
 
-- The `sumRange` method calculates the sum of elements between indices `left` and `right` (inclusive) using the prefix sum array.
-- The sum of elements from `left` to `right` is simply:
+- The `sumRange` method calculates the sum of elements between indices `leftIndex` and `rightIndex` (inclusive) using the prefix sum array.
+- The sum of elements from `leftIndex` to `rightIndex` is simply:
   \[
-  \text{prefixSum}[right + 1] - \text{prefixSum}[left]
+  \text{prefixSum}[rightIndex + 1] - \text{prefixSum}[leftIndex]
   \]
-  This works because the prefix sum array gives the cumulative sum of elements up to each index. By subtracting the cumulative sum up to `left-1` from the cumulative sum up to `right`, you get the sum of the range from `left` to `right`.
+  This works because the prefix sum array gives the cumulative sum of elements up to each index. By subtracting the cumulative sum up to `leftIndex-1` from the cumulative sum up to `rightIndex`, you get the sum of the range from `leftIndex` to `rightIndex`.
 
 ### **Example:**
 
 Let’s consider the example:
 
 ```javascript
-const nums = [-2, 0, 3, -5, 2, -1];
-const obj = new NumArray(nums);
-console.log(obj.sumRange(0, 2)); // Output: 1
-console.log(obj.sumRange(2, 5)); // Output: -1
-console.log(obj.sumRange(0, 5)); // Output: -3
+const numbers = [-2, 0, 3, -5, 2, -1];
+const numberArray = new NumArray(numbers);
+console.log(numberArray.sumRange(0, 2)); // Output: 1
+console.log(numberArray.sumRange(2, 5)); // Output: -1
+console.log(numberArray.sumRange(0, 5)); // Output: -3
 ```
 
 1. **First Call: `sumRange(0, 2)`**
@@ -98,9 +98,9 @@ console.log(obj.sumRange(0, 5)); // Output: -3
 
 ### **Time Complexity**
 
-- **Constructor (`constructor(nums)`):**
-  - The constructor takes `O(n)` time, where `n` is the length of the `nums` array, since it iterates through the array once to build the prefix sum.
-- **`sumRange(left, right)` Method:**
+- **Constructor (`constructor(numbers)`):**
+  - The constructor takes `O(n)` time, where `n` is the length of the `numbers` array, since it iterates through the array once to build the prefix sum.
+- **`sumRange(leftIndex, rightIndex)` Method:**
   - The `sumRange` method runs in **constant time**, i.e., `O(1)`, because it only involves accessing two elements from the `prefixSum` array and performing a subtraction.
 
 ### **Summary:**

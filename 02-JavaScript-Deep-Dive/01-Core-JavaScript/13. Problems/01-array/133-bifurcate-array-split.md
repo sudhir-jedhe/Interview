@@ -8,32 +8,32 @@
 // Bifurcate array based on value
 // If the values that go into each group are known in advance, you can use an array of booleans to determine which group each element belongs to.
 
-// const bifurcate = (arr, filter) =>
-  arr.reduce(
-    (acc, val, i) => {
-      acc[filter[i] ? 0 : 1].push(val);
-      return acc;
+// const bifurcateByFlags = (items, includeFlags) =>
+  items.reduce(
+    (groups, currentItem, itemIndex) => {
+      groups[includeFlags[itemIndex] ? 0 : 1].push(currentItem);
+      return groups;
     },
     [[], []]
   );
 
-bifurcate(['beep', 'boop', 'foo', 'bar'], [true, true, false, true]);
+bifurcateByFlags(['beep', 'boop', 'foo', 'bar'], [true, true, false, true]);
 // [ ['beep', 'boop', 'bar'], ['foo'] ]
-// Note that the filter array must have the same length as the arr array. If it's shorter, the remaining elements will be placed in the second group. If it's longer, the extra elements will be ignored.
+// Note that the includeFlags array must have the same length as the items array. If it's shorter, the remaining elements will be placed in the second group. If it's longer, the extra elements will be ignored.
 
 // Bifurcate array based on function
 // If the values that go into each group are not known in advance, you can use a function to determine which group each element belongs to. The function will take the current element and its index as arguments and should return a truthy value if the element belongs to the first group or a falsy value if it belongs to the second group.
 
-const bifurcateBy = (arr, fn) =>
-  arr.reduce(
-    (acc, val, i) => {
-      acc[fn(val, i) ? 0 : 1].push(val);
-      return acc;
+const bifurcateByPredicate = (items, predicate) =>
+  items.reduce(
+    (groups, currentItem, itemIndex) => {
+      groups[predicate(currentItem, itemIndex) ? 0 : 1].push(currentItem);
+      return groups;
     },
     [[], []]
   );
 
-bifurcateBy(['beep', 'boop', 'foo', 'bar'], x => x[0] === 'b');
+bifurcateByPredicate(['beep', 'boop', 'foo', 'bar'], word => word[0] === 'b');
 // [ ['beep', 'boop', 'bar'], ['foo'] ]
-// Note that the value returned by fn will be coerced to a boolean.
+// Note that the value returned by predicate will be coerced to a boolean.
 ```

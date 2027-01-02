@@ -28,53 +28,53 @@ Deserialized:
 
 
 
-            const serializeIterative = (root) => {
-                const res = [];
+            const serializeIterative = (rootNode) => {
+                const serializedValues = [];
                 //create a queue
-                const queue = root ? [root] : [];
+                const nodeQueue = rootNode ? [rootNode] : [];
                 
                 //Iterate the queue
-                while (queue.length) {
+                while (nodeQueue.length) {
                     //Get the top node
-                    let node = queue.shift();
+                    let currentNode = nodeQueue.shift();
                     
                     //If node exists
-                    if (node) {
+                    if (currentNode) {
                         //Push the node value
-                        res.push(node.val);
+                        serializedValues.push(currentNode.value);
                         
                         //Add the left and right child
-                        queue.push(node.left || null);
-                        queue.push(node.right || null);
+                        nodeQueue.push(currentNode.left || null);
+                        nodeQueue.push(currentNode.right || null);
                     } else {
                         //Else push null
-                        res.push(null);
+                        serializedValues.push(null);
                     }
                 }
                 
                 //Remove the trailing nulls to optimize it further
-                while (res[res.length - 1] === null){ 
-                  res.pop(); 
+                while (serializedValues[serializedValues.length - 1] === null){ 
+                  serializedValues.pop(); 
                 }
               
-                return res;
+                return serializedValues;
             };
 
 
             Input:
-function Node(val) {
-  this.val = val;
+function TreeNode(value) {
+  this.value = value;
   this.left = null;
   this.right = null;
 }
 
-const tree = new Node(1);  
-tree.left = new Node(2);  
-tree.right = new Node(3);   
-tree.right.left = new Node(4);  
-tree.right.right = new Node(5);
+const sampleTree = new TreeNode(1);  
+sampleTree.left = new TreeNode(2);  
+sampleTree.right = new TreeNode(3);   
+sampleTree.right.left = new TreeNode(4);  
+sampleTree.right.right = new TreeNode(5);
 
-console.log(serializeIterative(tree));
+console.log(serializeIterative(sampleTree));
 
 Output:
 [1, 2, 3, null, null, 4, 5]
@@ -82,58 +82,58 @@ Output:
 
 
 /*************************** */
-const serializeRecursive = (root) => {
+const serializeRecursive = (rootNode) => {
     // array
-    let res = [];
+    let serializedValues = [];
 
     // recursive function to perform pre order traversal on Binary Tree
-    function traversal(node) {
+    function preorderTraverse(currentNode) {
         // check for the first null value
-        if(node === null) {
-            res.push(null);
+        if(currentNode === null) {
+            serializedValues.push(null);
             return;
         }
 
-        res.push(node.val);
-        traversal(node.left);
-        traversal(node.right)
+        serializedValues.push(currentNode.value);
+        preorderTraverse(currentNode.left);
+        preorderTraverse(currentNode.right)
     }
 
     // start the Traversal
-    traversal(root);
+    preorderTraverse(rootNode);
   
-    return res; 
+    return serializedValues; 
 };
 
 
 /************************************* */
-const deserializeIterative = (arr) => {
+const deserializeIterative = (serializedValues) => {
     //Base case
-    if (!arr.length){ 
+    if (!serializedValues.length){ 
       return null;
     }
     
     //Create the root from first value
-    const root = new Node(arr.shift());
+    const rootNode = new TreeNode(serializedValues.shift());
     
     //Create the queue
-    const queue = [root];
+    const nodeQueue = [rootNode];
   
     //Iterate the queue
-    while (queue.length) {
-        let node = queue.shift(), val;
+    while (nodeQueue.length) {
+        let currentNode = nodeQueue.shift(), nextValue;
         
         //Set the left and right child values
-        node.left = (val = arr.shift()) || val === 0 ? new Node(val) : null;
-        node.right = (val = arr.shift()) || val === 0 ? new Node(val) : null;
+        currentNode.left = (nextValue = serializedValues.shift()) || nextValue === 0 ? new TreeNode(nextValue) : null;
+        currentNode.right = (nextValue = serializedValues.shift()) || nextValue === 0 ? new TreeNode(nextValue) : null;
         
         //Add the left and right child to the queue
-        if (node.left) queue.push(node.left);
-        if (node.right) queue.push(node.right);
+        if (currentNode.left) nodeQueue.push(currentNode.left);
+        if (currentNode.right) nodeQueue.push(currentNode.right);
     }
   
     //return the tree
-    return root;
+    return rootNode;
 };
 
 
@@ -150,35 +150,35 @@ Output:
             16   25
 
 
-            const deserializeRecursive = (arr) => {
+            const deserializeRecursive = (serializedValues) => {
                 // recursive function
-                function reverseTraversal() {
+                function buildPreorderTree() {
             
                     // check for null or empty value
-                    if(arr.length == 0) {
+                    if(serializedValues.length == 0) {
                         return ;
                     }
             
                     // Remove the root node or first element
-                    const val = arr.shift();
+                    const currentValue = serializedValues.shift();
             
                     // check for the null and return null
-                    if(val == null) return null;
+                    if(currentValue == null) return null;
             
                     // Create a new Tree Node
-                    let node = new Node(val);
+                    let currentNode = new TreeNode(currentValue);
             
                     // First check for left elements in tree
-                    node.left = reverseTraversal();
+                    currentNode.left = buildPreorderTree();
             
                     // Second check for right elements in tree
-                    node.right = reverseTraversal();
+                    currentNode.right = buildPreorderTree();
             
                     // Return the node
-                    return node;
+                    return currentNode;
                 }
             
-                return reverseTraversal();
+                return buildPreorderTree();
             };
 
 

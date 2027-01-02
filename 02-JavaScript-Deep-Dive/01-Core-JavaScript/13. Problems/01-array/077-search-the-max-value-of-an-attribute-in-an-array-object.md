@@ -2,7 +2,7 @@
 
 ```js
 // Array of object
-let arr = [
+let records = [
   {
     a: 10,
     b: 25,
@@ -27,21 +27,21 @@ let arr = [
 
 // Returns max value of
 // attribute 'a' in array
-function fun(arr) {
+function findMaxAttributeA(recordList) {
   let maxValue = Number.MIN_VALUE;
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i].a > maxValue) {
-      maxValue = arr[i].a;
+  for (let index = 0; index < recordList.length; index++) {
+    if (recordList[index].a > maxValue) {
+      maxValue = recordList[index].a;
     }
   }
   return maxValue;
 }
 
-let maxValue = fun(arr);
-console.log(maxValue);
+let highestAttributeA = findMaxAttributeA(records);
+console.log(highestAttributeA);
 
 /********************************************************************** */
-let arr = [
+let sampleRecords = [
   {
     a: 10,
     b: 25,
@@ -64,17 +64,17 @@ let arr = [
   },
 ];
 
-let maxValue = Math.max.apply(
+let maxAttributeA = Math.max.apply(
   null,
-  arr.map(function (o) {
-    return o.a;
+  sampleRecords.map(function (record) {
+    return record.a;
   })
 );
 
-console.log(maxValue);
+console.log(maxAttributeA);
 
 /************************************************************* */
-let array = [
+let numericRecords = [
   { a: 1, b: 2 },
   { a: 2, b: 4 },
   { a: 3, b: 6 },
@@ -83,9 +83,9 @@ let array = [
   { a: 6, b: 12 },
 ];
 
-let maxValue = array.reduce((acc, value) => {
-  return (acc = acc > value.b ? acc : value.b);
+let maxAttributeB = numericRecords.reduce((currentMax, currentRecord) => {
+  return (currentMax = currentMax > currentRecord.b ? currentMax : currentRecord.b);
 }, 0);
 
-console.log(maxValue);
+console.log(maxAttributeB);
 ```

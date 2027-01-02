@@ -3,61 +3,64 @@
 ```js
 // 1234 to 1.2k
 // Input number
-let n = 123287342;
+let inputNumber = 123287342;
 // Display input number
-console.log(n);
+console.log(inputNumber);
 
 // Function to convert number
-function convert(val) {
+function abbreviateNumber(numberValue) {
   // Thousands, millions, billions etc..
-  let s = ["", "k", "m", "b", "t"];
+  let suffixes = ["", "k", "m", "b", "t"];
 
   // Dividing the value by 3.
-  let sNum = Math.floor(("" + val).length / 3);
+  let suffixIndex = Math.floor(("" + numberValue).length / 3);
 
   // Calculating the precised value.
-  let sVal = parseFloat(
-    (sNum != 0 ? val / Math.pow(1000, sNum) : val).toPrecision(2)
+  let scaledValue = parseFloat(
+    (suffixIndex != 0
+      ? numberValue / Math.pow(1000, suffixIndex)
+      : numberValue
+    ).toPrecision(2)
   );
 
-  if (sVal % 1 != 0) {
-    sVal = sVal.toFixed(1);
+  if (scaledValue % 1 != 0) {
+    scaledValue = scaledValue.toFixed(1);
   }
 
   // Appending the letter to precised val.
-  return sVal + s[sNum];
+  return scaledValue + suffixes[suffixIndex];
 }
 
 // Function to show converted output
-function GFG_Fun() {
+function displayAbbreviatedNumber() {
   // Display output
-  console.log("Number = " + convert(n));
+  console.log("Number = " + abbreviateNumber(inputNumber));
 }
 
-GFG_Fun();
+displayAbbreviatedNumber();
 
 /******************************************************** */
 // Input number
-let n = 1232873425;
+let largeNumber = 1232873425;
 
 // Display input number
-console.log(n);
+console.log(largeNumber);
 
 // Function to convert
-let convert = (n) => {
-  if (n < 1e3) return n;
-  if (n >= 1e3 && n < 1e6) return +(n / 1e3).toFixed(1) + "K";
-  if (n >= 1e6 && n < 1e9) return +(n / 1e6).toFixed(1) + "M";
-  if (n >= 1e9 && n < 1e12) return +(n / 1e9).toFixed(1) + "B";
-  if (n >= 1e12) return +(n / 1e12).toFixed(1) + "T";
+let formatCompactNumber = (value) => {
+  if (value < 1e3) return value;
+  if (value >= 1e3 && value < 1e6) return +(value / 1e3).toFixed(1) + "K";
+  if (value >= 1e6 && value < 1e9) return +(value / 1e6).toFixed(1) + "M";
+  if (value >= 1e9 && value < 1e12) return +(value / 1e9).toFixed(1) + "B";
+  if (value >= 1e12) return +(value / 1e12).toFixed(1) + "T";
 };
 
 // Function to display converted output
-function GFG_Fun() {
+function logCompactNumber() {
   // Display output
-  console.log("Number = " + convert(n));
+  console.log("Number = " + formatCompactNumber(largeNumber));
 }
 
 // Funcion call
-GFG_Fun();
+logCompactNumber();
 ```

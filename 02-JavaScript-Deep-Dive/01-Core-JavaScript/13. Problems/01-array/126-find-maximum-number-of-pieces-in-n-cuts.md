@@ -20,56 +20,56 @@ that can be obtained with the n cuts. Horizontal and Vertical cuts are allowed.
 // for n =7, 4 vertical 3Horizontal or 3 vertical 4Horizontal  no of pieces=20
 
 
-let input = 7; 
-let temp = parseInt(input / 2); 
-let result = ((temp + 1) * (input - temp + 1)); 
+let totalCuts = 7; 
+let halfCuts = parseInt(totalCuts / 2); 
+let maxPieces = ((halfCuts + 1) * (totalCuts - halfCuts + 1)); 
 console.log( 
- "Max pieces for n = " + input + " is " + result);
+ "Max pieces for n = " + totalCuts + " is " + maxPieces);
 
 
 /***************************************** */
 
-let input = 7; 
-let hCuts = input >> 1; 
-let vCuts = input - hCuts; 
-let result = (hCuts + 1) * (vCuts + 1); 
+let totalCuts = 7; 
+let horizontalCuts = totalCuts >> 1; 
+let verticalCuts = totalCuts - horizontalCuts; 
+let maxPieces = (horizontalCuts + 1) * (verticalCuts + 1); 
 console.log( 
- "Max pieces for n = " + input + " is " + result);
+ "Max pieces for n = " + totalCuts + " is " + maxPieces);
 
 
     /***************************** */
 
 
-    let input = 7; 
-let hCuts = 0; 
-let vCuts = 0; 
-let result = 1; 
-for (let i = 0; i < input; i++) { 
- if (i % 2 === 0) { 
-  hCuts++; 
+    let totalCuts = 7; 
+let horizontalCuts = 0; 
+let verticalCuts = 0; 
+let maxPieces = 1; 
+for (let cutIndex = 0; cutIndex < totalCuts; cutIndex++) { 
+ if (cutIndex % 2 === 0) { 
+  horizontalCuts++; 
  } else { 
-  vCuts++; 
+  verticalCuts++; 
  } 
- result = (hCuts + 1) * (vCuts + 1); 
+ maxPieces = (horizontalCuts + 1) * (verticalCuts + 1); 
 } 
 console.log( 
- "Max pieces for n = " + input + " is " + result);
+ "Max pieces for n = " + totalCuts + " is " + maxPieces);
 
     /*************************************************** */
 
 
-    function recursiveFunction(input, hCuts = true) { 
-        if (input === 0) { 
+    function calculateMaxPieces(remainingCuts, isHorizontalCut = true) { 
+        if (remainingCuts === 0) { 
             return 1; 
         } 
-        if (hCuts) { 
-            return recursiveFunction(input - 1, false) + input; 
+        if (isHorizontalCut) { 
+            return calculateMaxPieces(remainingCuts - 1, false) + remainingCuts; 
         } else { 
-            return recursiveFunction(input - 1, true) + 1; 
+            return calculateMaxPieces(remainingCuts - 1, true) + 1; 
         } 
     } 
-    let input = 7; 
-    let result = recursiveFunction(input, true); 
+    let totalCuts = 7; 
+    let maxPieces = calculateMaxPieces(totalCuts, true); 
     console.log( 
-        "Max pieces for n = " + input + " is " + result);
+        "Max pieces for n = " + totalCuts + " is " + maxPieces);
 ```

@@ -5,23 +5,23 @@ You've outlined several approaches to solving the Fibonacci problem, each with i
 #### Code
 
 ```javascript
-function fib(n) {
-  if (n < 2) return n;
-  return fib(n - 1) + fib(n - 2);
+function calculateFibonacci(termIndex) {
+  if (termIndex < 2) return termIndex;
+  return calculateFibonacci(termIndex - 1) + calculateFibonacci(termIndex - 2);
 }
 ```
 
 #### Time Complexity: **O(2^n)**
 
-- The time complexity is exponential because the function recomputes the same Fibonacci numbers multiple times, leading to redundant calculations. Each call to `fib(n)` leads to two more calls, which results in an exponential growth of function calls.
+- The time complexity is exponential because the function recomputes the same Fibonacci numbers multiple times, leading to redundant calculations. Each call to `calculateFibonacci(termIndex)` leads to two more calls, which results in an exponential growth of function calls.
 
 #### Space Complexity: **O(n)**
 
-- The space complexity is linear because of the recursive call stack. In the worst case, it will hold `n` function calls in the stack.
+- The space complexity is linear because of the recursive call stack. In the worst case, it will hold `termIndex` function calls in the stack.
 
 #### Drawbacks
 
-- **Inefficient**: This approach is slow for large `n` due to overlapping subproblems. Each Fibonacci number is recalculated multiple times.
+- **Inefficient**: This approach is slow for large `termIndex` due to overlapping subproblems. Each Fibonacci number is recalculated multiple times.
   
 ---
 
@@ -30,14 +30,15 @@ function fib(n) {
 #### Code
 
 ```javascript
-function fib(n) {
-  const cache = {};
-  function memo(n) {
-    if (n < 2) return n;
-    cache[n] ??= memo(n - 1) + memo(n - 2);
-    return cache[n];
+function calculateFibonacci(termIndex) {
+  const fibonacciCache = {};
+  function computeMemoized(currentIndex) {
+    if (currentIndex < 2) return currentIndex;
+    fibonacciCache[currentIndex] ??=
+      computeMemoized(currentIndex - 1) + computeMemoized(currentIndex - 2);
+    return fibonacciCache[currentIndex];
   }
-  return memo(n);
+  return computeMemoized(termIndex);
 }
 ```
 
@@ -51,7 +52,7 @@ function fib(n) {
 
 #### Drawbacks
 
-- **Still uses recursion**: Although memoization reduces the number of calls, it's still recursive, so it may be harder to debug for larger values of `n`.
+- **Still uses recursion**: Although memoization reduces the number of calls, it's still recursive, so it may be harder to debug for larger values of `termIndex`.
 
 ---
 
@@ -60,26 +61,26 @@ function fib(n) {
 #### Code
 
 ```javascript
-function fib(n) {
-  const res = [0, 1, 1];
-  for (let i = 3; i <= n; i++) {
-    res.push(res[i - 1] + res[i - 2]);
+function calculateFibonacci(termIndex) {
+  const fibonacciSequence = [0, 1, 1];
+  for (let index = 3; index <= termIndex; index++) {
+    fibonacciSequence.push(fibonacciSequence[index - 1] + fibonacciSequence[index - 2]);
   }
-  return res[n];
+  return fibonacciSequence[termIndex];
 }
 ```
 
 #### Time Complexity: **O(n)**
 
-- The time complexity is linear because we loop through all values from `2` to `n` to calculate the Fibonacci numbers.
+- The time complexity is linear because we loop through all values from `2` to `termIndex` to calculate the Fibonacci numbers.
 
 #### Space Complexity: **O(n)**
 
-- The space complexity is linear due to the array storing all Fibonacci numbers up to `n`.
+- The space complexity is linear due to the array storing all Fibonacci numbers up to `termIndex`.
 
 #### Drawbacks
 
-- **Space inefficiency**: Although the time complexity is optimal, this approach uses an array to store all Fibonacci numbers, which may not be space-efficient for very large `n`.
+- **Space inefficiency**: Although the time complexity is optimal, this approach uses an array to store all Fibonacci numbers, which may not be space-efficient for very large `termIndex`.
 
 ---
 
@@ -88,19 +89,19 @@ function fib(n) {
 #### Code
 
 ```javascript
-function fib(n) {
-  if (n < 2) return n;
-  const res = [1, 1];
-  for (let i = 2; i < n; i++) {
-    [res[0], res[1]] = [res[1], res[0] + res[1]];
+function calculateFibonacci(termIndex) {
+  if (termIndex < 2) return termIndex;
+  const recentPair = [1, 1];
+  for (let index = 2; index < termIndex; index++) {
+    [recentPair[0], recentPair[1]] = [recentPair[1], recentPair[0] + recentPair[1]];
   }
-  return res[1];
+  return recentPair[1];
 }
 ```
 
 #### Time Complexity: **O(n)**
 
-- The time complexity is still linear because we loop through all values from `2` to `n` to calculate the Fibonacci numbers.
+- The time complexity is still linear because we loop through all values from `2` to `termIndex` to calculate the Fibonacci numbers.
 
 #### Space Complexity: **O(1)**
 
@@ -117,11 +118,12 @@ function fib(n) {
 #### Code
 
 ```javascript
-function fib(n) {
-  const A = (1 + Math.sqrt(5)) / 2;
-  const B = (1 - Math.sqrt(5)) / 2;
-  const fib = (Math.pow(A, n) - Math.pow(B, n)) / Math.sqrt(5);
-  return Math.floor(fib);
+function calculateFibonacci(termIndex) {
+  const goldenRatio = (1 + Math.sqrt(5)) / 2;
+  const conjugateRatio = (1 - Math.sqrt(5)) / 2;
+  const estimatedFibonacci =
+    (Math.pow(goldenRatio, termIndex) - Math.pow(conjugateRatio, termIndex)) / Math.sqrt(5);
+  return Math.floor(estimatedFibonacci);
 }
 ```
 
@@ -135,7 +137,7 @@ function fib(n) {
 
 #### Drawbacks
 
-- **Precision issues**: Due to the nature of floating-point arithmetic, this method can cause inaccuracies for large `n`. The result might not be an exact integer due to rounding errors in `Math.pow`.
+- **Precision issues**: Due to the nature of floating-point arithmetic, this method can cause inaccuracies for large `termIndex`. The result might not be an exact integer due to rounding errors in `Math.pow`.
 
 ---
 
@@ -144,24 +146,26 @@ function fib(n) {
 #### Code (Memoized Recursion)
 
 ```javascript
-function fib(n, memo = {}) {
-  if (n == 0 || n == 1) return n;
-  if (memo[n]) return memo[n];
-  memo[n] = fib(n - 2, memo) + fib(n - 1, memo);
-  return memo[n];
+function calculateFibonacci(termIndex, memoCache = {}) {
+  if (termIndex == 0 || termIndex == 1) return termIndex;
+  if (memoCache[termIndex]) return memoCache[termIndex];
+  memoCache[termIndex] =
+    calculateFibonacci(termIndex - 2, memoCache) +
+    calculateFibonacci(termIndex - 1, memoCache);
+  return memoCache[termIndex];
 }
 ```
 
 - **Time Complexity**: **O(n)** - As mentioned earlier, memoization reduces the number of redundant calculations, making this approach linear.
-- **Space Complexity**: **O(n)** - We store intermediate results in the `memo` object.
+- **Space Complexity**: **O(n)** - We store intermediate results in the `memoCache` object.
 
 #### Code (Tail Recursion)
 
 ```javascript
-function fib(n, pre1 = 0, pre2 = 1) {
-  if (n == 0) return 0;
-  if (n == 1) return pre2;
-  return fib(n - 1, pre2, pre1 + pre2);
+function calculateFibonacci(remainingSteps, previousValue = 0, currentValue = 1) {
+  if (remainingSteps == 0) return 0;
+  if (remainingSteps == 1) return currentValue;
+  return calculateFibonacci(remainingSteps - 1, currentValue, previousValue + currentValue);
 }
 ```
 
@@ -172,11 +176,11 @@ function fib(n, pre1 = 0, pre2 = 1) {
 
 ### **Final Recommendations:**
 
-1. **For small `n` and simple code**: The naive recursive approach can be useful for its simplicity but is not practical for large `n`.
+1. **For small `termIndex` and simple code**: The naive recursive approach can be useful for its simplicity but is not practical for large `termIndex`.
 
-2. **For large `n` with high performance**: The **tabulation** approach with **space optimization** (Approach 4) is the most efficient, as it reduces space complexity to **O(1)** while maintaining **O(n)** time complexity.
+2. **For large `termIndex` with high performance**: The **tabulation** approach with **space optimization** (Approach 4) is the most efficient, as it reduces space complexity to **O(1)** while maintaining **O(n)** time complexity.
 
-3. **For mathematical elegance (but limited use for large `n`)**: The **Binet's formula** (Approach 5) can be useful for small values of `n`, but it is prone to inaccuracies with large `n` due to floating-point precision errors.
+3. **For mathematical elegance (but limited use for large `termIndex`)**: The **Binet's formula** (Approach 5) can be useful for small values of `termIndex`, but it is prone to inaccuracies with large `termIndex` due to floating-point precision errors.
 
 4. **For flexibility and caching**: **Memoization** (Approaches 2, 6) provides a good balance of performance and readability, especially when reusing intermediate results, though space complexity is **O(n)**.
 
@@ -217,28 +221,28 @@ F(5) = F(4) + F(3)
 ## **2. Approach 1: Naive recursion**
 
 ```javascript
-function fib(n) {
-  if (n < 2) return n;
+function calculateFibonacci(termIndex) {
+  if (termIndex < 2) return termIndex;
 
-  return fib(n - 1) + fib(n - 2);
+  return calculateFibonacci(termIndex - 1) + calculateFibonacci(termIndex - 2);
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 ### **How recursion works**
 
-For `fib(5)`:
+For `calculateFibonacci(5)`:
 
-**fib(5)**
+**calculateFibonacci(5)**
 
-**fib(4)**
+**calculateFibonacci(4)**
 
-fib(3) + fib(2)
+calculateFibonacci(3) + calculateFibonacci(2)
 
-**fib(3)**
+**calculateFibonacci(3)**
 
-fib(2) + fib(1)
+calculateFibonacci(2) + calculateFibonacci(1)
 
 Repeated subproblems are calculated multiple times.
 
@@ -249,35 +253,37 @@ Repeated subproblems are calculated multiple times.
 
 **Problem:** The same Fibonacci values are calculated repeatedly.
 
-For example, `fib(3)` is calculated more than once when calculating `fib(5)`.
+For example, `calculateFibonacci(3)` is calculated more than once when calculating `calculateFibonacci(5)`.
 
 ## **3. Approach 2: Memoization (Top-down DP)**
 
 Memoization stores previously calculated results.
 
 ```javascript
-function fib(n, memo = {}) {
-  if (n < 2) return n;
+function calculateFibonacci(termIndex, memoCache = {}) {
+  if (termIndex < 2) return termIndex;
 
-  if (memo[n] !== undefined) {
-    return memo[n];
+  if (memoCache[termIndex] !== undefined) {
+    return memoCache[termIndex];
   }
 
-  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+  memoCache[termIndex] =
+    calculateFibonacci(termIndex - 1, memoCache) +
+    calculateFibonacci(termIndex - 2, memoCache);
 
-  return memo[n];
+  return memoCache[termIndex];
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 ### **How it works**
 
-For `fib(5)`:
+For `calculateFibonacci(5)`:
 
-1. Calculate `fib(4)` and `fib(3)`.
-2. Store calculated values in `memo`.
-3. When `fib(3)` is needed again, return its cached value.
+1. Calculate `calculateFibonacci(4)` and `calculateFibonacci(3)`.
+2. Store calculated values in `memoCache`.
+3. When `calculateFibonacci(3)` is needed again, return its cached value.
 4. Avoid repeating calculations.
 
 **Complexity:**
@@ -288,42 +294,43 @@ For `fib(5)`:
 **Important correction:** Your original implementation uses:
 
 ```javascript
-cache[n] ??= memo(n - 1) + memo(n - 2);
+fibonacciCache[currentIndex] ??=
+  computeMemoized(currentIndex - 1) + computeMemoized(currentIndex - 2);
 ```
 
-This is valid. However, checking `memo[n]` directly can be less reliable if a cached result could be zero. Prefer `memo[n] !== undefined`.
+This is valid. However, checking `memoCache[termIndex]` directly can be less reliable if a cached result could be zero. Prefer `memoCache[termIndex] !== undefined`.
 
 ## **4. Approach 3: Tabulation (Bottom-up DP)**
 
 Instead of recursion, calculate values from the beginning.
 
 ```javascript
-function fib(n) {
-  if (n < 2) return n;
+function calculateFibonacci(termIndex) {
+  if (termIndex < 2) return termIndex;
 
-  const dp = [0, 1];
+  const fibonacciTable = [0, 1];
 
-  for (let i = 2; i <= n; i++) {
-    dp[i] = dp[i - 1] + dp[i - 2];
+  for (let index = 2; index <= termIndex; index++) {
+    fibonacciTable[index] = fibonacciTable[index - 1] + fibonacciTable[index - 2];
   }
 
-  return dp[n];
+  return fibonacciTable[termIndex];
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 ### **Step-by-step execution**
 
-For `fib(6)`:
+For `calculateFibonacci(6)`:
 
-| Iteration | dp[i - 1] | dp[i - 2] | dp[i] |
-| --------- | --------- | --------- | ----- |
-| 2         | 1         | 0         | 1     |
-| 3         | 1         | 1         | 2     |
-| 4         | 2         | 1         | 3     |
-| 5         | 3         | 2         | 5     |
-| 6         | 5         | 3         | 8     |
+| Iteration | fibonacciTable[index - 1] | fibonacciTable[index - 2] | fibonacciTable[index] |
+| --------- | ------------------------- | ------------------------- | --------------------- |
+| 2         | 1                         | 0                         | 1                     |
+| 3         | 1                         | 1                         | 2                     |
+| 4         | 2                         | 1                         | 3                     |
+| 5         | 3                         | 2                         | 5                     |
+| 6         | 5                         | 3                         | 8                     |
 
 **Complexity:**
 
@@ -339,37 +346,37 @@ Recommended for standard interviews
 We don't need to store the entire Fibonacci sequence. We only need the previous two values.
 
 ```javascript
-function fib(n) {
-  if (n < 2) return n;
+function calculateFibonacci(termIndex) {
+  if (termIndex < 2) return termIndex;
 
-  let prev = 0;
-  let curr = 1;
+  let previousValue = 0;
+  let currentValue = 1;
 
-  for (let i = 2; i <= n; i++) {
-    const next = prev + curr;
+  for (let index = 2; index <= termIndex; index++) {
+    const nextValue = previousValue + currentValue;
 
-    prev = curr;
-    curr = next;
+    previousValue = currentValue;
+    currentValue = nextValue;
   }
 
-  return curr;
+  return currentValue;
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 ### **Step-by-step execution**
 
-For `fib(6)`:
+For `calculateFibonacci(6)`:
 
-| Iteration | prev | curr | next |
-| --------- | ---- | ---- | ---- |
-| Initial   | 0    | 1    | -    |
-| 2         | 1    | 1    | 1    |
-| 3         | 1    | 2    | 2    |
-| 4         | 2    | 3    | 3    |
-| 5         | 3    | 5    | 5    |
-| 6         | 5    | 8    | 8    |
+| Iteration | previousValue | currentValue | nextValue |
+| --------- | ------------- | ------------ | --------- |
+| Initial   | 0             | 1            | -         |
+| 2         | 1             | 1            | 1         |
+| 3         | 1             | 2            | 2         |
+| 4         | 2             | 3            | 3         |
+| 5         | 3             | 5            | 5         |
+| 6         | 5             | 8            | 8         |
 
 Only two variables are maintained.
 
@@ -395,18 +402,18 @@ Where:
 ### **JavaScript implementation**
 
 ```javascript
-function fib(n) {
-  const sqrt5 = Math.sqrt(5);
+function calculateFibonacci(termIndex) {
+  const squareRootOfFive = Math.sqrt(5);
 
-  const phi = (1 + sqrt5) / 2;
-  const psi = (1 - sqrt5) / 2;
+  const goldenRatio = (1 + squareRootOfFive) / 2;
+  const conjugateRatio = (1 - squareRootOfFive) / 2;
 
   return Math.round(
-    (Math.pow(phi, n) - Math.pow(psi, n)) / sqrt5
+    (Math.pow(goldenRatio, termIndex) - Math.pow(conjugateRatio, termIndex)) / squareRootOfFive
   );
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 **Important correction:** Use `Math.round()` rather than `Math.floor()` to compensate for floating-point rounding errors in ordinary small cases.
@@ -416,21 +423,21 @@ console.log(fib(6)); // 8
 - Arithmetic operation count: \\(O(1)\\).
 - Space: \\(O(1)\\).
 
-However, this is not truly constant-time for arbitrary-size integers. Floating-point precision and exponentiation costs become important as `n` grows.
+However, this is not truly constant-time for arbitrary-size integers. Floating-point precision and exponentiation costs become important as `termIndex` grows.
 
 ## **7. Approach 6: Tail recursion**
 
 Your tail-recursive approach is correct in principle.
 
 ```javascript
-function fib(n, prev = 0, curr = 1) {
-  if (n === 0) return prev;
-  if (n === 1) return curr;
+function calculateFibonacci(remainingSteps, previousValue = 0, currentValue = 1) {
+  if (remainingSteps === 0) return previousValue;
+  if (remainingSteps === 1) return currentValue;
 
-  return fib(n - 1, curr, prev + curr);
+  return calculateFibonacci(remainingSteps - 1, currentValue, previousValue + currentValue);
 }
 
-console.log(fib(6)); // 8
+console.log(calculateFibonacci(6)); // 8
 ```
 
 ### **Why is it called tail recursion?**
@@ -438,7 +445,7 @@ console.log(fib(6)); // 8
 Because the recursive function call is the final operation.
 
 ```javascript
-return fib(n - 1, curr, prev + curr);
+return calculateFibonacci(remainingSteps - 1, currentValue, previousValue + currentValue);
 ```
 
 There is no additional calculation after the recursive call returns.
@@ -452,7 +459,7 @@ JavaScript does not provide reliable proper tail-call optimization across common
 
 ## **8. Advanced approach: Fast doubling**
 
-This is a useful senior-level optimization when `n` is large.
+This is a useful senior-level optimization when `termIndex` is large.
 
 It uses these mathematical identities:
 
@@ -463,33 +470,33 @@ It uses these mathematical identities:
 ### **Implementation using BigInt**
 
 ```javascript
-function fib(n) {
-  if (!Number.isSafeInteger(n) || n < 0) {
-    throw new Error("n must be a non-negative safe integer");
+function calculateFibonacci(termIndex) {
+  if (!Number.isSafeInteger(termIndex) || termIndex < 0) {
+    throw new Error("termIndex must be a non-negative safe integer");
   }
 
-  function fastDoubling(n) {
-    if (n === 0) {
+  function computeFibonacciPair(currentIndex) {
+    if (currentIndex === 0) {
       return [0n, 1n];
     }
 
-    const [a, b] = fastDoubling(Math.floor(n / 2));
+    const [currentFibonacci, nextFibonacci] = computeFibonacciPair(Math.floor(currentIndex / 2));
 
-    const c = a * (2n * b - a);
-    const d = a * a + b * b;
+    const evenIndexFibonacci = currentFibonacci * (2n * nextFibonacci - currentFibonacci);
+    const oddIndexFibonacci = currentFibonacci * currentFibonacci + nextFibonacci * nextFibonacci;
 
-    if (n % 2 === 0) {
-      return [c, d];
+    if (currentIndex % 2 === 0) {
+      return [evenIndexFibonacci, oddIndexFibonacci];
     }
 
-    return [d, c + d];
+    return [oddIndexFibonacci, evenIndexFibonacci + oddIndexFibonacci];
   }
 
-  return fastDoubling(n)[0];
+  return computeFibonacciPair(termIndex)[0];
 }
 
-console.log(fib(6).toString());  // "8"
-console.log(fib(100).toString()); // "354224848179261915075"
+console.log(calculateFibonacci(6).toString());  // "8"
+console.log(calculateFibonacci(100).toString()); // "354224848179261915075"
 ```
 
 **Complexity:**

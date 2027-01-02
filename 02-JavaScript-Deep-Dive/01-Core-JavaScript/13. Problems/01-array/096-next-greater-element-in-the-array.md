@@ -10,66 +10,66 @@ Output:
 2 ---> 25
 25 ----> -1
 
-let nextGreater = (arr, n = arr.length) => {
-    for(let i = 0; i < n; i++){
-      let next = -1;
+let printNextGreaterElements = (numbers, arrayLength = numbers.length) => {
+    for(let currentIndex = 0; currentIndex < arrayLength; currentIndex++){
+      let nextGreaterValue = -1;
   
       //Find the next greater element
-      for(let j = i; j < n; j++){
-        if(arr[i] < arr[j]){
-          next = arr[j];
+      for(let searchIndex = currentIndex; searchIndex < arrayLength; searchIndex++){
+        if(numbers[currentIndex] < numbers[searchIndex]){
+          nextGreaterValue = numbers[searchIndex];
           break;
         }
       }
       
-      console.log(next);
+      console.log(nextGreaterValue);
     }
   }
 
 
-  let nextGreaterWithStack = (arr, n = arr.length) => {
-    let stack = new stackUsingLL();
-    let element, next;
+  let printNextGreaterWithStack = (numbers, arrayLength = numbers.length) => {
+    let pendingStack = new stackUsingLL();
+    let poppedElement, currentElement;
     
     //push the first element in the stack
-    stack.push(arr[0]);
+    pendingStack.push(numbers[0]);
     
-    for(let i = 0; i < n; i++){
-      next = arr[i];
+    for(let currentIndex = 0; currentIndex < arrayLength; currentIndex++){
+      currentElement = numbers[currentIndex];
       
-      if(!stack.isEmpty()){
-        element = stack.pop();
+      if(!pendingStack.isEmpty()){
+        poppedElement = pendingStack.pop();
         
         //Print the next greater element
-        while(element < next){
-          console.log(next);
-          if(stack.isEmpty()){
+        while(poppedElement < currentElement){
+          console.log(currentElement);
+          if(pendingStack.isEmpty()){
             break;
           }
           
-          element = stack.pop();
+          poppedElement = pendingStack.pop();
         }
         
         //If next element is smaller then add it to the stack
-        if(element > next){
-          stack.push(element)
+        if(poppedElement > currentElement){
+          pendingStack.push(poppedElement)
         }
       }
       
-      stack.push(next);
+      pendingStack.push(currentElement);
     }
     
     //Print the remaining next greaters
-    while(!stack.isEmpty()){
-      element = stack.pop();
-      next = -1;
-      console.log(next);
+    while(!pendingStack.isEmpty()){
+      poppedElement = pendingStack.pop();
+      currentElement = -1;
+      console.log(currentElement);
     }
   }
 
 
   Input:
-nextGreater([11, 13, 21, 3]);
+printNextGreaterElements([11, 13, 21, 3]);
 
 Output:
 13

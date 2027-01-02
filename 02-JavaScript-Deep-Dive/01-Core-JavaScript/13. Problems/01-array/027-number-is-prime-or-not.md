@@ -31,28 +31,28 @@ Examples:
 Your code:
 
 ```javascript
-function p() {
-  let n,
-    i,
-    flag = true;
+function checkPrimeAllDivisors() {
+  let targetNumber,
+    divisor,
+    isPrime = true;
 
-  n = 4;
+  targetNumber = 4;
 
-  for (i = 2; i <= n - 1; i++) {
-    if (n % i == 0) {
-      flag = false;
+  for (divisor = 2; divisor <= targetNumber - 1; divisor++) {
+    if (targetNumber % divisor == 0) {
+      isPrime = false;
       break;
     }
   }
 
-  if (flag == true) {
-    console.log(n + " is prime");
+  if (isPrime == true) {
+    console.log(targetNumber + " is prime");
   } else {
-    console.log(n + " is not prime");
+    console.log(targetNumber + " is not prime");
   }
 }
 
-p();
+checkPrimeAllDivisors();
 ```
 
 Output:
@@ -63,11 +63,11 @@ Output:
 
 ### **Explanation**
 
-For `n = 4`:
+For `targetNumber = 4`:
 
-| i   | 4 % i | Result    |
-| --- | ----- | --------- |
-| 2   | 0     | Divisible |
+| divisor | 4 % divisor | Result    |
+| ------- | ----------- | --------- |
+| 2       | 0           | Divisible |
 
 Since `4 % 2 === 0`, we know that 4 is not prime.
 
@@ -75,7 +75,7 @@ The `break` statement stops the loop immediately.
 
 ### **Problem with this approach**
 
-You check every number from `2` to `n - 1`.
+You check every number from `2` to `targetNumber - 1`.
 
 For a large number, this performs unnecessary iterations.
 
@@ -88,9 +88,9 @@ For a large number, this performs unnecessary iterations.
 Your second implementation:
 
 ```javascript
-function check(p) {
-  for (let i = 3; i <= Math.sqrt(p); i += 2) {
-    if (p % i === 0) {
+function checkOddDivisor(candidateNumber) {
+  for (let divisor = 3; divisor <= Math.sqrt(candidateNumber); divisor += 2) {
+    if (candidateNumber % divisor === 0) {
       return true;
     }
   }
@@ -98,19 +98,19 @@ function check(p) {
   return false;
 }
 
-function p() {
-  let n = 100;
+function printPrimeStatus() {
+  let targetNumber = 100;
 
-  if (n % 2 === 0) {
-    console.log(n + " is not prime");
-  } else if (check(n)) {
-    console.log(n + " is not prime");
+  if (targetNumber % 2 === 0) {
+    console.log(targetNumber + " is not prime");
+  } else if (checkOddDivisor(targetNumber)) {
+    console.log(targetNumber + " is not prime");
   } else {
-    console.log(n + " is prime");
+    console.log(targetNumber + " is prime");
   }
 }
 
-p();
+printPrimeStatus();
 ```
 
 Output:
@@ -130,19 +130,19 @@ If a number greater than 2 is divisible by 2, it cannot be prime.
 **Optimization 2: Check only odd divisors.**
 
 ```javascript
-for (let i = 3; i <= Math.sqrt(p); i += 2)
+for (let divisor = 3; divisor <= Math.sqrt(candidateNumber); divisor += 2)
 ```
 
 - Start at 3.
 - Increment by 2 to skip even numbers.
-- Stop at the square root of `p`.
+- Stop at the square root of `candidateNumber`.
 
 ### **Why do we check only up to the square root?**
 
 Suppose:
 
 ```plaintext
-n = 36
+targetNumber = 36
 
 36 = 2 × 18
 36 = 3 × 12
@@ -169,22 +169,22 @@ Once we reach 6, every remaining divisor would have a matching factor already co
 
 ### **Important bug in your second approach**
 
-Your `check()` function only checks odd divisors starting from 3.
+Your `checkOddDivisor()` function only checks odd divisors starting from 3.
 
 It does not handle the number `1`, `0`, negative numbers, or the number `2` correctly by itself.
 
 For example:
 
 ```javascript
-check(9); // true
-check(7); // false
-check(1); // false
-check(2); // false
+checkOddDivisor(9); // true
+checkOddDivisor(7); // false
+checkOddDivisor(1); // false
+checkOddDivisor(2); // false
 ```
 
 The last three return values do not independently tell whether the number is prime.
 
-Also, the function name `check` and its return value are confusing: it returns `true` when a divisor is found, meaning the number is composite.
+Also, the function name `checkOddDivisor` and its return value are confusing: it returns `true` when a divisor is found, meaning the number is composite.
 
 A clearer name would be `hasOddDivisor`.
 
@@ -193,21 +193,21 @@ A clearer name would be `hasOddDivisor`.
 I recommend combining both approaches into one function.
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  if (n === 2) {
+  if (candidateNumber === 2) {
     return true;
   }
 
-  if (n % 2 === 0) {
+  if (candidateNumber % 2 === 0) {
     return false;
   }
 
-  for (let i = 3; i <= Math.sqrt(n); i += 2) {
-    if (n % i === 0) {
+  for (let divisor = 3; divisor <= Math.sqrt(candidateNumber); divisor += 2) {
+    if (candidateNumber % divisor === 0) {
       return false;
     }
   }
@@ -237,13 +237,13 @@ This is a good solution for general JavaScript interview questions involving saf
 We don't actually need to skip even numbers to achieve O(√N).
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  for (let i = 2; i <= Math.sqrt(n); i++) {
-    if (n % i === 0) {
+  for (let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) {
+    if (candidateNumber % divisor === 0) {
       return false;
     }
   }
@@ -267,21 +267,21 @@ Numbers in the other positions are divisible by 2 or 3.
 We can therefore check potential divisors in pairs, skipping multiples of 2 and 3.
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  if (n <= 3) {
+  if (candidateNumber <= 3) {
     return true;
   }
 
-  if (n % 2 === 0 || n % 3 === 0) {
+  if (candidateNumber % 2 === 0 || candidateNumber % 3 === 0) {
     return false;
   }
 
-  for (let i = 5; i <= Math.sqrt(n); i += 6) {
-    if (n % i === 0 || n % (i + 2) === 0) {
+  for (let divisor = 5; divisor <= Math.sqrt(candidateNumber); divisor += 6) {
+    if (candidateNumber % divisor === 0 || candidateNumber % (divisor + 2) === 0) {
       return false;
     }
   }
@@ -340,7 +340,7 @@ This reduces the number of divisibility checks, although the asymptotic complexi
 9. How would you implement the Sieve of Eratosthenes?
 10. How would you check whether a number is a palindrome prime (a number that is both prime and a palindrome)?
 
-**Interview takeaway:** First handle `n <= 1`, then handle `2`, eliminate even numbers, and check odd divisors only up to `√n`. This is a clean and efficient solution for ordinary JavaScript integer inputs.
+**Interview takeaway:** First handle `candidateNumber <= 1`, then handle `2`, eliminate even numbers, and check odd divisors only up to `√candidateNumber`. This is a clean and efficient solution for ordinary JavaScript integer inputs.
 
 # **Prime Numbers – 10 JavaScript Interview Follow-up Questions**
 
@@ -353,7 +353,7 @@ We'll use the optimized prime-checking logic as the foundation and build more ad
 **Input:**
 
 ```javascript
-n = 20;
+upperLimit = 20;
 ```
 
 **Output:**
@@ -365,26 +365,26 @@ n = 20;
 ### **Approach 1: Check every number**
 
 ```javascript
-function isPrime(n) {
-  if (n <= 1) return false;
+function isPrime(candidateNumber) {
+  if (candidateNumber <= 1) return false;
 
-  for (let i = 2; i <= Math.sqrt(n); i++) {
-    if (n % i === 0) return false;
+  for (let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) {
+    if (candidateNumber % divisor === 0) return false;
   }
 
   return true;
 }
 
-function findPrimes(n) {
-  const result = [];
+function findPrimes(upperLimit) {
+  const primes = [];
 
-  for (let i = 2; i <= n; i++) {
-    if (isPrime(i)) {
-      result.push(i);
+  for (let candidate = 2; candidate <= upperLimit; candidate++) {
+    if (isPrime(candidate)) {
+      primes.push(candidate);
     }
   }
 
-  return result;
+  return primes;
 }
 
 console.log(findPrimes(20));
@@ -400,25 +400,25 @@ console.log(findPrimes(20));
 This is more efficient when finding all primes up to a given limit.
 
 ```javascript
-function findPrimes(n) {
-  if (n < 2) return [];
+function findPrimes(upperLimit) {
+  if (upperLimit < 2) return [];
 
-  const isPrime = new Array(n + 1).fill(true);
+  const primeFlags = new Array(upperLimit + 1).fill(true);
 
-  isPrime[0] = false;
-  isPrime[1] = false;
+  primeFlags[0] = false;
+  primeFlags[1] = false;
 
-  for (let i = 2; i * i <= n; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        isPrime[j] = false;
+  for (let factor = 2; factor * factor <= upperLimit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= upperLimit; multiple += factor) {
+        primeFlags[multiple] = false;
       }
     }
   }
 
-  return isPrime
-    .map((prime, index) => (prime ? index : -1))
-    .filter((num) => num !== -1);
+  return primeFlags
+    .map((isEntryPrime, numberIndex) => (isEntryPrime ? numberIndex : -1))
+    .filter((primeValue) => primeValue !== -1);
 }
 
 console.log(findPrimes(20));
@@ -508,9 +508,9 @@ Multiples of each prime are eliminated, leaving the primes.
 
 Start with 2, mark its multiples as composite, then move to 3, 5, and so on.
 
-Why start marking from `i * i`?
+Why start marking from `factor * factor`?
 
-Because smaller multiples of `i` have already been marked by smaller prime factors.
+Because smaller multiples of `factor` have already been marked by smaller prime factors.
 
 **Complexity:**
 
@@ -524,7 +524,7 @@ Because smaller multiples of `i` have already been marked by smaller prime facto
 **Input:**
 
 ```javascript
-n = 5;
+targetCount = 5;
 ```
 
 **Output:**
@@ -536,29 +536,29 @@ n = 5;
 ### **Solution**
 
 ```javascript
-function isPrime(n) {
-  if (n <= 1) return false;
+function isPrime(candidateNumber) {
+  if (candidateNumber <= 1) return false;
 
-  for (let i = 2; i <= Math.sqrt(n); i++) {
-    if (n % i === 0) return false;
+  for (let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) {
+    if (candidateNumber % divisor === 0) return false;
   }
 
   return true;
 }
 
-function firstNPrimes(n) {
-  const result = [];
+function firstNPrimes(targetCount) {
+  const primes = [];
   let candidate = 2;
 
-  while (result.length < n) {
+  while (primes.length < targetCount) {
     if (isPrime(candidate)) {
-      result.push(candidate);
+      primes.push(candidate);
     }
 
     candidate++;
   }
 
-  return result;
+  return primes;
 }
 
 console.log(firstNPrimes(5));
@@ -583,7 +583,7 @@ If two primes are equally close, return the smaller one.
 **Input:**
 
 ```javascript
-n = 20;
+targetNumber = 20;
 ```
 
 **Output:**
@@ -595,31 +595,31 @@ n = 20;
 ### **Solution**
 
 ```javascript
-function isPrime(n) {
-  if (n <= 1) return false;
+function isPrime(candidateNumber) {
+  if (candidateNumber <= 1) return false;
 
-  for (let i = 2; i <= Math.sqrt(n); i++) {
-    if (n % i === 0) return false;
+  for (let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) {
+    if (candidateNumber % divisor === 0) return false;
   }
 
   return true;
 }
 
-function nearestPrime(n) {
-  if (n <= 2) return 2;
+function nearestPrime(targetNumber) {
+  if (targetNumber <= 2) return 2;
 
   let distance = 0;
 
   while (true) {
-    const lower = n - distance;
-    const upper = n + distance;
+    const lowerCandidate = targetNumber - distance;
+    const upperCandidate = targetNumber + distance;
 
-    if (lower >= 2 && isPrime(lower)) {
-      return lower;
+    if (lowerCandidate >= 2 && isPrime(lowerCandidate)) {
+      return lowerCandidate;
     }
 
-    if (isPrime(upper)) {
-      return upper;
+    if (isPrime(upperCandidate)) {
+      return upperCandidate;
     }
 
     distance++;
@@ -652,7 +652,7 @@ Return 19.
 **Input:**
 
 ```javascript
-n = 60;
+targetNumber = 60;
 ```
 
 **Output:**
@@ -664,27 +664,29 @@ n = 60;
 ### **Solution**
 
 ```javascript
-function primeFactors(n) {
+function primeFactors(targetNumber) {
   const factors = [];
 
-  if (!Number.isSafeInteger(n) || n < 2) {
+  if (!Number.isSafeInteger(targetNumber) || targetNumber < 2) {
     return factors;
   }
 
-  while (n % 2 === 0) {
+  let remainingNumber = targetNumber;
+
+  while (remainingNumber % 2 === 0) {
     factors.push(2);
-    n /= 2;
+    remainingNumber /= 2;
   }
 
-  for (let i = 3; i <= Math.sqrt(n); i += 2) {
-    while (n % i === 0) {
-      factors.push(i);
-      n /= i;
+  for (let divisor = 3; divisor <= Math.sqrt(remainingNumber); divisor += 2) {
+    while (remainingNumber % divisor === 0) {
+      factors.push(divisor);
+      remainingNumber /= divisor;
     }
   }
 
-  if (n > 1) {
-    factors.push(n);
+  if (remainingNumber > 1) {
+    factors.push(remainingNumber);
   }
 
   return factors;
@@ -725,7 +727,7 @@ Give feedback
 **Input:**
 
 ```javascript
-n = 60;
+targetNumber = 60;
 ```
 
 **Output:**
@@ -739,30 +741,31 @@ n = 60;
 We can repeatedly divide the number by its smallest prime factors. The last remaining factor, if greater than 1, is the largest prime factor.
 
 ```javascript
-function largestPrimeFactor(n) {
-  if (!Number.isSafeInteger(n) || n < 2) {
+function largestPrimeFactor(targetNumber) {
+  if (!Number.isSafeInteger(targetNumber) || targetNumber < 2) {
     return null;
   }
 
-  let largest = null;
+  let remainingNumber = targetNumber;
+  let largestFactor = null;
 
-  while (n % 2 === 0) {
-    largest = 2;
-    n /= 2;
+  while (remainingNumber % 2 === 0) {
+    largestFactor = 2;
+    remainingNumber /= 2;
   }
 
-  for (let i = 3; i <= Math.sqrt(n); i += 2) {
-    while (n % i === 0) {
-      largest = i;
-      n /= i;
+  for (let divisor = 3; divisor <= Math.sqrt(remainingNumber); divisor += 2) {
+    while (remainingNumber % divisor === 0) {
+      largestFactor = divisor;
+      remainingNumber /= divisor;
     }
   }
 
-  if (n > 1) {
-    largest = n;
+  if (remainingNumber > 1) {
+    largestFactor = remainingNumber;
   }
 
-  return largest;
+  return largestFactor;
 }
 
 console.log(largestPrimeFactor(60)); // 5
@@ -770,7 +773,7 @@ console.log(largestPrimeFactor(13195)); // 29
 console.log(largestPrimeFactor(17)); // 17
 ```
 
-**Dry run:&#x20;**`n = 60`
+**Dry run:&#x20;**`targetNumber = 60`
 
 ```plaintext
 60 → divide by 2 → 30
@@ -803,23 +806,27 @@ Examples:
 ### **Solution**
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  if (n === 2) return true;
-  if (n % 2 === 0) return false;
+  if (candidateNumber === 2) return true;
+  if (candidateNumber % 2 === 0) return false;
 
-  for (let i = 3; i <= Math.sqrt(n); i += 2) {
-    if (n % i === 0) return false;
+  for (let divisor = 3; divisor <= Math.sqrt(candidateNumber); divisor += 2) {
+    if (candidateNumber % divisor === 0) return false;
   }
 
   return true;
 }
 
-function areTwinPrimes(a, b) {
-  return Math.abs(a - b) === 2 && isPrime(a) && isPrime(b);
+function areTwinPrimes(firstNumber, secondNumber) {
+  return (
+    Math.abs(firstNumber - secondNumber) === 2 &&
+    isPrime(firstNumber) &&
+    isPrime(secondNumber)
+  );
 }
 
 console.log(areTwinPrimes(3, 5)); // true
@@ -829,38 +836,38 @@ console.log(areTwinPrimes(7, 13)); // false
 
 **Complexity:**
 
-- Time: O(√max(a, b))
+- Time: O(√max(firstNumber, secondNumber))
 - Space: O(1)
 
 **Interview follow-up:** How would you find all twin-prime pairs between 1 and N?
 
-Use a sieve to generate primes, then check whether both `i` and `i + 2` are prime.
+Use a sieve to generate primes, then check whether both `candidate` and `candidate + 2` are prime.
 
 ```javascript
-function findTwinPrimes(n) {
-  if (n < 3) return [];
+function findTwinPrimes(upperLimit) {
+  if (upperLimit < 3) return [];
 
-  const prime = new Array(n + 1).fill(true);
-  prime[0] = false;
-  prime[1] = false;
+  const primeFlags = new Array(upperLimit + 1).fill(true);
+  primeFlags[0] = false;
+  primeFlags[1] = false;
 
-  for (let i = 2; i * i <= n; i++) {
-    if (prime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        prime[j] = false;
+  for (let factor = 2; factor * factor <= upperLimit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= upperLimit; multiple += factor) {
+        primeFlags[multiple] = false;
       }
     }
   }
 
-  const result = [];
+  const twinPrimePairs = [];
 
-  for (let i = 2; i + 2 <= n; i++) {
-    if (prime[i] && prime[i + 2]) {
-      result.push([i, i + 2]);
+  for (let candidate = 2; candidate + 2 <= upperLimit; candidate++) {
+    if (primeFlags[candidate] && primeFlags[candidate + 2]) {
+      twinPrimePairs.push([candidate, candidate + 2]);
     }
   }
 
-  return result;
+  return twinPrimePairs;
 }
 
 console.log(findTwinPrimes(20));
@@ -878,17 +885,17 @@ Complexity: O(N log log N) time and O(N) space.
 Use recursion to test divisors from 2 through the square root of the number.
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
   function checkDivisor(divisor) {
-    if (divisor > Math.sqrt(n)) {
+    if (divisor > Math.sqrt(candidateNumber)) {
       return true;
     }
 
-    if (n % divisor === 0) {
+    if (candidateNumber % divisor === 0) {
       return false;
     }
 
@@ -903,7 +910,7 @@ console.log(isPrime(9)); // false
 console.log(isPrime(97)); // true
 ```
 
-**How recursion works for&#x20;**`n = 9`**:**
+**How recursion works for&#x20;**`candidateNumber = 9`**:**
 
 ```plaintext
 checkDivisor(2)
@@ -920,23 +927,23 @@ checkDivisor(3)
 Skip even divisors after checking 2.
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  if (n === 2) return true;
-  if (n % 2 === 0) return false;
+  if (candidateNumber === 2) return true;
+  if (candidateNumber % 2 === 0) return false;
 
-  function check(divisor) {
-    if (divisor > Math.sqrt(n)) return true;
+  function checkOddDivisor(divisor) {
+    if (divisor > Math.sqrt(candidateNumber)) return true;
 
-    if (n % divisor === 0) return false;
+    if (candidateNumber % divisor === 0) return false;
 
-    return check(divisor + 2);
+    return checkOddDivisor(divisor + 2);
   }
 
-  return check(3);
+  return checkOddDivisor(3);
 }
 ```
 
@@ -967,68 +974,69 @@ For large numbers, an important algorithm is **Miller–Rabin primality testing*
 Miller–Rabin requires modular exponentiation.
 
 ```javascript
-function modPow(base, exponent, modulus) {
-  let result = 1n;
-  base %= modulus;
+function modularExponentiation(base, exponent, modulus) {
+  let accumulatedResult = 1n;
+  let currentBase = base % modulus;
+  let remainingExponent = exponent;
 
-  while (exponent > 0n) {
-    if (exponent % 2n === 1n) {
-      result = (result * base) % modulus;
+  while (remainingExponent > 0n) {
+    if (remainingExponent % 2n === 1n) {
+      accumulatedResult = (accumulatedResult * currentBase) % modulus;
     }
 
-    base = (base * base) % modulus;
-    exponent /= 2n;
+    currentBase = (currentBase * currentBase) % modulus;
+    remainingExponent /= 2n;
   }
 
-  return result;
+  return accumulatedResult;
 }
 ```
 
 ### **Step 2: Miller–Rabin test**
 
 ```javascript
-function isProbablePrime(n, bases = [2n, 3n, 5n, 7n, 11n, 13n, 17n]) {
-  if (n < 2n) return false;
+function isProbablePrime(candidateNumber, bases = [2n, 3n, 5n, 7n, 11n, 13n, 17n]) {
+  if (candidateNumber < 2n) return false;
 
   const smallPrimes = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n];
 
-  for (const p of smallPrimes) {
-    if (n === p) return true;
-    if (n % p === 0n) return false;
+  for (const smallPrime of smallPrimes) {
+    if (candidateNumber === smallPrime) return true;
+    if (candidateNumber % smallPrime === 0n) return false;
   }
 
-  // Write n - 1 as d * 2^s, where d is odd.
-  let d = n - 1n;
-  let s = 0;
+  // Write candidateNumber - 1 as oddComponent * 2^twoExponent, where oddComponent is odd.
+  let oddComponent = candidateNumber - 1n;
+  let twoExponent = 0;
 
-  while (d % 2n === 0n) {
-    d /= 2n;
-    s++;
+  while (oddComponent % 2n === 0n) {
+    oddComponent /= 2n;
+    twoExponent++;
   }
 
   for (const base of bases) {
-    const a = base % n;
+    const reducedBase = base % candidateNumber;
 
-    if (a === 0n) continue;
+    if (reducedBase === 0n) continue;
 
-    let x = modPow(a, d, n);
+    let modularValue = modularExponentiation(reducedBase, oddComponent, candidateNumber);
 
-    if (x === 1n || x === n - 1n) {
+    if (modularValue === 1n || modularValue === candidateNumber - 1n) {
       continue;
     }
 
-    let passed = false;
+    let passedWitnessCheck = false;
 
-    for (let r = 1; r < s; r++) {
-      x = (x * x) % n;
+    for (let squaringStep = 1; squaringStep < twoExponent; squaringStep++) {
+      modularValue = (modularValue * modularValue) % candidateNumber;
 
-      if (x === n - 1n) {
-        passed = true;
+      if (modularValue === candidateNumber - 1n) {
+        passedWitnessCheck = true;
         break;
       }
     }
 
-    if (!passed) {
+    if (!passedWitnessCheck) {
       return false;
     }
   }
@@ -1060,29 +1068,29 @@ The Sieve of Eratosthenes eliminates multiples of prime numbers.
 ### **Implementation**
 
 ```javascript
-function sieveOfEratosthenes(n) {
-  if (!Number.isSafeInteger(n) || n < 2) {
+function sieveOfEratosthenes(upperLimit) {
+  if (!Number.isSafeInteger(upperLimit) || upperLimit < 2) {
     return [];
   }
 
-  const isPrime = new Array(n + 1).fill(true);
+  const primeFlags = new Array(upperLimit + 1).fill(true);
 
-  isPrime[0] = false;
-  isPrime[1] = false;
+  primeFlags[0] = false;
+  primeFlags[1] = false;
 
-  for (let i = 2; i * i <= n; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        isPrime[j] = false;
+  for (let factor = 2; factor * factor <= upperLimit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= upperLimit; multiple += factor) {
+        primeFlags[multiple] = false;
       }
     }
   }
 
   const primes = [];
 
-  for (let i = 2; i <= n; i++) {
-    if (isPrime[i]) {
-      primes.push(i);
+  for (let candidate = 2; candidate <= upperLimit; candidate++) {
+    if (primeFlags[candidate]) {
+      primes.push(candidate);
     }
   }
 
@@ -1165,16 +1173,16 @@ Examples:
 ### **Solution**
 
 ```javascript
-function isPrime(n) {
-  if (!Number.isSafeInteger(n) || n <= 1) {
+function isPrime(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 1) {
     return false;
   }
 
-  if (n === 2) return true;
-  if (n % 2 === 0) return false;
+  if (candidateNumber === 2) return true;
+  if (candidateNumber % 2 === 0) return false;
 
-  for (let i = 3; i <= Math.sqrt(n); i += 2) {
-    if (n % i === 0) {
+  for (let divisor = 3; divisor <= Math.sqrt(candidateNumber); divisor += 2) {
+    if (candidateNumber % divisor === 0) {
       return false;
     }
   }
@@ -1182,14 +1190,14 @@ function isPrime(n) {
   return true;
 }
 
-function isPalindrome(n) {
-  const str = String(n);
+function isPalindrome(candidateNumber) {
+  const numberText = String(candidateNumber);
 
-  return str === str.split("").reverse().join("");
+  return numberText === numberText.split("").reverse().join("");
 }
 
-function isPalindromePrime(n) {
-  return isPrime(n) && isPalindrome(n);
+function isPalindromePrime(candidateNumber) {
+  return isPrime(candidateNumber) && isPalindrome(candidateNumber);
 }
 
 console.log(isPalindromePrime(7)); // true
@@ -1215,16 +1223,16 @@ Therefore, the only even-length palindrome prime is `11`.
 For larger even-length palindromes, we can reject them without running the primality test.
 
 ```javascript
-function isPalindromePrime(n) {
-  if (!isPrime(n) || n < 0) return false;
+function isPalindromePrime(candidateNumber) {
+  if (!isPrime(candidateNumber) || candidateNumber < 0) return false;
 
-  const str = String(n);
+  const numberText = String(candidateNumber);
 
-  if (str.length > 1 && str.length % 2 === 0 && n !== 11) {
+  if (numberText.length > 1 && numberText.length % 2 === 0 && candidateNumber !== 11) {
     return false;
   }
 
-  return str === str.split("").reverse().join("");
+  return numberText === numberText.split("").reverse().join("");
 }
 ```
 
@@ -1274,8 +1282,8 @@ Instead of creating a sieve from `0` to `R`, we create a smaller array represent
 **Input:**
 
 ```javascript
-L = 10;
-R = 50;
+lowerBound = 10;
+upperBound = 50;
 ```
 
 **Output:**
@@ -1418,27 +1426,27 @@ First, implement a normal Sieve of Eratosthenes.
 
 ```javascript
 function generateBasePrimes(limit) {
-  const isPrime = new Array(limit + 1).fill(true);
+  const primeFlags = new Array(limit + 1).fill(true);
 
-  isPrime[0] = false;
+  primeFlags[0] = false;
 
   if (limit >= 1) {
-    isPrime[1] = false;
+    primeFlags[1] = false;
   }
 
-  for (let i = 2; i * i <= limit; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= limit; j += i) {
-        isPrime[j] = false;
+  for (let factor = 2; factor * factor <= limit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= limit; multiple += factor) {
+        primeFlags[multiple] = false;
       }
     }
   }
 
   const primes = [];
 
-  for (let i = 2; i <= limit; i++) {
-    if (isPrime[i]) {
-      primes.push(i);
+  for (let candidate = 2; candidate <= limit; candidate++) {
+    if (primeFlags[candidate]) {
+      primes.push(candidate);
     }
   }
 
@@ -1452,44 +1460,51 @@ console.log(generateBasePrimes(10));
 ### **Step 2: Implement Segmented Sieve**
 
 ```javascript
-function segmentedSieve(L, R) {
-  if (!Number.isSafeInteger(L) || !Number.isSafeInteger(R) || L > R) {
+function segmentedSieve(lowerBound, upperBound) {
+  if (
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
+    lowerBound > upperBound
+  ) {
     throw new Error("Invalid range");
   }
 
-  // 1. Generate primes up to sqrt(R).
-  const limit = Math.floor(Math.sqrt(R));
-  const basePrimes = generateBasePrimes(limit);
+  // 1. Generate primes up to sqrt(upperBound).
+  const squareRootLimit = Math.floor(Math.sqrt(upperBound));
+  const basePrimes = generateBasePrimes(squareRootLimit);
 
-  // 2. Create an array representing [L, R].
-  const isPrime = new Array(R - L + 1).fill(true);
+  // 2. Create an array representing [lowerBound, upperBound].
+  const segmentPrimeFlags = new Array(upperBound - lowerBound + 1).fill(true);
 
   // 3. Mark numbers smaller than 2 as non-prime.
-  for (let i = 0; i < isPrime.length; i++) {
-    if (L + i < 2) {
-      isPrime[i] = false;
+  for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+    if (lowerBound + offsetIndex < 2) {
+      segmentPrimeFlags[offsetIndex] = false;
     }
   }
 
   // 4. Mark multiples of each base prime.
-  for (const prime of basePrimes) {
-    const firstMultiple = Math.max(prime * prime, Math.ceil(L / prime) * prime);
+  for (const basePrime of basePrimes) {
+    const firstMultiple = Math.max(
+      basePrime * basePrime,
+      Math.ceil(lowerBound / basePrime) * basePrime,
+    );
 
-    for (let j = firstMultiple; j <= R; j += prime) {
-      isPrime[j - L] = false;
+    for (let multiple = firstMultiple; multiple <= upperBound; multiple += basePrime) {
+      segmentPrimeFlags[multiple - lowerBound] = false;
     }
   }
 
   // 5. Collect remaining primes.
-  const result = [];
+  const primesInRange = [];
 
-  for (let i = 0; i < isPrime.length; i++) {
-    if (isPrime[i]) {
-      result.push(L + i);
+  for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+    if (segmentPrimeFlags[offsetIndex]) {
+      primesInRange.push(lowerBound + offsetIndex);
     }
   }
 
-  return result;
+  return primesInRange;
 }
 
 console.log(segmentedSieve(10, 50));
@@ -1506,7 +1521,10 @@ Output:
 This is the most important part of the Segmented Sieve:
 
 ```javascript
-const firstMultiple = Math.max(prime * prime, Math.ceil(L / prime) * prime);
+const firstMultiple = Math.max(
+  basePrime * basePrime,
+  Math.ceil(lowerBound / basePrime) * basePrime,
+);
 ```
 
 We need to find the first multiple of the current prime inside `[L, R]`.
@@ -1514,9 +1532,9 @@ We need to find the first multiple of the current prime inside `[L, R]`.
 Consider:
 
 ```plaintext
-L = 10
-R = 50
-prime = 3
+lowerBound = 10
+upperBound = 50
+basePrime = 3
 ```
 
 First multiple of 3 greater than or equal to 10:
@@ -1529,7 +1547,7 @@ Math.ceil(10 / 3) * 3
 = 12
 ```
 
-But why do we use `Math.max(prime * prime, ...)`?
+But why do we use `Math.max(basePrime * basePrime, ...)`?
 
 Because smaller multiples have already been handled by smaller prime factors.
 
@@ -1541,10 +1559,10 @@ For example:
 
 There is no need to mark 6 again because it is outside this range and was already eliminated during the base sieve.
 
-For `prime = 3`:
+For `basePrime = 3`:
 
 ```plaintext
-prime * prime = 9
+basePrime * basePrime = 9
 first multiple >= 10 = 12
 
 Math.max(9, 12) = 12
@@ -1554,7 +1572,7 @@ Therefore, we start marking at 12.
 
 ### **Dry run**
 
-For `L = 10`, `R = 50`:
+For `lowerBound = 10`, `upperBound = 50`:
 
 | Base prime | First multiple | Numbers marked         |
 | ---------- | -------------- | ---------------------- |
@@ -1639,54 +1657,54 @@ For example:
 The base primes are generated once and reused.
 
 ```javascript
-function segmentedSieveChunks(L, R, segmentSize = 100000) {
+function segmentedSieveChunks(lowerBound, upperBound, segmentSize = 100000) {
   if (
-    !Number.isSafeInteger(L) ||
-    !Number.isSafeInteger(R) ||
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
     !Number.isSafeInteger(segmentSize) ||
-    L > R ||
+    lowerBound > upperBound ||
     segmentSize <= 0
   ) {
     throw new Error("Invalid input");
   }
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R)));
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
-  const result = [];
+  const primesInRange = [];
 
-  for (let low = L; low <= R; ) {
-    const high = Math.min(R, low + segmentSize - 1);
+  for (let segmentStart = lowerBound; segmentStart <= upperBound; ) {
+    const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
 
-    const isPrime = new Uint8Array(high - low + 1);
-    isPrime.fill(1);
+    const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+    segmentPrimeFlags.fill(1);
 
-    for (let i = 0; i < isPrime.length; i++) {
-      if (low + i < 2) {
-        isPrime[i] = 0;
+    for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+      if (segmentStart + offsetIndex < 2) {
+        segmentPrimeFlags[offsetIndex] = 0;
       }
     }
 
-    for (const prime of basePrimes) {
+    for (const basePrime of basePrimes) {
       const firstMultiple = Math.max(
-        prime * prime,
-        Math.ceil(low / prime) * prime,
+        basePrime * basePrime,
+        Math.ceil(segmentStart / basePrime) * basePrime,
       );
 
-      for (let j = firstMultiple; j <= high; j += prime) {
-        isPrime[j - low] = 0;
+      for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+        segmentPrimeFlags[multiple - segmentStart] = 0;
       }
     }
 
-    for (let i = 0; i < isPrime.length; i++) {
-      if (isPrime[i]) {
-        result.push(low + i);
+    for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+      if (segmentPrimeFlags[offsetIndex]) {
+        primesInRange.push(segmentStart + offsetIndex);
       }
     }
 
-    low = high + 1;
+    segmentStart = segmentEnd + 1;
   }
 
-  return result;
+  return primesInRange;
 }
 
 console.log(segmentedSieveChunks(10, 50, 10));
@@ -1700,9 +1718,9 @@ Output:
 
 Here, `Uint8Array` stores one byte per number and is more memory-efficient than an ordinary JavaScript array of booleans.
 
-For a truly large range, consider yielding results through a generator instead of storing all primes in `result`.
+For a truly large range, consider yielding results through a generator instead of storing all primes in `primesInRange`.
 
-**Important limitation:** This implementation assumes `R` is a nonnegative safe integer and that the square root and intermediate arithmetic remain safe. For very large BigInt ranges, a BigInt-aware segmented sieve is needed.
+**Important limitation:** This implementation assumes `upperBound` is a nonnegative safe integer and that the square root and intermediate arithmetic remain safe. For very large BigInt ranges, a BigInt-aware segmented sieve is needed.
 
 ## **8. Interview Follow-up Questions**
 
@@ -1744,67 +1762,70 @@ A generator is useful when:
 
 ```javascript
 function generateBasePrimes(limit) {
-  const isPrime = new Uint8Array(limit + 1);
-  isPrime.fill(1);
+  const primeFlags = new Uint8Array(limit + 1);
+  primeFlags.fill(1);
 
-  if (limit >= 0) isPrime[0] = 0;
-  if (limit >= 1) isPrime[1] = 0;
+  if (limit >= 0) primeFlags[0] = 0;
+  if (limit >= 1) primeFlags[1] = 0;
 
-  for (let i = 2; i * i <= limit; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= limit; j += i) {
-        isPrime[j] = 0;
+  for (let factor = 2; factor * factor <= limit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= limit; multiple += factor) {
+        primeFlags[multiple] = 0;
       }
     }
   }
 
   const primes = [];
 
-  for (let i = 2; i <= limit; i++) {
-    if (isPrime[i]) primes.push(i);
+  for (let candidate = 2; candidate <= limit; candidate++) {
+    if (primeFlags[candidate]) primes.push(candidate);
   }
 
   return primes;
 }
 
-function* segmentedSieveGenerator(L, R, segmentSize = 100000) {
+function* segmentedSieveGenerator(lowerBound, upperBound, segmentSize = 100000) {
   if (
-    !Number.isSafeInteger(L) ||
-    !Number.isSafeInteger(R) ||
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
     !Number.isSafeInteger(segmentSize) ||
-    L > R ||
+    lowerBound > upperBound ||
     segmentSize <= 0
   ) {
     throw new Error("Invalid input");
   }
 
-  if (R < 2) return;
+  if (upperBound < 2) return;
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R)));
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
-  for (let low = Math.max(2, L); low <= R; ) {
-    const high = Math.min(R, low + segmentSize - 1);
+  for (let segmentStart = Math.max(2, lowerBound); segmentStart <= upperBound; ) {
+    const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
 
-    const isPrime = new Uint8Array(high - low + 1);
-    isPrime.fill(1);
+    const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+    segmentPrimeFlags.fill(1);
 
-    for (const p of basePrimes) {
-      if (p * p > high) break;
+    for (const basePrime of basePrimes) {
+      if (basePrime * basePrime > segmentEnd) break;
 
-      const first = Math.max(p * p, Math.ceil(low / p) * p);
+      const firstMultiple = Math.max(
+        basePrime * basePrime,
+        Math.ceil(segmentStart / basePrime) * basePrime,
+      );
 
-      for (let j = first; j <= high; j += p) {
-        isPrime[j - low] = 0;
+      for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+        segmentPrimeFlags[multiple - segmentStart] = 0;
       }
     }
 
-    for (let i = 0; i < isPrime.length; i++) {
-      if (isPrime[i]) {
-        yield low + i;
+    for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+      if (segmentPrimeFlags[offsetIndex]) {
+        yield segmentStart + offsetIndex;
       }
     }
 
-    low = high + 1;
+    segmentStart = segmentEnd + 1;
   }
 }
 
@@ -1833,7 +1854,7 @@ Output:
 ### **Why use&#x20;**`yield`**?**
 
 ```javascript
-yield low + i;
+yield segmentStart + offsetIndex;
 ```
 
 Unlike `return`, `yield` pauses the generator and returns one value. The next iteration resumes from where it stopped.
@@ -1841,12 +1862,12 @@ Unlike `return`, `yield` pauses the generator and returns one value. The next it
 Example:
 
 ```javascript
-const primes = segmentedSieveGenerator(10, 50);
+const primeIterator = segmentedSieveGenerator(10, 50);
 
-console.log(primes.next());
+console.log(primeIterator.next());
 // { value: 11, done: false }
 
-console.log(primes.next());
+console.log(primeIterator.next());
 // { value: 13, done: false }
 ```
 
@@ -1863,8 +1884,8 @@ console.log(primes.next());
 Example:
 
 ```javascript
-const L = 9007199254741000n;
-const R = 9007199254741100n;
+const lowerBound = 9007199254741000n;
+const upperBound = 9007199254741100n;
 ```
 
 We cannot safely use `Number` for these values.
@@ -1887,81 +1908,84 @@ The following implementation is appropriate when `√R` is small enough to gener
 
 ```javascript
 function generateBasePrimes(limit) {
-  const isPrime = new Uint8Array(limit + 1);
-  isPrime.fill(1);
-  isPrime[0] = 0;
+  const primeFlags = new Uint8Array(limit + 1);
+  primeFlags.fill(1);
+  primeFlags[0] = 0;
 
-  if (limit >= 1) isPrime[1] = 0;
+  if (limit >= 1) primeFlags[1] = 0;
 
-  for (let i = 2; i * i <= limit; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= limit; j += i) {
-        isPrime[j] = 0;
+  for (let factor = 2; factor * factor <= limit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= limit; multiple += factor) {
+        primeFlags[multiple] = 0;
       }
     }
   }
 
   const primes = [];
 
-  for (let i = 2; i <= limit; i++) {
-    if (isPrime[i]) primes.push(BigInt(i));
+  for (let candidate = 2; candidate <= limit; candidate++) {
+    if (primeFlags[candidate]) primes.push(BigInt(candidate));
   }
 
   return primes;
 }
 
-function* segmentedSieveBigInt(L, R, segmentSize = 100000n) {
+function* segmentedSieveBigInt(lowerBound, upperBound, segmentSize = 100000n) {
   if (
-    typeof L !== "bigint" ||
-    typeof R !== "bigint" ||
+    typeof lowerBound !== "bigint" ||
+    typeof upperBound !== "bigint" ||
     typeof segmentSize !== "bigint" ||
-    L > R ||
+    lowerBound > upperBound ||
     segmentSize <= 0n
   ) {
     throw new Error("Invalid BigInt range");
   }
 
-  if (R < 2n) return;
+  if (upperBound < 2n) return;
 
-  const sqrtR = BigInt(Math.floor(Math.sqrt(Number(R))));
+  const upperSquareRoot = BigInt(Math.floor(Math.sqrt(Number(upperBound))));
 
-  if (sqrtR > 10000000n) {
+  if (upperSquareRoot > 10000000n) {
     throw new Error("Base-prime limit is too large for this implementation");
   }
 
-  const basePrimes = generateBasePrimes(Number(sqrtR));
+  const basePrimes = generateBasePrimes(Number(upperSquareRoot));
 
-  for (let low = L > 2n ? L : 2n; low <= R; ) {
-    const high = low + segmentSize - 1n > R ? R : low + segmentSize - 1n;
+  for (let segmentStart = lowerBound > 2n ? lowerBound : 2n; segmentStart <= upperBound; ) {
+    const segmentEnd =
+      segmentStart + segmentSize - 1n > upperBound
+        ? upperBound
+        : segmentStart + segmentSize - 1n;
 
-    const size = Number(high - low + 1n);
-    const isPrime = new Uint8Array(size);
-    isPrime.fill(1);
+    const segmentLength = Number(segmentEnd - segmentStart + 1n);
+    const segmentPrimeFlags = new Uint8Array(segmentLength);
+    segmentPrimeFlags.fill(1);
 
-    for (const p of basePrimes) {
-      if (p * p > high) break;
+    for (const basePrime of basePrimes) {
+      if (basePrime * basePrime > segmentEnd) break;
 
-      const remainder = low % p;
-      const offset = remainder === 0n ? 0n : p - remainder;
+      const remainder = segmentStart % basePrime;
+      const offset = remainder === 0n ? 0n : basePrime - remainder;
 
-      let first = low + offset;
+      let firstMultiple = segmentStart + offset;
 
-      if (first < p * p) {
-        first = p * p;
+      if (firstMultiple < basePrime * basePrime) {
+        firstMultiple = basePrime * basePrime;
       }
 
-      for (let j = first; j <= high; j += p) {
-        isPrime[Number(j - low)] = 0;
-      }
-    }
-
-    for (let i = 0; i < size; i++) {
-      if (isPrime[i]) {
-        yield low + BigInt(i);
+      for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+        segmentPrimeFlags[Number(multiple - segmentStart)] = 0;
       }
     }
 
-    low = high + 1n;
+    for (let offsetIndex = 0; offsetIndex < segmentLength; offsetIndex++) {
+      if (segmentPrimeFlags[offsetIndex]) {
+        yield segmentStart + BigInt(offsetIndex);
+      }
+    }
+
+    segmentStart = segmentEnd + 1n;
   }
 }
 ```
@@ -2002,13 +2026,16 @@ Therefore:
 ### **Example**
 
 ```javascript
-const L = 10;
-const R = 50;
-const p = 3;
+const lowerBound = 10;
+const upperBound = 50;
+const basePrime = 3;
 
-const first = Math.max(p * p, Math.ceil(L / p) * p);
+const firstMultiple = Math.max(
+  basePrime * basePrime,
+  Math.ceil(lowerBound / basePrime) * basePrime,
+);
 
-console.log(first); // 12
+console.log(firstMultiple); // 12
 ```
 
 The multiples are:
@@ -2017,7 +2044,7 @@ The multiples are:
 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48
 ```
 
-Notice that we don't mark 9 because it is outside the segment, and we don't need to mark 6 because it is smaller than `p * p`.
+Notice that we don't mark 9 because it is outside the segment, and we don't need to mark 6 because it is smaller than `basePrime * basePrime`.
 
 **Interview takeaway:** This formula avoids unnecessary marking and ensures that we don't accidentally mark the prime `p` itself as composite.
 
@@ -2042,47 +2069,59 @@ This approximately halves the segment memory.
 ### **Implementation**
 
 ```javascript
-function* segmentedSieveOdd(L, R) {
-  if (!Number.isSafeInteger(L) || !Number.isSafeInteger(R) || L > R) {
+function* segmentedSieveOdd(lowerBound, upperBound) {
+  if (
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
+    lowerBound > upperBound
+  ) {
     throw new Error("Invalid range");
   }
 
-  if (L <= 2 && R >= 2) {
+  if (lowerBound <= 2 && upperBound >= 2) {
     yield 2;
   }
 
-  const low = Math.max(3, L);
+  const searchStart = Math.max(3, lowerBound);
 
-  if (low > R) return;
+  if (searchStart > upperBound) return;
 
-  const firstOdd = low % 2 === 0 ? low + 1 : low;
+  const firstOddNumber = searchStart % 2 === 0 ? searchStart + 1 : searchStart;
 
-  if (firstOdd > R) return;
+  if (firstOddNumber > upperBound) return;
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R))).filter(
-    (p) => p !== 2,
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound))).filter(
+    (basePrime) => basePrime !== 2,
   );
 
-  const size = Math.floor((R - firstOdd) / 2) + 1;
-  const isPrime = new Uint8Array(size);
-  isPrime.fill(1);
+  const oddCount = Math.floor((upperBound - firstOddNumber) / 2) + 1;
+  const oddPrimeFlags = new Uint8Array(oddCount);
+  oddPrimeFlags.fill(1);
 
-  for (const p of basePrimes) {
-    if (p * p > R) break;
+  for (const basePrime of basePrimes) {
+    if (basePrime * basePrime > upperBound) break;
 
-    const first = Math.max(p * p, Math.ceil(firstOdd / p) * p);
+    const firstMultiple = Math.max(
+      basePrime * basePrime,
+      Math.ceil(firstOddNumber / basePrime) * basePrime,
+    );
 
     // Ensure the first multiple is odd.
-    const firstOddMultiple = first % 2 === 0 ? first + p : first;
+    const firstOddMultiple =
+      firstMultiple % 2 === 0 ? firstMultiple + basePrime : firstMultiple;
 
-    for (let j = firstOddMultiple; j <= R; j += 2 * p) {
-      isPrime[(j - firstOdd) / 2] = 0;
+    for (
+      let oddMultiple = firstOddMultiple;
+      oddMultiple <= upperBound;
+      oddMultiple += 2 * basePrime
+    ) {
+      oddPrimeFlags[(oddMultiple - firstOddNumber) / 2] = 0;
     }
   }
 
-  for (let i = 0; i < size; i++) {
-    if (isPrime[i]) {
-      yield firstOdd + 2 * i;
+  for (let oddIndex = 0; oddIndex < oddCount; oddIndex++) {
+    if (oddPrimeFlags[oddIndex]) {
+      yield firstOddNumber + 2 * oddIndex;
     }
   }
 }
@@ -2093,7 +2132,7 @@ console.log([...segmentedSieveOdd(10, 50)]);
 
 We exclude the prime 2 from the base-prime marking loop because all stored segment values are odd.
 
-**Why increment by&#x20;**`2 * p`**?**
+**Why increment by&#x20;**`2 * basePrime`**?**
 
 For an odd prime, its multiples alternate between even and odd:
 
@@ -2104,7 +2143,7 @@ For an odd prime, its multiples alternate between even and odd:
 3 × 7 = 21  // Odd
 ```
 
-Only odd multiples need marking, so we increment by `2 * p`.
+Only odd multiples need marking, so we increment by `2 * basePrime`.
 
 **Complexity:**
 
@@ -2118,7 +2157,7 @@ Only odd multiples need marking, so we increment by `2 * p`.
 Instead of:
 
 ```javascript
-const primes = [...segmentedSieveGenerator(L, R)];
+const primes = [...segmentedSieveGenerator(lowerBound, upperBound)];
 return primes.length;
 ```
 
@@ -2127,14 +2166,14 @@ Increment a counter as each prime is discovered.
 ### **Implementation**
 
 ```javascript
-function countPrimesInRange(L, R) {
-  let count = 0;
+function countPrimesInRange(lowerBound, upperBound) {
+  let primeCount = 0;
 
-  for (const prime of segmentedSieveGenerator(L, R)) {
-    count++;
+  for (const primeNumber of segmentedSieveGenerator(lowerBound, upperBound)) {
+    primeCount++;
   }
 
-  return count;
+  return primeCount;
 }
 
 console.log(countPrimesInRange(10, 50));
@@ -2148,47 +2187,50 @@ This reuses the generator from Question 1.
 If we don't need to yield individual primes, we can count the unmarked entries directly.
 
 ```javascript
-function countPrimes(L, R, segmentSize = 100000) {
+function countPrimes(lowerBound, upperBound, segmentSize = 100000) {
   if (
-    !Number.isSafeInteger(L) ||
-    !Number.isSafeInteger(R) ||
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
     !Number.isSafeInteger(segmentSize) ||
-    L > R ||
+    lowerBound > upperBound ||
     segmentSize <= 0
   ) {
     throw new Error("Invalid range");
   }
 
-  if (R < 2) return 0;
+  if (upperBound < 2) return 0;
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R)));
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
-  let count = 0;
+  let primeCount = 0;
 
-  for (let low = Math.max(2, L); low <= R; ) {
-    const high = Math.min(R, low + segmentSize - 1);
+  for (let segmentStart = Math.max(2, lowerBound); segmentStart <= upperBound; ) {
+    const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
 
-    const isPrime = new Uint8Array(high - low + 1);
-    isPrime.fill(1);
+    const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+    segmentPrimeFlags.fill(1);
 
-    for (const p of basePrimes) {
-      if (p * p > high) break;
+    for (const basePrime of basePrimes) {
+      if (basePrime * basePrime > segmentEnd) break;
 
-      const first = Math.max(p * p, Math.ceil(low / p) * p);
+      const firstMultiple = Math.max(
+        basePrime * basePrime,
+        Math.ceil(segmentStart / basePrime) * basePrime,
+      );
 
-      for (let j = first; j <= high; j += p) {
-        isPrime[j - low] = 0;
+      for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+        segmentPrimeFlags[multiple - segmentStart] = 0;
       }
     }
 
-    for (const value of isPrime) {
-      count += value;
+    for (const isEntryPrime of segmentPrimeFlags) {
+      primeCount += isEntryPrime;
     }
 
-    low = high + 1;
+    segmentStart = segmentEnd + 1;
   }
 
-  return count;
+  return primeCount;
 }
 
 console.log(countPrimes(10, 50)); // 11
@@ -2241,47 +2283,55 @@ Save as `sieve-worker.js`:
 
 ```javascript
 self.onmessage = ({ data }) => {
-  const { low, high, basePrimes, jobId } = data;
+  const { segmentStart, segmentEnd, basePrimes, jobId } = data;
 
-  const isPrime = new Uint8Array(high - low + 1);
-  isPrime.fill(1);
+  const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+  segmentPrimeFlags.fill(1);
 
-  for (let i = 0; i < isPrime.length; i++) {
-    if (low + i < 2) {
-      isPrime[i] = 0;
+  for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+    if (segmentStart + offsetIndex < 2) {
+      segmentPrimeFlags[offsetIndex] = 0;
     }
   }
 
-  for (const p of basePrimes) {
-    if (p * p > high) break;
+  for (const basePrime of basePrimes) {
+    if (basePrime * basePrime > segmentEnd) break;
 
-    const first = Math.max(p * p, Math.ceil(low / p) * p);
+    const firstMultiple = Math.max(
+      basePrime * basePrime,
+      Math.ceil(segmentStart / basePrime) * basePrime,
+    );
 
-    for (let j = first; j <= high; j += p) {
-      isPrime[j - low] = 0;
+    for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+      segmentPrimeFlags[multiple - segmentStart] = 0;
     }
   }
 
-  const primes = [];
+  const segmentPrimes = [];
 
-  for (let i = 0; i < isPrime.length; i++) {
-    if (isPrime[i]) {
-      primes.push(low + i);
+  for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+    if (segmentPrimeFlags[offsetIndex]) {
+      segmentPrimes.push(segmentStart + offsetIndex);
     }
   }
 
-  self.postMessage({ jobId, primes });
+  self.postMessage({ jobId, primes: segmentPrimes });
 };
 ```
 
 ### **Main-thread code**
 
 ```javascript
-function parallelSegmentedSieve(L, R, workerCount = 4, segmentSize = 100000) {
+function parallelSegmentedSieve(
+  lowerBound,
+  upperBound,
+  workerCount = 4,
+  segmentSize = 100000,
+) {
   if (
-    !Number.isSafeInteger(L) ||
-    !Number.isSafeInteger(R) ||
-    L > R ||
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
+    lowerBound > upperBound ||
     !Number.isInteger(workerCount) ||
     workerCount < 1 ||
     !Number.isSafeInteger(segmentSize) ||
@@ -2290,72 +2340,72 @@ function parallelSegmentedSieve(L, R, workerCount = 4, segmentSize = 100000) {
     return Promise.reject(new Error("Invalid arguments"));
   }
 
-  if (R < 2) return Promise.resolve([]);
+  if (upperBound < 2) return Promise.resolve([]);
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R)));
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
   const segments = [];
 
-  for (let low = Math.max(2, L); low <= R; ) {
-    const high = Math.min(R, low + segmentSize - 1);
-    segments.push({ low, high });
-    low = high + 1;
+  for (let segmentStart = Math.max(2, lowerBound); segmentStart <= upperBound; ) {
+    const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
+    segments.push({ segmentStart, segmentEnd });
+    segmentStart = segmentEnd + 1;
   }
 
-  const results = new Array(segments.length);
-  let nextSegment = 0;
-  let completed = 0;
+  const segmentResults = new Array(segments.length);
+  let nextSegmentIndex = 0;
+  let completedCount = 0;
 
   return new Promise((resolve, reject) => {
     const workers = [];
 
-    function cleanup() {
+    function terminateWorkers() {
       workers.forEach((worker) => worker.terminate());
     }
 
-    function finish() {
-      cleanup();
+    function finalizeResults() {
+      terminateWorkers();
 
-      resolve(results.flat());
+      resolve(segmentResults.flat());
     }
 
-    function assign(worker) {
-      if (nextSegment >= segments.length) {
+    function assignNextSegment(worker) {
+      if (nextSegmentIndex >= segments.length) {
         return;
       }
 
-      const index = nextSegment++;
-      const segment = segments[index];
+      const segmentIndex = nextSegmentIndex++;
+      const segment = segments[segmentIndex];
 
       worker.postMessage({
-        jobId: index,
+        jobId: segmentIndex,
         ...segment,
         basePrimes,
       });
     }
 
-    for (let i = 0; i < Math.min(workerCount, segments.length); i++) {
+    for (let workerIndex = 0; workerIndex < Math.min(workerCount, segments.length); workerIndex++) {
       const worker = new Worker("./sieve-worker.js");
 
       workers.push(worker);
 
       worker.onmessage = ({ data }) => {
-        results[data.jobId] = data.primes;
-        completed++;
+        segmentResults[data.jobId] = data.primes;
+        completedCount++;
 
-        if (completed === segments.length) {
-          finish();
+        if (completedCount === segments.length) {
+          finalizeResults();
         } else {
-          assign(worker);
+          assignNextSegment(worker);
         }
       };
 
       worker.onerror = (error) => {
-        cleanup();
+        terminateWorkers();
         reject(error);
       };
 
-      assign(worker);
+      assignNextSegment(worker);
     }
   });
 }
@@ -2384,8 +2434,8 @@ parallelSegmentedSieve(10, 1000000, 4).then((primes) => console.log(primes));
 For example:
 
 ```javascript
-L = 1;
-R = 1000000000;
+lowerBound = 1;
+upperBound = 1000000000;
 ```
 
 Allocating a single array of one billion elements is expensive.
@@ -2403,45 +2453,48 @@ The generator from Question 1 already implements this approach.
 For even better memory management, use an asynchronous generator to process and deliver batches.
 
 ```javascript
-async function* primeBatches(L, R, segmentSize = 100000) {
+async function* primeBatches(lowerBound, upperBound, segmentSize = 100000) {
   if (
-    !Number.isSafeInteger(L) ||
-    !Number.isSafeInteger(R) ||
-    L > R ||
+    !Number.isSafeInteger(lowerBound) ||
+    !Number.isSafeInteger(upperBound) ||
+    lowerBound > upperBound ||
     segmentSize <= 0
   ) {
     throw new Error("Invalid range");
   }
 
-  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(R)));
+  const basePrimes = generateBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
-  for (let low = Math.max(2, L); low <= R; ) {
-    const high = Math.min(R, low + segmentSize - 1);
+  for (let segmentStart = Math.max(2, lowerBound); segmentStart <= upperBound; ) {
+    const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
 
-    const isPrime = new Uint8Array(high - low + 1);
-    isPrime.fill(1);
+    const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+    segmentPrimeFlags.fill(1);
 
-    for (const p of basePrimes) {
-      if (p * p > high) break;
+    for (const basePrime of basePrimes) {
+      if (basePrime * basePrime > segmentEnd) break;
 
-      const first = Math.max(p * p, Math.ceil(low / p) * p);
+      const firstMultiple = Math.max(
+        basePrime * basePrime,
+        Math.ceil(segmentStart / basePrime) * basePrime,
+      );
 
-      for (let j = first; j <= high; j += p) {
-        isPrime[j - low] = 0;
+      for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+        segmentPrimeFlags[multiple - segmentStart] = 0;
       }
     }
 
-    const batch = [];
+    const primeBatch = [];
 
-    for (let i = 0; i < isPrime.length; i++) {
-      if (isPrime[i]) {
-        batch.push(low + i);
+    for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+      if (segmentPrimeFlags[offsetIndex]) {
+        primeBatch.push(segmentStart + offsetIndex);
       }
     }
 
-    yield batch;
+    yield primeBatch;
 
-    low = high + 1;
+    segmentStart = segmentEnd + 1;
   }
 }
 ```
@@ -2450,8 +2503,8 @@ Usage:
 
 ```javascript
 async function processPrimes() {
-  for await (const batch of primeBatches(10, 1000000)) {
-    console.log("Received batch:", batch.length);
+  for await (const primeBatch of primeBatches(10, 1000000)) {
+    console.log("Received batch:", primeBatch.length);
 
     // Process or persist this batch.
     // Do not accumulate every batch if memory is limited.
@@ -2567,55 +2620,55 @@ Use `performance.now()` in browsers or Node.js.
 ### **Benchmark implementation**
 
 ```javascript
-function normalSieve(n) {
-  const isPrime = new Uint8Array(n + 1);
-  isPrime.fill(1);
+function normalSieve(upperLimit) {
+  const primeFlags = new Uint8Array(upperLimit + 1);
+  primeFlags.fill(1);
 
-  isPrime[0] = 0;
+  primeFlags[0] = 0;
 
-  if (n >= 1) isPrime[1] = 0;
+  if (upperLimit >= 1) primeFlags[1] = 0;
 
-  for (let i = 2; i * i <= n; i++) {
-    if (isPrime[i]) {
-      for (let j = i * i; j <= n; j += i) {
-        isPrime[j] = 0;
+  for (let factor = 2; factor * factor <= upperLimit; factor++) {
+    if (primeFlags[factor]) {
+      for (let multiple = factor * factor; multiple <= upperLimit; multiple += factor) {
+        primeFlags[multiple] = 0;
       }
     }
   }
 
-  const result = [];
+  const primes = [];
 
-  for (let i = 2; i <= n; i++) {
-    if (isPrime[i]) result.push(i);
+  for (let candidate = 2; candidate <= upperLimit; candidate++) {
+    if (primeFlags[candidate]) primes.push(candidate);
   }
 
-  return result;
+  return primes;
 }
 
-function benchmark(fn, iterations = 5) {
+function benchmark(targetFunction, iterations = 5) {
   // Warm-up
-  fn();
+  targetFunction();
 
-  let total = 0;
+  let totalDuration = 0;
 
-  for (let i = 0; i < iterations; i++) {
-    const start = performance.now();
+  for (let iterationIndex = 0; iterationIndex < iterations; iterationIndex++) {
+    const startTime = performance.now();
 
-    fn();
+    targetFunction();
 
-    const end = performance.now();
+    const endTime = performance.now();
 
-    total += end - start;
+    totalDuration += endTime - startTime;
   }
 
-  return total / iterations;
+  return totalDuration / iterations;
 }
 
-const N = 1000000;
+const benchmarkLimit = 1000000;
 
-const normalTime = benchmark(() => normalSieve(N));
+const normalTime = benchmark(() => normalSieve(benchmarkLimit));
 
-const segmentedTime = benchmark(() => [...segmentedSieveGenerator(2, N)]);
+const segmentedTime = benchmark(() => [...segmentedSieveGenerator(2, benchmarkLimit)]);
 
 console.table({
   normalSieve: `${normalTime.toFixed(2)} ms`,
@@ -2657,7 +2710,7 @@ Instead of regenerating base primes every time, maintain a cache.
 
 **PrimeNumberService**
 
-Public API: getPrimes(L, R)
+Public API: getPrimes(lowerBound, upperBound)
 
 **Base Prime Cache**
 
@@ -2681,25 +2734,25 @@ class PrimeNumberService {
   }
 
   generatePrimes(limit) {
-    const isPrime = new Uint8Array(limit + 1);
-    isPrime.fill(1);
+    const primeFlags = new Uint8Array(limit + 1);
+    primeFlags.fill(1);
 
-    isPrime[0] = 0;
+    primeFlags[0] = 0;
 
-    if (limit >= 1) isPrime[1] = 0;
+    if (limit >= 1) primeFlags[1] = 0;
 
-    for (let i = 2; i * i <= limit; i++) {
-      if (isPrime[i]) {
-        for (let j = i * i; j <= limit; j += i) {
-          isPrime[j] = 0;
+    for (let factor = 2; factor * factor <= limit; factor++) {
+      if (primeFlags[factor]) {
+        for (let multiple = factor * factor; multiple <= limit; multiple += factor) {
+          primeFlags[multiple] = 0;
         }
       }
     }
 
     const primes = [];
 
-    for (let i = 2; i <= limit; i++) {
-      if (isPrime[i]) primes.push(i);
+    for (let candidate = 2; candidate <= limit; candidate++) {
+      if (primeFlags[candidate]) primes.push(candidate);
     }
 
     return primes;
@@ -2712,60 +2765,63 @@ class PrimeNumberService {
     }
 
     // Return only primes needed for this request.
-    let low = 0;
-    let high = this.cachedPrimes.length;
+    let leftIndex = 0;
+    let rightIndex = this.cachedPrimes.length;
 
-    while (low < high) {
-      const mid = Math.floor((low + high) / 2);
+    while (leftIndex < rightIndex) {
+      const middleIndex = Math.floor((leftIndex + rightIndex) / 2);
 
-      if (this.cachedPrimes[mid] <= limit) {
-        low = mid + 1;
+      if (this.cachedPrimes[middleIndex] <= limit) {
+        leftIndex = middleIndex + 1;
       } else {
-        high = mid;
+        rightIndex = middleIndex;
       }
     }
 
-    return this.cachedPrimes.slice(0, low);
+    return this.cachedPrimes.slice(0, leftIndex);
   }
 
-  *getPrimes(L, R, segmentSize = 100000) {
+  *getPrimes(lowerBound, upperBound, segmentSize = 100000) {
     if (
-      !Number.isSafeInteger(L) ||
-      !Number.isSafeInteger(R) ||
+      !Number.isSafeInteger(lowerBound) ||
+      !Number.isSafeInteger(upperBound) ||
       !Number.isSafeInteger(segmentSize) ||
-      L > R ||
+      lowerBound > upperBound ||
       segmentSize <= 0
     ) {
       throw new Error("Invalid range");
     }
 
-    if (R < 2) return;
+    if (upperBound < 2) return;
 
-    const basePrimes = this.getBasePrimes(Math.floor(Math.sqrt(R)));
+    const basePrimes = this.getBasePrimes(Math.floor(Math.sqrt(upperBound)));
 
-    for (let low = Math.max(2, L); low <= R; ) {
-      const high = Math.min(R, low + segmentSize - 1);
+    for (let segmentStart = Math.max(2, lowerBound); segmentStart <= upperBound; ) {
+      const segmentEnd = Math.min(upperBound, segmentStart + segmentSize - 1);
 
-      const isPrime = new Uint8Array(high - low + 1);
-      isPrime.fill(1);
+      const segmentPrimeFlags = new Uint8Array(segmentEnd - segmentStart + 1);
+      segmentPrimeFlags.fill(1);
 
-      for (const p of basePrimes) {
-        if (p * p > high) break;
+      for (const basePrime of basePrimes) {
+        if (basePrime * basePrime > segmentEnd) break;
 
-        const first = Math.max(p * p, Math.ceil(low / p) * p);
+        const firstMultiple = Math.max(
+          basePrime * basePrime,
+          Math.ceil(segmentStart / basePrime) * basePrime,
+        );
 
-        for (let j = first; j <= high; j += p) {
-          isPrime[j - low] = 0;
+        for (let multiple = firstMultiple; multiple <= segmentEnd; multiple += basePrime) {
+          segmentPrimeFlags[multiple - segmentStart] = 0;
         }
       }
 
-      for (let i = 0; i < isPrime.length; i++) {
-        if (isPrime[i]) {
-          yield low + i;
+      for (let offsetIndex = 0; offsetIndex < segmentPrimeFlags.length; offsetIndex++) {
+        if (segmentPrimeFlags[offsetIndex]) {
+          yield segmentStart + offsetIndex;
         }
       }
 
-      low = high + 1;
+      segmentStart = segmentEnd + 1;
     }
   }
 }

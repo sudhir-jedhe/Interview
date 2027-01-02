@@ -1,45 +1,45 @@
 # remove-duplicate-elements-from-array
 
 ```js
-let arr = ["apple", "mango", "apple", "orange", "mango", "mango"];
+let fruits = ["apple", "mango", "apple", "orange", "mango", "mango"];
 
-function removeDuplicates(arr) {
-  return arr.filter((item, index) => arr.indexOf(item) === index);
+function removeDuplicates(items) {
+  return items.filter((item, index) => items.indexOf(item) === index);
 }
-console.log(removeDuplicates(arr));
+console.log(removeDuplicates(fruits));
 
 /*********************************** */
 
-function removeDuplicates(arr) {
-  return [...new Set(arr)];
+function removeDuplicates(items) {
+  return [...new Set(items)];
 }
 
 /********************************** */
 
-let arr = ["apple", "mango", "apple", "orange", "mango", "mango"];
+let fruits = ["apple", "mango", "apple", "orange", "mango", "mango"];
 
-function removeDuplicates(arr) {
-  let unique = [];
-  arr.forEach((element) => {
-    if (!unique.includes(element)) {
-      unique.push(element);
+function removeDuplicates(items) {
+  let uniqueItems = [];
+  items.forEach((element) => {
+    if (!uniqueItems.includes(element)) {
+      uniqueItems.push(element);
     }
   });
-  return unique;
+  return uniqueItems;
 }
-console.log(removeDuplicates(arr));
+console.log(removeDuplicates(fruits));
 
 /************************** */
-let arr = ["apple", "mango", "apple", "orange", "mango", "mango"];
+let fruits = ["apple", "mango", "apple", "orange", "mango", "mango"];
 
-function removeDuplicates(arr) {
-  let unique = arr.reduce(function (acc, curr) {
-    if (!acc.includes(curr)) acc.push(curr);
-    return acc;
+function removeDuplicates(items) {
+  let uniqueItems = items.reduce(function (uniqueAccumulator, currentItem) {
+    if (!uniqueAccumulator.includes(currentItem)) uniqueAccumulator.push(currentItem);
+    return uniqueAccumulator;
   }, []);
-  return unique;
+  return uniqueItems;
 }
-console.log(removeDuplicates(arr));
+console.log(removeDuplicates(fruits));
 
 /***************************************************** */
 ```

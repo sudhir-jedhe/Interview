@@ -18,8 +18,8 @@ Return the minimum number of operations.
 Input:
 
 ```javascript
-X = 8;
-Y = 12;
+startValue = 8;
+targetValue = 12;
 ```
 
 Output:
@@ -40,8 +40,8 @@ Explanation:
 Input:
 
 ```javascript
-X = 4;
-Y = 8;
+startValue = 4;
+targetValue = 8;
 ```
 
 Output:
@@ -61,8 +61,8 @@ Explanation:
 Input:
 
 ```javascript
-X = 5;
-Y = 5;
+startValue = 5;
+targetValue = 5;
 ```
 
 Output:
@@ -76,42 +76,42 @@ Explanation: Both numbers are already equal.
 ## **3. Understand the Given Solution**
 
 ```javascript
-function solve(X, Y) {
-  if (X > Y) {
-    let temp = X;
-    X = Y;
-    Y = temp;
+function findMinimumSteps(startValue, targetValue) {
+  if (startValue > targetValue) {
+    let swappedValue = startValue;
+    startValue = targetValue;
+    targetValue = swappedValue;
   }
 
-  if (X == Y) document.write(0);
-  else if (Y % X == 0) document.write(1);
+  if (startValue == targetValue) document.write(0);
+  else if (targetValue % startValue == 0) document.write(1);
   else document.write(2);
 }
 ```
 
 The algorithm follows three conditions.
 
-**Condition 1: X equals Y**
+**Condition 1: `startValue` equals `targetValue`**
 
 ```javascript
-if (X === Y) return 0;
+if (startValue === targetValue) return 0;
 ```
 
 No operation is needed.
 
-**Condition 2: Y is divisible by X**
+**Condition 2: `targetValue` is divisible by `startValue`**
 
 ```javascript
-if (Y % X === 0) return 1;
+if (targetValue % startValue === 0) return 1;
 ```
 
-We can directly multiply X by `Y / X`.
+We can directly multiply `startValue` by `targetValue / startValue`.
 
 Example:
 
 ```plaintext
-X = 4
-Y = 8
+startValue = 4
+targetValue = 8
 
 4 * 2 = 8
 ```
@@ -144,48 +144,48 @@ Therefore, at most two operations are needed.
 ## **4. Optimized JavaScript Solution**
 
 ```javascript
-function solve(X, Y) {
-  if (X <= 0 || Y <= 0) {
+function findMinimumSteps(startValue, targetValue) {
+  if (startValue <= 0 || targetValue <= 0) {
     throw new Error("Inputs must be positive integers");
   }
 
-  if (!Number.isSafeInteger(X) || !Number.isSafeInteger(Y)) {
+  if (!Number.isSafeInteger(startValue) || !Number.isSafeInteger(targetValue)) {
     throw new Error("Inputs must be safe integers");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  if (X % Y === 0 || Y % X === 0) {
+  if (startValue % targetValue === 0 || targetValue % startValue === 0) {
     return 1;
   }
 
   return 2;
 }
 
-console.log(solve(8, 12)); // 2
-console.log(solve(4, 8)); // 1
-console.log(solve(5, 5)); // 0
-console.log(solve(12, 4)); // 1
-console.log(solve(8, 13)); // 2
+console.log(findMinimumSteps(8, 12)); // 2
+console.log(findMinimumSteps(4, 8)); // 1
+console.log(findMinimumSteps(5, 5)); // 0
+console.log(findMinimumSteps(12, 4)); // 1
+console.log(findMinimumSteps(8, 13)); // 2
 ```
 
-**Important correction:** The original code swaps the numbers so that `X` is smaller. The optimized solution does not need swapping because it checks divisibility in both directions.
+**Important correction:** The original code swaps the numbers so that `startValue` is smaller. The optimized solution does not need swapping because it checks divisibility in both directions.
 
 ## **5. Dry Run**
 
 Input:
 
 ```javascript
-X = 8;
-Y = 13;
+startValue = 8;
+targetValue = 13;
 ```
 
-| Step | Condition      | Result   |
-| ---- | -------------- | -------- |
-| 1    | `X === Y`      | false    |
-| 2    | `8 % 13 === 0` | false    |
-| 3    | `13 % 8 === 0` | false    |
-| 4    | Otherwise      | Return 2 |
+| Step | Condition                    | Result   |
+| ---- | ---------------------------- | -------- |
+| 1    | `startValue === targetValue` | false    |
+| 2    | `8 % 13 === 0`               | false    |
+| 3    | `13 % 8 === 0`               | false    |
+| 4    | Otherwise                    | Return 2 |
 
 One possible conversion:
 
@@ -201,37 +201,37 @@ Result: `2`
 We can explicitly calculate the GCD and construct the conversion.
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function calculateGcd(firstNumber, secondNumber) {
+  while (secondNumber !== 0) {
+    [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
   }
 
-  return a;
+  return firstNumber;
 }
 
-function solve(X, Y) {
+function findMinimumSteps(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Inputs must be positive safe integers");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  const common = gcd(X, Y);
+  const commonDivisor = calculateGcd(startValue, targetValue);
 
-  if (common === X || common === Y) {
+  if (commonDivisor === startValue || commonDivisor === targetValue) {
     return 1;
   }
 
   return 2;
 }
 
-console.log(solve(8, 12)); // 2
-console.log(solve(4, 8)); // 1
+console.log(findMinimumSteps(8, 12)); // 2
+console.log(findMinimumSteps(4, 8)); // 1
 ```
 
 Why does this work?
@@ -348,25 +348,25 @@ Why? Multiplication by arbitrary integers can introduce factors, but division by
 ### **Implementation**
 
 ```javascript
-function isPowerOfTwo(n) {
-  while (n > 1 && n % 2 === 0) {
-    n /= 2;
+function isPowerOfTwo(candidateNumber) {
+  while (candidateNumber > 1 && candidateNumber % 2 === 0) {
+    candidateNumber /= 2;
   }
 
-  return n === 1;
+  return candidateNumber === 1;
 }
 
-function minimumSteps(X, Y) {
-  if (X <= 0 || Y <= 0) {
+function findMinimumSteps(startValue, targetValue) {
+  if (startValue <= 0 || targetValue <= 0) {
     throw new Error("Inputs must be positive integers");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  if (Y % X === 0) return 1;
+  if (targetValue % startValue === 0) return 1;
 
-  if (X % Y === 0 && isPowerOfTwo(X / Y)) {
-    return Math.log2(X / Y);
+  if (startValue % targetValue === 0 && isPowerOfTwo(startValue / targetValue)) {
+    return Math.log2(startValue / targetValue);
   }
 
   return -1;
@@ -399,44 +399,49 @@ The minimum number of operations is:
 ### **Correct implementation**
 
 ```javascript
-function removeFactorsOfTwo(n) {
-  let count = 0;
+function removeFactorsOfTwo(value) {
+  let twoFactorCount = 0;
 
-  while (n % 2 === 0) {
-    n /= 2;
-    count++;
+  while (value % 2 === 0) {
+    value /= 2;
+    twoFactorCount++;
   }
 
-  return { odd: n, count };
+  return { oddPart: value, twoFactorCount };
 }
 
-function minimumSteps(X, Y) {
+function findMinimumSteps(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Inputs must be positive safe integers");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  const x = removeFactorsOfTwo(X);
-  const y = removeFactorsOfTwo(Y);
+  const startBreakdown = removeFactorsOfTwo(startValue);
+  const targetBreakdown = removeFactorsOfTwo(targetValue);
 
-  if (y.odd % x.odd !== 0) return -1;
+  if (targetBreakdown.oddPart % startBreakdown.oddPart !== 0) return -1;
 
-  const divisions = Math.max(0, x.count - y.count);
-  const needsMultiplication = y.odd !== x.odd || y.count > x.count;
+  const divisionSteps = Math.max(
+    0,
+    startBreakdown.twoFactorCount - targetBreakdown.twoFactorCount,
+  );
+  const needsMultiplication =
+    targetBreakdown.oddPart !== startBreakdown.oddPart ||
+    targetBreakdown.twoFactorCount > startBreakdown.twoFactorCount;
 
-  return divisions + (needsMultiplication ? 1 : 0);
+  return divisionSteps + (needsMultiplication ? 1 : 0);
 }
 
-console.log(minimumSteps(12, 3)); // 2
-console.log(minimumSteps(6, 15)); // 2
-console.log(minimumSteps(4, 8)); // 1
-console.log(minimumSteps(6, 10)); // -1
+console.log(findMinimumSteps(12, 3)); // 2
+console.log(findMinimumSteps(6, 15)); // 2
+console.log(findMinimumSteps(4, 8)); // 1
+console.log(findMinimumSteps(6, 10)); // -1
 ```
 
 For `6 → 15`, the odd parts are 3 and 15. The odd multiplier is 5, and one division by 2 is needed: two operations total.
@@ -475,51 +480,58 @@ If `Y / G` contains any prime factor other than 2 or 3, conversion is impossible
 ### **Implementation**
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function calculateGcd(firstNumber, secondNumber) {
+  while (secondNumber !== 0) {
+    [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
   }
-  return a;
+  return firstNumber;
 }
 
-function countFactors(n, factor) {
-  let count = 0;
+function countFactorOccurrences(value, factor) {
+  let factorCount = 0;
 
-  while (n % factor === 0) {
-    n /= factor;
-    count++;
+  while (value % factor === 0) {
+    value /= factor;
+    factorCount++;
   }
 
-  return { count, remaining: n };
+  return { factorCount, remainingValue: value };
 }
 
-function minimumSteps(X, Y) {
+function findMinimumSteps(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Invalid input");
   }
 
-  const common = gcd(X, Y);
-  const remove = X / common;
-  let add = Y / common;
+  const commonDivisor = calculateGcd(startValue, targetValue);
+  const divisorToRemove = startValue / commonDivisor;
+  const multiplierToBuild = targetValue / commonDivisor;
 
-  const twos = countFactors(add, 2);
-  const threes = countFactors(twos.remaining, 3);
+  const twoFactorBreakdown = countFactorOccurrences(multiplierToBuild, 2);
+  const threeFactorBreakdown = countFactorOccurrences(
+    twoFactorBreakdown.remainingValue,
+    3,
+  );
 
-  if (threes.remaining !== 1) return -1;
+  if (threeFactorBreakdown.remainingValue !== 1) return -1;
 
-  const divisionSteps = remove > 1 ? 1 : 0;
+  const divisionSteps = divisorToRemove > 1 ? 1 : 0;
 
-  return divisionSteps + twos.count + threes.count;
+  return (
+    divisionSteps +
+    twoFactorBreakdown.factorCount +
+    threeFactorBreakdown.factorCount
+  );
 }
 
-console.log(minimumSteps(5, 60)); // 3
-console.log(minimumSteps(12, 18)); // 2
-console.log(minimumSteps(5, 25)); // -1
+console.log(findMinimumSteps(5, 60)); // 3
+console.log(findMinimumSteps(12, 18)); // 2
+console.log(findMinimumSteps(5, 25)); // -1
 ```
 
 For `12 → 18`:
@@ -557,55 +569,55 @@ Operations:
 ### **Implementation**
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function calculateGcd(firstNumber, secondNumber) {
+  while (secondNumber !== 0) {
+    [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
   }
-  return a;
+  return firstNumber;
 }
 
-function convertWithSteps(X, Y) {
+function convertWithSteps(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Invalid input");
   }
 
-  if (X === Y) {
-    return { steps: 0, operations: [], result: X };
+  if (startValue === targetValue) {
+    return { steps: 0, operations: [], result: startValue };
   }
 
-  const common = gcd(X, Y);
+  const commonDivisor = calculateGcd(startValue, targetValue);
   const operations = [];
-  let current = X;
+  let currentValue = startValue;
 
-  if (current !== common) {
-    const divisor = current / common;
-    current /= divisor;
+  if (currentValue !== commonDivisor) {
+    const divisor = currentValue / commonDivisor;
+    currentValue /= divisor;
 
     operations.push({
       operation: `Divide by ${divisor}`,
-      result: current,
+      result: currentValue,
     });
   }
 
-  if (current !== Y) {
-    const multiplier = Y / current;
-    current *= multiplier;
+  if (currentValue !== targetValue) {
+    const multiplier = targetValue / currentValue;
+    currentValue *= multiplier;
 
     operations.push({
       operation: `Multiply by ${multiplier}`,
-      result: current,
+      result: currentValue,
     });
   }
 
   return {
     steps: operations.length,
     operations,
-    result: current,
+    result: currentValue,
   };
 }
 
@@ -653,47 +665,50 @@ Output: `2`.
 ### **Implementation**
 
 ```javascript
-function minimumStepsBFS(X, Y) {
+function findMinimumStepsBfs(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Invalid input");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  const queue = [[X, 0]];
-  const visited = new Set([X]);
+  const queue = [[startValue, 0]];
+  const visitedValues = new Set([startValue]);
 
-  for (let head = 0; head < queue.length; head++) {
-    const [current, steps] = queue[head];
+  for (let headIndex = 0; headIndex < queue.length; headIndex++) {
+    const [currentValue, stepCount] = queue[headIndex];
 
-    const nextValues = [current * 2, current % 2 === 0 ? current / 2 : null];
+    const candidateValues = [
+      currentValue * 2,
+      currentValue % 2 === 0 ? currentValue / 2 : null,
+    ];
 
-    for (const next of nextValues) {
+    for (const nextValue of candidateValues) {
       if (
-        next === null ||
-        !Number.isSafeInteger(next) ||
-        next <= 0 ||
-        visited.has(next)
+        nextValue === null ||
+        !Number.isSafeInteger(nextValue) ||
+        nextValue <= 0 ||
+        visitedValues.has(nextValue)
       ) {
         continue;
       }
 
-      if (next === Y) return steps + 1;
+      if (nextValue === targetValue) return stepCount + 1;
 
-      visited.add(next);
-      queue.push([next, steps + 1]);
+      visitedValues.add(nextValue);
+      queue.push([nextValue, stepCount + 1]);
     }
   }
 
   return -1;
 }
 
-console.log(minimumStepsBFS(3, 12)); // 2
+console.log(findMinimumStepsBfs(3, 12)); // 2
 ```
 
 This search terminates when the target is found because BFS explores states in increasing order of distance.
@@ -732,40 +747,45 @@ Choose the cheaper valid path.
 ### **Implementation**
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function calculateGcd(firstNumber, secondNumber) {
+  while (secondNumber !== 0) {
+    [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
   }
-  return a;
+  return firstNumber;
 }
 
-function minimumCost(X, Y, divisionCost, multiplicationCost) {
+function calculateMinimumCost(
+  startValue,
+  targetValue,
+  divisionCost,
+  multiplicationCost,
+) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0 ||
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0 ||
     divisionCost < 0 ||
     multiplicationCost < 0
   ) {
     throw new Error("Invalid input");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  if (Y % X === 0) {
+  if (targetValue % startValue === 0) {
     return multiplicationCost;
   }
 
-  if (X % Y === 0) {
+  if (startValue % targetValue === 0) {
     return divisionCost;
   }
 
   return divisionCost + multiplicationCost;
 }
 
-console.log(minimumCost(8, 12, 2, 5)); // 7
-console.log(minimumCost(4, 8, 2, 5)); // 5
+console.log(calculateMinimumCost(8, 12, 2, 5)); // 7
+console.log(calculateMinimumCost(4, 8, 2, 5)); // 5
 ```
 
 **Important:** This assumes each division or multiplication is one operation, regardless of the divisor or multiplier. If individual factors have different costs, use Dijkstra's algorithm over the state graph instead.
@@ -787,10 +807,10 @@ Under this interpretation, the original answer remains unchanged.
 Why? If `X` and `Y` are integers, dividing once reaches `Y` only when `X / Y` is an integer. Allowing a fractional intermediate result does not create a one-operation conversion when neither number divides the other.
 
 ```javascript
-function minimumSteps(X, Y) {
-  if (X === Y) return 0;
+function findMinimumSteps(startValue, targetValue) {
+  if (startValue === targetValue) return 0;
 
-  if (X % Y === 0 || Y % X === 0) {
+  if (startValue % targetValue === 0 || targetValue % startValue === 0) {
     return 1;
   }
 
@@ -803,25 +823,25 @@ function minimumSteps(X, Y) {
 Now every pair of different positive numbers can be converted in one operation.
 
 ```javascript
-function convert(X, Y) {
-  if (X === Y) {
+function convertWithRealOperations(startValue, targetValue) {
+  if (startValue === targetValue) {
     return { steps: 0, operation: null };
   }
 
-  if (X < Y) {
+  if (startValue < targetValue) {
     return {
       steps: 1,
-      operation: `Multiply by ${Y / X}`,
+      operation: `Multiply by ${targetValue / startValue}`,
     };
   }
 
   return {
     steps: 1,
-    operation: `Divide by ${X / Y}`,
+    operation: `Divide by ${startValue / targetValue}`,
   };
 }
 
-console.log(convert(5, 2));
+console.log(convertWithRealOperations(5, 2));
 // { steps: 1, operation: 'Divide by 2.5' }
 ```
 
@@ -834,28 +854,30 @@ JavaScript `Number` cannot represent every integer exactly. `BigInt` supports ar
 **Example:**
 
 ```javascript
-const X = 100000000000000000000n;
-const Y = 300000000000000000000n;
+const startValue = 100000000000000000000n;
+const targetValue = 300000000000000000000n;
 ```
 
 ### **Implementation**
 
 ```javascript
-function minimumStepsBigInt(X, Y) {
-  if (X <= 0n || Y <= 0n) {
+function findMinimumStepsBigInt(startValue, targetValue) {
+  if (startValue <= 0n || targetValue <= 0n) {
     throw new Error("Inputs must be positive");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  if (X % Y === 0n || Y % X === 0n) {
+  if (startValue % targetValue === 0n || targetValue % startValue === 0n) {
     return 1;
   }
 
   return 2;
 }
 
-console.log(minimumStepsBigInt(100000000000000000000n, 300000000000000000000n)); // 1
+console.log(
+  findMinimumStepsBigInt(100000000000000000000n, 300000000000000000000n),
+); // 1
 ```
 
 ### **Important BigInt rules**
@@ -907,46 +929,55 @@ Output: 2
 ### **BFS implementation**
 
 ```javascript
-function minimumSteps(X, Y) {
-  if (!Number.isSafeInteger(X) || !Number.isSafeInteger(Y) || X < 0 || Y < 0) {
+function findMinimumSteps(startValue, targetValue) {
+  if (
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue < 0 ||
+    targetValue < 0
+  ) {
     throw new Error("Invalid input");
   }
 
-  if (X === Y) return 0;
+  if (startValue === targetValue) return 0;
 
-  const maxValue = 2 * Math.max(X, Y) + 2;
+  const maxSearchValue = 2 * Math.max(startValue, targetValue) + 2;
 
-  const queue = [[X, 0]];
-  const visited = new Set([X]);
+  const queue = [[startValue, 0]];
+  const visitedValues = new Set([startValue]);
 
-  for (let head = 0; head < queue.length; head++) {
-    const [current, steps] = queue[head];
+  for (let headIndex = 0; headIndex < queue.length; headIndex++) {
+    const [currentValue, stepCount] = queue[headIndex];
 
-    const nextValues = [
-      current + 1,
-      current - 1,
-      current * 2,
-      current % 2 === 0 ? current / 2 : -1,
+    const candidateValues = [
+      currentValue + 1,
+      currentValue - 1,
+      currentValue * 2,
+      currentValue % 2 === 0 ? currentValue / 2 : -1,
     ];
 
-    for (const next of nextValues) {
-      if (next < 0 || next > maxValue || visited.has(next)) {
+    for (const nextValue of candidateValues) {
+      if (
+        nextValue < 0 ||
+        nextValue > maxSearchValue ||
+        visitedValues.has(nextValue)
+      ) {
         continue;
       }
 
-      if (next === Y) return steps + 1;
+      if (nextValue === targetValue) return stepCount + 1;
 
-      visited.add(next);
-      queue.push([next, steps + 1]);
+      visitedValues.add(nextValue);
+      queue.push([nextValue, stepCount + 1]);
     }
   }
 
   return -1;
 }
 
-console.log(minimumSteps(3, 5)); // 2
-console.log(minimumSteps(10, 5)); // 1
-console.log(minimumSteps(4, 10)); // 3
+console.log(findMinimumSteps(3, 5)); // 2
+console.log(findMinimumSteps(10, 5)); // 1
+console.log(findMinimumSteps(4, 10)); // 3
 ```
 
 The upper bound limits the search space. For nonnegative integer inputs, an optimal path does not need to exceed `2 * max(X, Y) + 2`.
@@ -997,53 +1028,56 @@ The answer is the sum of the absolute differences between the prime-factor expon
 ### **Implementation**
 
 ```javascript
-function primeFactorCounts(n) {
-  const factors = new Map();
+function getPrimeFactorCounts(number) {
+  const factorCounts = new Map();
 
-  for (let p = 2; p * p <= n; p++) {
-    while (n % p === 0) {
-      factors.set(p, (factors.get(p) || 0) + 1);
-      n /= p;
+  for (let divisor = 2; divisor * divisor <= number; divisor++) {
+    while (number % divisor === 0) {
+      factorCounts.set(divisor, (factorCounts.get(divisor) || 0) + 1);
+      number /= divisor;
     }
   }
 
-  if (n > 1) {
-    factors.set(n, (factors.get(n) || 0) + 1);
+  if (number > 1) {
+    factorCounts.set(number, (factorCounts.get(number) || 0) + 1);
   }
 
-  return factors;
+  return factorCounts;
 }
 
-function minimumPrimeOperations(X, Y) {
+function findMinimumPrimeOperations(startValue, targetValue) {
   if (
-    !Number.isSafeInteger(X) ||
-    !Number.isSafeInteger(Y) ||
-    X <= 0 ||
-    Y <= 0
+    !Number.isSafeInteger(startValue) ||
+    !Number.isSafeInteger(targetValue) ||
+    startValue <= 0 ||
+    targetValue <= 0
   ) {
     throw new Error("Inputs must be positive safe integers");
   }
 
-  const factorsX = primeFactorCounts(X);
-  const factorsY = primeFactorCounts(Y);
+  const startPrimeFactors = getPrimeFactorCounts(startValue);
+  const targetPrimeFactors = getPrimeFactorCounts(targetValue);
 
-  const allPrimes = new Set([...factorsX.keys(), ...factorsY.keys()]);
+  const uniquePrimes = new Set([
+    ...startPrimeFactors.keys(),
+    ...targetPrimeFactors.keys(),
+  ]);
 
-  let steps = 0;
+  let totalOperations = 0;
 
-  for (const prime of allPrimes) {
-    const countX = factorsX.get(prime) || 0;
-    const countY = factorsY.get(prime) || 0;
+  for (const primeFactor of uniquePrimes) {
+    const startExponent = startPrimeFactors.get(primeFactor) || 0;
+    const targetExponent = targetPrimeFactors.get(primeFactor) || 0;
 
-    steps += Math.abs(countX - countY);
+    totalOperations += Math.abs(startExponent - targetExponent);
   }
 
-  return steps;
+  return totalOperations;
 }
 
-console.log(minimumPrimeOperations(12, 18)); // 2
-console.log(minimumPrimeOperations(8, 12)); // 3
-console.log(minimumPrimeOperations(5, 5)); // 0
+console.log(findMinimumPrimeOperations(12, 18)); // 2
+console.log(findMinimumPrimeOperations(8, 12)); // 3
+console.log(findMinimumPrimeOperations(5, 5)); // 0
 ```
 
 **Complexity:**

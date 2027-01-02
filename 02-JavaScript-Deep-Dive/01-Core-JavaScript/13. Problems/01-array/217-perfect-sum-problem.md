@@ -15,49 +15,53 @@
 // JavaScript implementation of the above approach
 
 // Function to print the subsets whose
-// sum is equal to the given target K
-function sumSubsets(set, n, target) {
+// sum is equal to the given targetSum
+function printSubsetWithTargetSum(numbers, bitmaskValue, targetSum) {
   // Create the new array with length
-  // equal to array set[] to create
-  // binary array as per n(decimal number)
-  let x = new Array(set.length);
-  let j = set.length - 1;
+  // equal to array numbers[] to create
+  // binary array as per bitmaskValue (decimal number)
+  let binaryMask = new Array(numbers.length);
+  let bitIndex = numbers.length - 1;
 
   // Convert the array into binary array
-  while (n > 0) {
-    x[j] = n % 2;
-    n = Math.floor(n / 2);
-    j--;
+  while (bitmaskValue > 0) {
+    binaryMask[bitIndex] = bitmaskValue % 2;
+    bitmaskValue = Math.floor(bitmaskValue / 2);
+    bitIndex--;
   }
 
-  let sum = 0;
+  let currentSubsetSum = 0;
 
   // Calculate the sum of this subset
-  for (let i = 0; i < set.length; i++) if (x[i] == 1) sum = sum + set[i];
+  for (let elementIndex = 0; elementIndex < numbers.length; elementIndex++)
+    if (binaryMask[elementIndex] == 1)
+      currentSubsetSum = currentSubsetSum + numbers[elementIndex];
 
-  // Check whether sum is equal to target
+  // Check whether sum is equal to targetSum
   // if it is equal, then print the subset
-  if (sum == target) {
+  if (currentSubsetSum == targetSum) {
     document.write("{");
-    for (let i = 0; i < set.length; i++)
-      if (x[i] == 1) document.write(set[i] + ", ");
+    for (let elementIndex = 0; elementIndex < numbers.length; elementIndex++)
+      if (binaryMask[elementIndex] == 1)
+        document.write(numbers[elementIndex] + ", ");
     document.write("}, ");
   }
 }
 
-// Function to find the subsets with sum K
-function findSubsets(arr, K) {
+// Function to find the subsets with sum targetSum
+function findSubsetsWithSum(numbers, targetSum) {
   // Calculate the total no. of subsets
-  let x = Math.pow(2, arr.length);
+  let totalSubsets = Math.pow(2, numbers.length);
 
   // Run loop till total no. of subsets
   // and call the function for each subset
-  for (let i = 1; i < x; i++) sumSubsets(arr, i, K);
+  for (let subsetBitmask = 1; subsetBitmask < totalSubsets; subsetBitmask++)
+    printSubsetWithTargetSum(numbers, subsetBitmask, targetSum);
 }
 
 // Driver code
 
-let arr = [5, 10, 12, 13, 15, 18];
-let K = 30;
-findSubsets(arr, K);
+let inputNumbers = [5, 10, 12, 13, 15, 18];
+let targetSum = 30;
+findSubsetsWithSum(inputNumbers, targetSum);
 ```

@@ -1,47 +1,47 @@
 # find-second-most-repeated-word-in-a-sequence
 
 ```js
-function findSecondMostFrequentElement(arr) {
+function findSecondMostFrequentElement(elements) {
   let frequencyMap = new Map();
 
   // Counting frequency of each element
-  for (let i = 0; i < arr.length; i++) {
-    if (frequencyMap.has(arr[i])) {
-      frequencyMap.set(arr[i], frequencyMap.get(arr[i]) + 1);
+  for (let index = 0; index < elements.length; index++) {
+    if (frequencyMap.has(elements[index])) {
+      frequencyMap.set(elements[index], frequencyMap.get(elements[index]) + 1);
     } else {
-      frequencyMap.set(arr[i], 1);
+      frequencyMap.set(elements[index], 1);
     }
   }
   let maxFrequency = Number.MIN_SAFE_INTEGER;
   let frequencies = [];
 
   // Finding the maximum frequency
-  for (let [key, value] of frequencyMap) {
-    if (value > maxFrequency) {
-      maxFrequency = value;
+  for (let [element, frequency] of frequencyMap) {
+    if (frequency > maxFrequency) {
+      maxFrequency = frequency;
     }
   }
 
-  for (let [key, value] of frequencyMap) {
-    if (value !== maxFrequency) {
-      frequencies.push(value);
+  for (let [element, frequency] of frequencyMap) {
+    if (frequency !== maxFrequency) {
+      frequencies.push(frequency);
     }
   }
-  frequencies.sort((a, b) => a - b);
+  frequencies.sort((firstFreq, secondFreq) => firstFreq - secondFreq);
 
   // Returning the second most frequent element
-  for (let [key, value] of frequencyMap) {
-    if (value === frequencies[frequencies.length - 1]) {
-      return key;
+  for (let [element, frequency] of frequencyMap) {
+    if (frequency === frequencies[frequencies.length - 1]) {
+      return element;
     }
   }
 
   return "-1";
 }
 
-let arr = ["1", "2", "3", "1", "1", "2"];
-let ans = findSecondMostFrequentElement(arr);
-console.log(ans);
+let sampleElements = ["1", "2", "3", "1", "1", "2"];
+let secondMostFrequent = findSecondMostFrequentElement(sampleElements);
+console.log(secondMostFrequent);
 
 /************************************************************** */
 
@@ -49,31 +49,31 @@ console.log(ans);
 function findSecondMostRepeatedWordInArray(words) {
   // Store all the words with their occurrences
   let occurrences = new Map();
-  for (let i = 0; i < words.length; i++) {
-    if (occurrences.has(words[i])) {
-      occurrences.set(words[i], occurrences.get(words[i]) + 1);
+  for (let index = 0; index < words.length; index++) {
+    if (occurrences.has(words[index])) {
+      occurrences.set(words[index], occurrences.get(words[index]) + 1);
     } else {
-      occurrences.set(words[i], 1);
+      occurrences.set(words[index], 1);
     }
   }
 
   // Find the second largest occurrence
-  let firstMax = Number.MIN_VALUE,
-    secondMax = Number.MIN_VALUE;
-  for (let [key, value] of occurrences) {
-    if (value > firstMax) {
-      secondMax = firstMax;
-      firstMax = value;
-    } else if (value > secondMax && value !== firstMax) {
-      secondMax = value;
+  let highestOccurrence = Number.MIN_VALUE,
+    secondHighestOccurrence = Number.MIN_VALUE;
+  for (let [word, count] of occurrences) {
+    if (count > highestOccurrence) {
+      secondHighestOccurrence = highestOccurrence;
+      highestOccurrence = count;
+    } else if (count > secondHighestOccurrence && count !== highestOccurrence) {
+      secondHighestOccurrence = count;
     }
   }
 
   // Return the word with
-  // an occurrence equal to secondMax
-  for (let [key, value] of occurrences) {
-    if (value === secondMax) {
-      return key;
+  // an occurrence equal to secondHighestOccurrence
+  for (let [word, count] of occurrences) {
+    if (count === secondHighestOccurrence) {
+      return word;
     }
   }
 }

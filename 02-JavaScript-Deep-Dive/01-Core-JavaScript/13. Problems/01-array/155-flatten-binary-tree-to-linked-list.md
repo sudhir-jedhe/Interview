@@ -28,12 +28,12 @@ Output:
 Then iterate the queue and add them to the right of the parent node in binary tree.
 
 
-const flatten = (root) => {
-    const head = root;
-    let queue = [];
+const flattenBinaryTree = (rootNode) => {
+    const initialRoot = rootNode;
+    let nodeValuesQueue = [];
     
     //To create new element
-    class Node {
+    class TreeNode {
       constructor(key){
         this.key = key,
         this.left = null,
@@ -42,39 +42,39 @@ const flatten = (root) => {
     }
     
     //Store each element of tree in a queue using pre-order traversal
-    (function traverse(root){
-        if (!root) return;
+    (function collectPreOrderValues(currentNode){
+        if (!currentNode) return;
       
-        queue.push(root.key);
-        traverse(root.left)
-        traverse(root.right)
-    }(head));
+        nodeValuesQueue.push(currentNode.key);
+        collectPreOrderValues(currentNode.left)
+        collectPreOrderValues(currentNode.right)
+    }(initialRoot));
     
     //Update all the elements to the right
-    (function change(root){
-        if (!root) return;
+    (function rebuildRightLinkedList(currentNode){
+        if (!currentNode) return;
         
-        queue.shift();
-        root.right = root.left = null;
-        while(queue.length) {
-            const val = queue.shift();
-            root.right = new Node(val);
-            root = root.right;
+        nodeValuesQueue.shift();
+        currentNode.right = currentNode.left = null;
+        while(nodeValuesQueue.length) {
+            const nextKey = nodeValuesQueue.shift();
+            currentNode.right = new TreeNode(nextKey);
+            currentNode = currentNode.right;
         }
-    }(root));
+    }(rootNode));
 };
 
 Input:
-const tree = new BST();
-tree.insert(11);
-tree.insert(7);
-tree.insert(15);
-tree.insert(5);
-tree.insert(3);
-tree.insert(9);
-const root = tree.getHead();
-flatten(root);
-console.log(root);
+const binarySearchTree = new BST();
+binarySearchTree.insert(11);
+binarySearchTree.insert(7);
+binarySearchTree.insert(15);
+binarySearchTree.insert(5);
+binarySearchTree.insert(3);
+binarySearchTree.insert(9);
+const rootNode = binarySearchTree.getHead();
+flattenBinaryTree(rootNode);
+console.log(rootNode);
 
 Output:
 11
@@ -93,19 +93,19 @@ Output:
 
           /*********************************************** */
 
-          const flatten = (root) => { 
-            (function dfs(root, newTail = null) {
-                if (!root) return newTail;
+          const flattenBinaryTreeRecursive = (rootNode) => { 
+            (function flattenSubtree(currentNode, trailingNode = null) {
+                if (!currentNode) return trailingNode;
                 
                 //Traverse the list with DFS
-                const right = dfs(root.right, newTail) || newTail;
-                const left = dfs(root.left, right);
+                const flattenedRight = flattenSubtree(currentNode.right, trailingNode) || trailingNode;
+                const flattenedLeft = flattenSubtree(currentNode.left, flattenedRight);
                 
                 //Flatten the tree
-                root.right = left;
-                root.left = null;
+                currentNode.right = flattenedLeft;
+                currentNode.left = null;
           
-                return root;
-            }(root))
+                return currentNode;
+            }(rootNode))
           }
 ```

@@ -6,28 +6,28 @@ The code you provided defines a function `sum` that allows chaining of function 
 
 #### 1. **Initial Function Definition:**
 
-The `sum` function takes a number `num` and returns a function (`func` or `fn`), which allows the addition of subsequent numbers. The goal is to keep adding numbers as long as the function is invoked.
+The `sum` function takes a number `runningTotal` and returns a function (`chainAdder` or `addNext`), which allows the addition of subsequent numbers. The goal is to keep adding numbers as long as the function is invoked.
 
 ```js
-function sum(num) {
-  const func = function (num2) {
+function sum(runningTotal) {
+  const chainAdder = function (nextNumber) {
     // #4
-    return num2 !== undefined ? sum(num + num2) : num; // #3
+    return nextNumber !== undefined ? sum(runningTotal + nextNumber) : runningTotal; // #3
   };
 
-  func.valueOf = () => num; // #2
-  return func; // #1
+  chainAdder.valueOf = () => runningTotal; // #2
+  return chainAdder; // #1
 }
 ```
 
 #### Key Points
 
-- **#4:** The returned function (`func` or `fn`) takes another number `num2` and adds it to the running total (`num`). If `num2` is provided, it recursively calls `sum(num + num2)` to accumulate the sum.
-- **#3:** If `num2` is `undefined` (i.e., no argument is passed), it returns the current value of `num`, which represents the final sum. This is the base case that ends the recursion when no additional numbers are supplied.
+- **#4:** The returned function (`chainAdder` or `addNext`) takes another number `nextNumber` and adds it to the running total (`runningTotal`). If `nextNumber` is provided, it recursively calls `sum(runningTotal + nextNumber)` to accumulate the sum.
+- **#3:** If `nextNumber` is `undefined` (i.e., no argument is passed), it returns the current value of `runningTotal`, which represents the final sum. This is the base case that ends the recursion when no additional numbers are supplied.
 
-- **#2:** The `valueOf` method is overridden to allow for implicit type coercion when the function `func` is used in an expression that expects a number. For example, when the function is involved in a `console.log`, the `valueOf` method ensures that it returns the correct result (the accumulated sum).
+- **#2:** The `valueOf` method is overridden to allow for implicit type coercion when the function `chainAdder` is used in an expression that expects a number. For example, when the function is involved in a `console.log`, the `valueOf` method ensures that it returns the correct result (the accumulated sum).
 
-- **#1:** The function returns the `func` function, allowing chaining.
+- **#1:** The function returns the `chainAdder` function, allowing chaining.
 
 ### Example Use Case
 

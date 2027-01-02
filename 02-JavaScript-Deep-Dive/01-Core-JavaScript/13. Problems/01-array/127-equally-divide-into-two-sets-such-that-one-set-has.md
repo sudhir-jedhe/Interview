@@ -16,37 +16,39 @@
 // into two sets such that second set has
 // maximum distinct elements.
 
-function distribution(arr, n) {
-  arr.sort((a, b) => a - b);
-  var count = 1;
-  for (var i = 1; i < n; i++) if (arr[i] > arr[i - 1]) count++;
+function getMaxDistinctResources(resources, totalCount) {
+  resources.sort((firstResource, secondResource) => firstResource - secondResource);
+  var distinctCount = 1;
+  for (var resourceIndex = 1; resourceIndex < totalCount; resourceIndex++)
+    if (resources[resourceIndex] > resources[resourceIndex - 1]) distinctCount++;
 
-  return Math.min(count, parseInt(n / 2));
+  return Math.min(distinctCount, parseInt(totalCount / 2));
 }
 
 // Driver code
-var arr = [1, 1, 2, 1, 3, 4];
-var n = arr.length;
-document.write(distribution(arr, n));
+var resources = [1, 1, 2, 1, 3, 4];
+var totalCount = resources.length;
+document.write(getMaxDistinctResources(resources, totalCount));
 
 /********************************************************* */
 
 // Javascript program to equally divide n elements
 // into two sets such that second set has
 // maximum distinct elements.
-function distribution(arr, n) {
-  let resources = new Set();
+function getMaxDistinctResources(resources, totalCount) {
+  let uniqueResources = new Set();
 
   // Insert all the resources in the set
   // There will be unique resources in the set
-  for (let i = 0; i < n; i++) resources.add(arr[i]);
+  for (let resourceIndex = 0; resourceIndex < totalCount; resourceIndex++)
+    uniqueResources.add(resources[resourceIndex]);
 
   // return minimum of distinct resources
-  // and n/2
-  return Math.min(resources.size, parseInt(n / 2, 10));
+  // and totalCount / 2
+  return Math.min(uniqueResources.size, parseInt(totalCount / 2, 10));
 }
 
-let arr = [1, 1, 2, 1, 3, 4];
-let n = arr.length;
-document.write(distribution(arr, n) + "</br>");
+let resources = [1, 1, 2, 1, 3, 4];
+let totalCount = resources.length;
+document.write(getMaxDistinctResources(resources, totalCount) + "</br>");
 ```

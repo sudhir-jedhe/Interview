@@ -10,113 +10,138 @@
 // JavaScript program for the above approach
 
 // Function to print in spiral order
-function spiralOrder(matrix) {
-  let ans = [];
+function getSpiralOrder(matrix) {
+  let spiralElements = [];
 
-  if (matrix.length == 0) return ans;
+  if (matrix.length == 0) return spiralElements;
 
-  let R = matrix.length,
-    C = matrix[0].length;
-  let seen = new Array(R);
-  for (let i = 0; i < R; i++) {
-    seen[i] = new Array(C);
-    for (let j = 0; j < C; j++) {
-      seen[i][j] = false;
+  let rowCount = matrix.length,
+    columnCount = matrix[0].length;
+  let visitedCells = new Array(rowCount);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    visitedCells[rowIndex] = new Array(columnCount);
+    for (let colIndex = 0; colIndex < columnCount; colIndex++) {
+      visitedCells[rowIndex][colIndex] = false;
     }
   }
 
-  let dr = [0, 1, 0, -1];
-  let dc = [1, 0, -1, 0];
-  let r = 0,
-    c = 0,
-    di = 0;
+  let rowDirections = [0, 1, 0, -1];
+  let columnDirections = [1, 0, -1, 0];
+  let currentRow = 0,
+    currentColumn = 0,
+    directionIndex = 0;
 
-  // Iterate from 0 to R * C - 1
-  for (let i = 0; i < R * C; i++) {
-    ans.push(matrix[r]);
-    seen[r] = true;
-    let cr = r + dr[di];
-    let cc = c + dc[di];
+  // Iterate from 0 to rowCount * columnCount - 1
+  for (let stepIndex = 0; stepIndex < rowCount * columnCount; stepIndex++) {
+    spiralElements.push(matrix[currentRow]);
+    visitedCells[currentRow] = true;
+    let nextRow = currentRow + rowDirections[directionIndex];
+    let nextColumn = currentColumn + columnDirections[directionIndex];
 
-    if (0 <= cr && cr < R && 0 <= cc && cc < C && !seen[cr][cc]) {
-      r = cr;
-      c = cc;
+    if (
+      0 <= nextRow &&
+      nextRow < rowCount &&
+      0 <= nextColumn &&
+      nextColumn < columnCount &&
+      !visitedCells[nextRow][nextColumn]
+    ) {
+      currentRow = nextRow;
+      currentColumn = nextColumn;
     } else {
-      di = (di + 1) % 4;
-      r += dr[di];
-      c += dc[di];
+      directionIndex = (directionIndex + 1) % 4;
+      currentRow += rowDirections[directionIndex];
+      currentColumn += columnDirections[directionIndex];
     }
   }
-  return ans;
+  return spiralElements;
 }
 
 // Driver Code
-let a = [
+let inputMatrix = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11, 12],
   [13, 14, 15, 16],
 ];
-document.write(spiralOrder(a));
+document.write(getSpiralOrder(inputMatrix));
 
 /********************************************* */
 
 // JavaScript Program to print a matrix spirally
 
-function spiralPrint(m, n, arr) {
-  let i,
-    k = 0,
-    l = 0;
+function printMatrixSpirally(endingRowIndex, endingColIndex, matrix) {
+  let elementIndex,
+    startingRowIndex = 0,
+    startingColIndex = 0;
   /*
-  k - starting row index
-  m - ending row index
-  l - starting column index
-  n - ending column index
-  i - iterator 
+  startingRowIndex - starting row index
+  endingRowIndex - ending row index
+  startingColIndex - starting column index
+  endingColIndex - ending column index
+  elementIndex - iterator 
  */
 
-  while (k < m && l < n) {
+  while (
+    startingRowIndex < endingRowIndex &&
+    startingColIndex < endingColIndex
+  ) {
     // print the first row from the remaining rows
-    for (i = l; i < n; ++i) {
-      document.write(arr[k][i] + " ");
+    for (
+      elementIndex = startingColIndex;
+      elementIndex < endingColIndex;
+      ++elementIndex
+    ) {
+      document.write(matrix[startingRowIndex][elementIndex] + " ");
     }
-    k++;
+    startingRowIndex++;
 
     // print the last column from the remaining columns
-    for (i = k; i < m; ++i) {
-      document.write(arr[i][n - 1] + " ");
+    for (
+      elementIndex = startingRowIndex;
+      elementIndex < endingRowIndex;
+      ++elementIndex
+    ) {
+      document.write(matrix[elementIndex][endingColIndex - 1] + " ");
     }
-    n--;
+    endingColIndex--;
 
     // print the last row from the remaining rows
-    if (k < m) {
-      for (i = n - 1; i >= l; --i) {
-        document.write(arr[m - 1][i] + " ");
+    if (startingRowIndex < endingRowIndex) {
+      for (
+        elementIndex = endingColIndex - 1;
+        elementIndex >= startingColIndex;
+        --elementIndex
+      ) {
+        document.write(matrix[endingRowIndex - 1][elementIndex] + " ");
       }
-      m--;
+      endingRowIndex--;
     }
 
     // print the first column from the remaining columns
-    if (l < n) {
-      for (i = m - 1; i >= k; --i) {
-        document.write(arr[i][l] + " ");
+    if (startingColIndex < endingColIndex) {
+      for (
+        elementIndex = endingRowIndex - 1;
+        elementIndex >= startingRowIndex;
+        --elementIndex
+      ) {
+        document.write(matrix[elementIndex][startingColIndex] + " ");
       }
-      l++;
+      startingColIndex++;
     }
   }
 }
 
 // function call
-let arr = [
+let sampleMatrix = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11, 12],
   [13, 14, 15, 16],
 ];
-let r = arr.length;
-let c = arr[0].length;
+let totalRows = sampleMatrix.length;
+let totalColumns = sampleMatrix[0].length;
 
-spiralPrint(r, c, arr);
+printMatrixSpirally(totalRows, totalColumns, sampleMatrix);
 
 // This code is contributed by karthiksrinivasprasad
 ```

@@ -23,41 +23,49 @@
 // JavaScript implementation of the approach
 
 // To store factorial values
-let fact = new Array(10);
+let factorials = new Array(10);
 
-// Function to return ncr
-function ncr(n, r) {
-  return fact[n] / fact[r] / fact[n - r];
+// Function to return nCr
+function calculateCombination(totalItems, chosenItems) {
+  return (
+    factorials[totalItems] /
+    factorials[chosenItems] /
+    factorials[totalItems - chosenItems]
+  );
 }
 
 // Function to return the required sum
-function findSum(arr, n) {
+function findSumOfAllSubsetSums(numbers, arrayLength) {
   // Initialising factorial
-  fact[0] = 1;
-  for (let i = 1; i < n; i++) fact[i] = i * fact[i - 1];
+  factorials[0] = 1;
+  for (let index = 1; index < arrayLength; index++)
+    factorials[index] = index * factorials[index - 1];
 
   // Multiplier
-  let mul = 0;
+  let elementMultiplier = 0;
 
   // Finding the value of multiplier
   // according to the formula
-  for (let i = 0; i <= n - 1; i++) mul += Math.pow(2, i) * ncr(n - 1, i);
+  for (let index = 0; index <= arrayLength - 1; index++)
+    elementMultiplier +=
+      Math.pow(2, index) * calculateCombination(arrayLength - 1, index);
 
   // To store the final answer
-  let ans = 0;
+  let totalSum = 0;
 
   // Calculate the final answer
-  for (let i = 0; i < n; i++) ans += mul * arr[i];
+  for (let index = 0; index < arrayLength; index++)
+    totalSum += elementMultiplier * numbers[index];
 
-  return ans;
+  return totalSum;
 }
 
 // Driver code
 
-let arr = [1, 1];
-let n = arr.length;
+let numbers = [1, 1];
+let arrayLength = numbers.length;
 
-document.write(findSum(arr, n));
+document.write(findSumOfAllSubsetSums(numbers, arrayLength));
 
 // This code is contributed by Mayank Tyagi
 ```

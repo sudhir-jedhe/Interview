@@ -3,9 +3,9 @@
 ```js
 // JavaScript code to pick
 // a random color from array
-function pickColor() {
+function pickRandomColor() {
   // Array containing colors
-  var colors = [
+  const colorPalette = [
     "#ff0000",
     "#00ff00",
     "#0000ff",
@@ -15,9 +15,10 @@ function pickColor() {
   ];
 
   // selecting random color
-  var random_color = colors[Math.floor(Math.random() * colors.length)];
+  const randomColor =
+    colorPalette[Math.floor(Math.random() * colorPalette.length)];
 
-  var x = document.getElementById("pick");
-  x.style.color = random_color;
+  const targetElement = document.getElementById("pick");
+  targetElement.style.color = randomColor;
 }
 ```

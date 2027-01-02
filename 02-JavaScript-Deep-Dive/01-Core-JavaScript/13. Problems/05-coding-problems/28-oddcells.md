@@ -5,7 +5,7 @@ The `oddCells` function that you provided efficiently counts the number of cells
 ### Problem Breakdown
 
 1. **Initial Setup**:
-   You are given a matrix of dimensions `m x n`, where initially all cells are set to `0`. You are also given a list of `indices` that specify rows and columns that need to be incremented.
+   You are given a matrix of dimensions `rowCount x colCount`, where initially all cells are set to `0`. You are also given a list of `indices` that specify rows and columns that need to be incremented.
 
 2. **Increment Logic**:
    - For each index in `indices`, you need to increment the entire row and the entire column corresponding to that index.
@@ -20,32 +20,32 @@ Rather than modifying the entire matrix, which could be inefficient, we can brea
 - **Row and Column Counts**:
   - Instead of keeping track of the entire matrix, we only need to keep track of how many times each row and each column has been incremented.
   - This can be done with two arrays: `rowCounts` and `colCounts`, where:
-    - `rowCounts[i]` keeps track of how many times row `i` was incremented.
-    - `colCounts[j]` keeps track of how many times column `j` was incremented.
+    - `rowCounts[rowIndex]` keeps track of how many times row `rowIndex` was incremented.
+    - `colCounts[colIndex]` keeps track of how many times column `colIndex` was incremented.
 
 - **Odd Count Logic**:
-  - For each cell `(i, j)`, the value of the cell after all increments will be the sum of `rowCounts[i]` and `colCounts[j]` because each increment operation affects the entire row and the entire column.
+  - For each cell `(rowIndex, colIndex)`, the value of the cell after all increments will be the sum of `rowCounts[rowIndex]` and `colCounts[colIndex]` because each increment operation affects the entire row and the entire column.
   - If the sum is odd, then the cell value is odd, and we count it.
 
 ### Code Explanation
 
 ```javascript
-export function oddCells(m, n, indices) {
-  const rowCounts = new Array(m).fill(0); // Initialize an array to store the count of increments in each row
-  const colCounts = new Array(n).fill(0); // Initialize an array to store the count of increments in each column
+export function oddCells(rowCount, colCount, indices) {
+  const rowCounts = new Array(rowCount).fill(0); // Initialize an array to store the count of increments in each row
+  const colCounts = new Array(colCount).fill(0); // Initialize an array to store the count of increments in each column
 
   // Iterate through the indices and increment the counts for rows and columns
-  for (const [ri, ci] of indices) {
-    rowCounts[ri]++; // Increment the corresponding row
-    colCounts[ci]++; // Increment the corresponding column
+  for (const [incrementRowIndex, incrementColIndex] of indices) {
+    rowCounts[incrementRowIndex]++; // Increment the corresponding row
+    colCounts[incrementColIndex]++; // Increment the corresponding column
   }
 
   let oddCount = 0; // Initialize counter for odd cells
 
   // Iterate through the matrix and count the number of odd-valued cells
-  for (let i = 0; i < m; i++) {
-    for (let j = 0; j < n; j++) {
-      const totalCount = rowCounts[i] + colCounts[j]; // Calculate the total increments for the cell (i, j)
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let colIndex = 0; colIndex < colCount; colIndex++) {
+      const totalCount = rowCounts[rowIndex] + colCounts[colIndex]; // Calculate the total increments for the cell (rowIndex, colIndex)
       if (totalCount % 2 !== 0) {
         // Check if the sum is odd
         oddCount++; // If odd, increment the odd count
@@ -59,37 +59,37 @@ export function oddCells(m, n, indices) {
 import { oddCells } from "./oddCells.js";
 
 // Example 1:
-const m = 2;
-const n = 3;
-const indices = [
+const firstRowCount = 2;
+const firstColCount = 3;
+const firstIndices = [
   [0, 1],
   [1, 1],
 ];
-console.log(oddCells(m, n, indices)); // Output: 6
+console.log(oddCells(firstRowCount, firstColCount, firstIndices)); // Output: 6
 
 // Example 2:
-const m2 = 2;
-const n2 = 2;
-const indices2 = [
+const secondRowCount = 2;
+const secondColCount = 2;
+const secondIndices = [
   [1, 1],
   [0, 0],
 ];
-console.log(oddCells(m2, n2, indices2)); // Output: 0
+console.log(oddCells(secondRowCount, secondColCount, secondIndices)); // Output: 0
 ```
 
 ### Detailed Explanation
 
 1. **Initialize `rowCounts` and `colCounts`**:
-   - `rowCounts` is an array of size `m` (number of rows), where each element initially is `0`. It will store how many times each row has been incremented.
-   - `colCounts` is an array of size `n` (number of columns), where each element initially is `0`. It will store how many times each column has been incremented.
+   - `rowCounts` is an array of size `rowCount` (number of rows), where each element initially is `0`. It will store how many times each row has been incremented.
+   - `colCounts` is an array of size `colCount` (number of columns), where each element initially is `0`. It will store how many times each column has been incremented.
 
 2. **Increment Rows and Columns**:
-   - We loop through each `index` in `indices` (where each `index` is a pair `[ri, ci]` representing a row `ri` and a column `ci`).
-   - For each index, we increment `rowCounts[ri]` and `colCounts[ci]`, meaning that the row and the column will have received one additional increment.
+   - We loop through each `index` in `indices` (where each `index` is a pair `[incrementRowIndex, incrementColIndex]` representing a row `incrementRowIndex` and a column `incrementColIndex`).
+   - For each index, we increment `rowCounts[incrementRowIndex]` and `colCounts[incrementColIndex]`, meaning that the row and the column will have received one additional increment.
 
 3. **Count Odd Cells**:
    - After processing all the indices, the next step is to count how many cells in the final matrix have odd values.
-   - For each cell `(i, j)`, the value will be `rowCounts[i] + colCounts[j]`, i.e., the number of increments applied to the row `i` and column `j`.
+   - For each cell `(rowIndex, colIndex)`, the value will be `rowCounts[rowIndex] + colCounts[colIndex]`, i.e., the number of increments applied to the row `rowIndex` and column `colIndex`.
    - If the sum of these increments is odd, then that cell will contain an odd number, and we increment the `oddCount`.
 
 4. **Return the Result**:
@@ -112,8 +112,8 @@ console.log(oddCells(m2, n2, indices2)); // Output: 0
 Input:
 
 ```javascript
-const m = 2,
-  n = 3;
+const rowCount = 2,
+  colCount = 3;
 const indices = [
   [0, 1],
   [1, 1],
@@ -144,9 +144,9 @@ Output:
 Input:
 
 ```javascript
-const m2 = 2,
-  n2 = 2;
-const indices2 = [
+const rowCount = 2,
+  colCount = 2;
+const indices = [
   [1, 1],
   [0, 0],
 ];
@@ -232,46 +232,46 @@ $$\text{evenCells} = (m \times n) - \text{oddCells} = (\text{evenRows} \times \t
 
 ```javascript
 /**
- * Calculates odd and even cells in an m x n matrix after operations.
- * @param {number} m - Rows
- * @param {number} n - Columns
- * @param {number[][]} indices - Array of [r, c] pairs
+ * Calculates odd and even cells in a rowCount x colCount matrix after operations.
+ * @param {number} rowCount - Rows
+ * @param {number} colCount - Columns
+ * @param {number[][]} indices - Array of [rowIndex, colIndex] pairs
  * @returns {{ oddCells: number, evenCells: number }}
  */
-function countOddAndEvenCells(m, n, indices) {
-  const rowIncrements = new Array(m).fill(0);
-  const colIncrements = new Array(n).fill(0);
+function countOddAndEvenCells(rowCount, colCount, indices) {
+  const rowIncrements = new Array(rowCount).fill(0);
+  const colIncrements = new Array(colCount).fill(0);
 
   // Step 1: Count total increments per row and column
-  for (const [r, c] of indices) {
-    rowIncrements[r]++;
-    colIncrements[c]++;
+  for (const [rowIndex, colIndex] of indices) {
+    rowIncrements[rowIndex]++;
+    colIncrements[colIndex]++;
   }
 
   // Step 2: Count how many rows and columns have an ODD number of increments
   let oddRows = 0;
-  for (const count of rowIncrements) {
-    if (count % 2 !== 0) oddRows++;
+  for (const incrementCount of rowIncrements) {
+    if (incrementCount % 2 !== 0) oddRows++;
   }
 
   let oddCols = 0;
-  for (const count of colIncrements) {
-    if (count % 2 !== 0) oddCols++;
+  for (const incrementCount of colIncrements) {
+    if (incrementCount % 2 !== 0) oddCols++;
   }
 
   // Step 3: Compute even counts
-  const evenRows = m - oddRows;
-  const evenCols = n - oddCols;
+  const evenRows = rowCount - oddRows;
+  const evenCols = colCount - oddCols;
 
   // Step 4: Calculate result using combinatorial math
   const oddCells = oddRows * evenCols + evenRows * oddCols;
-  const evenCells = m * n - oddCells; // or (evenRows * evenCols) + (oddRows * oddCols)
+  const evenCells = rowCount * colCount - oddCells; // or (evenRows * evenCols) + (oddRows * oddCols)
 
   return { oddCells, evenCells };
 }
 
 // Example Walkthrough:
-// m = 2, n = 3, indices = [[0, 1], [1, 1]]
+// rowCount = 2, colCount = 3, indices = [[0, 1], [1, 1]]
 console.log(
   countOddAndEvenCells(2, 3, [
     [0, 1],

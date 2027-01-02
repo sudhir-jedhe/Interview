@@ -2,7 +2,7 @@
 
 This is a classic **Dynamic Programming (DP), Recursion, and Combinatorics** problem.
 
-Given a grid with `m` rows and `n` columns, find the total number of unique paths from the top-left cell to the bottom-right cell.
+Given a grid with `rowCount` rows and `columnCount` columns, find the total number of unique paths from the top-left cell to the bottom-right cell.
 
 You can move only:
 
@@ -16,8 +16,8 @@ You cannot move diagonally or move backward.
 Given:
 
 ```javascript
-m = 7;
-n = 3;
+rowCount = 7;
+columnCount = 3;
 ```
 
 Find the number of unique paths from the top-left corner to the bottom-right corner.
@@ -25,8 +25,8 @@ Find the number of unique paths from the top-left corner to the bottom-right cor
 ### **Input**
 
 ```plaintext
-m = 7
-n = 3
+rowCount = 7
+columnCount = 3
 ```
 
 ### **Output**
@@ -70,29 +70,29 @@ At every cell, we have two possible choices:
 We recursively explore both possibilities.
 
 ```javascript
-function uniquePaths(m, n) {
-  function solve(row, col) {
+function countUniquePaths(rowCount, columnCount) {
+  function countPathsFromCell(rowIndex, columnIndex) {
     // Destination reached.
-    if (row === m - 1 && col === n - 1) {
+    if (rowIndex === rowCount - 1 && columnIndex === columnCount - 1) {
       return 1;
     }
 
     // Outside grid.
-    if (row >= m || col >= n) {
+    if (rowIndex >= rowCount || columnIndex >= columnCount) {
       return 0;
     }
 
     // Explore right and down.
-    const right = solve(row, col + 1);
-    const down = solve(row + 1, col);
+    const pathsMovingRight = countPathsFromCell(rowIndex, columnIndex + 1);
+    const pathsMovingDown = countPathsFromCell(rowIndex + 1, columnIndex);
 
-    return right + down;
+    return pathsMovingRight + pathsMovingDown;
   }
 
-  return solve(0, 0);
+  return countPathsFromCell(0, 0);
 }
 
-console.log(uniquePaths(7, 3)); // 28
+console.log(countUniquePaths(7, 3)); // 28
 ```
 
 ### **How recursion works**
@@ -100,7 +100,10 @@ console.log(uniquePaths(7, 3)); // 28
 At each position:
 
 ```javascript
-return solve(row, col + 1) + solve(row + 1, col);
+return (
+  countPathsFromCell(rowIndex, columnIndex + 1) +
+  countPathsFromCell(rowIndex + 1, columnIndex)
+);
 ```
 
 We add the number of paths from the right cell and the bottom cell.
@@ -108,7 +111,7 @@ We add the number of paths from the right cell and the bottom cell.
 Base cases:
 
 ```javascript
-if (row === m - 1 && col === n - 1) {
+if (rowIndex === rowCount - 1 && columnIndex === columnCount - 1) {
   return 1;
 }
 ```
@@ -116,7 +119,7 @@ if (row === m - 1 && col === n - 1) {
 One valid path has been completed.
 
 ```javascript
-if (row >= m || col >= n) {
+if (rowIndex >= rowCount || columnIndex >= columnCount) {
   return 0;
 }
 ```
@@ -137,35 +140,37 @@ We can optimize recursion by storing previously calculated results.
 If we reach the same cell multiple times, we reuse its stored answer instead of recalculating it.
 
 ```javascript
-function uniquePaths(m, n) {
-  const memo = Array.from({ length: m }, () => Array(n).fill(-1));
+function countUniquePaths(rowCount, columnCount) {
+  const memoizedPaths = Array.from({ length: rowCount }, () =>
+    Array(columnCount).fill(-1),
+  );
 
-  function solve(row, col) {
-    if (row === m - 1 && col === n - 1) {
+  function countPathsFromCell(rowIndex, columnIndex) {
+    if (rowIndex === rowCount - 1 && columnIndex === columnCount - 1) {
       return 1;
     }
 
-    if (row >= m || col >= n) {
+    if (rowIndex >= rowCount || columnIndex >= columnCount) {
       return 0;
     }
 
     // Return previously calculated result.
-    if (memo[row][col] !== -1) {
-      return memo[row][col];
+    if (memoizedPaths[rowIndex][columnIndex] !== -1) {
+      return memoizedPaths[rowIndex][columnIndex];
     }
 
-    const right = solve(row, col + 1);
-    const down = solve(row + 1, col);
+    const pathsMovingRight = countPathsFromCell(rowIndex, columnIndex + 1);
+    const pathsMovingDown = countPathsFromCell(rowIndex + 1, columnIndex);
 
-    memo[row][col] = right + down;
+    memoizedPaths[rowIndex][columnIndex] = pathsMovingRight + pathsMovingDown;
 
-    return memo[row][col];
+    return memoizedPaths[rowIndex][columnIndex];
   }
 
-  return solve(0, 0);
+  return countPathsFromCell(0, 0);
 }
 
-console.log(uniquePaths(7, 3)); // 28
+console.log(countUniquePaths(7, 3)); // 28
 ```
 
 ### **Why memoization works**
@@ -175,14 +180,14 @@ Suppose we calculate the number of paths from cell `(2, 1)`.
 We store the answer:
 
 ```javascript
-memo[2][1] = result;
+memoizedPaths[2][1] = computedPathCount;
 ```
 
 If another recursive call reaches `(2, 1)`, we simply return:
 
 ```javascript
-if (memo[row][col] !== -1) {
-  return memo[row][col];
+if (memoizedPaths[rowIndex][columnIndex] !== -1) {
+  return memoizedPaths[rowIndex][columnIndex];
 }
 ```
 
@@ -199,47 +204,51 @@ Instead of recursion, we can build the solution from the starting cell towards t
 
 ### **Key observation**
 
-For any cell `(row, col)`, we can reach it from:
+For any cell `(rowIndex, columnIndex)`, we can reach it from:
 
-- The cell above: `(row - 1, col)`
-- The cell on the left: `(row, col - 1)`
+- The cell above: `(rowIndex - 1, columnIndex)`
+- The cell on the left: `(rowIndex, columnIndex - 1)`
 
 Therefore:
 
-\\[ dp[row][col] = dp[row-1][col] + dp[row][col-1] \\]
+\\[ pathCounts[rowIndex][columnIndex] = pathCounts[rowIndex-1][columnIndex] + pathCounts[rowIndex][columnIndex-1] \\]
 
 ### **Implementation**
 
 ```javascript
-function uniquePaths(m, n) {
-  const dp = Array.from({ length: m }, () => Array(n).fill(0));
+function countUniquePaths(rowCount, columnCount) {
+  const pathCounts = Array.from({ length: rowCount }, () =>
+    Array(columnCount).fill(0),
+  );
 
   // First row: only one way to reach each cell.
-  for (let col = 0; col < n; col++) {
-    dp[0][col] = 1;
+  for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+    pathCounts[0][columnIndex] = 1;
   }
 
   // First column: only one way to reach each cell.
-  for (let row = 0; row < m; row++) {
-    dp[row][0] = 1;
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    pathCounts[rowIndex][0] = 1;
   }
 
   // Fill remaining cells.
-  for (let row = 1; row < m; row++) {
-    for (let col = 1; col < n; col++) {
-      dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
+  for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+      pathCounts[rowIndex][columnIndex] =
+        pathCounts[rowIndex - 1][columnIndex] +
+        pathCounts[rowIndex][columnIndex - 1];
     }
   }
 
-  return dp[m - 1][n - 1];
+  return pathCounts[rowCount - 1][columnCount - 1];
 }
 
-console.log(uniquePaths(7, 3)); // 28
+console.log(countUniquePaths(7, 3)); // 28
 ```
 
 ### **Step-by-step DP table**
 
-For `m = 7` and `n = 3`:
+For `rowCount = 7` and `columnCount = 3`:
 
 ## **DP table**
 
@@ -264,31 +273,31 @@ Let's understand a few calculations:
 **Cell&#x20;**`(1, 1)`
 
 ```javascript
-dp[1][1] = dp[0][1] + dp[1][0];
+pathCounts[1][1] = pathCounts[0][1] + pathCounts[1][0];
 
-           = 1 + 1;
+                 = 1 + 1;
 
-           = 2;
+                 = 2;
 ```
 
 **Cell&#x20;**`(2, 2)`
 
 ```javascript
-dp[2][2] = dp[1][2] + dp[2][1];
+pathCounts[2][2] = pathCounts[1][2] + pathCounts[2][1];
 
-           = 3 + 3;
+                 = 3 + 3;
 
-           = 6;
+                 = 6;
 ```
 
 **Destination&#x20;**`(6, 2)`
 
 ```javascript
-dp[6][2] = dp[5][2] + dp[6][1];
+pathCounts[6][2] = pathCounts[5][2] + pathCounts[6][1];
 
-           = 21 + 7;
+                 = 21 + 7;
 
-           = 28;
+                 = 28;
 ```
 
 **Complexity:**
@@ -308,19 +317,20 @@ To calculate the current row, we only need:
 We can maintain a single array.
 
 ```javascript
-function uniquePaths(m, n) {
-  const dp = Array(n).fill(1);
+function countUniquePaths(rowCount, columnCount) {
+  const rowPathCounts = Array(columnCount).fill(1);
 
-  for (let row = 1; row < m; row++) {
-    for (let col = 1; col < n; col++) {
-      dp[col] = dp[col] + dp[col - 1];
+  for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+      rowPathCounts[columnIndex] =
+        rowPathCounts[columnIndex] + rowPathCounts[columnIndex - 1];
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 
-console.log(uniquePaths(7, 3)); // 28
+console.log(countUniquePaths(7, 3)); // 28
 ```
 
 ### **How does the 1D DP work?**
@@ -328,59 +338,60 @@ console.log(uniquePaths(7, 3)); // 28
 Initially:
 
 ```javascript
-dp = [1, 1, 1];
+rowPathCounts = [1, 1, 1];
 ```
 
 After processing row 1:
 
 ```javascript
-dp = [1, 2, 3];
+rowPathCounts = [1, 2, 3];
 ```
 
 After processing row 2:
 
 ```javascript
-dp = [1, 3, 6];
+rowPathCounts = [1, 3, 6];
 ```
 
 After processing row 3:
 
 ```javascript
-dp = [1, 4, 10];
+rowPathCounts = [1, 4, 10];
 ```
 
 After processing row 4:
 
 ```javascript
-dp = [1, 5, 15];
+rowPathCounts = [1, 5, 15];
 ```
 
 After processing row 5:
 
 ```javascript
-dp = [1, 6, 21];
+rowPathCounts = [1, 6, 21];
 ```
 
 After processing row 6:
 
 ```javascript
-dp = [1, 7, 28];
+rowPathCounts = [1, 7, 28];
 ```
 
 Final result:
 
 ```javascript
-return dp[2]; // 28
+return rowPathCounts[2]; // 28
 ```
 
 Why does this work?
 
 ```javascript
-dp[col] = dp[col] + dp[col - 1];
+rowPathCounts[columnIndex] =
+  rowPathCounts[columnIndex] + rowPathCounts[columnIndex - 1];
 ```
 
-- `dp[col]` still contains the value from the previous row.
-- `dp[col - 1]` already contains the updated value from the current row.
+- `rowPathCounts[columnIndex]` still contains the value from the previous row.
+- `rowPathCounts[columnIndex - 1]` already contains the updated value from the current row.
 
 Therefore, we are adding the paths from above and left.
 
@@ -398,14 +409,14 @@ This problem can also be solved without recursion or DP.
 For a grid with:
 
 ```javascript
-m = 7;
-n = 3;
+rowCount = 7;
+columnCount = 3;
 ```
 
 We must make:
 
-- `m - 1 = 6` downward moves.
-- `n - 1 = 2` rightward moves.
+- `rowCount - 1 = 6` downward moves.
+- `columnCount - 1 = 2` rightward moves.
 
 Total moves:
 
@@ -424,22 +435,24 @@ Using combinations:
 ### **JavaScript implementation**
 
 ```javascript
-function uniquePaths(m, n) {
-  if (m <= 0 || n <= 0) return 0;
+function countUniquePaths(rowCount, columnCount) {
+  if (rowCount <= 0 || columnCount <= 0) return 0;
 
-  const total = m + n - 2;
-  const k = Math.min(m - 1, n - 1);
+  const totalMoves = rowCount + columnCount - 2;
+  const smallerMoveCount = Math.min(rowCount - 1, columnCount - 1);
 
-  let result = 1;
+  let combinationCount = 1;
 
-  for (let i = 1; i <= k; i++) {
-    result = (result * (total - k + i)) / i;
+  for (let stepIndex = 1; stepIndex <= smallerMoveCount; stepIndex++) {
+    combinationCount =
+      (combinationCount * (totalMoves - smallerMoveCount + stepIndex)) /
+      stepIndex;
   }
 
-  return Math.round(result);
+  return Math.round(combinationCount);
 }
 
-console.log(uniquePaths(7, 3)); // 28
+console.log(countUniquePaths(7, 3)); // 28
 ```
 
 **Complexity:**
@@ -469,7 +482,7 @@ Note: JavaScript `Number` has precision limits. For very large grids, use `BigIn
 
 ## **8. Important edge cases**
 
-| m   | n   | Expected output |
+| rowCount | columnCount | Expected output |
 | --- | --- | --------------- |
 | 1   | 1   | 1               |
 | 1   | 5   | 1               |
@@ -509,14 +522,14 @@ These questions extend the original grid problem into Dynamic Programming, graph
 We'll use this grid as the starting point:
 
 ```javascript
-m = 7;
-n = 3;
+rowCount = 7;
+columnCount = 3;
 ```
 
 Allowed movements initially:
 
-- Right `(row, col + 1)`
-- Down `(row + 1, col)`
+- Right `(rowIndex, columnIndex + 1)`
+- Down `(rowIndex + 1, columnIndex)`
 
 ## **1. How would you modify this problem if diagonal movement were also allowed?**
 
@@ -528,15 +541,15 @@ Now we have three possible movements:
 
 ### **Problem Statement**
 
-Find the number of unique paths from the top-left to the bottom-right of an `m × n` grid when diagonal movement is allowed.
+Find the number of unique paths from the top-left to the bottom-right of a `rowCount × columnCount` grid when diagonal movement is allowed.
 
 ### **Recurrence relation**
 
-To reach cell `(row, col)`, we can come from:
+To reach cell `(rowIndex, columnIndex)`, we can come from:
 
-- Above: `(row - 1, col)`
-- Left: `(row, col - 1)`
-- Diagonal: `(row - 1, col - 1)`
+- Above: `(rowIndex - 1, columnIndex)`
+- Left: `(rowIndex, columnIndex - 1)`
+- Diagonal: `(rowIndex - 1, columnIndex - 1)`
 
 Therefore:
 
@@ -545,29 +558,37 @@ Therefore:
 ### **JavaScript implementation**
 
 ```javascript
-function uniquePathsWithDiagonal(m, n) {
-  if (m <= 0 || n <= 0) return 0;
+function countUniquePathsWithDiagonal(rowCount, columnCount) {
+  if (rowCount <= 0 || columnCount <= 0) return 0;
 
-  const dp = Array.from({ length: m }, () => Array(n).fill(0));
+  const pathCounts = Array.from({ length: rowCount }, () =>
+    Array(columnCount).fill(0),
+  );
 
-  dp[0][0] = 1;
+  pathCounts[0][0] = 1;
 
-  for (let row = 0; row < m; row++) {
-    for (let col = 0; col < n; col++) {
-      if (row === 0 && col === 0) continue;
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (rowIndex === 0 && columnIndex === 0) continue;
 
-      const up = row > 0 ? dp[row - 1][col] : 0;
-      const left = col > 0 ? dp[row][col - 1] : 0;
-      const diagonal = row > 0 && col > 0 ? dp[row - 1][col - 1] : 0;
+      const pathsFromAbove =
+        rowIndex > 0 ? pathCounts[rowIndex - 1][columnIndex] : 0;
+      const pathsFromLeft =
+        columnIndex > 0 ? pathCounts[rowIndex][columnIndex - 1] : 0;
+      const pathsFromDiagonal =
+        rowIndex > 0 && columnIndex > 0
+          ? pathCounts[rowIndex - 1][columnIndex - 1]
+          : 0;
 
-      dp[row][col] = up + left + diagonal;
+      pathCounts[rowIndex][columnIndex] =
+        pathsFromAbove + pathsFromLeft + pathsFromDiagonal;
     }
   }
 
-  return dp[m - 1][n - 1];
+  return pathCounts[rowCount - 1][columnCount - 1];
 }
 
-console.log(uniquePathsWithDiagonal(3, 3)); // 13
+console.log(countUniquePathsWithDiagonal(3, 3)); // 13
 ```
 
 For a 3 × 3 grid, the answer is 13.
@@ -586,7 +607,7 @@ Now imagine certain cells cannot be visited.
 For example:
 
 ```javascript
-const grid = [
+const obstacleGrid = [
   [0, 0, 0],
   [0, 1, 0],
   [0, 0, 0],
@@ -637,36 +658,36 @@ Otherwise:
 ### **JavaScript implementation**
 
 ```javascript
-function uniquePathsWithObstacles(grid) {
-  const m = grid.length;
-  const n = grid[0]?.length ?? 0;
+function countUniquePathsWithObstacles(obstacleGrid) {
+  const rowCount = obstacleGrid.length;
+  const columnCount = obstacleGrid[0]?.length ?? 0;
 
-  if (m === 0 || n === 0) return 0;
+  if (rowCount === 0 || columnCount === 0) return 0;
 
-  const dp = Array(n).fill(0);
+  const rowPathCounts = Array(columnCount).fill(0);
 
-  dp[0] = grid[0][0] === 1 ? 0 : 1;
+  rowPathCounts[0] = obstacleGrid[0][0] === 1 ? 0 : 1;
 
-  for (let row = 0; row < m; row++) {
-    for (let col = 0; col < n; col++) {
-      if (grid[row][col] === 1) {
-        dp[col] = 0;
-      } else if (col > 0) {
-        dp[col] += dp[col - 1];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (obstacleGrid[rowIndex][columnIndex] === 1) {
+        rowPathCounts[columnIndex] = 0;
+      } else if (columnIndex > 0) {
+        rowPathCounts[columnIndex] += rowPathCounts[columnIndex - 1];
       }
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 
-const grid = [
+const obstacleGrid = [
   [0, 0, 0],
   [0, 1, 0],
   [0, 0, 0],
 ];
 
-console.log(uniquePathsWithObstacles(grid)); // 2
+console.log(countUniquePathsWithObstacles(obstacleGrid)); // 2
 ```
 
 ### **Why does this return 2?**
@@ -710,64 +731,69 @@ If we prohibit revisiting cells, we count simple paths instead.
 
 ### **Approach: DFS with backtracking**
 
-Use a `visited` matrix to prevent revisiting a cell within the current path.
+Use a `visitedCells` matrix to prevent revisiting a cell within the current path.
 
 ```javascript
 function countAllPaths(grid) {
-  const m = grid.length;
-  const n = grid[0]?.length ?? 0;
+  const rowCount = grid.length;
+  const columnCount = grid[0]?.length ?? 0;
 
-  if (m === 0 || n === 0) return 0;
+  if (rowCount === 0 || columnCount === 0) return 0;
 
-  const visited = Array.from({ length: m }, () => Array(n).fill(false));
+  const visitedCells = Array.from({ length: rowCount }, () =>
+    Array(columnCount).fill(false),
+  );
 
-  const directions = [
+  const moveDirections = [
     [0, 1], // Right
     [1, 0], // Down
     [0, -1], // Left
     [-1, 0], // Up
   ];
 
-  function dfs(row, col) {
+  function explorePaths(rowIndex, columnIndex) {
     if (
-      row < 0 ||
-      row >= m ||
-      col < 0 ||
-      col >= n ||
-      grid[row][col] === 1 ||
-      visited[row][col]
+      rowIndex < 0 ||
+      rowIndex >= rowCount ||
+      columnIndex < 0 ||
+      columnIndex >= columnCount ||
+      grid[rowIndex][columnIndex] === 1 ||
+      visitedCells[rowIndex][columnIndex]
     ) {
       return 0;
     }
 
-    if (row === m - 1 && col === n - 1) {
+    if (rowIndex === rowCount - 1 && columnIndex === columnCount - 1) {
       return 1;
     }
 
-    visited[row][col] = true;
+    visitedCells[rowIndex][columnIndex] = true;
 
-    let total = 0;
+    let totalPaths = 0;
 
-    for (const [dr, dc] of directions) {
-      total += dfs(row + dr, col + dc);
+    for (const [rowOffset, columnOffset] of moveDirections) {
+      totalPaths += explorePaths(
+        rowIndex + rowOffset,
+        columnIndex + columnOffset,
+      );
     }
 
     // Backtrack: allow this cell in another path.
-    visited[row][col] = false;
+    visitedCells[rowIndex][columnIndex] = false;
 
-    return total;
+    return totalPaths;
   }
 
-  return dfs(0, 0);
+  return explorePaths(0, 0);
 }
 
-const grid = [
+const sampleGrid = [
   [0, 0, 0],
   [0, 0, 0],
   [0, 0, 0],
 ];
 
-console.log(countAllPaths(grid)); // 12
+console.log(countAllPaths(sampleGrid)); // 12
 ```
 
 For a 3 × 3 open grid, there are 12 simple paths when all four directions are allowed.
@@ -775,13 +801,13 @@ For a 3 × 3 open grid, there are 12 simple paths when all four directions are a
 ### **Why do we use backtracking?**
 
 ```javascript
-visited[row][col] = true;
+visitedCells[rowIndex][columnIndex] = true;
 ```
 
 Marks the current cell as visited for the current route.
 
 ```javascript
-visited[row][col] = false;
+visitedCells[rowIndex][columnIndex] = false;
 ```
 
 Allows another route to use that cell later.
@@ -800,21 +826,21 @@ Without resetting the visited value, we could incorrectly prevent other valid pa
 Consider the original problem:
 
 ```javascript
-uniquePaths(7, 3);
+countUniquePaths(7, 3);
 ```
 
 At every cell, recursion can make two calls:
 
 ```javascript
-const right = solve(row, col + 1);
-const down = solve(row + 1, col);
+const pathsMovingRight = countPathsFromCell(rowIndex, columnIndex + 1);
+const pathsMovingDown = countPathsFromCell(rowIndex + 1, columnIndex);
 ```
 
 This creates a recursion tree.
 
 **Simplified recursion tree**
 
-`solve(0, 0)`
+`countPathsFromCell(0, 0)`
 
 Right
 
@@ -847,7 +873,7 @@ Both routes eventually ask for the same remaining subproblem.
 
 Without memoization, that subproblem is calculated repeatedly.
 
-**Optimization:** Store the answer for each `(row, col)` and reuse it.
+**Optimization:** Store the answer for each `(rowIndex, columnIndex)` and reuse it.
 
 That reduces the time complexity to:
 
@@ -864,19 +890,19 @@ A problem has overlapping subproblems when the same smaller problems are solved 
 Example:
 
 ```javascript
-solve(0, 0)
-  ├── solve(0, 1)
-  │     ├── solve(0, 2)
-  │     └── solve(1, 1)
-  └── solve(1, 0)
-        ├── solve(1, 1)
-        └── solve(2, 0)
+countPathsFromCell(0, 0)
+  ├── countPathsFromCell(0, 1)
+  │     ├── countPathsFromCell(0, 2)
+  │     └── countPathsFromCell(1, 1)
+  └── countPathsFromCell(1, 0)
+        ├── countPathsFromCell(1, 1)
+        └── countPathsFromCell(2, 0)
 ```
 
 Notice:
 
 ```javascript
-solve(1, 1);
+countPathsFromCell(1, 1);
 ```
 
 is calculated more than once.
@@ -892,9 +918,9 @@ A problem has optimal substructure when its solution can be constructed from sol
 For unique paths:
 
 ```javascript
-paths(row, col) =
-  paths(row - 1, col) +
-  paths(row, col - 1);
+countPathsToCell(rowIndex, columnIndex) =
+  countPathsToCell(rowIndex - 1, columnIndex) +
+  countPathsToCell(rowIndex, columnIndex - 1);
 ```
 
 The total number of paths to the current cell is the sum of the paths to the two preceding cells.
@@ -915,7 +941,8 @@ There is no need to enumerate every complete route to calculate the answer.
 In the original 2D solution, we calculate:
 
 ```javascript
-dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
+pathCounts[rowIndex][columnIndex] =
+  pathCounts[rowIndex - 1][columnIndex] + pathCounts[rowIndex][columnIndex - 1];
 ```
 
 Notice that we only need:
@@ -928,11 +955,15 @@ We don't need every previous row after the current row has been processed.
 ### **2D implementation**
 
 ```javascript
-const dp = Array.from({ length: m }, () => Array(n).fill(1));
+const pathCounts = Array.from({ length: rowCount }, () =>
+  Array(columnCount).fill(1),
+);
 
-for (let row = 1; row < m; row++) {
-  for (let col = 1; col < n; col++) {
-    dp[row][col] = dp[row - 1][col] + dp[row][col - 1];
+for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+  for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+    pathCounts[rowIndex][columnIndex] =
+      pathCounts[rowIndex - 1][columnIndex] +
+      pathCounts[rowIndex][columnIndex - 1];
   }
 }
 ```
@@ -940,18 +971,18 @@ for (let row = 1; row < m; row++) {
 ### **1D optimized implementation**
 
 ```javascript
-function uniquePaths(m, n) {
-  if (m <= 0 || n <= 0) return 0;
+function countUniquePaths(rowCount, columnCount) {
+  if (rowCount <= 0 || columnCount <= 0) return 0;
 
-  const dp = Array(n).fill(1);
+  const rowPathCounts = Array(columnCount).fill(1);
 
-  for (let row = 1; row < m; row++) {
-    for (let col = 1; col < n; col++) {
-      dp[col] += dp[col - 1];
+  for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+      rowPathCounts[columnIndex] += rowPathCounts[columnIndex - 1];
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 ```
 
@@ -960,7 +991,7 @@ function uniquePaths(m, n) {
 Suppose:
 
 ```javascript
-dp = [1, 2, 3];
+rowPathCounts = [1, 2, 3];
 ```
 
 We are processing the next row.
@@ -968,36 +999,36 @@ We are processing the next row.
 At column `1`:
 
 ```javascript
-dp[1] = dp[1] + dp[0];
+rowPathCounts[1] = rowPathCounts[1] + rowPathCounts[0];
 
-       = 2 + 1;
+                 = 2 + 1;
 
-       = 3;
+                 = 3;
 ```
 
 Now:
 
 ```javascript
-dp = [1, 3, 3];
+rowPathCounts = [1, 3, 3];
 ```
 
 At column `2`:
 
 ```javascript
-dp[2] = dp[2] + dp[1];
+rowPathCounts[2] = rowPathCounts[2] + rowPathCounts[1];
 
-       = 3 + 3;
+                 = 3 + 3;
 
-       = 6;
+                 = 6;
 ```
 
 Now:
 
 ```javascript
-dp = [1, 3, 6];
+rowPathCounts = [1, 3, 6];
 ```
 
-The important detail is that we iterate from left to right, so `dp[col - 1]` already contains the current row's updated value.
+The important detail is that we iterate from left to right, so `rowPathCounts[columnIndex - 1]` already contains the current row's updated value.
 
 Space optimized
 
@@ -1012,19 +1043,19 @@ We have reduced memory usage without changing the time complexity.
 
 Yes. This is one of the most interesting observations in this problem.
 
-For an `m × n` grid:
+For a `rowCount × columnCount` grid:
 
-- Downward moves required = `m - 1`.
-- Rightward moves required = `n - 1`.
-- Total moves = `m + n - 2`.
+- Downward moves required = `rowCount - 1`.
+- Rightward moves required = `columnCount - 1`.
+- Total moves = `rowCount + columnCount - 2`.
 
 Every valid path is simply an arrangement of these moves.
 
 For the original example:
 
 ```javascript
-m = 7;
-n = 3;
+rowCount = 7;
+columnCount = 3;
 ```
 
 We need 6 down moves and 2 right moves.
@@ -1046,22 +1077,22 @@ Give feedback
 ### **JavaScript implementation**
 
 ```javascript
-function uniquePathsMath(m, n) {
-  if (m <= 0 || n <= 0) return 0;
+function countUniquePathsMath(rowCount, columnCount) {
+  if (rowCount <= 0 || columnCount <= 0) return 0;
 
-  const total = m + n - 2;
-  const r = Math.min(m - 1, n - 1);
+  const totalMoves = rowCount + columnCount - 2;
+  const smallerMoveCount = Math.min(rowCount - 1, columnCount - 1);
 
-  let result = 1;
+  let combinationCount = 1;
 
-  for (let i = 1; i <= r; i++) {
-    result *= (total - r + i) / i;
+  for (let stepIndex = 1; stepIndex <= smallerMoveCount; stepIndex++) {
+    combinationCount *= (totalMoves - smallerMoveCount + stepIndex) / stepIndex;
   }
 
-  return Math.round(result);
+  return Math.round(combinationCount);
 }
 
-console.log(uniquePathsMath(7, 3)); // 28
+console.log(countUniquePathsMath(7, 3)); // 28
 ```
 
 ### **Why use&#x20;**`Math.min()`**?**
@@ -1098,21 +1129,22 @@ We can use `BigInt` to maintain exact integer calculations.
 ### **Approach A: BigInt with 1D Dynamic Programming**
 
 ```javascript
-function uniquePathsBigInt(m, n) {
-  if (m <= 0 || n <= 0) return 0n;
+function countUniquePathsBigInt(rowCount, columnCount) {
+  if (rowCount <= 0 || columnCount <= 0) return 0n;
 
-  const dp = Array(n).fill(1n);
+  const rowPathCounts = Array(columnCount).fill(1n);
 
-  for (let row = 1; row < m; row++) {
-    for (let col = 1; col < n; col++) {
-      dp[col] = dp[col] + dp[col - 1];
+  for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+      rowPathCounts[columnIndex] =
+        rowPathCounts[columnIndex] + rowPathCounts[columnIndex - 1];
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 
-console.log(uniquePathsBigInt(7, 3));
+console.log(countUniquePathsBigInt(7, 3));
 // 28n
 ```
 
@@ -1146,23 +1178,26 @@ Actual runtime also depends on the size of the integers being calculated.
 For large dimensions, the mathematical approach is more efficient than filling a DP table.
 
 ```javascript
-function uniquePathsBigIntMath(m, n) {
-  if (m <= 0n || n <= 0n) return 0n;
+function countUniquePathsBigIntMath(rowCount, columnCount) {
+  if (rowCount <= 0n || columnCount <= 0n) return 0n;
 
-  const total = m + n - 2n;
+  const totalMoves = rowCount + columnCount - 2n;
 
-  const k = m < n ? m - 1n : n - 1n;
+  const smallerMoveCount =
+    rowCount < columnCount ? rowCount - 1n : columnCount - 1n;
 
-  let result = 1n;
+  let combinationCount = 1n;
 
-  for (let i = 1n; i <= k; i++) {
-    result = (result * (total - k + i)) / i;
+  for (let stepIndex = 1n; stepIndex <= smallerMoveCount; stepIndex++) {
+    combinationCount =
+      (combinationCount * (totalMoves - smallerMoveCount + stepIndex)) /
+      stepIndex;
   }
 
-  return result;
+  return combinationCount;
 }
 
-console.log(uniquePathsBigIntMath(7n, 3n));
+console.log(countUniquePathsBigIntMath(7n, 3n));
 // 28n
 ```
 
@@ -1228,13 +1263,13 @@ Foundation
 
 2D DP
 
-**Problem:** Given an `m × n` grid, find the number of unique paths from the top-left to the bottom-right. You can move only right or down.
+**Problem:** Given a `rowCount × columnCount` grid, find the number of unique paths from the top-left to the bottom-right. You can move only right or down.
 
 Example:
 
 ```javascript
-m = 3;
-n = 7;
+rowCount = 3;
+columnCount = 7;
 
 // Output: 28
 ```
@@ -1249,19 +1284,19 @@ n = 7;
 ### **JavaScript solution – Space optimized**
 
 ```javascript
-function uniquePaths(m, n) {
-  const dp = Array(n).fill(1);
+function countUniquePaths(rowCount, columnCount) {
+  const rowPathCounts = Array(columnCount).fill(1);
 
-  for (let row = 1; row < m; row++) {
-    for (let col = 1; col < n; col++) {
-      dp[col] += dp[col - 1];
+  for (let rowIndex = 1; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+      rowPathCounts[columnIndex] += rowPathCounts[columnIndex - 1];
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 
-console.log(uniquePaths(3, 7)); // 28
+console.log(countUniquePaths(3, 7)); // 28
 ```
 
 **Complexity:**
@@ -1320,29 +1355,29 @@ Otherwise:
 ### **JavaScript solution – 1D DP**
 
 ```javascript
-function uniquePathsWithObstacles(grid) {
-  const m = grid.length;
-  const n = grid[0].length;
+function countUniquePathsWithObstacles(obstacleGrid) {
+  const rowCount = obstacleGrid.length;
+  const columnCount = obstacleGrid[0].length;
 
-  const dp = Array(n).fill(0);
+  const rowPathCounts = Array(columnCount).fill(0);
 
-  dp[0] = grid[0][0] === 0 ? 1 : 0;
+  rowPathCounts[0] = obstacleGrid[0][0] === 0 ? 1 : 0;
 
-  for (let row = 0; row < m; row++) {
-    for (let col = 0; col < n; col++) {
-      if (grid[row][col] === 1) {
-        dp[col] = 0;
-      } else if (col > 0) {
-        dp[col] += dp[col - 1];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (obstacleGrid[rowIndex][columnIndex] === 1) {
+        rowPathCounts[columnIndex] = 0;
+      } else if (columnIndex > 0) {
+        rowPathCounts[columnIndex] += rowPathCounts[columnIndex - 1];
       }
     }
   }
 
-  return dp[n - 1];
+  return rowPathCounts[columnCount - 1];
 }
 
 console.log(
-  uniquePathsWithObstacles([
+  countUniquePathsWithObstacles([
     [0, 0, 0],
     [0, 1, 0],
     [0, 0, 0],
@@ -1378,7 +1413,7 @@ You can move only right or down.
 ### **Input**
 
 ```javascript
-const grid = [
+const costGrid = [
   [1, 3, 1],
   [1, 5, 1],
   [4, 2, 1],
@@ -1414,29 +1449,31 @@ Instead of adding the number of paths, we choose the minimum cost from the two p
 ### **JavaScript solution – 1D DP**
 
 ```javascript
-function minPathSum(grid) {
-  const m = grid.length;
-  const n = grid[0].length;
+function calculateMinPathSum(costGrid) {
+  const rowCount = costGrid.length;
+  const columnCount = costGrid[0].length;
 
-  const dp = Array(n).fill(Infinity);
+  const minRowCosts = Array(columnCount).fill(Infinity);
 
-  dp[0] = 0;
+  minRowCosts[0] = 0;
 
-  for (let row = 0; row < m; row++) {
-    for (let col = 0; col < n; col++) {
-      if (col === 0) {
-        dp[col] += grid[row][col];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (columnIndex === 0) {
+        minRowCosts[columnIndex] += costGrid[rowIndex][columnIndex];
       } else {
-        dp[col] = grid[row][col] + Math.min(dp[col], dp[col - 1]);
+        minRowCosts[columnIndex] =
+          costGrid[rowIndex][columnIndex] +
+          Math.min(minRowCosts[columnIndex], minRowCosts[columnIndex - 1]);
       }
     }
   }
 
-  return dp[n - 1];
+  return minRowCosts[columnCount - 1];
 }
 
 console.log(
-  minPathSum([
+  calculateMinPathSum([
     [1, 3, 1],
     [1, 5, 1],
     [4, 2, 1],
@@ -1493,10 +1530,10 @@ Total:
 
 ### **DP recurrence**
 
-For a cell `(row, col)`, the next row's possible positions are:
+For a cell `(rowIndex, columnIndex)`, the next row's possible positions are:
 
-- `(row + 1, col)`
-- `(row + 1, col + 1)`
+- `(rowIndex + 1, columnIndex)`
+- `(rowIndex + 1, columnIndex + 1)`
 
 Therefore:
 
@@ -1505,19 +1542,23 @@ Therefore:
 ### **JavaScript solution – Bottom-up DP**
 
 ```javascript
-function minimumTotal(triangle) {
-  const dp = triangle[triangle.length - 1].slice();
+function calculateMinTrianglePathSum(triangle) {
+  const minPathSums = triangle[triangle.length - 1].slice();
 
-  for (let row = triangle.length - 2; row >= 0; row--) {
-    for (let col = 0; col <= row; col++) {
-      dp[col] = triangle[row][col] + Math.min(dp[col], dp[col + 1]);
+  for (let rowIndex = triangle.length - 2; rowIndex >= 0; rowIndex--) {
+    for (let columnIndex = 0; columnIndex <= rowIndex; columnIndex++) {
+      minPathSums[columnIndex] =
+        triangle[rowIndex][columnIndex] +
+        Math.min(minPathSums[columnIndex], minPathSums[columnIndex + 1]);
     }
   }
 
-  return dp[0];
+  return minPathSums[0];
 }
 
-console.log(minimumTotal([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]])); // 11
+console.log(
+  calculateMinTrianglePathSum([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]),
+); // 11
 ```
 
 **Complexity:**
@@ -1584,32 +1625,38 @@ Ignore positions that fall outside the matrix.
 ### **JavaScript solution – 1D DP**
 
 ```javascript
-function minFallingPathSum(matrix) {
-  const n = matrix.length;
+function calculateMinFallingPathSum(matrix) {
+  const matrixSize = matrix.length;
 
-  let dp = matrix[0].slice();
+  let previousRowCosts = matrix[0].slice();
 
-  for (let row = 1; row < n; row++) {
-    const current = Array(n).fill(Infinity);
+  for (let rowIndex = 1; rowIndex < matrixSize; rowIndex++) {
+    const currentRowCosts = Array(matrixSize).fill(Infinity);
 
-    for (let col = 0; col < n; col++) {
-      const up = dp[col];
+    for (let columnIndex = 0; columnIndex < matrixSize; columnIndex++) {
+      const costFromAbove = previousRowCosts[columnIndex];
 
-      const left = col > 0 ? dp[col - 1] : Infinity;
+      const costFromUpperLeft =
+        columnIndex > 0 ? previousRowCosts[columnIndex - 1] : Infinity;
 
-      const right = col < n - 1 ? dp[col + 1] : Infinity;
+      const costFromUpperRight =
+        columnIndex < matrixSize - 1
+          ? previousRowCosts[columnIndex + 1]
+          : Infinity;
 
-      current[col] = matrix[row][col] + Math.min(up, left, right);
+      currentRowCosts[columnIndex] =
+        matrix[rowIndex][columnIndex] +
+        Math.min(costFromAbove, costFromUpperLeft, costFromUpperRight);
     }
 
-    dp = current;
+    previousRowCosts = currentRowCosts;
   }
 
-  return Math.min(...dp);
+  return Math.min(...previousRowCosts);
 }
 
 console.log(
-  minFallingPathSum([
+  calculateMinFallingPathSum([
     [2, 1, 3],
     [6, 5, 4],
     [7, 8, 9],
@@ -1650,7 +1697,7 @@ You can move up, down, left, or right.
 ### **Input**
 
 ```javascript
-const grid = [
+const walkableGrid = [
   [1, 0, 0, 0],
   [0, 0, 0, 0],
   [0, 0, 2, -1],
@@ -1674,66 +1721,76 @@ Therefore, ordinary grid DP is not sufficient. We use **DFS + Backtracking**.
 ### **JavaScript solution**
 
 ```javascript
-function uniquePathsIII(grid) {
-  const m = grid.length;
-  const n = grid[0].length;
+function countHamiltonianPaths(walkableGrid) {
+  const rowCount = walkableGrid.length;
+  const columnCount = walkableGrid[0].length;
 
-  let startRow = 0;
-  let startCol = 0;
-  let emptyCells = 0;
+  let startRowIndex = 0;
+  let startColumnIndex = 0;
+  let traversableCellCount = 0;
 
   // Find starting position and count traversable cells.
-  for (let row = 0; row < m; row++) {
-    for (let col = 0; col < n; col++) {
-      if (grid[row][col] === 1) {
-        startRow = row;
-        startCol = col;
-        emptyCells++;
-      } else if (grid[row][col] === 0) {
-        emptyCells++;
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      if (walkableGrid[rowIndex][columnIndex] === 1) {
+        startRowIndex = rowIndex;
+        startColumnIndex = columnIndex;
+        traversableCellCount++;
+      } else if (walkableGrid[rowIndex][columnIndex] === 0) {
+        traversableCellCount++;
       }
     }
   }
 
-  const directions = [
+  const moveDirections = [
     [0, 1],
     [1, 0],
     [0, -1],
     [-1, 0],
   ];
 
-  function dfs(row, col, remaining) {
+  function explorePaths(rowIndex, columnIndex, remainingCells) {
     // Outside grid or obstacle or visited.
-    if (row < 0 || col < 0 || row >= m || col >= n || grid[row][col] === -1) {
+    if (
+      rowIndex < 0 ||
+      columnIndex < 0 ||
+      rowIndex >= rowCount ||
+      columnIndex >= columnCount ||
+      walkableGrid[rowIndex][columnIndex] === -1
+    ) {
       return 0;
     }
 
     // Destination reached.
-    if (grid[row][col] === 2) {
-      return remaining === 0 ? 1 : 0;
+    if (walkableGrid[rowIndex][columnIndex] === 2) {
+      return remainingCells === 0 ? 1 : 0;
     }
 
     // Mark current cell visited.
-    const temp = grid[row][col];
-    grid[row][col] = -1;
+    const originalCellValue = walkableGrid[rowIndex][columnIndex];
+    walkableGrid[rowIndex][columnIndex] = -1;
 
-    let paths = 0;
+    let validPathCount = 0;
 
-    for (const [dr, dc] of directions) {
-      paths += dfs(row + dr, col + dc, remaining - 1);
+    for (const [rowOffset, columnOffset] of moveDirections) {
+      validPathCount += explorePaths(
+        rowIndex + rowOffset,
+        columnIndex + columnOffset,
+        remainingCells - 1,
+      );
     }
 
     // Backtrack: restore original cell.
-    grid[row][col] = temp;
+    walkableGrid[rowIndex][columnIndex] = originalCellValue;
 
-    return paths;
+    return validPathCount;
   }
 
-  return dfs(startRow, startCol, emptyCells);
+  return explorePaths(startRowIndex, startColumnIndex, traversableCellCount);
 }
 
 console.log(
-  uniquePathsIII([
+  countHamiltonianPaths([
     [1, 0, 0, 0],
     [0, 0, 0, 0],
     [0, 0, 2, -1],

@@ -18,37 +18,37 @@
 
 // Function to return if the
 // number is autobiographical or not
-function isAutoBio(num) {
+function isAutobiographicalNumber(candidateNumber) {
   // Converting the integer
   // number to string
-  let autoStr = num.toString();
+  let numberString = candidateNumber.toString();
 
-  for (let i = 0; i < autoStr.length; i++) {
+  for (let digitPosition = 0; digitPosition < numberString.length; digitPosition++) {
     // Extracting each character
-    // from each index one by one
+    // from each position one by one
     // and converting into an integer
-    let index = parseInt(autoStr[i]);
+    let expectedCount = parseInt(numberString[digitPosition]);
 
     // Initialize count as 0
-    let cnt = 0;
+    let actualCount = 0;
 
-    for (let j = 0; j < autoStr.length; j++) {
-      let number = parseInt(autoStr[j]);
+    for (let scanIndex = 0; scanIndex < numberString.length; scanIndex++) {
+      let currentDigit = parseInt(numberString[scanIndex]);
 
       // Check if it is equal to the
-      // index i if true then
+      // digitPosition; if true then
       // increment the count
-      if (number == i) {
+      if (currentDigit == digitPosition) {
         // It is an
         // Autobiographical
         // number
-        cnt += 1;
+        actualCount += 1;
       }
     }
 
     // Return false if the count and
-    // the index number are not equal
-    if (cnt != index) {
+    // the expected count are not equal
+    if (actualCount != expectedCount) {
       return false;
     }
   }
@@ -58,38 +58,38 @@ function isAutoBio(num) {
 
 // Function to print autobiographical number
 // with given number of digits
-function findAutoBios(n) {
+function findAutobiographicalNumbers(digitCount) {
   // Left boundary of interval
-  let low = parseInt(Math.pow(10, n - 1));
+  let lowerBound = parseInt(Math.pow(10, digitCount - 1));
 
   // Right boundary of interval
-  let high = parseInt(Math.pow(10, n) - 1);
+  let upperBound = parseInt(Math.pow(10, digitCount) - 1);
 
-  let flag = 0;
+  let foundFlag = 0;
 
-  for (let i = low; i < high + 1; i++) {
-    if (isAutoBio(i)) {
-      flag = 1;
-      document.write(i, ", ");
+  for (let candidate = lowerBound; candidate < upperBound + 1; candidate++) {
+    if (isAutobiographicalNumber(candidate)) {
+      foundFlag = 1;
+      document.write(candidate, ", ");
     }
   }
 
-  // Flag = 0 implies that the number
-  // is not an autobiographical no.
-  if (flag == 0)
+  // foundFlag = 0 implies that there
+  // is no autobiographical number
+  if (foundFlag == 0)
     document.write(
-      "There is no Autobiographical Number with " + n + " digits",
+      "There is no Autobiographical Number with " + digitCount + " digits",
       "</br>"
     );
 }
 
 // Driver Code
 
-let N = 0;
-findAutoBios(N);
+let digitCount = 0;
+findAutobiographicalNumbers(digitCount);
 
-N = 4;
-findAutoBios(N);
+digitCount = 4;
+findAutobiographicalNumbers(digitCount);
 
 // This code is contributed by shinjanpatra
 ```

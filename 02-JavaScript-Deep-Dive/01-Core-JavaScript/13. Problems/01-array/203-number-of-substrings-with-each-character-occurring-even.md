@@ -11,91 +11,91 @@
 // Output: 2
 
 // Define a function to find the number of substrings with an even number of characters
-function findevenone(s, n) {
-  let cnt = 0; // Counter variable
+function countEvenFrequencySubstrings(inputString, stringLength) {
+  let evenSubstringCount = 0; // Counter variable
 
   // Nested for loop for traversing all possible substrings
-  for (let i = 0; i < n; i++) {
-    for (let j = i; j < n; j++) {
-      let xoro = 0;
+  for (let startIndex = 0; startIndex < stringLength; startIndex++) {
+    for (let endIndex = startIndex; endIndex < stringLength; endIndex++) {
+      let xorAccumulator = 0;
       // For loop to XOR all characters in the current substring
-      for (let k = i; k <= j; k++) {
-        xoro ^= s.charCodeAt(k);
+      for (let charIndex = startIndex; charIndex <= endIndex; charIndex++) {
+        xorAccumulator ^= inputString.charCodeAt(charIndex);
       }
       // Increment counter if the XOR of the substring is zero
-      if (xoro == 0) cnt++;
+      if (xorAccumulator == 0) evenSubstringCount++;
     }
   }
 
-  console.log("Number of substring with even number of characters is : " + cnt); // Output the result
+  console.log("Number of substring with even number of characters is : " + evenSubstringCount); // Output the result
 }
 
 // Main function
-function main() {
-  let str = "abbaa"; // Initialize the string
-  let size = str.length;
+function runExample() {
+  let inputString = "abbaa"; // Initialize the string
+  let stringLength = inputString.length;
 
-  findevenone(str, size); // Call the function to find the number of substrings with even number of characters
+  countEvenFrequencySubstrings(inputString, stringLength); // Call the function to find the number of substrings with even number of characters
 }
 
 // Call the main function
-main();
+runExample();
 
 /************************************************************************************* */
 
 // JavaScript program for the above approach
 // Function to count substrings having
 // even frequency of each character
-function subString(s, n) {
+function countEvenFrequencySubstrings(inputString, stringLength) {
   // Stores the total
   // count of substrings
-  var count = 0;
+  var evenSubstringCount = 0;
 
-  // Traverse the range [0, N]:
-  for (var i = 0; i < n; i++) {
-    // Traverse the range [i + 1, N]
-    for (var len = i + 1; len <= n; len++) {
+  // Traverse the range [0, stringLength]:
+  for (var startIndex = 0; startIndex < stringLength; startIndex++) {
+    // Traverse the range [startIndex + 1, stringLength]
+    for (var endIndex = startIndex + 1; endIndex <= stringLength; endIndex++) {
       // Stores the substring over
-      // the range of indices [i, len]
-      var test_str = s.substring(i, len);
+      // the range of indices [startIndex, endIndex]
+      var currentSubstring = inputString.substring(startIndex, endIndex);
 
       // Stores the frequency of characters
-      var res = {};
+      var charFrequencies = {};
 
       // Count frequency of each character
 
-      var temp = test_str.split("");
+      var characters = currentSubstring.split("");
 
-      for (const keys of temp) {
-        res[keys] = (res[keys] ? res[keys] : 0) + 1;
+      for (const character of characters) {
+        charFrequencies[character] = (charFrequencies[character] ? charFrequencies[character] : 0) + 1;
       }
 
-      var flag = 0;
+      var hasOddFrequency = 0;
 
       // Traverse the dictionary
-      for (const [key, value] of Object.entries(res)) {
-        // If any of the keys
+      for (const [character, frequency] of Object.entries(charFrequencies)) {
+        // If any of the characters
         // have odd count
-        if (res[key] % 2 != 0) {
-          flag = 1;
+        if (charFrequencies[character] % 2 != 0) {
+          hasOddFrequency = 1;
           break;
         }
       }
 
       // Otherwise
-      if (flag == 0) count += 1;
+      if (hasOddFrequency == 0) evenSubstringCount += 1;
     }
   }
 
   // Return count
-  return count;
+  return evenSubstringCount;
 }
 
 // Driver Code
-var S = "abbaa";
-var N = S.length;
+var inputString = "abbaa";
+var stringLength = inputString.length;
 
-document.write(subString(S, N));
+document.write(countEvenFrequencySubstrings(inputString, stringLength));
 
 // This code is contributed by rdtank
 
@@ -105,39 +105,39 @@ document.write(subString(S, N));
 
 // Function to count substrings having
 // even frequency of each character
-function subString(s, n) {
-  // Stores the count of a character
-  let hash = new Map();
-  hash.set(0, 1);
+function countEvenFrequencySubstrings(inputString, stringLength) {
+  // Stores the count of each parity bitmask
+  let prefixMaskCounts = new Map();
+  prefixMaskCounts.set(0, 1);
 
   // Stores bitmask
-  let pre = 0;
+  let currentBitmask = 0;
 
   // Stores the count of substrings
   // with even count of each character
-  let count = 0;
+  let evenSubstringCount = 0;
 
-  // Traverse the string S
-  for (let i = 0; i < n; i++) {
-    // Flip the ord(i)-97 bits in pre
-    pre ^= 1 << (s[i].charCodeAt(0) - 97);
+  // Traverse the string inputString
+  for (let charIndex = 0; charIndex < stringLength; charIndex++) {
+    // Flip the ord(charIndex)-97 bits in currentBitmask
+    currentBitmask ^= 1 << (inputString[charIndex].charCodeAt(0) - 97);
 
-    if (!hash.has(pre)) hash.set(pre, 0);
+    if (!prefixMaskCounts.has(currentBitmask)) prefixMaskCounts.set(currentBitmask, 0);
 
-    // Increment the count by hash[pre]
-    count += hash.get(pre);
+    // Increment the count by prefixMaskCounts[currentBitmask]
+    evenSubstringCount += prefixMaskCounts.get(currentBitmask);
 
-    // Increment count of pre in hash
-    hash.set(pre, hash.get(pre) == null ? 0 : hash.get(pre) + 1);
+    // Increment count of currentBitmask in prefixMaskCounts
+    prefixMaskCounts.set(currentBitmask, prefixMaskCounts.get(currentBitmask) == null ? 0 : prefixMaskCounts.get(currentBitmask) + 1);
   }
 
   // Return the total count obtained
-  return count;
+  return evenSubstringCount;
 }
 
 // Driver code
-let S = "abbaa";
-let N = S.length;
+let inputString = "abbaa";
+let stringLength = inputString.length;
 
-document.write(subString(S, N));
+document.write(countEvenFrequencySubstrings(inputString, stringLength));
 ```

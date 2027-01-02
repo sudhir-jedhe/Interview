@@ -20,41 +20,41 @@
 // Javascript program to print distinct
 // subset sums of a given array.
 
-// sum denotes the current sum
-// of the subset currindex denotes
+// currentSum denotes the current sum
+// of the subset currentIndex denotes
 // the index we have reached in
 // the given array
-function distSumRec(arr, n, sum, currindex, s) {
-  if (currindex > n) return;
+function collectDistinctSubsetSums(numbers, arrayLength, currentSum, currentIndex, distinctSums) {
+  if (currentIndex > arrayLength) return;
 
-  if (currindex == n) {
-    s.add(sum);
+  if (currentIndex == arrayLength) {
+    distinctSums.add(currentSum);
     return;
   }
 
-  distSumRec(arr, n, sum + arr[currindex], currindex + 1, s);
-  distSumRec(arr, n, sum, currindex + 1, s);
+  collectDistinctSubsetSums(numbers, arrayLength, currentSum + numbers[currentIndex], currentIndex + 1, distinctSums);
+  collectDistinctSubsetSums(numbers, arrayLength, currentSum, currentIndex + 1, distinctSums);
 }
 
 // This function mainly calls
-// recursive function distSumRec()
+// recursive function collectDistinctSubsetSums()
 // to generate distinct sum subsets.
 // And finally prints the generated subsets.
-function printDistSum(arr, n) {
-  let s = new Set();
-  distSumRec(arr, n, 0, 0, s);
-  let s1 = [...s];
-  s1.sort(function (a, b) {
-    return a - b;
+function printDistinctSubsetSums(numbers, arrayLength) {
+  let distinctSums = new Set();
+  collectDistinctSubsetSums(numbers, arrayLength, 0, 0, distinctSums);
+  let sortedSums = [...distinctSums];
+  sortedSums.sort(function (firstSum, secondSum) {
+    return firstSum - secondSum;
   });
   // Print the result
-  for (let [key, value] of s1.entries()) document.write(value + " ");
+  for (let [sumIndex, subsetSum] of sortedSums.entries()) document.write(subsetSum + " ");
 }
 
 //Driver code
-let arr = [2, 3, 4, 5, 6];
-let n = arr.length;
-printDistSum(arr, n);
+let numbers = [2, 3, 4, 5, 6];
+let arrayLength = numbers.length;
+printDistinctSubsetSums(numbers, arrayLength);
 
 // This code is contributed by unknown2108
 /******************************************** */
@@ -64,39 +64,39 @@ printDistSum(arr, n);
 
 // Uses Dynamic Programming to find
 // distinct subset sums
-function printDistSum(arr, n) {
-  var sum = 0;
-  for (var i = 0; i < n; i++) sum += arr[i];
+function printDistinctSubsetSums(numbers, arrayLength) {
+  var totalSum = 0;
+  for (var elementIndex = 0; elementIndex < arrayLength; elementIndex++) totalSum += numbers[elementIndex];
 
-  // dp[i][j] would be true if arr[0..i-1] has
-  // a subset with sum equal to j.
-  var dp = Array.from(Array(n + 1), () => Array(sum + 1).fill(0));
+  // isSumAchievable[rowIndex][targetSum] would be true if numbers[0..rowIndex-1] has
+  // a subset with sum equal to targetSum.
+  var isSumAchievable = Array.from(Array(arrayLength + 1), () => Array(totalSum + 1).fill(0));
 
   // There is always a subset with 0 sum
-  for (var i = 0; i <= n; i++) dp[i][0] = true;
+  for (var rowIndex = 0; rowIndex <= arrayLength; rowIndex++) isSumAchievable[rowIndex][0] = true;
 
-  // Fill dp[][] in bottom up manner
-  for (var i = 1; i <= n; i++) {
-    dp[i][arr[i - 1]] = true;
-    for (var j = 1; j <= sum; j++) {
+  // Fill isSumAchievable[][] in bottom up manner
+  for (var rowIndex = 1; rowIndex <= arrayLength; rowIndex++) {
+    isSumAchievable[rowIndex][numbers[rowIndex - 1]] = true;
+    for (var targetSum = 1; targetSum <= totalSum; targetSum++) {
       // Sums that were achievable
       // without current array element
-      if (dp[i - 1][j] == true) {
-        dp[i][j] = true;
-        dp[i][j + arr[i - 1]] = true;
+      if (isSumAchievable[rowIndex - 1][targetSum] == true) {
+        isSumAchievable[rowIndex][targetSum] = true;
+        isSumAchievable[rowIndex][targetSum + numbers[rowIndex - 1]] = true;
       }
     }
   }
 
   // Print last row elements
-  for (var j = 0; j <= sum; j++) if (dp[n][j] == true) document.write(j + " ");
+  for (var targetSum = 0; targetSum <= totalSum; targetSum++) if (isSumAchievable[arrayLength][targetSum] == true) document.write(targetSum + " ");
 }
 
 // Driver code
-var arr = [2, 3, 4, 5, 6];
-var n = arr.length;
+var numbers = [2, 3, 4, 5, 6];
+var arrayLength = numbers.length;
 
-printDistSum(arr, n);
+printDistinctSubsetSums(numbers, arrayLength);
 
 // This code is contributed by importantly
 
@@ -107,28 +107,28 @@ printDistSum(arr, n);
 // Driver Code
 
 // Input Array
-var a = [2, 3, 4, 5, 6];
-var n = a.length;
+var numbers = [2, 3, 4, 5, 6];
+var arrayLength = numbers.length;
 
-// Used a variable "dp" and initialized that with "1"
+// Used a variable "reachableSumsBitmask" and initialized that with "1"
 // because sum 0 is always possible
 // Since binary of "1" is also "1" which means getting
 // "1" at 0th index and it means sum=0
-var dp = 1;
+var reachableSumsBitmask = 1;
 
-// dp transitions as explained in article
-for (var i = 0; i < n; ++i) {
-  dp |= dp << a[i];
+// reachableSumsBitmask transitions as explained in article
+for (var elementIndex = 0; elementIndex < arrayLength; ++elementIndex) {
+  reachableSumsBitmask |= reachableSumsBitmask << numbers[elementIndex];
 }
 
-//Getting that dp as binary bits of string
-var ans = dp.toString(2);
+//Getting that reachableSumsBitmask as binary bits of string
+var bitmaskBinaryString = reachableSumsBitmask.toString(2);
 
 // print all the 1s in that binary string, this will be the
 // all the unique sums possible
-for (var j = 0; j <= ans.length; j++) {
-  if (ans[j] == "1") {
-    console.log(j + " ");
+for (var bitIndex = 0; bitIndex <= bitmaskBinaryString.length; bitIndex++) {
+  if (bitmaskBinaryString[bitIndex] == "1") {
+    console.log(bitIndex + " ");
   }
 }
 ```

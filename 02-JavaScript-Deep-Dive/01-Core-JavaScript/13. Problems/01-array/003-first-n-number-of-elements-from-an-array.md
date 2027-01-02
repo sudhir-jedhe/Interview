@@ -16,8 +16,8 @@ Given an array and a number `n`, return the first `n` elements from the array.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const n = 3;
+const numbers = [1, 2, 3, 4, 5, 6];
+const elementCount = 3;
 ```
 
 **Output:**
@@ -33,13 +33,13 @@ const n = 3;
 Recommended
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const n = 3;
+const numbers = [1, 2, 3, 4, 5, 6];
+const elementCount = 3;
 
-const result = arr.slice(0, n);
+const selectedNumbers = numbers.slice(0, elementCount);
 
-console.log(result); // [1, 2, 3]
-console.log(arr); // [1, 2, 3, 4, 5, 6]
+console.log(selectedNumbers); // [1, 2, 3]
+console.log(numbers); // [1, 2, 3, 4, 5, 6]
 ```
 
 ### **Explanation**
@@ -47,17 +47,17 @@ console.log(arr); // [1, 2, 3, 4, 5, 6]
 Syntax:
 
 ```javascript
-arr.slice(start, end);
+numbers.slice(startIndex, endIndex);
 ```
 
-- `start = 0`: Start from the first element.
-- `end = n`: Stop before index `n`.
-- `end` is exclusive.
+- `startIndex = 0`: Start from the first element.
+- `endIndex = elementCount`: Stop before index `elementCount`.
+- `endIndex` is exclusive.
 
 For example:
 
 ```javascript
-arr.slice(0, 3);
+numbers.slice(0, 3);
 ```
 
 **Array visualization**
@@ -102,21 +102,21 @@ More precisely, if `k` elements are extracted, time and additional space are O(k
 ## **3. Approach 2: Using a&#x20;**`for`**&#x20;loop**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const n = 3;
+const numbers = [1, 2, 3, 4, 5, 6];
+const elementCount = 3;
 
-const result = [];
+const selectedNumbers = [];
 
-for (let i = 0; i < n; i++) {
-  result.push(arr[i]);
+for (let index = 0; index < elementCount; index++) {
+  selectedNumbers.push(numbers[index]);
 }
 
-console.log(result); // [1, 2, 3]
+console.log(selectedNumbers); // [1, 2, 3]
 ```
 
 ### **Explanation**
 
-The loop starts at index `0` and runs until `i` reaches `n - 1`.
+The loop starts at index `0` and runs until `index` reaches `elementCount - 1`.
 
 | Iteration | Index | Value | Result    |
 | --------- | ----- | ----- | --------- |
@@ -126,25 +126,25 @@ The loop starts at index `0` and runs until `i` reaches `n - 1`.
 
 ### **Important improvement**
 
-Your implementation should validate `n` and avoid reading beyond the array length.
+Your implementation should validate `elementCount` and avoid reading beyond the array length.
 
 ```javascript
-function firstNElements(arr, n) {
-  const result = [];
-  const limit = Math.min(Math.max(0, n), arr.length);
+function getFirstElements(elements, elementCount) {
+  const selectedElements = [];
+  const clampedCount = Math.min(Math.max(0, elementCount), elements.length);
 
-  for (let i = 0; i < limit; i++) {
-    result.push(arr[i]);
+  for (let index = 0; index < clampedCount; index++) {
+    selectedElements.push(elements[index]);
   }
 
-  return result;
+  return selectedElements;
 }
 
-console.log(firstNElements([1, 2, 3, 4], 3));
+console.log(getFirstElements([1, 2, 3, 4], 3));
 // [1, 2, 3]
 ```
 
-This version assumes `n` is a valid non-negative integer.
+This version assumes `elementCount` is a valid non-negative integer.
 
 **Complexity:**
 
@@ -154,12 +154,12 @@ This version assumes `n` is a valid non-negative integer.
 ## **4. Approach 3: Using&#x20;**`splice()`
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const n = 3;
+const numbers = [1, 2, 3, 4, 5, 6];
+const elementCount = 3;
 
-arr.splice(n);
+numbers.splice(elementCount);
 
-console.log(arr); // [1, 2, 3]
+console.log(numbers); // [1, 2, 3]
 ```
 
 ### **Explanation**
@@ -167,13 +167,13 @@ console.log(arr); // [1, 2, 3]
 Syntax:
 
 ```javascript
-arr.splice(start, deleteCount);
+numbers.splice(startIndex, deleteCount);
 ```
 
 When you provide only the starting index:
 
 ```javascript
-arr.splice(3);
+numbers.splice(3);
 ```
 
 JavaScript removes all elements starting at index `3` until the end.
@@ -211,12 +211,12 @@ Keep indexes 0–2; remove indexes 3–5.
 Example:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-const removed = arr.splice(3);
+const removedNumbers = numbers.splice(3);
 
-console.log(arr); // [1, 2, 3]
-console.log(removed); // [4, 5, 6]
+console.log(numbers); // [1, 2, 3]
+console.log(removedNumbers); // [4, 5, 6]
 ```
 
 **Complexity:**
@@ -229,12 +229,12 @@ Use this approach when you intentionally want to modify the original array.
 ## **5. Approach 4: Using&#x20;**`filter()`
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const n = 4;
+const numbers = [1, 2, 3, 4, 5, 6];
+const elementCount = 4;
 
-const newArray = arr.filter((element, index) => index < n);
+const selectedNumbers = numbers.filter((currentNumber, index) => index < elementCount);
 
-console.log(newArray); // [1, 2, 3, 4]
+console.log(selectedNumbers); // [1, 2, 3, 4]
 ```
 
 ### **Explanation**
@@ -242,13 +242,13 @@ console.log(newArray); // [1, 2, 3, 4]
 The callback receives:
 
 ```javascript
-(element, index, array);
+(currentElement, index, sourceArray);
 ```
 
 The condition:
 
 ```javascript
-index < n;
+index < elementCount;
 ```
 
 returns `true` for indexes `0`, `1`, `2`, and `3`.
@@ -296,27 +296,27 @@ Here:
 ### **Case 1: Empty array**
 
 ```javascript
-const arr = [];
+const emptyNumbers = [];
 
-console.log(arr.slice(0, 3));
+console.log(emptyNumbers.slice(0, 3));
 // []
 ```
 
 ### **Case 2: n = 0**
 
 ```javascript
-const arr = [1, 2, 3, 4];
+const numbers = [1, 2, 3, 4];
 
-console.log(arr.slice(0, 0));
+console.log(numbers.slice(0, 0));
 // []
 ```
 
 ### **Case 3: n greater than array length**
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-console.log(arr.slice(0, 10));
+console.log(numbers.slice(0, 10));
 // [1, 2, 3]
 ```
 
@@ -325,37 +325,37 @@ console.log(arr.slice(0, 10));
 ### **Case 4: Negative n**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-console.log(arr.slice(0, -2));
+console.log(numbers.slice(0, -2));
 // [1, 2, 3]
 ```
 
-Negative `end` counts backward from the end of the array.
+Negative `endIndex` counts backward from the end of the array.
 
 ### **Case 5: Original array should remain unchanged**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const originalNumbers = [1, 2, 3, 4, 5];
 
-const result = arr.slice(0, 3);
+const selectedNumbers = originalNumbers.slice(0, 3);
 
-result.push(100);
+selectedNumbers.push(100);
 
-console.log(result); // [1, 2, 3, 100]
-console.log(arr); // [1, 2, 3, 4, 5]
+console.log(selectedNumbers); // [1, 2, 3, 100]
+console.log(originalNumbers); // [1, 2, 3, 4, 5]
 ```
 
 ### **Case 6: Sparse arrays**
 
 ```javascript
-const arr = [10, , 30, 40];
+const sparseNumbers = [10, , 30, 40];
 
-const result = arr.slice(0, 3);
+const slicedNumbers = sparseNumbers.slice(0, 3);
 
-console.log(result); // [10, empty, 30]
-console.log(result.length); // 3
-console.log(1 in result); // false
+console.log(slicedNumbers); // [10, empty, 30]
+console.log(slicedNumbers.length); // 3
+console.log(1 in slicedNumbers); // false
 ```
 
 `slice()` preserves holes in the selected range, while `filter()` skips holes and compacts the result.
@@ -403,9 +403,9 @@ Try these interview questions before checking the answers.
 
 **3. What is the output?**
 
-const a = [1, 2, 3, 4];\
-a.splice(2);\
-console.log(a);
+const numbers = [1, 2, 3, 4];\
+numbers.splice(2);\
+console.log(numbers);
 
 [1, 2]
 
@@ -415,7 +415,7 @@ console.log(a);
 
 **4. What is the output?**
 
-[1, 2, 3, 4].filter((v, i) => i < 2)
+[1, 2, 3, 4].filter((currentNumber, index) => index < 2)
 
 [1, 2]
 

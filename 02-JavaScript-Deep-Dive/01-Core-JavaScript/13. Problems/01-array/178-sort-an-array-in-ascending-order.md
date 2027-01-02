@@ -2,17 +2,17 @@
 
 ### 1. Built-in Method (`Array.prototype.sort`)
 
-JavaScript's native `.sort()` converts elements to strings by default, so you must provide a numerical comparator `(a, b) => a - b` for ascending order.
+JavaScript's native `.sort()` converts elements to strings by default, so you must provide a numerical comparator `(firstNumber, secondNumber) => firstNumber - secondNumber` for ascending order.
 
 ```javascript
-const arr = [42, 5, 12, 89, 1, 16];
+const numbers = [42, 5, 12, 89, 1, 16];
 
 // In-place sort (mutates original array):
-arr.sort((a, b) => a - b);
-console.log(arr); // [1, 5, 12, 16, 42, 89]
+numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
+console.log(numbers); // [1, 5, 12, 16, 42, 89]
 
 // Non-mutating sort (ES2023+ toSorted):
-const sorted = arr.toSorted((a, b) => a - b);
+const sortedNumbers = numbers.toSorted((firstNumber, secondNumber) => firstNumber - secondNumber);
 
 ```
 
@@ -23,34 +23,40 @@ const sorted = arr.toSorted((a, b) => a - b);
 Standard divide-and-conquer algorithm suitable for technical interviews:
 
 ```javascript
-function quickSort(nums, left = 0, right = nums.length - 1) {
-  if (left >= right) return nums;
+function quickSort(numbers, startIndex = 0, endIndex = numbers.length - 1) {
+  if (startIndex >= endIndex) return numbers;
 
-  const pivotIndex = partition(nums, left, right);
-  quickSort(nums, left, pivotIndex - 1);
-  quickSort(nums, pivotIndex + 1, right);
+  const pivotIndex = partitionArray(numbers, startIndex, endIndex);
+  quickSort(numbers, startIndex, pivotIndex - 1);
+  quickSort(numbers, pivotIndex + 1, endIndex);
 
-  return nums;
+  return numbers;
 }
 
-function partition(nums, left, right) {
-  const pivot = nums[right];
-  let i = left;
+function partitionArray(numbers, startIndex, endIndex) {
+  const pivotValue = numbers[endIndex];
+  let partitionBoundaryIndex = startIndex;
 
-  for (let j = left; j < right; j++) {
-    if (nums[j] <= pivot) {
-      [nums[i], nums[j]] = [nums[j], nums[i]];
-      i++;
+  for (let scanIndex = startIndex; scanIndex < endIndex; scanIndex++) {
+    if (numbers[scanIndex] <= pivotValue) {
+      [numbers[partitionBoundaryIndex], numbers[scanIndex]] = [
+        numbers[scanIndex],
+        numbers[partitionBoundaryIndex],
+      ];
+      partitionBoundaryIndex++;
     }
   }
 
-  [nums[i], nums[right]] = [nums[right], nums[i]];
-  return i;
+  [numbers[partitionBoundaryIndex], numbers[endIndex]] = [
+    numbers[endIndex],
+    numbers[partitionBoundaryIndex],
+  ];
+  return partitionBoundaryIndex;
 }
 
 // Example:
-const list = [64, 25, 12, 22, 11];
-console.log(quickSort(list)); // [11, 12, 22, 25, 64]
+const sampleNumbers = [64, 25, 12, 22, 11];
+console.log(quickSort(sampleNumbers)); // [11, 12, 22, 25, 64]
 
 ```
 
@@ -61,29 +67,32 @@ console.log(quickSort(list)); // [11, 12, 22, 25, 64]
 Splits the array into halves, recursively sorts them, and merges the sorted halves:
 
 ```javascript
-function mergeSort(arr) {
-  if (arr.length <= 1) return arr;
+function mergeSort(numbers) {
+  if (numbers.length <= 1) return numbers;
 
-  const mid = Math.floor(arr.length / 2);
-  const left = mergeSort(arr.slice(0, mid));
-  const right = mergeSort(arr.slice(mid));
+  const middleIndex = Math.floor(numbers.length / 2);
+  const leftHalf = mergeSort(numbers.slice(0, middleIndex));
+  const rightHalf = mergeSort(numbers.slice(middleIndex));
 
-  return merge(left, right);
+  return mergeSortedHalves(leftHalf, rightHalf);
 }
 
-function merge(left, right) {
-  const result = [];
-  let i = 0, j = 0;
+function mergeSortedHalves(leftHalf, rightHalf) {
+  const mergedNumbers = [];
+  let leftIndex = 0,
+    rightIndex = 0;
 
-  while (i < left.length && j < right.length) {
-    if (left[i] <= right[j]) {
-      result.push(left[i++]);
+  while (leftIndex < leftHalf.length && rightIndex < rightHalf.length) {
+    if (leftHalf[leftIndex] <= rightHalf[rightIndex]) {
+      mergedNumbers.push(leftHalf[leftIndex++]);
     } else {
-      result.push(right[j++]);
+      mergedNumbers.push(rightHalf[rightIndex++]);
     }
   }
 
-  return result.concat(left.slice(i)).concat(right.slice(j));
+  return mergedNumbers
+    .concat(leftHalf.slice(leftIndex))
+    .concat(rightHalf.slice(rightIndex));
 }
 
 // Example:

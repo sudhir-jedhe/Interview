@@ -10,23 +10,23 @@ Modern JavaScript is full of useful array methods, which help us avoid writing f
 
 Having found the index, we can use Array.prototype.slice() to get the elements from the start of the array up to that index. There's a small caveat, though. Array.prototype.findIndex() returns -1 if no element in the array meets the condition. This means that we need to check for that value and return the entire array if that's the case.
 
-const takeWhile = (arr, fn) => {
-  const index = arr.findIndex(n => !fn(n));
-  return index === -1 ? arr : arr.slice(0, index);
+const takeWhile = (elements, predicate) => {
+  const firstFailingIndex = elements.findIndex(element => !predicate(element));
+  return firstFailingIndex === -1 ? elements : elements.slice(0, firstFailingIndex);
 };
 
-takeWhile([1, 2, 3, 4], n => n < 0); // []
-takeWhile([1, 2, 3, 4], n => n < 3); // [1, 2]
-takeWhile([1, 2, 3, 4], n => n < 5); // [1, 2, 3, 4]
+takeWhile([1, 2, 3, 4], number => number < 0); // []
+takeWhile([1, 2, 3, 4], number => number < 3); // [1, 2]
+takeWhile([1, 2, 3, 4], number => number < 5); // [1, 2, 3, 4]
 Get elements from the end of the array while condition is met
 Getting elements from the end of the array is pretty similar. To find the index, we'll have to use Array.prototype.findLastIndex(). Additionally, we have to add 1 to the index, to account for the behavior of Array.prototype.slice().
 
-const takeRightWhile = (arr, fn) => {
-  const index = arr.findLastIndex(n => !fn(n));
-  return index === -1 ? arr : arr.slice(index + 1);
+const takeRightWhile = (elements, predicate) => {
+  const lastFailingIndex = elements.findLastIndex(element => !predicate(element));
+  return lastFailingIndex === -1 ? elements : elements.slice(lastFailingIndex + 1);
 };
 
-takeRightWhile([1, 2, 3, 4], n => n > 5); // []
-takeRightWhile([1, 2, 3, 4], n => n > 2); // [3, 4]
-takeRightWhile([1, 2, 3, 4], n => n > 0); // [1, 2, 3, 4]
+takeRightWhile([1, 2, 3, 4], number => number > 5); // []
+takeRightWhile([1, 2, 3, 4], number => number > 2); // [3, 4]
+takeRightWhile([1, 2, 3, 4], number => number > 0); // [1, 2, 3, 4]
 ```

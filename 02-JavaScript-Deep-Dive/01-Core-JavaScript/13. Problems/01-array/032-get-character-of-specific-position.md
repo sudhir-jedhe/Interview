@@ -9,8 +9,8 @@ JavaScript uses **zero-based indexing**, meaning the first character is at index
 ### **Input**
 
 ```javascript
-const str = "Welcome to GeeksforGeeks";
-const index = 11;
+const inputText = "Welcome to GeeksforGeeks";
+const targetIndex = 11;
 ```
 
 ### **Output**
@@ -33,28 +33,28 @@ The character at index `11` is `G`.
 Returns the character at the specified index.
 
 ```javascript
-const str = "Welcome to GeeksforGeeks";
+const inputText = "Welcome to GeeksforGeeks";
 
-console.log(str.charAt(11)); // G
-console.log(str.charAt(0)); // W
-console.log(str.charAt(5)); // m
+console.log(inputText.charAt(11)); // G
+console.log(inputText.charAt(0)); // W
+console.log(inputText.charAt(5)); // m
 ```
 
 **Important:** If the index is out of range, `charAt()` returns an empty string.
 
 ```javascript
-console.log(str.charAt(100)); // ""
-console.log(str.charAt(-1)); // ""
+console.log(inputText.charAt(100)); // ""
+console.log(inputText.charAt(-1)); // ""
 ```
 
 ## **3. Approach 2: Using&#x20;**`substr()`
 
-`substr(start, length)` extracts a substring starting at the specified position.
+`substr(startIndex, characterCount)` extracts a substring starting at the specified position.
 
 ```javascript
-const str = "Welcome to GeeksforGeeks";
+const inputText = "Welcome to GeeksforGeeks";
 
-console.log(str.substr(11, 1)); // G
+console.log(inputText.substr(11, 1)); // G
 ```
 
 Here:
@@ -71,18 +71,18 @@ Deprecated
 This is one of the simplest approaches.
 
 ```javascript
-const str = "Welcome to GeeksforGeeks";
+const inputText = "Welcome to GeeksforGeeks";
 
-console.log(str[11]); // G
-console.log(str[0]); // W
-console.log(str[5]); // m
+console.log(inputText[11]); // G
+console.log(inputText[0]); // W
+console.log(inputText[5]); // m
 ```
 
 **Important:** If the index is out of range, it returns `undefined`.
 
 ```javascript
-console.log(str[100]); // undefined
-console.log(str[-1]); // undefined
+console.log(inputText[100]); // undefined
+console.log(inputText[-1]); // undefined
 ```
 
 ## **5. Approach 4: Using&#x20;**`slice()`
@@ -90,15 +90,15 @@ console.log(str[-1]); // undefined
 Extracts a portion of a string without modifying the original string.
 
 ```javascript
-const str = "Welcome to GeeksforGeeks";
+const inputText = "Welcome to GeeksforGeeks";
 
-console.log(str.slice(11, 12)); // G
+console.log(inputText.slice(11, 12)); // G
 ```
 
 Syntax:
 
 ```javascript
-str.slice(startIndex, endIndex);
+inputText.slice(startIndex, endIndex);
 ```
 
 The ending index is exclusive.
@@ -106,30 +106,30 @@ The ending index is exclusive.
 For one character:
 
 ```javascript
-str.slice(index, index + 1);
+inputText.slice(targetIndex, targetIndex + 1);
 ```
 
 ## **6. Comparison of All Approaches**
 
-| Method       | Out-of-range result | Recommendation    |
-| ------------ | ------------------- | ----------------- |
-| `charAt()`   | `""`                | Good              |
-| `substr()`   | `""`                | Avoid; deprecated |
-| `str[index]` | `undefined`         | Good              |
-| `slice()`    | `""`                | Good              |
+| Method                   | Out-of-range result | Recommendation    |
+| ------------------------ | ------------------- | ----------------- |
+| `charAt()`               | `""`                | Good              |
+| `substr()`               | `""`                | Avoid; deprecated |
+| `inputText[targetIndex]` | `undefined`         | Good              |
+| `slice()`                | `""`                | Good              |
 
-**Recommended:** Use `str[index]` for simple character access or `charAt()` when you specifically want an empty string for an invalid index.
+**Recommended:** Use `inputText[targetIndex]` for simple character access or `charAt()` when you specifically want an empty string for an invalid index.
 
 ## **7. Important JavaScript Edge Cases**
 
 ### **A. Negative index**
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str[-1]); // undefined
-console.log(str.charAt(-1)); // ""
-console.log(str.at(-1)); // t
+console.log(inputText[-1]); // undefined
+console.log(inputText.charAt(-1)); // ""
+console.log(inputText.at(-1)); // t
 ```
 
 `at()` supports negative indexing.
@@ -137,12 +137,12 @@ console.log(str.at(-1)); // t
 ### **B. Using&#x20;**`at()`
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.at(0)); // J
-console.log(str.at(4)); // S
-console.log(str.at(-1)); // t
-console.log(str.at(-2)); // p
+console.log(inputText.at(0)); // J
+console.log(inputText.at(4)); // S
+console.log(inputText.at(-1)); // t
+console.log(inputText.at(-2)); // p
 ```
 
 This is a modern and convenient alternative.
@@ -152,31 +152,31 @@ This is a modern and convenient alternative.
 JavaScript string indexing operates on UTF-16 code units, not necessarily complete Unicode characters.
 
 ```javascript
-const str = "A😊B";
+const emojiText = "A😊B";
 
-console.log(str[1]); // First UTF-16 surrogate
-console.log(str.charAt(1)); // First UTF-16 surrogate
-console.log(str.at(1)); // First UTF-16 surrogate
+console.log(emojiText[1]); // First UTF-16 surrogate
+console.log(emojiText.charAt(1)); // First UTF-16 surrogate
+console.log(emojiText.at(1)); // First UTF-16 surrogate
 ```
 
 To retrieve the complete emoji:
 
 ```javascript
-console.log(Array.from(str)[1]); // 😊
+console.log(Array.from(emojiText)[1]); // 😊
 ```
 
 For user-perceived characters involving multiple Unicode code points, use `Intl.Segmenter`:
 
 ```javascript
-const str = "A👨‍👩‍👧‍👦B";
+const familyEmojiText = "A👨‍👩‍👧‍👦B";
 
-const segmenter = new Intl.Segmenter("en", {
+const graphemeSegmenter = new Intl.Segmenter("en", {
   granularity: "grapheme",
 });
 
-const characters = [...segmenter.segment(str)];
+const graphemeSegments = [...graphemeSegmenter.segment(familyEmojiText)];
 
-console.log(characters[1].segment); // 👨‍👩‍👧‍👦
+console.log(graphemeSegments[1].segment); // 👨‍👩‍👧‍👦
 ```
 
 ## **8. Interview Follow-up Questions**
@@ -199,28 +199,28 @@ console.log(characters[1].segment); // 👨‍👩‍👧‍👦
 **Approach:** Use bracket notation or `at()`.
 
 ```javascript
-function getFirstAndLast(str) {
-  if (str.length === 0) {
+function getFirstAndLastCharacters(inputText) {
+  if (inputText.length === 0) {
     return { first: "", last: "" };
   }
 
   return {
-    first: str[0],
-    last: str.at(-1),
+    first: inputText[0],
+    last: inputText.at(-1),
   };
 }
 
-console.log(getFirstAndLast("JavaScript"));
+console.log(getFirstAndLastCharacters("JavaScript"));
 // { first: "J", last: "t" }
 ```
 
 Alternative:
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.charAt(0)); // J
-console.log(str.charAt(str.length - 1)); // t
+console.log(inputText.charAt(0)); // J
+console.log(inputText.charAt(inputText.length - 1)); // t
 ```
 
 **Complexity:** O(1) time and O(1) auxiliary space.
@@ -232,11 +232,11 @@ Note: These approaches access UTF-16 code units. For complete Unicode characters
 **Approach:** Use `at()`, which supports negative indexing.
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.at(-1)); // t
-console.log(str.at(-2)); // p
-console.log(str.at(-3)); // i
+console.log(inputText.at(-1)); // t
+console.log(inputText.at(-2)); // p
+console.log(inputText.at(-3)); // i
 ```
 
 A negative index counts from the end:
@@ -250,49 +250,48 @@ JavaScript
 Without `at()`:
 
 ```javascript
-function getCharacter(str, index) {
-  if (index < 0) {
-    index = str.length + index;
-  }
+function getCharacterAtIndex(inputText, targetIndex) {
+  const resolvedIndex =
+    targetIndex < 0 ? inputText.length + targetIndex : targetIndex;
 
-  return str[index];
+  return inputText[resolvedIndex];
 }
 
-console.log(getCharacter("JavaScript", -1)); // t
-console.log(getCharacter("JavaScript", -2)); // p
+console.log(getCharacterAtIndex("JavaScript", -1)); // t
+console.log(getCharacterAtIndex("JavaScript", -2)); // p
 ```
 
 **Complexity:** O(1) time and O(1) space.
 
 ## **3. How would you retrieve multiple characters starting from a given index?**
 
-**Approach:** Use `slice(start, end)`.
+**Approach:** Use `slice(startIndex, endIndex)`.
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.slice(4, 10)); // Script
-console.log(str.slice(0, 4)); // Java
-console.log(str.slice(4)); // Script
+console.log(inputText.slice(4, 10)); // Script
+console.log(inputText.slice(0, 4)); // Java
+console.log(inputText.slice(4)); // Script
 ```
 
 Reusable function:
 
 ```javascript
-function getCharacters(str, start, count) {
-  if (count <= 0) return "";
+function getCharactersFromIndex(inputText, startIndex, characterCount) {
+  if (characterCount <= 0) return "";
 
-  return str.slice(start, start + count);
+  return inputText.slice(startIndex, startIndex + characterCount);
 }
 
-console.log(getCharacters("JavaScript", 4, 3));
+console.log(getCharactersFromIndex("JavaScript", 4, 3));
 // Scr
 ```
 
 **Explanation:**
 
 ```javascript
-str.slice(4, 7);
+inputText.slice(4, 7);
 ```
 
 - Start index: `4` (inclusive).
@@ -306,12 +305,12 @@ str.slice(4, 7);
 **Approach:** Calculate the middle index using `Math.floor()`.
 
 ```javascript
-function getMiddleCharacter(str) {
-  if (str.length === 0) return "";
+function getMiddleCharacter(inputText) {
+  if (inputText.length === 0) return "";
 
-  const middle = Math.floor(str.length / 2);
+  const middleIndex = Math.floor(inputText.length / 2);
 
-  return str[middle];
+  return inputText[middleIndex];
 }
 
 console.log(getMiddleCharacter("JavaScript")); // S
@@ -324,16 +323,16 @@ For even-length strings, this returns the character at the right-hand middle pos
 If you want both middle characters:
 
 ```javascript
-function getMiddleCharacters(str) {
-  if (str.length === 0) return "";
+function getMiddleCharacters(inputText) {
+  if (inputText.length === 0) return "";
 
-  const middle = Math.floor(str.length / 2);
+  const middleIndex = Math.floor(inputText.length / 2);
 
-  if (str.length % 2 === 0) {
-    return str.slice(middle - 1, middle + 1);
+  if (inputText.length % 2 === 0) {
+    return inputText.slice(middleIndex - 1, middleIndex + 1);
   }
 
-  return str[middle];
+  return inputText[middleIndex];
 }
 
 console.log(getMiddleCharacters("Hello")); // l
@@ -347,24 +346,24 @@ console.log(getMiddleCharacters("Java")); // av
 **Approach:** Use `slice()`.
 
 ```javascript
-function getCharacter(str, index) {
-  if (index < 0 || index >= str.length) {
+function getCharacterUsingSlice(inputText, targetIndex) {
+  if (targetIndex < 0 || targetIndex >= inputText.length) {
     return "";
   }
 
-  return str.slice(index, index + 1);
+  return inputText.slice(targetIndex, targetIndex + 1);
 }
 
-console.log(getCharacter("JavaScript", 4)); // S
-console.log(getCharacter("JavaScript", 100)); // ""
+console.log(getCharacterUsingSlice("JavaScript", 4)); // S
+console.log(getCharacterUsingSlice("JavaScript", 100)); // ""
 ```
 
 Another alternative is `substring()`:
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.substring(4, 5)); // S
+console.log(inputText.substring(4, 5)); // S
 ```
 
 **Complexity:** O(1) for extracting one code unit, excluding implementation-dependent allocation costs.
@@ -374,19 +373,19 @@ console.log(str.substring(4, 5)); // S
 These methods retrieve different representations of a character.
 
 ```javascript
-const str = "A😊";
+const emojiText = "A😊";
 
-console.log(str.charAt(0)); // A
-console.log(str.charCodeAt(0)); // 65
-console.log(str.codePointAt(0)); // 65
+console.log(emojiText.charAt(0)); // A
+console.log(emojiText.charCodeAt(0)); // 65
+console.log(emojiText.codePointAt(0)); // 65
 ```
 
 For the emoji:
 
 ```javascript
-console.log(str.charAt(1)); // First surrogate
-console.log(str.charCodeAt(1)); // 55357
-console.log(str.codePointAt(1)); // 128522
+console.log(emojiText.charAt(1)); // First surrogate
+console.log(emojiText.charCodeAt(1)); // 55357
+console.log(emojiText.codePointAt(1)); // 128522
 ```
 
 ### **Comparison**
@@ -402,10 +401,10 @@ console.log(str.codePointAt(1)); // 128522
 For example:
 
 ```javascript
-const str = "A😊B";
+const emojiText = "A😊B";
 
-console.log(str.codePointAt(1)); // 128522
-console.log(str.codePointAt(2)); // 56842 (second surrogate)
+console.log(emojiText.codePointAt(1)); // 128522
+console.log(emojiText.codePointAt(2)); // 56842 (second surrogate)
 ```
 
 To get the Unicode code point of the emoji, use its starting UTF-16 index (`1`).
@@ -452,8 +451,8 @@ console.log([..."A😊B"].length); // 3
 **Approach 1: Use&#x20;**`Array.from()`
 
 ```javascript
-function getUnicodeCharacter(str, index) {
-  return Array.from(str)[index] ?? "";
+function getUnicodeCharacter(inputText, targetIndex) {
+  return Array.from(inputText)[targetIndex] ?? "";
 }
 
 console.log(getUnicodeCharacter("A😊B", 1)); // 😊
@@ -466,19 +465,19 @@ console.log(getUnicodeCharacter("A😊B", 1)); // 😊
 For complete user-perceived characters, including joined emoji sequences:
 
 ```javascript
-function getGrapheme(str, index) {
-  const segmenter = new Intl.Segmenter("en", {
+function getGraphemeCluster(inputText, targetIndex) {
+  const graphemeSegmenter = new Intl.Segmenter("en", {
     granularity: "grapheme",
   });
 
-  const characters = [...segmenter.segment(str)];
+  const graphemeSegments = [...graphemeSegmenter.segment(inputText)];
 
-  return characters[index]?.segment ?? "";
+  return graphemeSegments[targetIndex]?.segment ?? "";
 }
 
-console.log(getGrapheme("A😊B", 1)); // 😊
+console.log(getGraphemeCluster("A😊B", 1)); // 😊
 
-console.log(getGrapheme("A👨‍👩‍👧‍👦B", 1)); // 👨‍👩‍👧‍👦
+console.log(getGraphemeCluster("A👨‍👩‍👧‍👦B", 1)); // 👨‍👩‍👧‍👦
 ```
 
 Why use `Intl.Segmenter`?
@@ -494,35 +493,35 @@ Some displayed characters consist of multiple Unicode code points. For example, 
 **Approach:** Validate the index before accessing the string.
 
 ```javascript
-function getCharacter(str, index) {
-  if (!Number.isInteger(index)) {
+function getSafeCharacter(inputText, targetIndex) {
+  if (!Number.isInteger(targetIndex)) {
     return "";
   }
 
-  if (index < 0 || index >= str.length) {
+  if (targetIndex < 0 || targetIndex >= inputText.length) {
     return "";
   }
 
-  return str.charAt(index);
+  return inputText.charAt(targetIndex);
 }
 
-console.log(getCharacter("JavaScript", 4)); // S
-console.log(getCharacter("JavaScript", 20)); // ""
-console.log(getCharacter("JavaScript", -1)); // ""
-console.log(getCharacter("JavaScript", 2.5)); // ""
+console.log(getSafeCharacter("JavaScript", 4)); // S
+console.log(getSafeCharacter("JavaScript", 20)); // ""
+console.log(getSafeCharacter("JavaScript", -1)); // ""
+console.log(getSafeCharacter("JavaScript", 2.5)); // ""
 ```
 
 For negative indexes, use `at()` if that behavior is desired:
 
 ```javascript
-function getCharacter(str, index) {
-  if (!Number.isInteger(index)) return "";
+function getSafeCharacterWithNegativeIndex(inputText, targetIndex) {
+  if (!Number.isInteger(targetIndex)) return "";
 
-  return str.at(index) ?? "";
+  return inputText.at(targetIndex) ?? "";
 }
 
-console.log(getCharacter("JavaScript", -1)); // t
-console.log(getCharacter("JavaScript", 100)); // ""
+console.log(getSafeCharacterWithNegativeIndex("JavaScript", -1)); // t
+console.log(getSafeCharacterWithNegativeIndex("JavaScript", 100)); // ""
 ```
 
 **Interview edge cases:**
@@ -539,45 +538,45 @@ console.log(getCharacter("JavaScript", 100)); // ""
 
 All three methods extract portions of a string, but their argument handling differs.
 
-### **A.&#x20;**`slice(start, end)`
+### **A.&#x20;**`slice(startIndex, endIndex)`
 
 - Supports negative indexes.
 - End index is exclusive.
 - Negative indexes count backward from the end.
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.slice(4, 10)); // Script
-console.log(str.slice(-6)); // Script
-console.log(str.slice(0, 4)); // Java
+console.log(inputText.slice(4, 10)); // Script
+console.log(inputText.slice(-6)); // Script
+console.log(inputText.slice(0, 4)); // Java
 ```
 
-### **B.&#x20;**`substring(start, end)`
+### **B.&#x20;**`substring(startIndex, endIndex)`
 
 - Does not support negative indexing in the same way; negative values become `0`.
-- If `start > end`, arguments are swapped.
+- If `startIndex > endIndex`, arguments are swapped.
 - End index is exclusive.
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.substring(4, 10)); // Script
-console.log(str.substring(-3, 4)); // Java
-console.log(str.substring(4, 0)); // Java
+console.log(inputText.substring(4, 10)); // Script
+console.log(inputText.substring(-3, 4)); // Java
+console.log(inputText.substring(4, 0)); // Java
 ```
 
-### **C.&#x20;**`substr(start, length)`
+### **C.&#x20;**`substr(startIndex, length)`
 
 - Second argument represents length, not ending index.
 - Supports negative starting positions.
 - Deprecated; avoid in new code.
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.substr(4, 3)); // Scr
-console.log(str.substr(-6, 6)); // Script
+console.log(inputText.substr(4, 3)); // Scr
+console.log(inputText.substr(-6, 6)); // Script
 ```
 
 ### **Comparison table**
@@ -593,11 +592,11 @@ console.log(str.substr(-6, 6)); // Script
 ### **Important interview examples**
 
 ```javascript
-const str = "JavaScript";
+const inputText = "JavaScript";
 
-console.log(str.slice(4, 1)); // ""
-console.log(str.substring(4, 1)); // ava
-console.log(str.substr(4, 3)); // Scr
+console.log(inputText.slice(4, 1)); // ""
+console.log(inputText.substring(4, 1)); // ava
+console.log(inputText.substr(4, 3)); // Scr
 ```
 
 ## **Final Interview Revision**

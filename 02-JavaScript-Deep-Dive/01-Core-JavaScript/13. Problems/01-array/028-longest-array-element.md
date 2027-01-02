@@ -57,8 +57,10 @@ Output:
 ## **3. Explanation of the Given Code**
 
 ```javascript
-const longestItem = (...vals) =>
-  vals.reduce((a, x) => (x.length > a.length ? x : a));
+const longestItem = (...values) =>
+  values.reduce((longestValue, currentValue) =>
+    currentValue.length > longestValue.length ? currentValue : longestValue,
+  );
 ```
 
 Let's understand it.
@@ -66,7 +68,7 @@ Let's understand it.
 **Step 1: Rest parameter**
 
 ```javascript
-(...vals)
+(...values)
 ```
 
 Collects all arguments into an array.
@@ -80,22 +82,22 @@ longestItem("a", "ab", "abc");
 Becomes:
 
 ```javascript
-vals = ["a", "ab", "abc"];
+values = ["a", "ab", "abc"];
 ```
 
 **Step 2: Reduce**
 
 ```javascript
-vals.reduce((a, x) => ...)
+values.reduce((longestValue, currentValue) => ...)
 ```
 
-- `a` represents the current longest item.
-- `x` represents the current item.
+- `longestValue` represents the current longest item.
+- `currentValue` represents the current item.
 
 **Step 3: Compare lengths**
 
 ```javascript
-x.length > a.length ? x : a;
+currentValue.length > longestValue.length ? currentValue : longestValue;
 ```
 
 If the current item is longer, select it. Otherwise, retain the previous item.
@@ -292,19 +294,19 @@ console.log(allLongestItems("cat", "apple", "dog", "mango"));
 ```javascript
 function allLongestItems(values) {
   let maxLength = -Infinity;
-  const result = [];
+  const longestItems = [];
 
   for (const item of values) {
     if (item.length > maxLength) {
       maxLength = item.length;
-      result.length = 0;
-      result.push(item);
+      longestItems.length = 0;
+      longestItems.push(item);
     } else if (item.length === maxLength) {
-      result.push(item);
+      longestItems.push(item);
     }
   }
 
-  return result;
+  return longestItems;
 }
 ```
 
@@ -337,9 +339,9 @@ The single-pass approach avoids creating an intermediate array.
 function longestString(strings) {
   let longest = "";
 
-  for (const str of strings) {
-    if (str.length > longest.length) {
-      longest = str;
+  for (const currentString of strings) {
+    if (currentString.length > longest.length) {
+      longest = currentString;
     }
   }
 
@@ -358,9 +360,9 @@ function longestString(strings) {
 
   let longest = strings[0];
 
-  for (let i = 1; i < strings.length; i++) {
-    if (strings[i].length > longest.length) {
-      longest = strings[i];
+  for (let index = 1; index < strings.length; index++) {
+    if (strings[index].length > longest.length) {
+      longest = strings[index];
     }
   }
 
@@ -382,7 +384,7 @@ Note: The first implementation returns `''` for an empty array, while the second
 **Input:**
 
 ```javascript
-const data = [
+const nestedStringGroups = [
   ["React", "JavaScript"],
   ["HTML", "TypeScript"],
   ["CSS", "Node.js"],
@@ -398,7 +400,7 @@ const data = [
 ### **Solution using recursion**
 
 ```javascript
-function longestNestedString(arr) {
+function longestNestedString(nestedItems) {
   let longest;
 
   function traverse(items) {
@@ -414,26 +416,26 @@ function longestNestedString(arr) {
     }
   }
 
-  traverse(arr);
+  traverse(nestedItems);
 
   return longest;
 }
 
-const data = [
+const nestedStringGroups = [
   ["React", "JavaScript"],
   ["HTML", "TypeScript"],
   ["CSS", "Node.js"],
 ];
 
-console.log(longestNestedString(data));
+console.log(longestNestedString(nestedStringGroups));
 // JavaScript
 ```
 
 ### **Alternative: Using&#x20;**`flat(Infinity)`
 
 ```javascript
-function longestNestedString(arr) {
-  return arr
+function longestNestedString(nestedItems) {
+  return nestedItems
     .flat(Infinity)
     .filter((item) => typeof item === "string")
     .reduce(
@@ -572,10 +574,10 @@ function longestIgnoringWhitespace(strings) {
   let maxLength = -1;
 
   for (const current of strings) {
-    const length = current.replace(/\s/g, "").length;
+    const normalizedLength = current.replace(/\s/g, "").length;
 
-    if (length > maxLength) {
-      maxLength = length;
+    if (normalizedLength > maxLength) {
+      maxLength = normalizedLength;
       longest = current;
     }
   }
@@ -611,7 +613,9 @@ function longestIgnoringWhitespace(strings) {
 function longestUsingSort(strings) {
   if (strings.length === 0) return undefined;
 
-  return [...strings].sort((a, b) => b.length - a.length)[0];
+  return [...strings].sort(
+    (firstString, secondString) => secondString.length - firstString.length,
+  )[0];
 }
 
 console.log(longestUsingSort(["React", "JavaScript", "HTML", "TypeScript"]));
@@ -674,8 +678,8 @@ console.log(longestByNestedProperty(users));
 ### **Generic solution using a property path**
 
 ```javascript
-function getByPath(obj, path) {
-  return path.split(".").reduce((value, key) => value?.[key], obj);
+function getByPath(targetObject, path) {
+  return path.split(".").reduce((value, key) => value?.[key], targetObject);
 }
 
 function maxBy(items, path) {
@@ -710,9 +714,9 @@ function longestItem(items, getScore) {
 
   let best = items[0];
 
-  for (let i = 1; i < items.length; i++) {
-    if (getScore(items[i]) > getScore(best)) {
-      best = items[i];
+  for (let index = 1; index < items.length; index++) {
+    if (getScore(items[index]) > getScore(best)) {
+      best = items[index];
     }
   }
 
@@ -751,7 +755,7 @@ const arrays = [
   [1, 2, 3],
 ];
 
-console.log(longestItem(arrays, (arr) => arr.length));
+console.log(longestItem(arrays, (currentArray) => currentArray.length));
 // [1, 2, 3, 4]
 ```
 
@@ -848,9 +852,9 @@ console.log("A".length); // 1
 If you want to compare Unicode code points:
 
 ```javascript
-const length = (str) => Array.from(str).length;
+const getCodePointLength = (inputString) => Array.from(inputString).length;
 
-console.log(length("😊")); // 1
+console.log(getCodePointLength("😊")); // 1
 ```
 
 For user-perceived characters (grapheme clusters), use `Intl.Segmenter`.

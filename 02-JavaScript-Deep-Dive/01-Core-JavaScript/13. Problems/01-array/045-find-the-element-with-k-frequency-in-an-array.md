@@ -13,22 +13,22 @@ Output:
 -1
 
 
-const elementWithKFrequency = (arr, k) => {
-    //Store the number counts in object
-    const count = arr.reduce((a, b) => {
-        if (!a[b]) {
-        a[b] = 1;
+const findElementWithFrequency = (numbers, targetFrequency) => {
+    // Store the number counts in an object
+    const frequencyMap = numbers.reduce((frequencyAccumulator, currentNumber) => {
+        if (!frequencyAccumulator[currentNumber]) {
+        frequencyAccumulator[currentNumber] = 1;
         } else {
-        a[b]++;
+        frequencyAccumulator[currentNumber]++;
         }
 
-        return a;
+        return frequencyAccumulator;
     }, {});
 
-    //Find the number with k count
-    for (const [key, value] of Object.entries(count)) {
-        if (value === k) {
-        return key;
+    // Find the number with targetFrequency count
+    for (const [numberKey, frequency] of Object.entries(frequencyMap)) {
+        if (frequency === targetFrequency) {
+        return numberKey;
         }
     }
 
@@ -37,8 +37,8 @@ const elementWithKFrequency = (arr, k) => {
 
 
 Input:
-console.log(elementWithKFrequency([1, 1, 1, 2, 2, 2, 3, 3, 4], 2));
-console.log( elementWithKFrequency([2, 2, 2, 3, 3, 3, 2, 5, 5, 5, 6, 6], 2));
+console.log(findElementWithFrequency([1, 1, 1, 2, 2, 2, 3, 3, 4], 2));
+console.log( findElementWithFrequency([2, 2, 2, 3, 3, 3, 2, 5, 5, 5, 6, 6], 2));
 
 Output:
 3

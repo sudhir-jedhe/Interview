@@ -1,34 +1,34 @@
 # Problem Statement
 
 ```js
-const leastFrequent = (arr) => {
+const findLeastFrequentNumber = (numbers) => {
   //Store the number counts in object
-  const count = arr.reduce((a, b) => {
-    if (!a[b]) {
-      a[b] = 1;
+  const numberCounts = numbers.reduce((frequencyMap, currentNumber) => {
+    if (!frequencyMap[currentNumber]) {
+      frequencyMap[currentNumber] = 1;
     } else {
-      a[b]++;
+      frequencyMap[currentNumber]++;
     }
 
-    return a;
+    return frequencyMap;
   }, {});
 
-  let minCount = Number.MAX_SAFE_INTEGER;
-  let numberWithLeastCount = 0;
+  let minimumCount = Number.MAX_SAFE_INTEGER;
+  let leastFrequentNumber = 0;
 
   //Find the number with least count
-  for (const [key, value] of Object.entries(count)) {
-    if (value < minCount) {
-      minCount = value;
-      numberWithLeastCount = key;
+  for (const [numberKey, occurrenceCount] of Object.entries(numberCounts)) {
+    if (occurrenceCount < minimumCount) {
+      minimumCount = occurrenceCount;
+      leastFrequentNumber = numberKey;
     }
   }
 
-  return numberWithLeastCount;
+  return leastFrequentNumber;
 };
 
-Input: console.log(leastFrequent([1, 1, 1, 2, 2, 2, 3, 3, 4]));
-console.log(leastFrequent([2, 2, 2, 3, 3, 3, 4, 4, 4, 2, 5, 5, 5, 6, 6]));
+Input: console.log(findLeastFrequentNumber([1, 1, 1, 2, 2, 2, 3, 3, 4]));
+console.log(findLeastFrequentNumber([2, 2, 2, 3, 3, 3, 4, 4, 4, 2, 5, 5, 5, 6, 6]));
 
 Output: 4;
 6;
@@ -54,34 +54,34 @@ Returns the first element with the minimum frequency:
 ```javascript
 /**
  * Find the least frequent element in an array
- * @param {Array} arr
+ * @param {Array} elements
  * @return {any}
  */
-function leastFrequent(arr) {
-  if (arr.length === 0) return null;
+function findLeastFrequentElement(elements) {
+  if (elements.length === 0) return null;
 
   // Step 1: Build frequency map
-  const freqMap = new Map();
-  for (const item of arr) {
-    freqMap.set(item, (freqMap.get(item) || 0) + 1);
+  const elementFrequencies = new Map();
+  for (const currentElement of elements) {
+    elementFrequencies.set(currentElement, (elementFrequencies.get(currentElement) || 0) + 1);
   }
 
   // Step 2: Find element with minimum frequency
-  let minFreq = Infinity;
-  let leastFrequentItem = null;
+  let minimumFrequency = Infinity;
+  let leastFrequentElement = null;
 
-  for (const [item, count] of freqMap.entries()) {
-    if (count < minFreq) {
-      minFreq = count;
-      leastFrequentItem = item;
+  for (const [currentElement, frequencyCount] of elementFrequencies.entries()) {
+    if (frequencyCount < minimumFrequency) {
+      minimumFrequency = frequencyCount;
+      leastFrequentElement = currentElement;
     }
   }
 
-  return leastFrequentItem;
+  return leastFrequentElement;
 }
 
 // Example:
-console.log(leastFrequent([1, 3, 2, 1, 4, 1, 3, 2, 2]));
+console.log(findLeastFrequentElement([1, 3, 2, 1, 4, 1, 3, 2, 2]));
 // Output: 4 (appears only 1 time)
 ```
 
@@ -94,36 +94,36 @@ If multiple elements share the same lowest frequency, you can collect all of the
 ```javascript
 /**
  * Find all elements that share the lowest frequency
- * @param {Array} arr
+ * @param {Array} elements
  * @return {Array}
  */
-function allLeastFrequent(arr) {
-  if (arr.length === 0) return [];
+function findAllLeastFrequentElements(elements) {
+  if (elements.length === 0) return [];
 
-  const freqMap = new Map();
-  for (const item of arr) {
-    freqMap.set(item, (freqMap.get(item) || 0) + 1);
+  const elementFrequencies = new Map();
+  for (const currentElement of elements) {
+    elementFrequencies.set(currentElement, (elementFrequencies.get(currentElement) || 0) + 1);
   }
 
   // Find minimum frequency value
-  const minFreq = Math.min(...freqMap.values());
+  const minimumFrequency = Math.min(...elementFrequencies.values());
 
   // Filter elements with minimum frequency
-  const result = [];
-  for (const [item, count] of freqMap.entries()) {
-    if (count === minFreq) {
-      result.push(item);
+  const leastFrequentElements = [];
+  for (const [currentElement, frequencyCount] of elementFrequencies.entries()) {
+    if (frequencyCount === minimumFrequency) {
+      leastFrequentElements.push(currentElement);
     }
   }
 
-  return result;
+  return leastFrequentElements;
 }
 
 // Example:
-console.log(allLeastFrequent([1, 1, 2, 2, 3, 4, 4]));
+console.log(findAllLeastFrequentElements([1, 1, 2, 2, 3, 4, 4]));
 // Output: [3] (appears 1 time)
 
-console.log(allLeastFrequent(["a", "b", "a", "b", "c", "d"]));
+console.log(findAllLeastFrequentElements(["a", "b", "a", "b", "c", "d"]));
 // Output: ['c', 'd'] (both appear 1 time)
 ```
 
@@ -134,32 +134,32 @@ console.log(allLeastFrequent(["a", "b", "a", "b", "c", "d"]));
 ```javascript
 /**
  * Find least frequent character in a string
- * @param {string} str
+ * @param {string} inputText
  * @return {string}
  */
-function leastFrequentChar(str) {
-  if (!str) return "";
+function findLeastFrequentCharacter(inputText) {
+  if (!inputText) return "";
 
-  const freqMap = {};
-  for (const char of str) {
-    freqMap[char] = (freqMap[char] || 0) + 1;
+  const characterFrequencies = {};
+  for (const currentChar of inputText) {
+    characterFrequencies[currentChar] = (characterFrequencies[currentChar] || 0) + 1;
   }
 
-  let minCount = Infinity;
-  let result = "";
+  let minimumFrequency = Infinity;
+  let leastFrequentCharacter = "";
 
-  for (const char in freqMap) {
-    if (freqMap[char] < minCount) {
-      minCount = freqMap[char];
-      result = char;
+  for (const currentChar in characterFrequencies) {
+    if (characterFrequencies[currentChar] < minimumFrequency) {
+      minimumFrequency = characterFrequencies[currentChar];
+      leastFrequentCharacter = currentChar;
     }
   }
 
-  return result;
+  return leastFrequentCharacter;
 }
 
 // Example:
-console.log(leastFrequentChar("swiss"));
+console.log(findLeastFrequentCharacter("swiss"));
 // Output: 'w' or 'i' (both appear 1 time)
 ```
 
@@ -185,8 +185,8 @@ Since an element in an array of size $n$ can appear at most $n$ times, the maxim
 ### Step-by-Step Algorithm
 
 1. **Build a Frequency Map**: Count occurrences of each number in $\mathcal{O}(n)$ time.
-2. **Populate Frequency Buckets**: Create an array of empty lists `buckets` of length $n + 1$. Place each element into `buckets[frequency]`.
-3. **Gather Top K Elements**: Iterate through `buckets` backwards (from index $n$ down to $1$). Collect elements until we have $k$ numbers.
+2. **Populate Frequency Buckets**: Create an array of empty lists `frequencyBuckets` of length $n + 1$. Place each element into `frequencyBuckets[frequency]`.
+3. **Gather Top K Elements**: Iterate through `frequencyBuckets` backwards (from index $n$ down to $1$). Collect elements until we have `targetCount` numbers.
 
 ---
 
@@ -194,62 +194,66 @@ Since an element in an array of size $n$ can appear at most $n$ times, the maxim
 
 ```javascript
 /**
- * @param {number[]} nums
- * @param {number} k
+ * @param {number[]} numbers
+ * @param {number} targetCount
  * @return {number[]}
  */
-function topKFrequent(nums, k) {
+function findTopKFrequentNumbers(numbers, targetCount) {
   // Step 1: Count element frequencies
-  const freqMap = new Map();
-  for (const num of nums) {
-    freqMap.set(num, (freqMap.get(num) || 0) + 1);
+  const numberFrequencies = new Map();
+  for (const currentNumber of numbers) {
+    numberFrequencies.set(currentNumber, (numberFrequencies.get(currentNumber) || 0) + 1);
   }
 
   // Step 2: Initialize bucket array (indices represent frequencies 0 to n)
-  const buckets = Array.from({ length: nums.length + 1 }, () => []);
+  const frequencyBuckets = Array.from({ length: numbers.length + 1 }, () => []);
 
   // Place numbers into their corresponding frequency bucket
-  for (const [num, count] of freqMap.entries()) {
-    buckets[count].push(num);
+  for (const [currentNumber, frequencyCount] of numberFrequencies.entries()) {
+    frequencyBuckets[frequencyCount].push(currentNumber);
   }
 
   // Step 3: Iterate backwards from highest frequency bucket to collect top K
-  const result = [];
-  for (let i = buckets.length - 1; i >= 0 && result.length < k; i--) {
-    if (buckets[i].length > 0) {
-      for (const num of buckets[i]) {
-        result.push(num);
-        if (result.length === k) break;
+  const topFrequentNumbers = [];
+  for (
+    let frequencyIndex = frequencyBuckets.length - 1;
+    frequencyIndex >= 0 && topFrequentNumbers.length < targetCount;
+    frequencyIndex--
+  ) {
+    if (frequencyBuckets[frequencyIndex].length > 0) {
+      for (const currentNumber of frequencyBuckets[frequencyIndex]) {
+        topFrequentNumbers.push(currentNumber);
+        if (topFrequentNumbers.length === targetCount) break;
       }
     }
   }
 
-  return result;
+  return topFrequentNumbers;
 }
 
 // Example usage:
-console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
+console.log(findTopKFrequentNumbers([1, 1, 1, 2, 2, 3], 2));
 // Output: [1, 2] (1 appears 3 times, 2 appears 2 times)
 ```
 
 ---
 
-### Dry Run Trace (`nums = [1, 1, 1, 2, 2, 3]`, `k = 2`)
+### Dry Run Trace (`numbers = [1, 1, 1, 2, 2, 3]`, `targetCount = 2`)
 
 1. **Frequency Map**: `{ 1 => 3, 2 => 2, 3 => 1 }`
 2. **Buckets Array** (length = 7):
 
-- `buckets[0] = []`
-- `buckets[1] = [3]` _(3 appears 1 time)_
-- `buckets[2] = [2]` _(2 appears 2 times)_
-- `buckets[3] = [1]` _(1 appears 3 times)_
-- `buckets[4..6] = []`
+- `frequencyBuckets[0] = []`
+- `frequencyBuckets[1] = [3]` _(3 appears 1 time)_
+- `frequencyBuckets[2] = [2]` _(2 appears 2 times)_
+- `frequencyBuckets[3] = [1]` _(1 appears 3 times)_
+- `frequencyBuckets[4..6] = []`
 
 1. **Collect from Right**:
 
-- Inspect `buckets[3]`: Add `1` $\rightarrow$ `result = [1]`
-- Inspect `buckets[2]`: Add `2` $\rightarrow$ `result = [1, 2]`
-- `result.length === k` ($2$), return `[1, 2]`.
+- Inspect `frequencyBuckets[3]`: Add `1` $\rightarrow$ `topFrequentNumbers = [1]`
+- Inspect `frequencyBuckets[2]`: Add `2` $\rightarrow$ `topFrequentNumbers = [1, 2]`
+- `topFrequentNumbers.length === targetCount` ($2$), return `[1, 2]`.
 
 ---
 
@@ -285,4 +289,3 @@ To find the **first non-repeating character** in a string in $\mathcal{O}(n)$ ti
 2. **Pass 2:** Iterate through the string a second time. The first character whose frequency count equals $1$ is your answer.
 
 ---
-

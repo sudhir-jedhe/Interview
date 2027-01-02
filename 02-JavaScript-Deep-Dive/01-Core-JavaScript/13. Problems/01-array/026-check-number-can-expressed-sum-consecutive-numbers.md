@@ -9,10 +9,10 @@ Determine whether a positive integer can be represented as the sum of two or mor
 **Input:**
 
 ```javascript
-n = 10;
-n = 16;
-n = 5;
-n = 15;
+targetNumber = 10;
+targetNumber = 16;
+targetNumber = 5;
+targetNumber = 15;
 ```
 
 **Output:**
@@ -44,21 +44,21 @@ of two or more consecutive positive integers.
 Your implementation:
 
 ```javascript
-function canBeSumofConsec(n) {
-  return (n & (n - 1)) != 0 && n != 0;
+function canBeSumOfConsecutive(targetNumber) {
+  return (targetNumber & (targetNumber - 1)) != 0 && targetNumber != 0;
 }
 ```
 
 The important expression is:
 
 ```javascript
-n & (n - 1);
+targetNumber & (targetNumber - 1);
 ```
 
-It checks whether `n` is a power of two.
+It checks whether `targetNumber` is a power of two.
 
-- If the result is `0`, `n` is a power of two.
-- If the result is non-zero, `n` is not a power of two.
+- If the result is `0`, `targetNumber` is a power of two.
+- If the result is non-zero, `targetNumber` is not a power of two.
 
 For positive integers:
 
@@ -68,7 +68,7 @@ Therefore, your condition works for positive integers within JavaScript's 32-bit
 
 ### **Bitwise dry run**
 
-Example: `n = 16`
+Example: `targetNumber = 16`
 
 ```plaintext
 16 = 10000
@@ -82,7 +82,7 @@ Example: `n = 16`
 
 Result is zero, so 16 is a power of two.
 
-Example: `n = 15`
+Example: `targetNumber = 15`
 
 ```plaintext
 15 = 01111
@@ -103,12 +103,12 @@ For general JavaScript positive safe integers, avoid bitwise operators because t
 Use this instead:
 
 ```javascript
-function canBeSumOfConsecutive(n) {
-  if (!Number.isSafeInteger(n) || n <= 0) {
+function canBeSumOfConsecutive(targetNumber) {
+  if (!Number.isSafeInteger(targetNumber) || targetNumber <= 0) {
     return false;
   }
 
-  return !Number.isInteger(Math.log2(n));
+  return !Number.isInteger(Math.log2(targetNumber));
 }
 
 console.log(canBeSumOfConsecutive(10)); // true
@@ -120,12 +120,12 @@ console.log(canBeSumOfConsecutive(15)); // true
 For exact power-of-two detection without floating-point logarithms, use BigInt:
 
 ```javascript
-function canBeSumOfConsecutive(n) {
-  if (typeof n !== "bigint" || n <= 0n) {
+function canBeSumOfConsecutive(targetNumber) {
+  if (typeof targetNumber !== "bigint" || targetNumber <= 0n) {
     return false;
   }
 
-  return (n & (n - 1n)) !== 0n;
+  return (targetNumber & (targetNumber - 1n)) !== 0n;
 }
 
 console.log(canBeSumOfConsecutive(10n)); // true
@@ -138,14 +138,14 @@ console.log(canBeSumOfConsecutive(5n)); // true
 We can directly check whether the number can be represented as a sum of consecutive positive integers.
 
 ```javascript
-function canBeSumOfConsecutive(n) {
-  for (let start = 1; start < n; start++) {
-    let sum = 0;
+function canBeSumOfConsecutive(targetNumber) {
+  for (let startNumber = 1; startNumber < targetNumber; startNumber++) {
+    let currentSum = 0;
 
-    for (let current = start; sum < n; current++) {
-      sum += current;
+    for (let currentNumber = startNumber; currentSum < targetNumber; currentNumber++) {
+      currentSum += currentNumber;
 
-      if (sum === n && current > start) {
+      if (currentSum === targetNumber && currentNumber > startNumber) {
         return true;
       }
     }
@@ -223,25 +223,25 @@ An important mathematical observation: a positive integer has a representation a
 For each starting number, keep adding consecutive integers until the sum reaches or exceeds `N`.
 
 ```javascript
-function findAllSequences(n) {
-  const result = [];
+function findAllSequences(targetNumber) {
+  const sequences = [];
 
-  for (let start = 1; start < n; start++) {
-    let sum = 0;
-    const sequence = [];
+  for (let startNumber = 1; startNumber < targetNumber; startNumber++) {
+    let currentSum = 0;
+    const currentSequence = [];
 
-    for (let current = start; sum < n; current++) {
-      sum += current;
-      sequence.push(current);
+    for (let currentNumber = startNumber; currentSum < targetNumber; currentNumber++) {
+      currentSum += currentNumber;
+      currentSequence.push(currentNumber);
 
-      if (sum === n && sequence.length >= 2) {
-        result.push(sequence);
+      if (currentSum === targetNumber && currentSequence.length >= 2) {
+        sequences.push(currentSequence);
         break;
       }
     }
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findAllSequences(15));
@@ -267,27 +267,27 @@ Output:
 We can reuse the previous approach and keep the longest valid sequence.
 
 ```javascript
-function longestSequence(n) {
-  let longest = [];
+function longestSequence(targetNumber) {
+  let longestValidSequence = [];
 
-  for (let start = 1; start < n; start++) {
-    let sum = 0;
-    const sequence = [];
+  for (let startNumber = 1; startNumber < targetNumber; startNumber++) {
+    let currentSum = 0;
+    const currentSequence = [];
 
-    for (let current = start; sum < n; current++) {
-      sum += current;
-      sequence.push(current);
+    for (let currentNumber = startNumber; currentSum < targetNumber; currentNumber++) {
+      currentSum += currentNumber;
+      currentSequence.push(currentNumber);
 
-      if (sum === n && sequence.length >= 2) {
-        if (sequence.length > longest.length) {
-          longest = sequence;
+      if (currentSum === targetNumber && currentSequence.length >= 2) {
+        if (currentSequence.length > longestValidSequence.length) {
+          longestValidSequence = currentSequence;
         }
         break;
       }
     }
   }
 
-  return longest;
+  return longestValidSequence;
 }
 
 console.log(longestSequence(15));
@@ -306,16 +306,16 @@ A simple approach is to repeatedly divide the number by two.
 If we can keep dividing by two until we reach 1, the original number was a power of two.
 
 ```javascript
-function canBeSumOfConsecutive(n) {
-  if (!Number.isSafeInteger(n) || n <= 0) {
+function canBeSumOfConsecutive(targetNumber) {
+  if (!Number.isSafeInteger(targetNumber) || targetNumber <= 0) {
     return false;
   }
 
-  while (n % 2 === 0) {
-    n /= 2;
+  while (targetNumber % 2 === 0) {
+    targetNumber /= 2;
   }
 
-  return n !== 1;
+  return targetNumber !== 1;
 }
 
 console.log(canBeSumOfConsecutive(10)); // true
@@ -358,21 +358,25 @@ A valid sequence exists when:
 JavaScript implementation:
 
 ```javascript
-function findSequenceByFormula(n) {
-  const result = [];
+function findSequenceByFormula(targetNumber) {
+  const sequences = [];
 
-  for (let k = 2; k * (k - 1) < 2 * n; k++) {
-    const numerator = 2 * n - k * (k - 1);
-    const denominator = 2 * k;
+  for (
+    let sequenceLength = 2;
+    sequenceLength * (sequenceLength - 1) < 2 * targetNumber;
+    sequenceLength++
+  ) {
+    const numerator = 2 * targetNumber - sequenceLength * (sequenceLength - 1);
+    const denominator = 2 * sequenceLength;
 
     if (numerator % denominator === 0) {
-      const start = numerator / denominator;
+      const startNumber = numerator / denominator;
 
-      result.push(Array.from({ length: k }, (_, i) => start + i));
+      sequences.push(Array.from({ length: sequenceLength }, (unusedItem, offset) => startNumber + offset));
     }
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findSequenceByFormula(15));
@@ -412,21 +416,21 @@ For a sequence of length `k`:
 A valid sequence requires `a` to be an integer. Since `a` may be negative, we only need to check possible lengths up to `2N`.
 
 ```javascript
-function findSequencesIncludingNegative(n) {
-  const result = [];
+function findSequencesIncludingNegative(targetNumber) {
+  const sequences = [];
 
-  for (let k = 2; k <= 2 * n; k++) {
-    const numerator = 2 * n - k * (k - 1);
-    const denominator = 2 * k;
+  for (let sequenceLength = 2; sequenceLength <= 2 * targetNumber; sequenceLength++) {
+    const numerator = 2 * targetNumber - sequenceLength * (sequenceLength - 1);
+    const denominator = 2 * sequenceLength;
 
     if (numerator % denominator === 0) {
-      const start = numerator / denominator;
+      const startNumber = numerator / denominator;
 
-      result.push(Array.from({ length: k }, (_, i) => start + i));
+      sequences.push(Array.from({ length: sequenceLength }, (unusedItem, offset) => startNumber + offset));
     }
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findSequencesIncludingNegative(5));
@@ -456,19 +460,23 @@ Therefore, `k` cannot exceed `2N`.
 Instead of storing sequences, just count valid lengths.
 
 ```javascript
-function countConsecutiveRepresentations(n) {
-  let count = 0;
+function countConsecutiveRepresentations(targetNumber) {
+  let representationCount = 0;
 
-  for (let k = 2; k * (k - 1) < 2 * n; k++) {
-    const numerator = 2 * n - k * (k - 1);
-    const denominator = 2 * k;
+  for (
+    let sequenceLength = 2;
+    sequenceLength * (sequenceLength - 1) < 2 * targetNumber;
+    sequenceLength++
+  ) {
+    const numerator = 2 * targetNumber - sequenceLength * (sequenceLength - 1);
+    const denominator = 2 * sequenceLength;
 
     if (numerator % denominator === 0) {
-      count++;
+      representationCount++;
     }
   }
 
-  return count;
+  return representationCount;
 }
 
 console.log(countConsecutiveRepresentations(15)); // 3
@@ -502,30 +510,34 @@ JavaScript `Number` cannot represent every integer exactly beyond `Number.MAX_SA
 Use `BigInt` for exact arithmetic.
 
 ```javascript
-function findSequencesBigInt(n) {
-  if (typeof n !== "bigint" || n <= 0n) {
+function findSequencesBigInt(targetNumber) {
+  if (typeof targetNumber !== "bigint" || targetNumber <= 0n) {
     throw new Error("N must be a positive BigInt");
   }
 
-  const result = [];
+  const sequences = [];
 
-  for (let k = 2n; k * (k - 1n) < 2n * n; k++) {
-    const numerator = 2n * n - k * (k - 1n);
-    const denominator = 2n * k;
+  for (
+    let sequenceLength = 2n;
+    sequenceLength * (sequenceLength - 1n) < 2n * targetNumber;
+    sequenceLength++
+  ) {
+    const numerator = 2n * targetNumber - sequenceLength * (sequenceLength - 1n);
+    const denominator = 2n * sequenceLength;
 
     if (numerator % denominator === 0n) {
-      const start = numerator / denominator;
-      const sequence = [];
+      const startNumber = numerator / denominator;
+      const currentSequence = [];
 
-      for (let i = 0n; i < k; i++) {
-        sequence.push(start + i);
+      for (let offset = 0n; offset < sequenceLength; offset++) {
+        currentSequence.push(startNumber + offset);
       }
 
-      result.push(sequence);
+      sequences.push(currentSequence);
     }
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findSequencesBigInt(15n));
@@ -542,10 +554,10 @@ console.log(findSequencesBigInt(15n));
 If you only need to know whether a representation exists, use the power-of-two property with BigInt instead:
 
 ```javascript
-function canBeRepresentedBigInt(n) {
-  if (n <= 0n) return false;
+function canBeRepresentedBigInt(targetNumber) {
+  if (targetNumber <= 0n) return false;
 
-  return (n & (n - 1n)) !== 0n;
+  return (targetNumber & (targetNumber - 1n)) !== 0n;
 }
 
 console.log(canBeRepresentedBigInt(15n)); // true
@@ -557,31 +569,31 @@ console.log(canBeRepresentedBigInt(16n)); // false
 We can recursively try adding the next consecutive number.
 
 ```javascript
-function findSequencesRecursive(n) {
-  const result = [];
+function findSequencesRecursive(targetNumber) {
+  const sequences = [];
 
-  function search(start, sum, sequence) {
-    if (sum === n) {
-      if (sequence.length >= 2) {
-        result.push([...sequence]);
+  function collectSequences(nextNumber, currentSum, currentSequence) {
+    if (currentSum === targetNumber) {
+      if (currentSequence.length >= 2) {
+        sequences.push([...currentSequence]);
       }
       return;
     }
 
-    if (sum > n) return;
+    if (currentSum > targetNumber) return;
 
-    sequence.push(start);
+    currentSequence.push(nextNumber);
 
-    search(start + 1, sum + start, sequence);
+    collectSequences(nextNumber + 1, currentSum + nextNumber, currentSequence);
 
-    sequence.pop();
+    currentSequence.pop();
   }
 
-  for (let start = 1; start < n; start++) {
-    search(start, 0, []);
+  for (let startNumber = 1; startNumber < targetNumber; startNumber++) {
+    collectSequences(startNumber, 0, []);
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findSequencesRecursive(15));
@@ -602,13 +614,13 @@ Output:
 For `N = 15`, starting at 4:
 
 ```plaintext
-search(4, 0, [])
+collectSequences(4, 0, [])
     |
-search(5, 4, [4])
+collectSequences(5, 4, [4])
     |
-search(6, 9, [4, 5])
+collectSequences(6, 9, [4, 5])
     |
-search(7, 15, [4, 5, 6])
+collectSequences(7, 15, [4, 5, 6])
     |
     Found: [4, 5, 6]
 ```
@@ -623,42 +635,44 @@ This is a particularly useful interview approach when all numbers are positive.
 
 Maintain:
 
-- `start`: first number in the window.
-- `end`: last number in the window.
-- `sum`: sum of all numbers in the window.
+- `windowStart`: first number in the window.
+- `windowEnd`: last number in the window.
+- `windowSum`: sum of all numbers in the window.
 
 Rules:
 
-1. If `sum === n`, save the sequence.
-2. If `sum < n`, expand the window by increasing `end`.
-3. If `sum > n`, shrink the window by increasing `start`.
+1. If `windowSum === targetNumber`, save the sequence.
+2. If `windowSum < targetNumber`, expand the window by increasing `windowEnd`.
+3. If `windowSum > targetNumber`, shrink the window by increasing `windowStart`.
 
 ```javascript
-function findSequencesSlidingWindow(n) {
-  const result = [];
+function findSequencesSlidingWindow(targetNumber) {
+  const sequences = [];
 
-  let start = 1;
-  let end = 1;
-  let sum = 0;
+  let windowStart = 1;
+  let windowEnd = 1;
+  let windowSum = 0;
 
-  while (start < n) {
-    if (sum < n) {
-      sum += end;
-      end++;
-    } else if (sum > n) {
-      sum -= start;
-      start++;
+  while (windowStart < targetNumber) {
+    if (windowSum < targetNumber) {
+      windowSum += windowEnd;
+      windowEnd++;
+    } else if (windowSum > targetNumber) {
+      windowSum -= windowStart;
+      windowStart++;
     } else {
-      if (end - start >= 2) {
-        result.push(Array.from({ length: end - start }, (_, i) => start + i));
+      if (windowEnd - windowStart >= 2) {
+        sequences.push(
+          Array.from({ length: windowEnd - windowStart }, (unusedItem, offset) => windowStart + offset)
+        );
       }
 
-      sum -= start;
-      start++;
+      windowSum -= windowStart;
+      windowStart++;
     }
   }
 
-  return result;
+  return sequences;
 }
 
 console.log(findSequencesSlidingWindow(15));

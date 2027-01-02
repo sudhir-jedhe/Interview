@@ -1,55 +1,61 @@
 # generate-all-combinations-of-a-string
 
 ```js
-let possibleCombinations = (str) => {
+let getPossibleCombinations = (inputText) => {
   let combinations = [];
-  for (let i = 0; i < str.length; i++) {
-    for (let j = i + 1; j < str.length + 1; j++) {
-      combinations.push(str.slice(i, j));
+  for (let startIndex = 0; startIndex < inputText.length; startIndex++) {
+    for (
+      let endIndex = startIndex + 1;
+      endIndex < inputText.length + 1;
+      endIndex++
+    ) {
+      combinations.push(inputText.slice(startIndex, endIndex));
     }
   }
   return combinations;
 };
-console.log(possibleCombinations("Dog"));
+console.log(getPossibleCombinations("Dog"));
 // [ 'd', 'do', 'dog', 'o', 'og', 'g' ]
 
 /****************************************** */
-let stringCombinations = (str) => {
-  let strLength = str.length;
-  let result = [];
+let generateStringCombinations = (inputText) => {
+  let textLength = inputText.length;
+  let combinations = [];
   let currentIndex = 0;
-  while (currentIndex < strLength) {
-    let char = str.charAt(currentIndex);
-    let x;
-    let arrTemp = [char];
-    for (x in result) {
-      arrTemp.push("" + result[x] + char);
+  while (currentIndex < textLength) {
+    let currentChar = inputText.charAt(currentIndex);
+    let comboIndex;
+    let newCombinations = [currentChar];
+    for (comboIndex in combinations) {
+      newCombinations.push("" + combinations[comboIndex] + currentChar);
     }
-    result = result.concat(arrTemp);
+    combinations = combinations.concat(newCombinations);
     currentIndex++;
   }
-  return result;
+  return combinations;
 };
-console.log(stringCombinations("dog"));
+console.log(generateStringCombinations("dog"));
 //  [ 'd', 'o', 'do', 'g', 'dg', 'og', 'dog' ]
 
 /************************************************************* */
 
-let combinations = (str) => {
-  let tempArr = [];
-  let resultArr = [];
-  for (let i = 0; i < str.length; i++) {
-    tempArr = [str[i]];
-    let index = 0;
-    while (resultArr[index]) {
-      tempArr.push("" + resultArr[index] + str[i]);
-      index++;
+let buildCombinations = (inputText) => {
+  let newCombinations = [];
+  let combinations = [];
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    newCombinations = [inputText[charIndex]];
+    let existingIndex = 0;
+    while (combinations[existingIndex]) {
+      newCombinations.push(
+        "" + combinations[existingIndex] + inputText[charIndex]
+      );
+      existingIndex++;
     }
-    resultArr = resultArr.concat(tempArr);
+    combinations = combinations.concat(newCombinations);
   }
-  return resultArr;
+  return combinations;
 };
-console.log(combinations("dog"));
+console.log(buildCombinations("dog"));
 
 // ["d", "o", "do", "g", "dg", "og", "dog"];
 

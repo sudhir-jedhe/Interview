@@ -43,33 +43,33 @@ Output: [8, 9, 9, 9, 0, 0, 0, 1]
 
 ```javascript
 class ListNode {
-  constructor(val = 0, next = null) {
-    this.val = val;
-    this.next = next;
+  constructor(value = 0, nextNode = null) {
+    this.val = value;
+    this.next = nextNode;
   }
 }
 
 // Convert an array into a singly-linked list
-function arrayToLinkedList(arr) {
-  if (arr.length === 0) return null;
-  const dummy = new ListNode();
-  let current = dummy;
-  for (const num of arr) {
-    current.next = new ListNode(num);
-    current = current.next;
+function convertArrayToLinkedList(digits) {
+  if (digits.length === 0) return null;
+  const dummyHead = new ListNode();
+  let currentNode = dummyHead;
+  for (const digit of digits) {
+    currentNode.next = new ListNode(digit);
+    currentNode = currentNode.next;
   }
-  return dummy.next;
+  return dummyHead.next;
 }
 
 // Convert a singly-linked list into an array
-function linkedListToArray(head) {
-  const result = [];
-  let current = head;
-  while (current) {
-    result.push(current.val);
-    current = current.next;
+function convertLinkedListToArray(headNode) {
+  const digits = [];
+  let currentNode = headNode;
+  while (currentNode) {
+    digits.push(currentNode.val);
+    currentNode = currentNode.next;
   }
-  return result;
+  return digits;
 }
 
 ```

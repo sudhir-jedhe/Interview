@@ -27,28 +27,33 @@
 // Javascript program to generate well
 // ordered numbers with k digits.
 
-// number --> Current value of number.
-// x --> Current digit to be considered
-// k --> Remaining number of digits
-function printWellOrdered(number, x, k) {
-  if (k == 0) {
-    document.write(number + " ");
+// currentNumber --> Current value of number.
+// previousDigit --> Current digit to be considered
+// remainingDigits --> Remaining number of digits
+function printWellOrderedNumbers(currentNumber, previousDigit, remainingDigits) {
+  if (remainingDigits == 0) {
+    document.write(currentNumber + " ");
     return;
   }
 
   // Try all possible greater digits
-  for (let i = x + 1; i < 10; i++) printWellOrdered(number * 10 + i, i, k - 1);
+  for (let nextDigit = previousDigit + 1; nextDigit < 10; nextDigit++)
+    printWellOrderedNumbers(
+      currentNumber * 10 + nextDigit,
+      nextDigit,
+      remainingDigits - 1
+    );
 }
 
 // Generates all well ordered
-// numbers of length k.
-function generateWellOrdered(k) {
-  printWellOrdered(0, 0, k);
+// numbers of length digitCount.
+function generateWellOrderedNumbers(digitCount) {
+  printWellOrderedNumbers(0, 0, digitCount);
 }
 
 // Driver Code
-let k = 3;
-generateWellOrdered(k);
+let digitCount = 3;
+generateWellOrderedNumbers(digitCount);
 
 // This code is contributed by rag2127
 ```

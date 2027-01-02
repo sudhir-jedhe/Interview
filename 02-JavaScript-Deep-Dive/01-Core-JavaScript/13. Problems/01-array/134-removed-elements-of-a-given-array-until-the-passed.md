@@ -1,73 +1,73 @@
 # removed-elements-of-a-given-array-until-the-passed-function-returns-true
 
 ```js
-let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-let removeArr = [];
-for (let i = 0; i < arr.length; i++) {
-  if (arr[i] < 6) {
-    removeArr.push(arr.shift());
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let removedNumbers = [];
+for (let index = 0; index < numbers.length; index++) {
+  if (numbers[index] < 6) {
+    removedNumbers.push(numbers.shift());
   } else {
     break;
   }
 }
-console.log(removeArr);
+console.log(removedNumbers);
 
 /******************************************************************** */
-let array = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
+let numbers = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
 
 // Removing elements less than 5 and returning them
 
-let limiter = 5;
+let threshold = 5;
 
-// function which slices the array taking limiter as parameter
-let retrieveRemoved = function (array, limiter) {
-  let i;
-  for (i = 0; i < array.length; i++) {
-    // If the number value is greater or equal than limiter
-    if (array[i] >= limiter) {
+// function which slices the array taking threshold as parameter
+let getRemovedElements = function (numbers, threshold) {
+  let index;
+  for (index = 0; index < numbers.length; index++) {
+    // If the number value is greater or equal than threshold
+    if (numbers[index] >= threshold) {
       // It takes the array from 0th
-      // index to i, excluding it
-      return array.slice(0, i);
+      // index to index, excluding it
+      return numbers.slice(0, index);
     }
   }
 
-  return array.slice(i);
+  return numbers.slice(index);
 };
-let removed = retrieveRemoved(array, limiter);
-console.log("The removed elements: " + removed);
+let removedElements = getRemovedElements(numbers, threshold);
+console.log("The removed elements: " + removedElements);
 /********************************************************** */
 
-let array = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
+let numbers = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
 
 // Removing elements less than 5 and returning them
-let limiter = 5;
+let threshold = 5;
 
-let retrieveRemoved = function (array, limiter) {
-  let i, s;
-  let res = [];
-  for (i = 0; i < array.length; i++) {
-    if (array[i] < limiter) {
+let getRemovedElements = function (numbers, threshold) {
+  let index, stopIndex;
+  let removedElements = [];
+  for (index = 0; index < numbers.length; index++) {
+    if (numbers[index] < threshold) {
       // Push() method is used to
-      // values into the res[].
-      res.push(array[i]);
+      // values into the removedElements[].
+      removedElements.push(numbers[index]);
     } else {
-      s = i;
+      stopIndex = index;
       break;
     }
   }
-  return res;
+  return removedElements;
 
-  return array.slice(i);
+  return numbers.slice(index);
 };
-let removed = retrieveRemoved(array, limiter);
-console.log("The removed elements are: " + removed);
+let removedElements = getRemovedElements(numbers, threshold);
+console.log("The removed elements are: " + removedElements);
 
 /********************************************************** */
-let array = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
-let limiter = 5;
-function retrieveRemoved(ele) {
-  return ele < limiter;
+let numbers = [1, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8];
+let threshold = 5;
+function isBelowThreshold(element) {
+  return element < threshold;
 }
-let removed = array.filter(retrieveRemoved);
-console.log("The removed elements are: " + removed);
+let removedElements = numbers.filter(isBelowThreshold);
+console.log("The removed elements are: " + removedElements);
 ```

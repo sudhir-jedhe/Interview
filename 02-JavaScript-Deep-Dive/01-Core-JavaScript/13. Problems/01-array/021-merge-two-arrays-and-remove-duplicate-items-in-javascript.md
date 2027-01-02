@@ -13,8 +13,8 @@ Given two arrays, merge them into one array and remove duplicate elements.
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 6];
-const arr2 = [3, 4, 5, 7];
+const firstArray = [1, 2, 3, 4, 5, 6];
+const secondArray = [3, 4, 5, 7];
 ```
 
 **Output:**
@@ -26,14 +26,14 @@ const arr2 = [3, 4, 5, 7];
 ## **2. Approach 1: Spread operator + Set**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 6];
-const arr2 = [3, 4, 5, 7];
+const firstArray = [1, 2, 3, 4, 5, 6];
+const secondArray = [3, 4, 5, 7];
 
-const arr = [...arr1, ...arr2];
+const combinedArray = [...firstArray, ...secondArray];
 
-const mergedArr = [...new Set(arr)];
+const uniqueMergedArray = [...new Set(combinedArray)];
 
-console.log(mergedArr);
+console.log(uniqueMergedArray);
 ```
 
 Output:
@@ -47,7 +47,7 @@ Output:
 **Step 1: Merge arrays**
 
 ```javascript
-const arr = [...arr1, ...arr2];
+const combinedArray = [...firstArray, ...secondArray];
 ```
 
 Result:
@@ -59,7 +59,7 @@ Result:
 **Step 2: Remove duplicates**
 
 ```javascript
-new Set(arr);
+new Set(combinedArray);
 ```
 
 Result:
@@ -71,7 +71,7 @@ Set(7) {1, 2, 3, 4, 5, 6, 7}
 **Step 3: Convert Set into an array**
 
 ```javascript
-[...new Set(arr)];
+[...new Set(combinedArray)];
 ```
 
 Result:
@@ -87,24 +87,24 @@ Result:
 Your second approach does exactly the same thing.
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 6];
-const arr2 = [3, 4, 5, 7];
+const firstArray = [1, 2, 3, 4, 5, 6];
+const secondArray = [3, 4, 5, 7];
 
-const arr = arr1.concat(arr2);
+const combinedArray = firstArray.concat(secondArray);
 
-const mergedArr = [...new Set(arr)];
+const uniqueMergedArray = [...new Set(combinedArray)];
 
-console.log(mergedArr);
+console.log(uniqueMergedArray);
 ```
 
 ### **Difference between spread and concat**
 
-| Spread                      | concat                         |
-| --------------------------- | ------------------------------ |
-| `[...arr1, ...arr2]`        | `arr1.concat(arr2)`            |
-| Creates a new array         | Creates a new array            |
-| Expands iterable values     | Concatenates arrays and values |
-| Supports multiple iterables | Supports multiple arguments    |
+| Spread                            | concat                                |
+| --------------------------------- | ------------------------------------- |
+| `[...firstArray, ...secondArray]` | `firstArray.concat(secondArray)`      |
+| Creates a new array               | Creates a new array                   |
+| Expands iterable values           | Concatenates arrays and values        |
+| Supports multiple iterables       | Supports multiple arguments           |
 
 Both approaches are non-mutating.
 
@@ -113,12 +113,14 @@ Both approaches are non-mutating.
 Your third implementation:
 
 ```javascript
-const arr1 = [1, 5, 3];
-const arr2 = [4, 5, 6];
+const firstArray = [1, 5, 3];
+const secondArray = [4, 5, 6];
 
-const newArr = arr1.concat(arr2.filter((item) => arr1.indexOf(item) < 0));
+const mergedArray = firstArray.concat(
+  secondArray.filter((currentItem) => firstArray.indexOf(currentItem) < 0),
+);
 
-console.log(newArr);
+console.log(mergedArray);
 ```
 
 Output:
@@ -130,10 +132,10 @@ Output:
 ### **Explanation**
 
 ```javascript
-arr2.filter((item) => arr1.indexOf(item) < 0);
+secondArray.filter((currentItem) => firstArray.indexOf(currentItem) < 0);
 ```
 
-Checks whether each element of `arr2` exists in `arr1`.
+Checks whether each element of `secondArray` exists in `firstArray`.
 
 | Element | indexOf result | Included? |
 | ------- | -------------- | --------- |
@@ -150,7 +152,7 @@ Filtered result:
 Then:
 
 ```javascript
-arr1.concat([4, 6]);
+firstArray.concat([4, 6]);
 ```
 
 Result:
@@ -159,18 +161,18 @@ Result:
 [1, 5, 3, 4, 6];
 ```
 
-**Important:** This approach only removes duplicates from `arr2` that already exist in `arr1`. It does not remove duplicates already present within either input array.
+**Important:** This approach only removes duplicates from `secondArray` that already exist in `firstArray`. It does not remove duplicates already present within either input array.
 
 ## **5. Recommended approach: Set directly**
 
 You can simplify your first implementation into one line:
 
 ```javascript
-function mergeUnique(arr1, arr2) {
-  return [...new Set([...arr1, ...arr2])];
+function mergeUniqueArrays(firstArray, secondArray) {
+  return [...new Set([...firstArray, ...secondArray])];
 }
 
-console.log(mergeUnique([1, 2, 3, 4, 5, 6], [3, 4, 5, 7]));
+console.log(mergeUniqueArrays([1, 2, 3, 4, 5, 6], [3, 4, 5, 7]));
 ```
 
 Output:
@@ -188,19 +190,19 @@ Recommended
 If an interviewer asks you to implement it without using `Set`:
 
 ```javascript
-function mergeUnique(arr1, arr2) {
-  const result = [];
+function mergeUniqueArrays(firstArray, secondArray) {
+  const uniqueItems = [];
 
-  for (const item of [...arr1, ...arr2]) {
-    if (!result.includes(item)) {
-      result.push(item);
+  for (const currentItem of [...firstArray, ...secondArray]) {
+    if (!uniqueItems.includes(currentItem)) {
+      uniqueItems.push(currentItem);
     }
   }
 
-  return result;
+  return uniqueItems;
 }
 
-console.log(mergeUnique([1, 2, 3], [2, 3, 4]));
+console.log(mergeUniqueArrays([1, 2, 3], [2, 3, 4]));
 ```
 
 Output:
@@ -218,7 +220,7 @@ This is less efficient because `includes()` searches the result for every elemen
 
 ## **7. Complexity Comparison**
 
-Let `n` be the length of `arr1` and `m` be the length of `arr2`.
+Let `n` be the length of `firstArray` and `m` be the length of `secondArray`.
 
 | Approach                   | Time              | Additional space |
 | -------------------------- | ----------------- | ---------------- |
@@ -232,21 +234,21 @@ Let `n` be the length of `arr1` and `m` be the length of `arr2`.
 ### **Case 1: Empty arrays**
 
 ```javascript
-mergeUnique([], [1, 2, 3]);
+mergeUniqueArrays([], [1, 2, 3]);
 // [1, 2, 3]
 ```
 
 ### **Case 2: Both arrays contain the same elements**
 
 ```javascript
-mergeUnique([1, 2], [1, 2]);
+mergeUniqueArrays([1, 2], [1, 2]);
 // [1, 2]
 ```
 
 ### **Case 3: Duplicate values inside the same array**
 
 ```javascript
-mergeUnique([1, 1, 2], [2, 2, 3]);
+mergeUniqueArrays([1, 1, 2], [2, 2, 3]);
 // [1, 2, 3]
 ```
 
@@ -262,10 +264,10 @@ mergeUnique([1, 1, 2], [2, 2, 3]);
 ### **Case 5: Objects**
 
 ```javascript
-const arr1 = [{ id: 1 }, { id: 2 }];
-const arr2 = [{ id: 1 }, { id: 3 }];
+const firstObjects = [{ id: 1 }, { id: 2 }];
+const secondObjects = [{ id: 1 }, { id: 3 }];
 
-console.log([...new Set([...arr1, ...arr2])]);
+console.log([...new Set([...firstObjects, ...secondObjects])]);
 ```
 
 This returns four objects because objects are compared by reference, not by their properties.
@@ -273,9 +275,14 @@ This returns four objects because objects are compared by reference, not by thei
 To remove duplicates based on `id`:
 
 ```javascript
-function mergeUniqueById(arr1, arr2) {
+function mergeUniqueById(firstObjects, secondObjects) {
   return [
-    ...new Map([...arr1, ...arr2].map((item) => [item.id, item])).values(),
+    ...new Map(
+      [...firstObjects, ...secondObjects].map((currentObject) => [
+        currentObject.id,
+        currentObject,
+      ]),
+    ).values(),
   ];
 }
 ```
@@ -299,7 +306,7 @@ For the example, this returns objects with IDs `1`, `2`, and `3`. When an ID rep
 
 # **10 JavaScript Array Interview Problems – Merge, Intersection and Difference**
 
-These problems build on your previous `mergeUnique()` implementation.
+These problems build on your previous `mergeUniqueArrays()` implementation.
 
 First, understand the differences:
 
@@ -327,8 +334,8 @@ Given two sorted arrays, merge them into one sorted array and remove duplicate v
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 5, 7];
-const arr2 = [2, 3, 4, 6, 7];
+const firstSortedArray = [1, 2, 3, 5, 7];
+const secondSortedArray = [2, 3, 4, 6, 7];
 ```
 
 **Output:**
@@ -340,58 +347,70 @@ const arr2 = [2, 3, 4, 6, 7];
 ### **Solution: Two pointers**
 
 ```javascript
-function mergeSortedUnique(arr1, arr2) {
-  let i = 0;
-  let j = 0;
+function mergeSortedUniqueArrays(firstSortedArray, secondSortedArray) {
+  let firstIndex = 0;
+  let secondIndex = 0;
 
-  const result = [];
+  const mergedUniqueValues = [];
 
-  while (i < arr1.length && j < arr2.length) {
-    let value;
+  while (
+    firstIndex < firstSortedArray.length &&
+    secondIndex < secondSortedArray.length
+  ) {
+    let nextValue;
 
-    if (arr1[i] < arr2[j]) {
-      value = arr1[i++];
-    } else if (arr1[i] > arr2[j]) {
-      value = arr2[j++];
+    if (firstSortedArray[firstIndex] < secondSortedArray[secondIndex]) {
+      nextValue = firstSortedArray[firstIndex++];
+    } else if (firstSortedArray[firstIndex] > secondSortedArray[secondIndex]) {
+      nextValue = secondSortedArray[secondIndex++];
     } else {
-      value = arr1[i];
-      i++;
-      j++;
+      nextValue = firstSortedArray[firstIndex];
+      firstIndex++;
+      secondIndex++;
     }
 
-    if (result.length === 0 || result[result.length - 1] !== value) {
-      result.push(value);
-    }
-  }
-
-  while (i < arr1.length) {
-    const value = arr1[i++];
-
-    if (result.length === 0 || result[result.length - 1] !== value) {
-      result.push(value);
+    if (
+      mergedUniqueValues.length === 0 ||
+      mergedUniqueValues[mergedUniqueValues.length - 1] !== nextValue
+    ) {
+      mergedUniqueValues.push(nextValue);
     }
   }
 
-  while (j < arr2.length) {
-    const value = arr2[j++];
+  while (firstIndex < firstSortedArray.length) {
+    const remainingValue = firstSortedArray[firstIndex++];
 
-    if (result.length === 0 || result[result.length - 1] !== value) {
-      result.push(value);
+    if (
+      mergedUniqueValues.length === 0 ||
+      mergedUniqueValues[mergedUniqueValues.length - 1] !== remainingValue
+    ) {
+      mergedUniqueValues.push(remainingValue);
     }
   }
 
-  return result;
+  while (secondIndex < secondSortedArray.length) {
+    const remainingValue = secondSortedArray[secondIndex++];
+
+    if (
+      mergedUniqueValues.length === 0 ||
+      mergedUniqueValues[mergedUniqueValues.length - 1] !== remainingValue
+    ) {
+      mergedUniqueValues.push(remainingValue);
+    }
+  }
+
+  return mergedUniqueValues;
 }
 
-console.log(mergeSortedUnique([1, 2, 3, 5, 7], [2, 3, 4, 6, 7]));
+console.log(mergeSortedUniqueArrays([1, 2, 3, 5, 7], [2, 3, 4, 6, 7]));
 ```
 
 ### **Explanation**
 
 We maintain two pointers:
 
-- `i` points to the current element in `arr1`.
-- `j` points to the current element in `arr2`.
+- `firstIndex` points to the current element in `firstSortedArray`.
+- `secondIndex` points to the current element in `secondSortedArray`.
 
 At each iteration:
 
@@ -431,8 +450,8 @@ Find elements that exist in both arrays.
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [3, 4, 5, 6, 7];
+const firstArray = [1, 2, 3, 4, 5];
+const secondArray = [3, 4, 5, 6, 7];
 ```
 
 **Output:**
@@ -444,22 +463,22 @@ const arr2 = [3, 4, 5, 6, 7];
 ### **Solution: Set**
 
 ```javascript
-function intersection(arr1, arr2) {
-  const set2 = new Set(arr2);
-  const result = [];
-  const added = new Set();
+function findArrayIntersection(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
+  const commonValues = [];
+  const seenCommonValues = new Set();
 
-  for (const value of arr1) {
-    if (set2.has(value) && !added.has(value)) {
-      result.push(value);
-      added.add(value);
+  for (const currentValue of firstArray) {
+    if (secondArraySet.has(currentValue) && !seenCommonValues.has(currentValue)) {
+      commonValues.push(currentValue);
+      seenCommonValues.add(currentValue);
     }
   }
 
-  return result;
+  return commonValues;
 }
 
-console.log(intersection([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]));
+console.log(findArrayIntersection([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]));
 ```
 
 ### **Explanation**
@@ -479,30 +498,36 @@ console.log(intersection([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]));
 If both arrays are sorted, we can avoid using a Set.
 
 ```javascript
-function intersectionSorted(arr1, arr2) {
-  let i = 0;
-  let j = 0;
+function findSortedArrayIntersection(firstSortedArray, secondSortedArray) {
+  let firstIndex = 0;
+  let secondIndex = 0;
 
-  const result = [];
+  const commonValues = [];
 
-  while (i < arr1.length && j < arr2.length) {
-    if (arr1[i] < arr2[j]) {
-      i++;
-    } else if (arr1[i] > arr2[j]) {
-      j++;
+  while (
+    firstIndex < firstSortedArray.length &&
+    secondIndex < secondSortedArray.length
+  ) {
+    if (firstSortedArray[firstIndex] < secondSortedArray[secondIndex]) {
+      firstIndex++;
+    } else if (firstSortedArray[firstIndex] > secondSortedArray[secondIndex]) {
+      secondIndex++;
     } else {
-      const value = arr1[i];
+      const matchedValue = firstSortedArray[firstIndex];
 
-      if (result.length === 0 || result[result.length - 1] !== value) {
-        result.push(value);
+      if (
+        commonValues.length === 0 ||
+        commonValues[commonValues.length - 1] !== matchedValue
+      ) {
+        commonValues.push(matchedValue);
       }
 
-      while (arr1[i] === value) i++;
-      while (arr2[j] === value) j++;
+      while (firstSortedArray[firstIndex] === matchedValue) firstIndex++;
+      while (secondSortedArray[secondIndex] === matchedValue) secondIndex++;
     }
   }
 
-  return result;
+  return commonValues;
 }
 ```
 
@@ -519,8 +544,8 @@ This is also called the **relative complement** or one-sided difference.
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [3, 4, 6];
+const firstArray = [1, 2, 3, 4, 5];
+const secondArray = [3, 4, 6];
 ```
 
 **Output:**
@@ -532,20 +557,22 @@ const arr2 = [3, 4, 6];
 ### **Solution: Set + filter**
 
 ```javascript
-function difference(arr1, arr2) {
-  const set2 = new Set(arr2);
+function findArrayDifference(firstArray, secondArray) {
+  const excludedValues = new Set(secondArray);
 
-  return [...new Set(arr1)].filter((value) => !set2.has(value));
+  return [...new Set(firstArray)].filter(
+    (currentValue) => !excludedValues.has(currentValue),
+  );
 }
 
-console.log(difference([1, 2, 3, 4, 5], [3, 4, 6]));
+console.log(findArrayDifference([1, 2, 3, 4, 5], [3, 4, 6]));
 ```
 
 ### **Explanation**
 
-- Convert `arr2` into a Set.
-- Remove duplicates from `arr1`.
-- Keep values that don't exist in `arr2`.
+- Convert `secondArray` into a Set.
+- Remove duplicates from `firstArray`.
+- Keep values that don't exist in `secondArray`.
 
 **Complexity:**
 
@@ -557,10 +584,10 @@ console.log(difference([1, 2, 3, 4, 5], [3, 4, 6]));
 Difference is directional:
 
 ```javascript
-difference([1, 2, 3], [2, 3]);
+findArrayDifference([1, 2, 3], [2, 3]);
 // [1]
 
-difference([2, 3], [1, 2, 3]);
+findArrayDifference([2, 3], [1, 2, 3]);
 // []
 ```
 
@@ -573,8 +600,8 @@ Find elements that exist in either array but not in both arrays.
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3, 4];
-const arr2 = [3, 4, 5, 6];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [3, 4, 5, 6];
 ```
 
 **Output:**
@@ -586,25 +613,29 @@ const arr2 = [3, 4, 5, 6];
 ### **Solution: Set**
 
 ```javascript
-function symmetricDifference(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const set2 = new Set(arr2);
+function findSymmetricDifference(firstArray, secondArray) {
+  const firstArraySet = new Set(firstArray);
+  const secondArraySet = new Set(secondArray);
 
   return [
-    ...[...set1].filter((value) => !set2.has(value)),
-    ...[...set2].filter((value) => !set1.has(value)),
+    ...[...firstArraySet].filter(
+      (currentValue) => !secondArraySet.has(currentValue),
+    ),
+    ...[...secondArraySet].filter(
+      (currentValue) => !firstArraySet.has(currentValue),
+    ),
   ];
 }
 
-console.log(symmetricDifference([1, 2, 3, 4], [3, 4, 5, 6]));
+console.log(findSymmetricDifference([1, 2, 3, 4], [3, 4, 5, 6]));
 ```
 
 ### **Explanation**
 
 There are two operations:
 
-1. Find values in `arr1` that don't exist in `arr2`.
-2. Find values in `arr2` that don't exist in `arr1`.
+1. Find values in `firstArray` that don't exist in `secondArray`.
+2. Find values in `secondArray` that don't exist in `firstArray`.
 3. Combine both results.
 
 **Symmetric difference**
@@ -641,12 +672,12 @@ Merge two arrays of objects and remove duplicates based on the `id` property.
 **Input:**
 
 ```javascript
-const arr1 = [
+const firstObjects = [
   { id: 1, name: "John" },
   { id: 2, name: "David" },
 ];
 
-const arr2 = [
+const secondObjects = [
   { id: 2, name: "David Updated" },
   { id: 3, name: "Peter" },
 ];
@@ -665,14 +696,14 @@ const arr2 = [
 ### **Solution: Map**
 
 ```javascript
-function mergeObjectsById(arr1, arr2) {
-  const map = new Map();
+function mergeObjectsById(firstObjects, secondObjects) {
+  const objectsById = new Map();
 
-  for (const item of [...arr1, ...arr2]) {
-    map.set(item.id, item);
+  for (const currentObject of [...firstObjects, ...secondObjects]) {
+    objectsById.set(currentObject.id, currentObject);
   }
 
-  return [...map.values()];
+  return [...objectsById.values()];
 }
 
 console.log(
@@ -692,7 +723,7 @@ console.log(
 ### **Explanation**
 
 ```javascript
-map.set(item.id, item);
+objectsById.set(currentObject.id, currentObject);
 ```
 
 - First occurrence of ID `2` inserts the object.
@@ -709,16 +740,16 @@ Therefore, the last object wins, but the first insertion position is preserved.
 ### **Alternative: Keep the first occurrence**
 
 ```javascript
-function mergeObjectsById(arr1, arr2) {
-  const map = new Map();
+function mergeObjectsById(firstObjects, secondObjects) {
+  const objectsById = new Map();
 
-  for (const item of [...arr1, ...arr2]) {
-    if (!map.has(item.id)) {
-      map.set(item.id, item);
+  for (const currentObject of [...firstObjects, ...secondObjects]) {
+    if (!objectsById.has(currentObject.id)) {
+      objectsById.set(currentObject.id, currentObject);
     }
   }
 
-  return [...map.values()];
+  return [...objectsById.values()];
 }
 ```
 
@@ -735,7 +766,7 @@ Remove duplicate values without using built-in membership methods.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 2, 3, 4, 4, 5];
+const inputValues = [1, 2, 2, 3, 4, 4, 5];
 ```
 
 **Output:**
@@ -747,28 +778,32 @@ const arr = [1, 2, 2, 3, 4, 4, 5];
 ### **Solution: Nested loops**
 
 ```javascript
-function removeDuplicates(arr) {
-  const result = [];
+function removeDuplicatesManually(inputValues) {
+  const uniqueValues = [];
 
-  for (let i = 0; i < arr.length; i++) {
-    let exists = false;
+  for (let inputIndex = 0; inputIndex < inputValues.length; inputIndex++) {
+    let isDuplicate = false;
 
-    for (let j = 0; j < result.length; j++) {
-      if (arr[i] === result[j]) {
-        exists = true;
+    for (
+      let uniqueIndex = 0;
+      uniqueIndex < uniqueValues.length;
+      uniqueIndex++
+    ) {
+      if (inputValues[inputIndex] === uniqueValues[uniqueIndex]) {
+        isDuplicate = true;
         break;
       }
     }
 
-    if (!exists) {
-      result.push(arr[i]);
+    if (!isDuplicate) {
+      uniqueValues.push(inputValues[inputIndex]);
     }
   }
 
-  return result;
+  return uniqueValues;
 }
 
-console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));
+console.log(removeDuplicatesManually([1, 2, 2, 3, 4, 4, 5]));
 ```
 
 ### **Explanation**
@@ -797,21 +832,24 @@ So the implementation above does not remove duplicate `NaN` values.
 To use SameValueZero equality without Set or includes:
 
 ```javascript
-function sameValueZero(a, b) {
-  return a === b || (a !== a && b !== b);
+function areSameValueZero(firstValue, secondValue) {
+  return (
+    firstValue === secondValue ||
+    (firstValue !== firstValue && secondValue !== secondValue)
+  );
 }
 ```
 
 Replace:
 
 ```javascript
-if (arr[i] === result[j])
+if (inputValues[inputIndex] === uniqueValues[uniqueIndex])
 ```
 
 with:
 
 ```javascript
-if (sameValueZero(arr[i], result[j]))
+if (areSameValueZero(inputValues[inputIndex], uniqueValues[uniqueIndex]))
 ```
 
 Now it also treats `NaN` values as duplicates.
@@ -825,9 +863,9 @@ Merge any number of arrays and remove duplicate values.
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 3];
-const arr2 = [3, 4, 5];
-const arr3 = [5, 6, 7];
+const firstArray = [1, 2, 3];
+const secondArray = [3, 4, 5];
+const thirdArray = [5, 6, 7];
 ```
 
 **Output:**
@@ -839,8 +877,8 @@ const arr3 = [5, 6, 7];
 ### **Solution: Rest parameters + Set**
 
 ```javascript
-function mergeMultipleArrays(...arrays) {
-  return [...new Set(arrays.flat())];
+function mergeMultipleArrays(...inputArrays) {
+  return [...new Set(inputArrays.flat())];
 }
 
 console.log(mergeMultipleArrays([1, 2, 3], [3, 4, 5], [5, 6, 7]));
@@ -849,13 +887,13 @@ console.log(mergeMultipleArrays([1, 2, 3], [3, 4, 5], [5, 6, 7]));
 ### **Explanation**
 
 ```javascript
-...arrays
+...inputArrays
 ```
 
 Collects all arguments into an array.
 
 ```javascript
-arrays.flat();
+inputArrays.flat();
 ```
 
 Combines the arrays into one array (flattening one level by default).
@@ -869,10 +907,16 @@ Removes duplicates.
 ### **Alternative: Reduce**
 
 ```javascript
-function mergeMultipleArrays(...arrays) {
-  return arrays
-    .reduce((result, current) => [...result, ...current], [])
-    .filter((value, index, arr) => arr.indexOf(value) === index);
+function mergeMultipleArrays(...inputArrays) {
+  return inputArrays
+    .reduce(
+      (accumulatedItems, currentArray) => [...accumulatedItems, ...currentArray],
+      [],
+    )
+    .filter(
+      (currentValue, currentIndex, combinedArray) =>
+        combinedArray.indexOf(currentValue) === currentIndex,
+    );
 }
 ```
 
@@ -894,7 +938,7 @@ Remove duplicates without changing the order in which values first appear.
 **Input:**
 
 ```javascript
-const arr = [5, 2, 3, 2, 5, 1, 3];
+const inputValues = [5, 2, 3, 2, 5, 1, 3];
 ```
 
 **Output:**
@@ -906,11 +950,11 @@ const arr = [5, 2, 3, 2, 5, 1, 3];
 ### **Solution: Set**
 
 ```javascript
-function uniqueInOrder(arr) {
-  return [...new Set(arr)];
+function getUniqueValuesInOrder(inputValues) {
+  return [...new Set(inputValues)];
 }
 
-console.log(uniqueInOrder([5, 2, 3, 2, 5, 1, 3]));
+console.log(getUniqueValuesInOrder([5, 2, 3, 2, 5, 1, 3]));
 ```
 
 ### **Explanation**
@@ -935,8 +979,11 @@ Output: 5  2  3     1
 ### **Alternative: Filter**
 
 ```javascript
-function uniqueInOrder(arr) {
-  return arr.filter((value, index) => arr.indexOf(value) === index);
+function getUniqueValuesInOrder(inputValues) {
+  return inputValues.filter(
+    (currentValue, currentIndex) =>
+      inputValues.indexOf(currentValue) === currentIndex,
+  );
 }
 ```
 
@@ -976,18 +1023,20 @@ const users = [
 For string and number fields, JSON serialization can create a convenient composite key.
 
 ```javascript
-function uniqueByProperties(arr, properties) {
-  const map = new Map();
+function getUniqueObjectsByProperties(items, propertyNames) {
+  const seenObjectsByKey = new Map();
 
-  for (const item of arr) {
-    const key = JSON.stringify(properties.map((property) => item[property]));
+  for (const currentItem of items) {
+    const compositeKey = JSON.stringify(
+      propertyNames.map((propertyName) => currentItem[propertyName]),
+    );
 
-    if (!map.has(key)) {
-      map.set(key, item);
+    if (!seenObjectsByKey.has(compositeKey)) {
+      seenObjectsByKey.set(compositeKey, currentItem);
     }
   }
 
-  return [...map.values()];
+  return [...seenObjectsByKey.values()];
 }
 
 const users = [
@@ -997,7 +1046,7 @@ const users = [
   { name: "John", age: 35 },
 ];
 
-console.log(uniqueByProperties(users, ["name", "age"]));
+console.log(getUniqueObjectsByProperties(users, ["name", "age"]));
 ```
 
 ### **Explanation**
@@ -1005,7 +1054,7 @@ console.log(uniqueByProperties(users, ["name", "age"]));
 For each object:
 
 ```javascript
-properties.map((property) => item[property]);
+propertyNames.map((propertyName) => currentItem[propertyName]);
 ```
 
 Creates an array of the selected property values.
@@ -1038,22 +1087,22 @@ The Map stores only the first object for each key.
 ### **Alternative: Without serialization**
 
 ```javascript
-function uniqueByProperties(arr, properties) {
-  const result = [];
+function getUniqueObjectsByProperties(items, propertyNames) {
+  const uniqueItems = [];
 
-  for (const item of arr) {
-    const duplicate = result.some((existing) =>
-      properties.every((property) =>
-        Object.is(existing[property], item[property]),
+  for (const currentItem of items) {
+    const isDuplicate = uniqueItems.some((existingItem) =>
+      propertyNames.every((propertyName) =>
+        Object.is(existingItem[propertyName], currentItem[propertyName]),
       ),
     );
 
-    if (!duplicate) {
-      result.push(item);
+    if (!isDuplicate) {
+      uniqueItems.push(currentItem);
     }
   }
 
-  return result;
+  return uniqueItems;
 }
 ```
 
@@ -1093,18 +1142,20 @@ We want to consider objects duplicates when their IDs match.
 ### **Solution: Custom comparator**
 
 ```javascript
-function uniqueWithComparator(arr, comparator) {
-  const result = [];
+function getUniqueItemsWithComparator(items, areItemsEqual) {
+  const uniqueItems = [];
 
-  for (const item of arr) {
-    const exists = result.some((existing) => comparator(existing, item));
+  for (const currentItem of items) {
+    const hasMatch = uniqueItems.some((existingItem) =>
+      areItemsEqual(existingItem, currentItem),
+    );
 
-    if (!exists) {
-      result.push(item);
+    if (!hasMatch) {
+      uniqueItems.push(currentItem);
     }
   }
 
-  return result;
+  return uniqueItems;
 }
 
 const users = [
@@ -1114,7 +1165,10 @@ const users = [
   { id: 3, name: "Peter" },
 ];
 
-const uniqueUsers = uniqueWithComparator(users, (a, b) => a.id === b.id);
+const uniqueUsers = getUniqueItemsWithComparator(
+  users,
+  (firstUser, secondUser) => firstUser.id === secondUser.id,
+);
 
 console.log(uniqueUsers);
 ```
@@ -1124,7 +1178,7 @@ console.log(uniqueUsers);
 The comparator decides whether two values are duplicates:
 
 ```javascript
-(a, b) => a.id === b.id;
+(firstUser, secondUser) => firstUser.id === secondUser.id;
 ```
 
 The function checks every new item against the existing result.
@@ -1138,12 +1192,12 @@ If no match exists, it adds the item.
 ```javascript
 const names = ["John", "JOHN", "David", "david", "Peter"];
 
-const result = uniqueWithComparator(
+const uniqueNames = getUniqueItemsWithComparator(
   names,
-  (a, b) => a.toLowerCase() === b.toLowerCase(),
+  (firstName, secondName) => firstName.toLowerCase() === secondName.toLowerCase(),
 );
 
-console.log(result);
+console.log(uniqueNames);
 ```
 
 Output:

@@ -13,108 +13,116 @@ false
 
 ```js
 // stack
-function Stack(){
-    var items = [];
-    var top = 0;
-    //other methods go here
+function ParenthesesStack() {
+  var stackItems = [];
+  var topIndex = 0;
+  //other methods go here
 
-    //Push an item in the Stack
-    this.push = function(element){
-      items[top++] = element
+  //Push an item in the Stack
+  this.push = function (bracket) {
+    stackItems[topIndex++] = bracket;
+  };
+  //topIndex++, first performs the operation then increments the value
+
+  //Pop an item from the Stack
+  this.pop = function () {
+    return stackItems[--topIndex];
+  };
+  //--topIndex, first decrements the value then performs the operation
+
+  //Peek top item from the Stack
+  this.peek = function () {
+    return stackItems[topIndex - 1];
+  };
+
+  //Is Stack empty
+  this.isEmpty = function () {
+    return topIndex === 0;
+  };
+
+  //Clear the Stack
+  this.clear = function () {
+    topIndex = 0;
+  };
+
+  //Size of the Stack
+  this.size = function () {
+    return topIndex;
+  };
+}
+
+//Function to check balanced parentheses
+let checkBalancedParentheses = (expression) => {
+  //Create a stack
+  let bracketStack = new ParenthesesStack();
+
+  for (let charIndex = 0; charIndex < expression.length; charIndex++) {
+    if (
+      expression[charIndex] == "{" ||
+      expression[charIndex] == "(" ||
+      expression[charIndex] == "["
+    ) {
+      bracketStack.push(expression[charIndex]);
     }
-    //top++, first performs the operation then increment's the value
 
-    //Pop an item from the Stack
-    this.pop = function(){
-      return items[--top];
-    }
-    //--top, first decrements the value then performs the operation
+    if (
+      expression[charIndex] == "}" ||
+      expression[charIndex] == ")" ||
+      expression[charIndex] == "]"
+    ) {
+      //return false if stack is empty
+      if (bracketStack.isEmpty()) {
+        return false;
+      }
 
-    //Peek top item from the Stack
-    this.peek = function(){
-      return items[top - 1];
-    }
-
-    //Is Stack empty
-    this.isEmpty = function(){
-      return top === 0;
-    }
-
-    //Clear the Stack
-    this.clear = function(){
-       top = 0;
-    }
-
-    //Size of the Stack
-    this.size = function(){
-      return top;
-    }
-  }
-
-  //Function to check balanced parantheses
-  let checkBalancedParentheses = (str) => {
-    //Create a stack
-    let stack = new Stack();
-
-    for(let i = 0; i < str.length; i++){
-       if(str[i] == '{' || str[i] == '(' || str[i] == '['){
-           stack.push(str[i]);
-       }
-
-       if(str[i] == '}' || str[i] == ')' || str[i] == ']'){
-         //return false if stack is empty
-         if(stack.isEmpty()){
-            return false;
-         }
-
-         //Pop an item from the stack and check if it matches the corresponding parentheses
-         let temp = stack.pop();
-         if(temp == '{' && str[i] != '}'){
-           return false;
-         }else if(temp == '[' && str[i] != ']'){
-           return false;
-         }else if(temp == '(' && str[i] != ')'){
-           return false;
-         }
+      //Pop an item from the stack and check if it matches the corresponding parentheses
+      let lastOpenBracket = bracketStack.pop();
+      if (lastOpenBracket == "{" && expression[charIndex] != "}") {
+        return false;
+      } else if (lastOpenBracket == "[" && expression[charIndex] != "]") {
+        return false;
+      } else if (lastOpenBracket == "(" && expression[charIndex] != ")") {
+        return false;
       }
     }
-    //If stack is empty after traversing the string then return true
-    if(stack.isEmpty()){
-     return true;
-    }else{
-      return false;
-    }
   }
+  //If stack is empty after traversing the string then return true
+  if (bracketStack.isEmpty()) {
+    return true;
+  } else {
+    return false;
+  }
+};
 
   Input:
-console.log(checkBalancedParentheses('[{}]'));
-console.log(checkBalancedParentheses('[{}{}{}{]'));
-console.log(checkBalancedParentheses('({[]}){}[][({})]'));
+console.log(checkBalancedParentheses("[{}]"));
+console.log(checkBalancedParentheses("[{}{}{}{]"));
+console.log(checkBalancedParentheses("({[]}){}[][({})]"));
 
 Output:
 //How it works
 /*
-   stack = new Stack();
+   bracketStack = new ParenthesesStack();
    loop
    each character of string
    first character = '['
    if(character == '{' || character == '[' || character == '('){
-     stack.push(character)     = ['[']
+     bracketStack.push(character)     = ['[']
    }
    second character = '{'
    if(character == '{' || character == '[' || character == '('){
-     stack.push(character)     = ['{','[']
+     bracketStack.push(character)     = ['{','[']
    }
    third character = '}'
    if(character == '}' || character == ']' || character == ')'){
      //Condition is false
-     if(stack.isEmpty()){
+     if(bracketStack.isEmpty()){
        return false;
      }
 
-     var temp = stack.pop(); temp = '{'
+     var lastOpenBracket = bracketStack.pop(); lastOpenBracket = '{'
      //Condition is false
-     if(temp == '{' && str[i] != '}'){
+     if(lastOpenBracket == '{' && expression[charIndex] != '}'){
       return false
      }
    }

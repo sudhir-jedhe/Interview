@@ -17,26 +17,26 @@
 
 // Function to find the nearest power of two
 // for every element of the given array
-function nearestPowerOfTwo(arr, N) {
+function printNearestPowersOfTwo(numbers, arrayLength) {
   // Traverse the array
-  for (i = 0; i < N; i++) {
+  for (let index = 0; index < arrayLength; index++) {
     // Calculate log of the
     // current array element
-    var lg = parseInt(Math.log(arr[i]) / Math.log(2));
-    var a = parseInt(Math.pow(2, lg));
-    var b = parseInt(Math.pow(2, lg + 1));
+    var exponentFloor = parseInt(Math.log(numbers[index]) / Math.log(2));
+    var lowerPowerOfTwo = parseInt(Math.pow(2, exponentFloor));
+    var upperPowerOfTwo = parseInt(Math.pow(2, exponentFloor + 1));
 
     // Find the nearest
-    if (arr[i] - a < b - arr[i]) document.write(a + " ");
-    else document.write(b + " ");
+    if (numbers[index] - lowerPowerOfTwo < upperPowerOfTwo - numbers[index]) document.write(lowerPowerOfTwo + " ");
+    else document.write(upperPowerOfTwo + " ");
   }
 }
 
 // Driver Code
 
-var arr = [5, 2, 7, 12];
-var N = arr.length;
-nearestPowerOfTwo(arr, N);
+var numbers = [5, 2, 7, 12];
+var arrayLength = numbers.length;
+printNearestPowersOfTwo(numbers, arrayLength);
 
 // This code is contributed by todaysgaurav
 ```

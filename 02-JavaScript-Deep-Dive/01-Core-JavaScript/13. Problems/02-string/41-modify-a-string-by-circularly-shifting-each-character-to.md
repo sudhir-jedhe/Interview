@@ -26,53 +26,53 @@
 
 // Function to replace the characters
 // by its frequency of character in it
-function addFrequencyToCharacter(Str)
+function shiftCharactersByFrequency(inputText)
 {
  // Stores frequencies of characters
- // in the string S
- var frequency = Array.from({length: 26}, (_, i) => 0);
+ // in the string inputText
+ var charFrequencies = Array.from({length: 26}, () => 0);
 
- var N = Str.length;
- var S = Str.split('');
+ var textLength = inputText.length;
+ var characters = inputText.split('');
 
- // Traverse the string S
- for (var i = 0; i < N; i++) {
+ // Traverse the string characters
+ for (var charIndex = 0; charIndex < textLength; charIndex++) {
 
   // Increment the frequency of
   // each character by 1
-  frequency[S[i].charCodeAt(0) - 
+  charFrequencies[characters[charIndex].charCodeAt(0) - 
   'a'.charCodeAt(0)] += 1;
  }
 
- // Traverse the string S
- for (var i = 0; i < N; i++) {
+ // Traverse the string characters
+ for (var charIndex = 0; charIndex < textLength; charIndex++) {
 
   // Find the frequency of
   // the current character
-  var add = frequency[S[i].charCodeAt(0) - 
+  var shiftOffset = charFrequencies[characters[charIndex].charCodeAt(0) - 
   'a'.charCodeAt(0)] % 26;
 
   // Update the character
-  if ((S[i].charCodeAt(0)) +
-       add <= ('z').charCodeAt(0))
-   S[i] = String.fromCharCode((S[i].charCodeAt(0))
-   + add);
+  if ((characters[charIndex].charCodeAt(0)) +
+       shiftOffset <= ('z').charCodeAt(0))
+   characters[charIndex] = String.fromCharCode((characters[charIndex].charCodeAt(0))
+   + shiftOffset);
 
   else {
-   add = ((S[i].charCodeAt(0)) + add) - 
+   shiftOffset = ((characters[charIndex].charCodeAt(0)) + shiftOffset) - 
    (('z').charCodeAt(0));
-   S[i] = String.fromCharCode(('a'.charCodeAt(0)) + 
-   add - 1);
+   characters[charIndex] = String.fromCharCode(('a').charCodeAt(0) + 
+   shiftOffset - 1);
   }
  }
 
  // Print the resultant string
- document.write(S.join(''));
+ document.write(characters.join(''));
 }
 
 // Driver Code
-var S = "geeksforgeeks";
-addFrequencyToCharacter(S);
+var sampleText = "geeksforgeeks";
+shiftCharactersByFrequency(sampleText);
 
 // This code contributed by shikhasingrajput 
 

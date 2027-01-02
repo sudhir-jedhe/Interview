@@ -8,31 +8,31 @@ Output:
 50 -> 40 -> 30 -> 20 -> 10
 
 // swapping pointer
-let reverseDLL = (head) => {
-    let temp = null;
-    let current = head;
+let reverseDoublyLinkedList = (headNode) => {
+    let previousNode = null;
+    let currentNode = headNode;
     
-    while(current){
-      temp = current.prev;
-      current.prev = current.next;
-      current.next = temp;
-      current = current.prev;
+    while (currentNode) {
+      previousNode = currentNode.prev;
+      currentNode.prev = currentNode.next;
+      currentNode.next = previousNode;
+      currentNode = currentNode.prev;
     }
     
-    if (temp != null) { 
-      head = temp.prev; 
+    if (previousNode != null) { 
+      headNode = previousNode.prev; 
     }
-  }
+  };
 
   Input:
-let dll = new doubleLinkedList();
-dll.append(10);
-dll.append(20);
-dll.append(30);
-dll.append(40);
-dll.append(50);
-let head = dll.getHead();
-reverseDLL(head);
+let doublyLinkedList = new doubleLinkedList();
+doublyLinkedList.append(10);
+doublyLinkedList.append(20);
+doublyLinkedList.append(30);
+doublyLinkedList.append(40);
+doublyLinkedList.append(50);
+let headNode = doublyLinkedList.getHead();
+reverseDoublyLinkedList(headNode);
 
 Output:
 //Head (Next nodes)
@@ -45,81 +45,82 @@ Output:
 
 
 //Add new node to the given list
-let push = (head_ref, new_node) => {
-    new_node.prev = null;
+let prependNode = (headNode, newNode) => {
+    newNode.prev = null;
   
     //Add the new node if present
-    new_node.next = head_ref;
+    newNode.next = headNode;
     
     //Mark the previous node
-    if(head_ref){
-      head_ref.prev = new_node;
+    if (headNode) {
+      headNode.prev = newNode;
     }
     
-    head_ref = new_node;
+    headNode = newNode;
     
-    return head_ref;
-  }
+    return headNode;
+  };
   
   //swapping nodes
-  let reverseList = (head_ref) => {
-    if(head_ref === null || head_ref.next === null){
+  let reverseDoublyLinkedListByPrepending = (headNode) => {
+    if (headNode === null || headNode.next === null) {
       return null;
     }
     
-    let new_head = null;
-    let current = head_ref;
-    let next = null;
+    let reversedHead = null;
+    let currentNode = headNode;
+    let nextNode = null;
     
     //Push all the nodes in the new list
-    while(current){
-      next = current.next;
-      new_head = push(new_head, current);
-      current = next;
+    while (currentNode) {
+      nextNode = currentNode.next;
+      reversedHead = prependNode(reversedHead, currentNode);
+      currentNode = nextNode;
     }
     
     //Set the head to the reversed new list
-    head_ref = new_head;
+    headNode = reversedHead;
   
-    return head_ref;
-  }
+    return headNode;
+  };
 
 
 
   /***************************************** */
   //swapping data
-let reverseDll = (head) => {
+let reverseDoublyLinkedListBySwappingData = (headNode) => {
     //Get the left and right end of the list
-    let left = head, right = head;
+    let leftPointer = headNode,
+      rightPointer = headNode;
     
     //Move to the right end
-    while(right.next){
-      right = right.next;
+    while (rightPointer.next) {
+      rightPointer = rightPointer.next;
     }
     
     //Swap the data at both the ends
-    while(left !== right && left.prev !== right){
-      let t = left.element;
-      left.element = right.element;
-      right.element = t;
-      left = left.next;
-      right = right.prev;
+    while (leftPointer !== rightPointer && leftPointer.prev !== rightPointer) {
+      let swappedElement = leftPointer.element;
+      leftPointer.element = rightPointer.element;
+      rightPointer.element = swappedElement;
+      leftPointer = leftPointer.next;
+      rightPointer = rightPointer.prev;
     }
     
     //Return the reversed list
-    return head;
-  }
+    return headNode;
+  };
 
 
   Input:
-let dll = new doubleLinkedList();
-dll.append(10);
-dll.append(20);
-dll.append(30);
-dll.append(40);
-dll.append(50);
-let head = dll.getHead();
-reverseDLL(head);
+let secondDoublyLinkedList = new doubleLinkedList();
+secondDoublyLinkedList.append(10);
+secondDoublyLinkedList.append(20);
+secondDoublyLinkedList.append(30);
+secondDoublyLinkedList.append(40);
+secondDoublyLinkedList.append(50);
+let secondHeadNode = secondDoublyLinkedList.getHead();
+reverseDoublyLinkedListBySwappingData(secondHeadNode);
 
 Output:
 //Head (Next nodes)

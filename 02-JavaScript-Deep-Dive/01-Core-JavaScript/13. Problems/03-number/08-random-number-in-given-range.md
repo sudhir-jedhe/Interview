@@ -2,36 +2,36 @@
 
 ```js
 // Function to generate random number
-function randomNumber(min, max) {
-  return Math.random() * (max - min) + min;
+function generateRandomFloatInRange(minValue, maxValue) {
+  return Math.random() * (maxValue - minValue) + minValue;
 }
 
 console.log("Random Number between 1 and 5: ");
 
 // Function call
-console.log(randomNumber(1, 5));
+console.log(generateRandomFloatInRange(1, 5));
 
 /************************************** */
 // Function to generate random number
-function randomNumber(min, max) {
-  return Math.floor(Math.random() * (max - min) + min);
+function generateRandomIntInRange(minValue, maxValue) {
+  return Math.floor(Math.random() * (maxValue - minValue) + minValue);
 }
 
 console.log("Random Number between 1 and 100: ");
 
 // Function call
-console.log(randomNumber(1, 100));
+console.log(generateRandomIntInRange(1, 100));
 
 /****************************************** */
 // Function to generate random number
-function randomNumber(min, max) {
-  min = Math.ceil(min);
-  max = Math.floor(max);
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+function generateRandomInclusiveIntInRange(minValue, maxValue) {
+  const lowerBound = Math.ceil(minValue);
+  const upperBound = Math.floor(maxValue);
+  return Math.floor(Math.random() * (upperBound - lowerBound + 1)) + lowerBound;
 }
 
 console.log("Random Number between 1 and 10: ");
 
 // Function call
-console.log(randomNumber(1, 10));
+console.log(generateRandomInclusiveIntInRange(1, 10));
 ```

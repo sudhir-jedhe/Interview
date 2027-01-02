@@ -25,54 +25,54 @@ In this case, we are given two arrays: one for start times and one for finish ti
 #### **Solution for Scenario 1**
 
 ```javascript
-// Create meeting pair object with start, finish, and index
-const meetPair = (start, end, index) => ({
-    start, end, index
+// Create meeting pair object with start time, finish time, and index
+const createMeeting = (startTime, endTime, originalIndex) => ({
+    startTime, endTime, originalIndex
 });
 
-const maxMeeting = (arr) => {
+const getMaxMeetingIndices = (meetingList) => {
     // Sort the meeting array by finish time in ascending order
-    arr.sort((a, b) => a.end - b.end);
+    meetingList.sort((firstMeeting, secondMeeting) => firstMeeting.endTime - secondMeeting.endTime);
 
-    // To track the result, start with the first meeting
-    const result = [];
-    result.push(arr[0].index);
+    // To track the selected meetings, start with the first meeting
+    const selectedIndices = [];
+    selectedIndices.push(meetingList[0].originalIndex);
     
     // Track the finish time of the first selected meeting
-    let timeLimit = arr[0].end;
+    let lastEndTime = meetingList[0].endTime;
     
     // Iterate through the remaining meetings
-    for (let i = 1; i < arr.length; i++) {
+    for (let meetingIndex = 1; meetingIndex < meetingList.length; meetingIndex++) {
         // If the current meeting's start time is greater than the last selected meeting's finish time
-        if (arr[i].start > timeLimit) {
-            result.push(arr[i].index);
-            timeLimit = arr[i].end;
+        if (meetingList[meetingIndex].startTime > lastEndTime) {
+            selectedIndices.push(meetingList[meetingIndex].originalIndex);
+            lastEndTime = meetingList[meetingIndex].endTime;
         }
     }
     
-    return result; // Return the indices of the selected meetings
+    return selectedIndices; // Return the indices of the selected meetings
 };
 
 // Input data
-const start = [1, 3, 0, 5, 8, 5];
-const finish = [2, 4, 6, 7, 9, 9];
+const startTimes = [1, 3, 0, 5, 8, 5];
+const finishTimes = [2, 4, 6, 7, 9, 9];
 
 // Create a list of meetings with start, finish, and index
 const meetings = [];
-for (let i = 0; i < start.length; i++) {
-    meetings.push(meetPair(start[i], finish[i], i));
+for (let meetingIndex = 0; meetingIndex < startTimes.length; meetingIndex++) {
+    meetings.push(createMeeting(startTimes[meetingIndex], finishTimes[meetingIndex], meetingIndex));
 }
 
 // Call the function and print the result
-const result = maxMeeting(meetings);
-console.log(result); // Output: [0, 1, 3, 4]
-console.log(result.length); // Output: 4
+const selectedMeetingIndices = getMaxMeetingIndices(meetings);
+console.log(selectedMeetingIndices); // Output: [0, 1, 3, 4]
+console.log(selectedMeetingIndices.length); // Output: 4
 ```
 
 **Explanation**:
 
 - We first pair each start time, finish time, and index.
-- We sort the meetings based on their finish times using `arr.sort((a, b) => a.end - b.end)`.
+- We sort the meetings based on their finish times using `meetingList.sort((firstMeeting, secondMeeting) => firstMeeting.endTime - secondMeeting.endTime)`.
 - We select the first meeting (the one with the earliest finish time).
 - For each subsequent meeting, we check if it can be scheduled (i.e., its start time is greater than the finish time of the last selected meeting).
 - The final output will be the indices of the selected meetings, which are the ones that do not overlap.
@@ -86,46 +86,46 @@ In this case, the start and finish times are already given in a nested array, wh
 #### **Solution for Scenario 2**
 
 ```javascript
-const maxMeeting = (arr) => {
+const getMaxMeetings = (meetingIntervals) => {
     // Sort the meeting array by finish time in ascending order
-    arr.sort((a, b) => a[1] - b[1]);
+    meetingIntervals.sort((firstInterval, secondInterval) => firstInterval[1] - secondInterval[1]);
 
-    // To track the result, start with the first meeting
-    const result = [];
-    result.push(arr[0]);
+    // To track the selected meetings, start with the first meeting
+    const selectedMeetings = [];
+    selectedMeetings.push(meetingIntervals[0]);
     
     // Track the finish time of the first selected meeting
-    let timeLimit = arr[0][1];
+    let lastEndTime = meetingIntervals[0][1];
     
     // Iterate through the remaining meetings
-    for (let i = 1; i < arr.length; i++) {
+    for (let intervalIndex = 1; intervalIndex < meetingIntervals.length; intervalIndex++) {
         // If the current meeting's start time is greater than the last selected meeting's finish time
-        if (arr[i][0] > timeLimit) {
-            result.push(arr[i]);
-            timeLimit = arr[i][1];
+        if (meetingIntervals[intervalIndex][0] > lastEndTime) {
+            selectedMeetings.push(meetingIntervals[intervalIndex]);
+            lastEndTime = meetingIntervals[intervalIndex][1];
         }
     }
     
-    return result; // Return the selected meetings
+    return selectedMeetings; // Return the selected meetings
 };
 
 // Input data (2D array: [start, finish])
-const meetings = [
+const meetingIntervals = [
     [1, 2], [3, 4], [0, 6], [5, 7], [8, 9], [5, 9]
 ];
 
 // Call the function and print the result
-const result = maxMeeting(meetings);
-console.log(result); // Output: [[1, 2], [3, 4], [5, 7], [8, 9]]
-console.log(result.length); // Output: 4
+const scheduledMeetings = getMaxMeetings(meetingIntervals);
+console.log(scheduledMeetings); // Output: [[1, 2], [3, 4], [5, 7], [8, 9]]
+console.log(scheduledMeetings.length); // Output: 4
 ```
 
 **Explanation**:
 
 - The meetings are represented as a 2D array where each sub-array has the start and finish times of the meeting.
-- We sort the meetings by their finish time (`arr.sort((a, b) => a[1] - b[1])`).
-- We select the first meeting and update the `timeLimit` to the finish time of that meeting.
-- For each subsequent meeting, if its start time is greater than the `timeLimit`, we select it and update the `timeLimit`.
+- We sort the meetings by their finish time (`meetingIntervals.sort((firstInterval, secondInterval) => firstInterval[1] - secondInterval[1])`).
+- We select the first meeting and update `lastEndTime` to the finish time of that meeting.
+- For each subsequent meeting, if its start time is greater than `lastEndTime`, we select it and update `lastEndTime`.
 - The final output will be the list of selected meetings.
 
 ---

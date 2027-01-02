@@ -2,13 +2,13 @@
 
 ```js
 /*
-Given two unsorted arrays arr1[] and arr2[], the task is to find the sum of elements of arr1[] 
-such that the number of elements less than or equal to them in arr2[] is maximum.
+Given two unsorted arrays firstArray[] and secondArray[], the task is to find the sum of elements of firstArray[] 
+such that the number of elements less than or equal to them in secondArray[] is maximum.
 
-Input: arr1[] = {1, 2, 3, 4, 7, 9}, arr2[] = {0, 1, 2, 1, 1, 4} 
+Input: firstArray[] = {1, 2, 3, 4, 7, 9}, secondArray[] = {0, 1, 2, 1, 1, 4} 
 Output: 20 
 
-arr1[i] Count
+firstArray[index] Count
 1 4
 2 5
 3 5
@@ -17,47 +17,47 @@ arr1[i] Count
 9 6
 Count for 4, 7 and 9 is maximum. 
 Hence, the resultant sum is 4 + 7 + 9 = 20.
-Input:arr1[] = {5, 10, 2, 6, 1, 8, 6, 12}, arr2[] = {6, 5, 11, 4, 2, 3, 7} 
+Input:firstArray[] = {5, 10, 2, 6, 1, 8, 6, 12}, secondArray[] = {6, 5, 11, 4, 2, 3, 7} 
 Output: 12 
 */
 
 // Javascript implementation of the approach
 
 // Function to return the required sum
-function findSumofEle(arr1, m, arr2, n) {
-  let MAX = 100000;
+function findSumOfMaxCoveredElements(firstArray, firstLength, secondArray, secondLength) {
+  let maxValueLimit = 100000;
 
-  // Creating hash array initially
+  // Creating frequency array initially
   // filled with zero
-  let hash = new Array(MAX);
+  let cumulativeFrequencies = new Array(maxValueLimit);
 
-  for (let i = 0; i < MAX; i++) hash[i] = 0;
+  for (let index = 0; index < maxValueLimit; index++) cumulativeFrequencies[index] = 0;
 
   // Calculate the frequency
-  // of elements of arr2[]
-  for (let i = 0; i < n; i++) hash[arr2[i]]++;
+  // of elements of secondArray[]
+  for (let index = 0; index < secondLength; index++) cumulativeFrequencies[secondArray[index]]++;
 
-  // Running sum of hash array such
-  // that hash[i] will give count of
+  // Running sum of frequency array such
+  // that cumulativeFrequencies[value] will give count of
   // elements less than or equal
-  // to i in arr2[]
-  for (let i = 1; i < MAX; i++) hash[i] = hash[i] + hash[i - 1];
+  // to value in secondArray[]
+  for (let valueIndex = 1; valueIndex < maxValueLimit; valueIndex++) cumulativeFrequencies[valueIndex] = cumulativeFrequencies[valueIndex] + cumulativeFrequencies[valueIndex - 1];
 
   // To store the maximum value of
   // the number of elements in
-  // arr2[] which are smaller
+  // secondArray[] which are smaller
   // than or equal to some
-  // element of arr1[]
-  let maximumFreq = 0;
-  for (let i = 0; i < m; i++) {
-    maximumFreq = Math.max(maximumFreq, hash[arr1[i]]);
+  // element of firstArray[]
+  let maximumFrequency = 0;
+  for (let index = 0; index < firstLength; index++) {
+    maximumFrequency = Math.max(maximumFrequency, cumulativeFrequencies[firstArray[index]]);
   }
 
-  // Calculate the sum of elements from arr1[]
+  // Calculate the sum of elements from firstArray[]
   // corresponding to maximum frequency
   let sumOfElements = 0;
-  for (let i = 0; i < m; i++) {
-    if (maximumFreq == hash[arr1[i]]) sumOfElements += arr1[i];
+  for (let index = 0; index < firstLength; index++) {
+    if (maximumFrequency == cumulativeFrequencies[firstArray[index]]) sumOfElements += firstArray[index];
   }
 
   // Return the required sum
@@ -65,70 +65,70 @@ function findSumofEle(arr1, m, arr2, n) {
 }
 
 // Driver code
-let arr1 = [2, 5, 6, 8];
-let arr2 = [4, 10];
-let m = arr1.length;
-let n = arr2.length;
+let firstArray = [2, 5, 6, 8];
+let secondArray = [4, 10];
+let firstLength = firstArray.length;
+let secondLength = secondArray.length;
 
-document.write(findSumofEle(arr1, m, arr2, n));
+document.write(findSumOfMaxCoveredElements(firstArray, firstLength, secondArray, secondLength));
 
 // This code is contributed by mohit kumar 29
 
 /****************************************** */
 // JavaScript implementation of the approach
-function lower_bound(arr, n, elem) {
-  for (var i = 0; i < n; i++) if (arr[i] >= elem) return i;
-  return n;
+function findLowerBoundIndex(sortedArray, arrayLength, targetValue) {
+  for (var index = 0; index < arrayLength; index++) if (sortedArray[index] >= targetValue) return index;
+  return arrayLength;
 }
 
 // Function to return the required sum
-function findSumofEle(arr1, m, arr2, n) {
+function findSumOfMaxCoveredElements(firstArray, firstLength, secondArray, secondLength) {
   // Variable to store the
   // maximum count of numbers
   // which are smaller than
   // any element
-  let maxi = -1000000;
+  let maxCoveredCount = -1000000;
   // Variable to store the answer
-  let ans = 0;
-  arr2.sort();
+  let totalSum = 0;
+  secondArray.sort();
 
-  for (var i = 0; i < m; i++) {
+  for (var index = 0; index < firstLength; index++) {
     // find the index of first element
-    // in arr2 which is greater than
-    // current element in arr1
-    var y = lower_bound(arr2, n, arr1[i] + 1);
+    // in secondArray which is greater than
+    // current element in firstArray
+    var coveredCount = findLowerBoundIndex(secondArray, secondLength, firstArray[index] + 1);
 
     // subtracting 1 to get the count of all smaller
     // elements
-    y = y - 1;
+    coveredCount = coveredCount - 1;
 
     // if the count of all such element
-    // is highest for this element in arr1
+    // is highest for this element in firstArray
     // then it will be the answer
-    if (y > maxi) {
-      maxi = y;
-      ans = arr1[i];
+    if (coveredCount > maxCoveredCount) {
+      maxCoveredCount = coveredCount;
+      totalSum = firstArray[index];
     }
 
     // if count of all such element is
     // equal to highest for this element
-    // in arr1 then add this element also in answer
-    else if (y == maxi) {
-      ans += arr1[i];
+    // in firstArray then add this element also in answer
+    else if (coveredCount == maxCoveredCount) {
+      totalSum += firstArray[index];
     }
   }
 
   // Return the answer
-  return ans;
+  return totalSum;
 }
 
 // Driver code
-let arr1 = [5, 10, 2, 6, 1, 8, 6, 12];
-let arr2 = [6, 5, 11, 4, 2, 3, 7];
-let m = arr1.length;
-let n = arr2.length;
+let firstArray = [5, 10, 2, 6, 1, 8, 6, 12];
+let secondArray = [6, 5, 11, 4, 2, 3, 7];
+let firstLength = firstArray.length;
+let secondLength = secondArray.length;
 
-console.log(findSumofEle(arr1, m, arr2, n));
+console.log(findSumOfMaxCoveredElements(firstArray, firstLength, secondArray, secondLength));
 
 // This code is contributed by phasing17
 ```

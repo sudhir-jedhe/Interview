@@ -13,51 +13,52 @@
 // JavaScript code for the above approach
 
 // Function to find the total possible pairs
-function go(ar, N, K) {
+function countValidPairs(numbers, arrayLength, targetSum) {
   // Stores the count of odd & even
   // elements in the array
-  let odds = 0,
-    evens = 0;
-  for (let i = 0; i < N; i++) {
-    if (ar[i] & 1) odds++;
-    else evens++;
+  let oddCount = 0,
+    evenCount = 0;
+  for (let index = 0; index < arrayLength; index++) {
+    if (numbers[index] & 1) oddCount++;
+    else evenCount++;
   }
 
   // Total pairs
-  let ans = odds / 2 + evens / 2;
+  let pairCount = oddCount / 2 + evenCount / 2;
 
   // If number of both odds & even
   // elements are odd
-  if (odds & 1 && evens & 1) {
-    let occ = new Map();
-    for (let i = 0; i < N; i++) {
-      if (occ.has(arr[i])) occ.set(ar[i], occ.get(arr[i]) + 1);
-      else occ.set(arr[i], 1);
+  if (oddCount & 1 && evenCount & 1) {
+    let valueCounts = new Map();
+    for (let index = 0; index < arrayLength; index++) {
+      if (valueCounts.has(numbers[index]))
+        valueCounts.set(numbers[index], valueCounts.get(numbers[index]) + 1);
+      else valueCounts.set(numbers[index], 1);
     }
 
     // Check if there exists a pair
     // with different parity &
-    // sum equals to K
-    for (let i = 0; i < N; i++) {
-      if (occ.has(K - ar[i])) {
+    // sum equals to targetSum
+    for (let index = 0; index < arrayLength; index++) {
+      if (valueCounts.has(targetSum - numbers[index])) {
         if (
-          (ar[i] & 1 && !((K - ar[i]) & 1)) ||
-          (!(ar[i] & 1) && (K - ar[i]) & 1)
+          (numbers[index] & 1 && !((targetSum - numbers[index]) & 1)) ||
+          (!(numbers[index] & 1) && (targetSum - numbers[index]) & 1)
         ) {
-          ans++;
+          pairCount++;
           break;
         }
       }
     }
   }
 
-  document.write(ans + "<br");
+  document.write(pairCount + "<br");
 }
 
 // Driver Code
 
-let N = 6,
-  K = 7;
-let arr = [1, 2, 3, 4, 5, 6];
-go(arr, N, K);
+let arrayLength = 6,
+  targetSum = 7;
+let inputNumbers = [1, 2, 3, 4, 5, 6];
+countValidPairs(inputNumbers, arrayLength, targetSum);
 ```

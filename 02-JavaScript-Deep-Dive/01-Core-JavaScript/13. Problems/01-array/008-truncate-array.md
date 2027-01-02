@@ -11,50 +11,50 @@ All three can reduce the number of elements, but they behave differently.
 ## **1. Using&#x20;**`length`**&#x20;property**
 
 ```javascript
-const num = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-num.length = 3;
+numbers.length = 3;
 
-console.log(num);
+console.log(numbers);
 // [1, 2, 3]
 ```
 
 **Explanation:**
 
-- `num.length` represents the array's current length.
+- `numbers.length` represents the array's current length.
 - Setting it to `3` removes elements from index `3` onward.
 - This modifies the original array.
 
 You can also clear the array:
 
 ```javascript
-const num = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-num.length = 0;
+numbers.length = 0;
 
-console.log(num);
+console.log(numbers);
 // []
 ```
 
 **Important:** Setting `length` to a smaller value truncates the array. Setting it to a larger value creates empty slots (sparse elements).
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-arr.length = 5;
+numbers.length = 5;
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3, <2 empty items>]
 ```
 
 ## **2. Using&#x20;**`splice()`
 
 ```javascript
-const num = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-num.splice(4);
+numbers.splice(4);
 
-console.log(num);
+console.log(numbers);
 // [1, 2, 3, 4]
 ```
 
@@ -69,7 +69,7 @@ array.splice(start, deleteCount, ...items);
 In your example:
 
 ```javascript
-num.splice(4);
+numbers.splice(4);
 ```
 
 - Starts deleting at index `4`.
@@ -79,34 +79,34 @@ num.splice(4);
 More examples:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
 // Remove everything from index 3.
-arr.splice(3);
+numbers.splice(3);
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3]
 ```
 
 Remove only two elements:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-arr.splice(2, 2);
+numbers.splice(2, 2);
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 5, 6]
 ```
 
 ## **3. Using&#x20;**`slice()`
 
 ```javascript
-let arr = ["Geeksforgeeks", "Geek", "GFG", "gfg", "G"];
+let words = ["Geeksforgeeks", "Geek", "GFG", "gfg", "G"];
 
-arr = arr.slice(0, 2);
+words = words.slice(0, 2);
 
-console.log(arr);
+console.log(words);
 // ["Geeksforgeeks", "Geek"]
 ```
 
@@ -126,12 +126,12 @@ array.slice(start, end);
 For example:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-const result = arr.slice(0, 3);
+const truncatedNumbers = numbers.slice(0, 3);
 
-console.log(result); // [1, 2, 3]
-console.log(arr); // [1, 2, 3, 4, 5, 6]
+console.log(truncatedNumbers); // [1, 2, 3]
+console.log(numbers); // [1, 2, 3, 4, 5, 6]
 ```
 
 ## **4. Comparison of all three approaches**
@@ -150,22 +150,22 @@ console.log(arr); // [1, 2, 3, 4, 5, 6]
 You can also truncate an array from the beginning using `shift()` or `splice()`.
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-arr.splice(0, 2);
+numbers.splice(0, 2);
 
-console.log(arr);
+console.log(numbers);
 // [3, 4, 5]
 ```
 
 Or use `slice()`:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-const result = arr.slice(2);
+const remainingNumbers = numbers.slice(2);
 
-console.log(result);
+console.log(remainingNumbers);
 // [3, 4, 5]
 ```
 
@@ -176,8 +176,8 @@ console.log(result);
 3. How can you truncate an array without modifying the original?
 4. What happens when you increase the array's `length`?
 5. How can you remove the last three elements using `splice()`?
-6. What is the difference between `delete arr[2]` and `arr.splice(2, 1)`?
-7. Why is `const arr` still allowed to use `arr.length = 3`?
+6. What is the difference between `delete numbers[2]` and `numbers.splice(2, 1)`?
+7. Why is `const numbers` still allowed to use `numbers.length = 3`?
 8. What is a sparse array, and how does truncating or extending `length` affect it?
 
 **Interview takeaway:** Use `length` for direct truncation, `splice()` for in-place removal, and `slice()` when you need a new truncated array without modifying the original.&#x20;
@@ -191,12 +191,12 @@ Let's understand each question with examples, code, and important interview poin
 It removes all elements from the array and makes its length zero.
 
 ```javascript
-const arr = [10, 20, 30, 40];
+const numbers = [10, 20, 30, 40];
 
-arr.length = 0;
+numbers.length = 0;
 
-console.log(arr); // []
-console.log(arr.length); // 0
+console.log(numbers); // []
+console.log(numbers.length); // 0
 ```
 
 **Important points:**
@@ -209,20 +209,20 @@ console.log(arr.length); // 0
 Example:
 
 ```javascript
-const arr = [1, 2, 3];
-const another = arr;
+const numbers = [1, 2, 3];
+const sharedReference = numbers;
 
-arr.length = 0;
+numbers.length = 0;
 
-console.log(arr); // []
-console.log(another); // []
-console.log(arr === another); // true
+console.log(numbers); // []
+console.log(sharedReference); // []
+console.log(numbers === sharedReference); // true
 ```
 
 **Interview question:** How can you clear an array while preserving its reference?
 
 ```javascript
-arr.length = 0;
+numbers.length = 0;
 ```
 
 This is useful when multiple parts of an application share the same array reference.
@@ -240,28 +240,28 @@ This is useful when multiple parts of an application share the same array refere
 ### `splice()`**&#x20;example**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-const removed = arr.splice(1, 2);
+const removedNumbers = numbers.splice(1, 2);
 
-console.log(arr);
+console.log(numbers);
 // [10, 40, 50]
 
-console.log(removed);
+console.log(removedNumbers);
 // [20, 30]
 ```
 
 ### `slice()`**&#x20;example**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-const result = arr.slice(1, 3);
+const extractedNumbers = numbers.slice(1, 3);
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 30, 40, 50]
 
-console.log(result);
+console.log(extractedNumbers);
 // [20, 30]
 ```
 
@@ -275,22 +275,22 @@ console.log(result);
 Use `slice()`.
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-const result = arr.slice(0, 3);
+const truncatedNumbers = numbers.slice(0, 3);
 
-console.log(result);
+console.log(truncatedNumbers);
 // [1, 2, 3]
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3, 4, 5, 6]
 ```
 
 ### **Reusable function**
 
 ```javascript
-function truncateArray(arr, size) {
-  return arr.slice(0, size);
+function truncateArray(items, maxLength) {
+  return items.slice(0, maxLength);
 }
 
 console.log(truncateArray([1, 2, 3, 4, 5], 3));
@@ -304,8 +304,8 @@ By default, `slice()` supports negative indexes, which count from the end.
 If the requirement is to treat negative sizes as zero:
 
 ```javascript
-function truncateArray(arr, size) {
-  return arr.slice(0, Math.max(0, size));
+function truncateArray(items, maxLength) {
+  return items.slice(0, Math.max(0, maxLength));
 }
 
 console.log(truncateArray([1, 2, 3, 4], -2));
@@ -317,14 +317,14 @@ console.log(truncateArray([1, 2, 3, 4], -2));
 Increasing the length creates empty slots, also called **holes**.
 
 ```javascript
-const arr = [10, 20, 30];
+const numbers = [10, 20, 30];
 
-arr.length = 5;
+numbers.length = 5;
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 30, <2 empty items>]
 
-console.log(arr.length);
+console.log(numbers.length);
 // 5
 ```
 
@@ -333,19 +333,19 @@ These empty slots are not actual elements containing `undefined`.
 Let's compare:
 
 ```javascript
-const arr1 = [10, , 30];
+const arrayWithHole = [10, , 30];
 
-const arr2 = [10, undefined, 30];
+const arrayWithUndefined = [10, undefined, 30];
 
-console.log(1 in arr1); // false
-console.log(1 in arr2); // true
+console.log(1 in arrayWithHole); // false
+console.log(1 in arrayWithUndefined); // true
 ```
 
 Both return `undefined` when accessed at index 1:
 
 ```javascript
-console.log(arr1[1]); // undefined
-console.log(arr2[1]); // undefined
+console.log(arrayWithHole[1]); // undefined
+console.log(arrayWithUndefined[1]); // undefined
 ```
 
 But their property existence differs.
@@ -357,11 +357,11 @@ But their property existence differs.
 Use a negative starting index.
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-arr.splice(-3);
+numbers.splice(-3);
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3]
 ```
 
@@ -374,31 +374,31 @@ Why?
 Another approach:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-arr.splice(arr.length - 3, 3);
+numbers.splice(numbers.length - 3, 3);
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3]
 ```
 
 Both modify the original array.
 
-## **6. What is the difference between&#x20;**`delete arr[2]`**&#x20;and&#x20;**`arr.splice(2, 1)`**?**
+## **6. What is the difference between&#x20;**`delete numbers[2]`**&#x20;and&#x20;**`numbers.splice(2, 1)`**?**
 
 This is an important JavaScript interview question.
 
 ### **Using&#x20;**`delete`
 
 ```javascript
-const arr = [10, 20, 30, 40];
+const numbers = [10, 20, 30, 40];
 
-delete arr[2];
+delete numbers[2];
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, empty, 40]
 
-console.log(arr.length);
+console.log(numbers.length);
 // 4
 ```
 
@@ -407,14 +407,14 @@ console.log(arr.length);
 ### **Using&#x20;**`splice()`
 
 ```javascript
-const arr = [10, 20, 30, 40];
+const numbers = [10, 20, 30, 40];
 
-arr.splice(2, 1);
+numbers.splice(2, 1);
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 40]
 
-console.log(arr.length);
+console.log(numbers.length);
 // 3
 ```
 
@@ -422,28 +422,28 @@ console.log(arr.length);
 
 ### **Comparison**
 
-| Feature                  | `delete arr[2]` | `splice(2, 1)`          |
-| ------------------------ | --------------- | ----------------------- |
-| Removes element property | Yes             | Yes                     |
-| Reduces length           | No              | Yes                     |
-| Shifts elements          | No              | Yes                     |
-| Creates a hole           | Yes             | No                      |
-| Returns removed value    | Boolean         | Array of removed values |
+| Feature                  | `delete numbers[2]` | `splice(2, 1)`          |
+| ------------------------ | ------------------- | ----------------------- |
+| Removes element property | Yes                 | Yes                     |
+| Reduces length           | No                  | Yes                     |
+| Shifts elements          | No                  | Yes                     |
+| Creates a hole           | Yes                 | No                      |
+| Returns removed value    | Boolean             | Array of removed values |
 
 **Interview takeaway:** Use `splice()` when you want to remove an array element and maintain a dense array.
 
-## **7. Why is&#x20;**`const arr`**&#x20;still allowed to use&#x20;**`arr.length = 3`**?**
+## **7. Why is&#x20;**`const numbers`**&#x20;still allowed to use&#x20;**`numbers.length = 3`**?**
 
 Because `const` prevents reassignment of the variable, not modification of the object it references.
 
 Example:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-arr.length = 3;
+numbers.length = 3;
 
-console.log(arr);
+console.log(numbers);
 // [1, 2, 3]
 ```
 
@@ -452,9 +452,9 @@ This is allowed because we are modifying the existing array.
 But reassignment is not allowed:
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-arr = [4, 5, 6];
+numbers = [4, 5, 6];
 // TypeError: Assignment to constant variable
 ```
 
@@ -462,17 +462,17 @@ arr = [4, 5, 6];
 
 ```javascript
 // let allows reassignment.
-let arr1 = [1, 2, 3];
+let mutableNumbers = [1, 2, 3];
 
-arr1 = [4, 5, 6]; // Allowed
+mutableNumbers = [4, 5, 6]; // Allowed
 
 // const prevents reassignment.
-const arr2 = [1, 2, 3];
+const constantNumbers = [1, 2, 3];
 
-arr2.push(4); // Allowed
-arr2.length = 2; // Allowed
+constantNumbers.push(4); // Allowed
+constantNumbers.length = 2; // Allowed
 
-// arr2 = [4, 5]; // Not allowed
+// constantNumbers = [4, 5]; // Not allowed
 ```
 
 **Remember:**
@@ -488,15 +488,15 @@ A sparse array is an array containing missing indexes (holes).
 ### **Creating a sparse array**
 
 ```javascript
-const arr = [];
+const sparseArray = [];
 
-arr[0] = 10;
-arr[3] = 40;
+sparseArray[0] = 10;
+sparseArray[3] = 40;
 
-console.log(arr);
+console.log(sparseArray);
 // [10, empty × 2, 40]
 
-console.log(arr.length);
+console.log(sparseArray.length);
 // 4
 ```
 
@@ -505,11 +505,11 @@ Indexes 1 and 2 do not exist.
 ### **Increasing length**
 
 ```javascript
-const arr = [10, 20];
+const numbers = [10, 20];
 
-arr.length = 5;
+numbers.length = 5;
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, empty × 3]
 ```
 
@@ -518,11 +518,11 @@ Increasing length creates holes.
 ### **Decreasing length**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-arr.length = 2;
+numbers.length = 2;
 
-console.log(arr);
+console.log(numbers);
 // [10, 20]
 ```
 
@@ -533,18 +533,18 @@ Decreasing length removes elements at indexes 2 and above, including any holes.
 Sparse arrays behave differently with different methods.
 
 ```javascript
-const arr = [10, , 30];
+const sparseArray = [10, , 30];
 
-console.log(arr.map((x) => x * 2));
+console.log(sparseArray.map((element) => element * 2));
 // [20, empty, 60]
 
-console.log(arr.filter((x) => true));
+console.log(sparseArray.filter((element) => true));
 // [10, 30]
 
-console.log(arr.find((x) => x === undefined));
+console.log(sparseArray.find((element) => element === undefined));
 // undefined
 
-console.log([...arr]);
+console.log([...sparseArray]);
 // [10, undefined, 30]
 ```
 
@@ -575,7 +575,7 @@ console.log([...arr]);
 
 **Array interview quiz**
 
-**1. What is the result of \`const a=[1,2,3]; a.length=5; console.log(2 in a)\`?**
+**1. What is the result of \`const numbers=[1,2,3]; numbers.length=5; console.log(2 in numbers)\`?**
 
 true
 
@@ -583,7 +583,7 @@ false
 
 undefined
 
-**2. What does \`delete arr[1]\` do?**
+**2. What does \`delete numbers[1]\` do?**
 
 Shifts remaining elements
 
@@ -609,4 +609,4 @@ Only with push()
 
 Check answers
 
-One correction to keep in mind: in the first quiz question, index 2 already exists in `[1, 2, 3]`. Increasing its length to 5 does not remove that element, so `2 in a` is true.
+One correction to keep in mind: in the first quiz question, index 2 already exists in `[1, 2, 3]`. Increasing its length to 5 does not remove that element, so `2 in numbers` is true.

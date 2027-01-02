@@ -4,7 +4,7 @@ Your code demonstrates the implementation of a **coalesce function**, similar to
 
 The purpose is to return the first argument that is neither `null` nor `undefined`.
 
-Let's understand all four examples, including an important issue in your `yearlyIncome()` implementation.
+Let's understand all four examples, including an important issue in your `calculateYearlyIncome()` implementation.
 
 ## **1. Problem statement**
 
@@ -31,9 +31,9 @@ Your first implementation:
 
 ```javascript
 function coalesce() {
-  for (let i = 0; i < arguments.length; i++) {
-    if (arguments[i] != null) {
-      return arguments[i];
+  for (let argumentIndex = 0; argumentIndex < arguments.length; argumentIndex++) {
+    if (arguments[argumentIndex] != null) {
+      return arguments[argumentIndex];
     }
   }
 }
@@ -50,12 +50,12 @@ The `arguments` object is an array-like object available inside traditional func
 It contains all arguments passed to the function.
 
 ```javascript
-function demo() {
+function inspectArguments() {
   console.log(arguments);
   console.log(arguments.length);
 }
 
-demo("Hello", 10, true);
+inspectArguments("Hello", 10, true);
 ```
 
 Conceptually:
@@ -72,7 +72,7 @@ Conceptually:
 ### **Important condition**
 
 ```javascript
-arguments[i] != null;
+arguments[argumentIndex] != null;
 ```
 
 This uses loose inequality intentionally.
@@ -132,10 +132,10 @@ First
 Your second implementation:
 
 ```javascript
-const coalesceES6 = (...args) =>
-  args.find((_) => ![null, undefined].includes(_));
+const coalesceWithRest = (...candidates) =>
+  candidates.find((candidate) => ![null, undefined].includes(candidate));
 
-console.log(coalesceES6(null, undefined, "Value One", 1, 2, 3, null));
+console.log(coalesceWithRest(null, undefined, "Value One", 1, 2, 3, null));
 
 // Value One
 ```
@@ -147,23 +147,23 @@ There are two important concepts here.
 **A. Rest parameters**
 
 ```javascript
-(...args)
+(...candidates)
 ```
 
 Rest parameters collect all arguments into a real array.
 
 ```javascript
-function demo(...args) {
-  console.log(Array.isArray(args)); // true
+function logRestArguments(...candidates) {
+  console.log(Array.isArray(candidates)); // true
 }
 
-demo(10, 20, 30);
+logRestArguments(10, 20, 30);
 ```
 
 **B. Array.find()**
 
 ```javascript
-args.find(callback);
+candidates.find(callback);
 ```
 
 `find()` returns the first element for which the callback returns `true`.
@@ -171,7 +171,7 @@ args.find(callback);
 Your condition:
 
 ```javascript
-![null, undefined].includes(_);
+![null, undefined].includes(candidate);
 ```
 
 Checks whether the current value is neither `null` nor `undefined`.
@@ -195,7 +195,8 @@ After applying `!`:
 You don't need to create a temporary array for every callback execution.
 
 ```javascript
-const coalesce = (...args) => args.find((value) => value != null);
+const coalesce = (...candidates) =>
+  candidates.find((candidate) => candidate != null);
 ```
 
 This is shorter and easier to understand.
@@ -232,10 +233,11 @@ const products = [
   },
 ];
 
-const coalesce = (...args) => args.find((value) => value != null);
+const coalesce = (...candidates) =>
+  candidates.find((candidate) => candidate != null);
 
-function displayProdCat(products) {
-  for (const product of products) {
+function displayProductCatalog(productList) {
+  for (const product of productList) {
     console.log(`ID = ${product.id}`);
     console.log(`Description = ${product.desc}`);
 
@@ -245,7 +247,7 @@ function displayProdCat(products) {
   }
 }
 
-displayProdCat(products);
+displayProductCatalog(products);
 ```
 
 ### **Explanation**
@@ -323,15 +325,17 @@ const incomeFigures = {
   monthWise: [1200, , 600, 2100, , 329, 1490, , 780, 980, , 1210],
 };
 
-const coalesce = (...args) => args.find((value) => value != null);
+const coalesce = (...candidates) =>
+  candidates.find((candidate) => candidate != null);
 
-function yearlyIncome(incomeFig) {
-  return incomeFig.monthWise.reduce(
-    (total, inc) => total + coalesce(inc, incomeFig.default),
+function calculateYearlyIncome(incomeData) {
+  return incomeData.monthWise.reduce(
+    (runningTotal, monthlyIncome) =>
+      runningTotal + coalesce(monthlyIncome, incomeData.default),
   );
 }
 
-console.log(yearlyIncome(incomeFigures));
+console.log(calculateYearlyIncome(incomeFigures));
 ```
 
 ### **Step 1: Understand the sparse array**
@@ -401,10 +405,10 @@ Empty positions are sparse holes, not explicitly stored undefined values.
 Notice:
 
 ```javascript
-const arr = [1200, , 600];
+const monthlyIncomes = [1200, , 600];
 
-console.log(arr.length); // 3
-console.log(1 in arr); // false
+console.log(monthlyIncomes.length); // 3
+console.log(1 in monthlyIncomes); // false
 ```
 
 Index `1` does not contain an actual property.
@@ -433,14 +437,14 @@ Because `reduce()` skips missing array indexes.
 For example:
 
 ```javascript
-const arr = [100, , 300];
+const sampleIncomes = [100, , 300];
 
-const result = arr.reduce((total, value) => {
-  console.log(value);
-  return total + coalesce(value, 1000);
+const totalIncome = sampleIncomes.reduce((runningTotal, currentIncome) => {
+  console.log(currentIncome);
+  return runningTotal + coalesce(currentIncome, 1000);
 });
 
-console.log(result);
+console.log(totalIncome);
 ```
 
 Output:
@@ -461,9 +465,10 @@ Therefore, your original yearly income calculation ignores all sparse months.
 If the intention is to use the default income for every missing month, explicitly iterate through all 12 positions.
 
 ```javascript
-function yearlyIncome(incomeFig) {
-  return incomeFig.monthWise.reduce(
-    (total, inc) => total + coalesce(inc, incomeFig.default),
+function calculateYearlyIncome(incomeData) {
+  return incomeData.monthWise.reduce(
+    (runningTotal, monthlyIncome) =>
+      runningTotal + coalesce(monthlyIncome, incomeData.default),
     0,
   );
 }
@@ -474,13 +479,13 @@ However, this still skips sparse holes.
 A correct solution is:
 
 ```javascript
-function yearlyIncome(incomeFig) {
-  return Array.from({ length: 12 }, (_, index) =>
-    coalesce(incomeFig.monthWise[index], incomeFig.default),
-  ).reduce((total, income) => total + income, 0);
+function calculateYearlyIncome(incomeData) {
+  return Array.from({ length: 12 }, (_unusedElement, monthIndex) =>
+    coalesce(incomeData.monthWise[monthIndex], incomeData.default),
+  ).reduce((runningTotal, monthlyIncome) => runningTotal + monthlyIncome, 0);
 }
 
-console.log(yearlyIncome(incomeFigures));
+console.log(calculateYearlyIncome(incomeFigures));
 ```
 
 Here, `Array.from()` creates 12 positions and calls the mapping function for every position.
@@ -510,7 +515,7 @@ Corrected yearly income
 
 ## **6. Comparison:&#x20;**`arguments`**, Rest Parameters,&#x20;**`find()`**&#x20;and&#x20;**`??`
 
-| Feature                   | `arguments` | Rest `...args`  | `find()`            | `??`                      |
+| Feature                   | `arguments` | Rest `...candidates` | `find()`            | `??`                      |
 | ------------------------- | ----------- | --------------- | ------------------- | ------------------------- |
 | Available since           | ES3         | ES6             | ES6                 | ES2020                    |
 | Array or array-like       | Array-like  | Array           | Array method        | Operator                  |
@@ -540,8 +545,8 @@ Unlike your custom function, `??` directly handles only two operands at a time.
 I recommend this implementation:
 
 ```javascript
-function coalesce(...args) {
-  return args.find((value) => value != null);
+function coalesce(...candidates) {
+  return candidates.find((candidate) => candidate != null);
 }
 
 console.log(coalesce(null, undefined, 0, 10));
@@ -619,7 +624,7 @@ undefined
 
 **4. What is the output?**
 
-[10, , 30].reduce((a,b) => a+b, 0)
+[10, , 30].reduce((accumulator, currentValue) => accumulator + currentValue, 0)
 
 40
 
@@ -629,7 +634,7 @@ NaN
 
 **5. What is the output?**
 
-[10, , 30].find((v,i) => i === 1)
+[10, , 30].find((currentValue, elementIndex) => elementIndex === 1)
 
 undefined
 
@@ -718,10 +723,10 @@ console.log(isNotNullish(undefined)); // false
 A coalesce function returns `undefined` if no non-nullish argument is found.
 
 ```javascript
-function coalesce(...args) {
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] != null) {
-      return args[i];
+function coalesce(...candidates) {
+  for (let candidateIndex = 0; candidateIndex < candidates.length; candidateIndex++) {
+    if (candidates[candidateIndex] != null) {
+      return candidates[candidateIndex];
     }
   }
 
@@ -747,44 +752,50 @@ Note: A JavaScript function also returns `undefined` implicitly if it reaches it
 
 | Feature            | `arguments`                  | Rest parameters      |
 | ------------------ | ---------------------------- | -------------------- |
-| Syntax             | Built into regular functions | `...args`            |
+| Syntax             | Built into regular functions | `...candidates`      |
 | Type               | Array-like object            | Array                |
 | Array methods      | Not directly available       | Available            |
 | Contains arguments | All passed arguments         | Remaining parameters |
 | Arrow functions    | Not available                | Available            |
-| Access             | `arguments[0]`               | `args[0]`            |
+| Access             | `arguments[0]`               | `candidates[0]`      |
 
 Example using `arguments`:
 
 ```javascript
-function sum() {
-  let total = 0;
+function calculateSum() {
+  let runningTotal = 0;
 
-  for (let i = 0; i < arguments.length; i++) {
-    total += arguments[i];
+  for (let argumentIndex = 0; argumentIndex < arguments.length; argumentIndex++) {
+    runningTotal += arguments[argumentIndex];
   }
 
-  return total;
+  return runningTotal;
 }
 
-console.log(sum(10, 20, 30)); // 60
+console.log(calculateSum(10, 20, 30)); // 60
 ```
 
 Example using rest parameters:
 
 ```javascript
-function sum(...args) {
-  return args.reduce((total, value) => total + value, 0);
+function calculateSum(...numbers) {
+  return numbers.reduce(
+    (runningTotal, currentNumber) => runningTotal + currentNumber,
+    0,
+  );
 }
 
-console.log(sum(10, 20, 30)); // 60
+console.log(calculateSum(10, 20, 30)); // 60
 ```
 
 `arguments` is not available inside arrow functions:
 
 ```javascript
-const sum = (...args) => {
-  return args.reduce((total, value) => total + value, 0);
+const calculateSum = (...numbers) => {
+  return numbers.reduce(
+    (runningTotal, currentNumber) => runningTotal + currentNumber,
+    0,
+  );
 };
 ```
 
@@ -796,8 +807,8 @@ They are created differently by JavaScript.
 - Rest parameters collect remaining arguments into a genuine Array.
 
 ```javascript
-function example(...args) {
-  console.log(Array.isArray(args)); // true
+function checkRestArray(...inputValues) {
+  console.log(Array.isArray(inputValues)); // true
   console.log(Array.isArray(arguments)); // true in modern JavaScript?
 }
 ```
@@ -807,12 +818,12 @@ Correction to the second comment: `Array.isArray(arguments)` is **false**. `argu
 You can convert it:
 
 ```javascript
-function example() {
-  const args1 = Array.from(arguments);
-  const args2 = [...arguments];
+function convertArgumentsToArray() {
+  const fromArray = Array.from(arguments);
+  const spreadArray = [...arguments];
 
-  console.log(Array.isArray(args1)); // true
-  console.log(Array.isArray(args2)); // true
+  console.log(Array.isArray(fromArray)); // true
+  console.log(Array.isArray(spreadArray)); // true
 }
 ```
 
@@ -825,12 +836,12 @@ Why does the distinction matter? Rest parameters support methods such as `.map()
 ```javascript
 const numbers = [10, , 30];
 
-const result = numbers.find((value, index) => {
+const firstHoleValue = numbers.find((value, index) => {
   console.log(index, value);
   return value === undefined;
 });
 
-console.log(result); // undefined
+console.log(firstHoleValue); // undefined
 ```
 
 The callback runs for indexes `0`, `1`, and `2`.
@@ -888,8 +899,8 @@ Use a normal loop and `arguments`.
 
 ```javascript
 function coalesce() {
-  for (let i = 0; i < arguments.length; i++) {
-    const value = arguments[i];
+  for (let argumentIndex = 0; argumentIndex < arguments.length; argumentIndex++) {
+    const value = arguments[argumentIndex];
 
     if (value !== null && value !== undefined) {
       return value;
@@ -908,9 +919,9 @@ You can also use the shorter nullish check:
 
 ```javascript
 function coalesce() {
-  for (let i = 0; i < arguments.length; i++) {
-    if (arguments[i] != null) {
-      return arguments[i];
+  for (let argumentIndex = 0; argumentIndex < arguments.length; argumentIndex++) {
+    if (arguments[argumentIndex] != null) {
+      return arguments[argumentIndex];
     }
   }
 
@@ -936,7 +947,7 @@ function expensiveFallback() {
   return "Default";
 }
 
-const result = coalesce("Available", expensiveFallback());
+const selectedValue = coalesce("Available", expensiveFallback());
 // Fallback executed even though "Available" is already valid.
 ```
 
@@ -946,8 +957,8 @@ To avoid unnecessary work, pass functions (thunks) instead.
 
 ```javascript
 function lazyCoalesce(...getters) {
-  for (let i = 0; i < getters.length; i++) {
-    const value = getters[i]();
+  for (let getterIndex = 0; getterIndex < getters.length; getterIndex++) {
+    const value = getters[getterIndex]();
 
     if (value != null) {
       return value;
@@ -966,26 +977,26 @@ function expensiveFallback() {
   return "Default";
 }
 
-const result = lazyCoalesce(
+const selectedValue = lazyCoalesce(
   () => "Available",
   () => expensiveFallback(),
   () => "Another fallback",
 );
 
-console.log(result); // Available
+console.log(selectedValue); // Available
 // Fallback executed is NOT printed.
 ```
 
 If the first getter returns `null` or `undefined`, the next getter is evaluated.
 
 ```javascript
-const result = lazyCoalesce(
+const resolvedValue = lazyCoalesce(
   () => null,
   () => undefined,
   () => "Final value",
 );
 
-console.log(result); // Final value
+console.log(resolvedValue); // Final value
 ```
 
 **Important design decision:** This version expects every argument to be a function. That avoids ambiguity when the actual value you want to return is itself a function.
@@ -999,12 +1010,12 @@ Array methods such as `reduce()` check whether an index exists before invoking t
 ```javascript
 const numbers = [10, , 30];
 
-const result = numbers.reduce((total, value) => {
-  console.log(value);
-  return total + value;
+const totalSum = numbers.reduce((runningTotal, currentValue) => {
+  console.log(currentValue);
+  return runningTotal + currentValue;
 }, 0);
 
-console.log(result);
+console.log(totalSum);
 ```
 
 Output:
@@ -1022,9 +1033,9 @@ Compare:
 ```javascript
 const numbers = [10, undefined, 30];
 
-const result = numbers.reduce((total, value) => {
-  console.log(value);
-  return total;
+const finalTotal = numbers.reduce((runningTotal, currentValue) => {
+  console.log(currentValue);
+  return runningTotal;
 }, 0);
 ```
 
@@ -1039,25 +1050,25 @@ Use `Object.hasOwn()`.
 A missing property and an explicitly assigned `undefined` value behave similarly when you simply read them:
 
 ```javascript
-const arr = [10, undefined, 30];
+const values = [10, undefined, 30];
 
-console.log(arr[1]); // undefined
+console.log(values[1]); // undefined
 
-delete arr[1];
+delete values[1];
 
-console.log(arr[1]); // undefined
+console.log(values[1]); // undefined
 ```
 
 But they are different internally.
 
 ```javascript
-const arr = [10, undefined, 30];
+const values = [10, undefined, 30];
 
-console.log(Object.hasOwn(arr, 1)); // true
+console.log(Object.hasOwn(values, 1)); // true
 
-delete arr[1];
+delete values[1];
 
-console.log(Object.hasOwn(arr, 1)); // false
+console.log(Object.hasOwn(values, 1)); // false
 ```
 
 `Object.hasOwn()` tells us whether the array itself owns that property, regardless of its value.
@@ -1065,34 +1076,34 @@ console.log(Object.hasOwn(arr, 1)); // false
 **Practical implementation:**
 
 ```javascript
-function getArrayValue(arr, index) {
-  if (!Object.hasOwn(arr, index)) {
+function getArrayValue(values, index) {
+  if (!Object.hasOwn(values, index)) {
     return "MISSING";
   }
 
-  if (arr[index] === undefined) {
+  if (values[index] === undefined) {
     return "EXPLICIT UNDEFINED";
   }
 
-  return arr[index];
+  return values[index];
 }
 
-const arr = [10, undefined, 30];
+const values = [10, undefined, 30];
 
-console.log(getArrayValue(arr, 1));
+console.log(getArrayValue(values, 1));
 // EXPLICIT UNDEFINED
 
-delete arr[1];
+delete values[1];
 
-console.log(getArrayValue(arr, 1));
+console.log(getArrayValue(values, 1));
 // MISSING
 ```
 
-| Expression                  | What it checks                   |
-| --------------------------- | -------------------------------- |
-| `arr[index]`                | Reads the value                  |
-| `index in arr`              | Checks own or inherited property |
-| `Object.hasOwn(arr, index)` | Checks only an own property      |
+| Expression                     | What it checks                   |
+| ------------------------------ | -------------------------------- |
+| `values[index]`                | Reads the value                  |
+| `index in values`              | Checks own or inherited property |
+| `Object.hasOwn(values, index)` | Checks only an own property      |
 
 **Interview takeaway:** Use `Object.hasOwn()` when you need to distinguish an explicit `undefined` from an absent property.
 
@@ -1196,17 +1207,17 @@ console.log(user?.profile?.name || "Guest"); // Guest
 Consider:
 
 ```javascript
-const arr = [10, , 30];
+const sparseNumbers = [10, , 30];
 
 Array.prototype[1] = 20;
 
-console.log(arr.find((value) => value === 20)); // 20
+console.log(sparseNumbers.find((value) => value === 20)); // 20
 
-const result = arr.reduce((total, value) => {
-  return total + value;
+const totalSum = sparseNumbers.reduce((runningTotal, currentNumber) => {
+  return runningTotal + currentNumber;
 }, 0);
 
-console.log(result); // 60
+console.log(totalSum); // 60
 
 delete Array.prototype[1];
 ```

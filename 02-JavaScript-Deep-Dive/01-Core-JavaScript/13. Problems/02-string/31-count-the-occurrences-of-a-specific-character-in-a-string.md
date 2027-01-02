@@ -12,43 +12,45 @@ Explanation: ‘a’ appears three times in str.
 
 */
 
-function countFrequency(inputString, targetChar) {
-  let count = 0;
-  for (let i = 0; i < inputString.length; i++) {
-    if (inputString[i] === targetChar) {
-      count++;
+function countCharacterOccurrences(inputText, targetChar) {
+  let occurrenceCount = 0;
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    if (inputText[charIndex] === targetChar) {
+      occurrenceCount++;
     }
   }
-  return count;
+  return occurrenceCount;
 }
 
 const text = "Hello Geeks!";
 const charToCount = "l";
 
-console.log(countFrequency(text, charToCount));
+console.log(countCharacterOccurrences(text, charToCount));
 
 /***************************************** */
-function countFrequency(inputString, targetChar) {
-  const stringArray = inputString.split("");
-  const count = stringArray.filter((char) => char === targetChar).length;
-  return count;
+function countCharacterOccurrences(inputText, targetChar) {
+  const characters = inputText.split("");
+  const occurrenceCount = characters.filter(
+    (currentChar) => currentChar === targetChar
+  ).length;
+  return occurrenceCount;
 }
 
 const text = "Hello Geeks!";
 const charToCount = "e";
 
-console.log(countFrequency(text, charToCount));
+console.log(countCharacterOccurrences(text, charToCount));
 
 /***************************** */
-function countFrequency(inputString, targetChar) {
+function countCharacterOccurrences(inputText, targetChar) {
   const regexPattern = new RegExp(targetChar, "g");
-  const frequencyMatches = inputString.match(regexPattern);
-  const counter = frequencyMatches ? frequencyMatches.length : 0;
-  return counter;
+  const frequencyMatches = inputText.match(regexPattern);
+  const occurrenceCount = frequencyMatches ? frequencyMatches.length : 0;
+  return occurrenceCount;
 }
 
 const text = "Hello Geeks!";
 const charToCount = "H";
 
-console.log(countFrequency(text, charToCount));
+console.log(countCharacterOccurrences(text, charToCount));
 ```

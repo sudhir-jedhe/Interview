@@ -1,7 +1,7 @@
 # convert-an-array-of-objects-to-a-csv-string-that-contains-only-the-columns-specified
 
 ```js
-const objectToCsv = function (data) {
+const convertObjectsToCsv = function (records) {
   const csvRows = [];
 
   /* Get headers as every csv data format 
@@ -10,17 +10,17 @@ const objectToCsv = function (data) {
   for csv data using Object.key() function.
   We fetch key of object as column name for 
   csv */
-  const headers = Object.keys(data[0]);
+  const headers = Object.keys(records[0]);
 
   /* Using push() method we push fetched 
   data into csvRows[] array */
   csvRows.push(headers.join(","));
 
   // Loop to get value of each objects key
-  for (const row of data) {
+  for (const row of records) {
     const values = headers.map((header) => {
-      const val = row[header];
-      return `"${val}"`;
+      const cellValue = row[header];
+      return `"${cellValue}"`;
     });
 
     // To add, separator between each value
@@ -33,7 +33,7 @@ const objectToCsv = function (data) {
   return csvRows.join("\n");
 };
 
-const data = [
+const samplePeople = [
   {
     firstname: "geeks",
     lastname: "org",
@@ -52,6 +52,6 @@ const data = [
 ];
 
 // Data passed as parameter
-const csvData = objectToCsv(data);
-console.log(csvData);
+const csvOutput = convertObjectsToCsv(samplePeople);
+console.log(csvOutput);
 ```

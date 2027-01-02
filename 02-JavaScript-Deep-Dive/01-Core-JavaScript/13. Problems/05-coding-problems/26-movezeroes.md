@@ -5,23 +5,23 @@ The provided code contains multiple variations of the same task, which is to mov
 ### **1. First Approach: Two-pointer approach (in-place)**
 
 ```javascript
-function moveZeroes(nums) {
+function moveZeroes(numbers) {
   let nonZeroPointer = 0;
 
   // Move non-zero elements to the beginning of the array
-  for (let i = 0; i < nums.length; i++) {
-    if (nums[i] !== 0) {
-      nums[nonZeroPointer] = nums[i];
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    if (numbers[currentIndex] !== 0) {
+      numbers[nonZeroPointer] = numbers[currentIndex];
       nonZeroPointer++;
     }
   }
 
   // Fill the remaining elements with zeroes
-  for (let i = nonZeroPointer; i < nums.length; i++) {
-    nums[i] = 0;
+  for (let fillIndex = nonZeroPointer; fillIndex < numbers.length; fillIndex++) {
+    numbers[fillIndex] = 0;
   }
 
-  return nums;
+  return numbers;
 }
 
 // Test cases
@@ -43,29 +43,29 @@ console.log(moveZeroes([0])); // Output: [0]
 ### **2. Second Approach: Two-pointer approach (with a different variable name)**
 
 ```javascript
-function moveZeroesToEnd(arr) {
+function moveZeroesToEnd(numbers) {
   let lastNonZeroIndex = 0; // Pointer for the position of the last non-zero element
 
   // Move non-zero elements to the front of the array
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] !== 0) {
-      arr[lastNonZeroIndex] = arr[i];
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    if (numbers[currentIndex] !== 0) {
+      numbers[lastNonZeroIndex] = numbers[currentIndex];
       lastNonZeroIndex++;
     }
   }
 
   // Fill the remaining positions with zeros
-  for (let i = lastNonZeroIndex; i < arr.length; i++) {
-    arr[i] = 0;
+  for (let fillIndex = lastNonZeroIndex; fillIndex < numbers.length; fillIndex++) {
+    numbers[fillIndex] = 0;
   }
 
-  return arr;
+  return numbers;
 }
 
 // Example usage:
-const input = [0, 1, 0, 3, 12];
-const result = moveZeroesToEnd(input);
-console.log(result); // Output: [1, 3, 12, 0, 0]
+const sampleNumbers = [0, 1, 0, 3, 12];
+const reorderedNumbers = moveZeroesToEnd(sampleNumbers);
+console.log(reorderedNumbers); // Output: [1, 3, 12, 0, 0]
 ```
 
 #### **Explanation**
@@ -80,27 +80,27 @@ console.log(result); // Output: [1, 3, 12, 0, 0]
 ### **3. Third Approach: Using `filter()` and `concat()`**
 
 ```javascript
-function moveZeroesToEnd(arr) {
+function moveZeroesToEnd(numbers) {
   // Filter out all non-zero elements
-  const nonZeroes = arr.filter((num) => num !== 0);
+  const nonZeroNumbers = numbers.filter((currentNumber) => currentNumber !== 0);
 
   // Calculate the number of zeros to add
-  const zeroCount = arr.length - nonZeroes.length;
+  const zeroCount = numbers.length - nonZeroNumbers.length;
 
   // Create a new array with non-zero elements followed by the zeros
-  return [...nonZeroes, ...Array(zeroCount).fill(0)];
+  return [...nonZeroNumbers, ...Array(zeroCount).fill(0)];
 }
 
 // Example usage:
-const input = [0, 1, 0, 3, 12];
+const sampleNumbers = [0, 1, 0, 3, 12];
 
-const result = moveZeroesToEnd(input);
-console.log(result); // Output: [1, 3, 12, 0, 0]
+const reorderedNumbers = moveZeroesToEnd(sampleNumbers);
+console.log(reorderedNumbers); // Output: [1, 3, 12, 0, 0]
 ```
 
 #### **Explanation**
 
-- This approach uses the `filter()` method to extract non-zero elements and stores them in the `nonZeroes` array.
+- This approach uses the `filter()` method to extract non-zero elements and stores them in the `nonZeroNumbers` array.
 - It calculates how many zeros need to be added and constructs a new array that combines the non-zero elements with the zeros.
 - **Time Complexity**: O(n) — `filter()` iterates through the array, and `concat()` also requires linear time to join the arrays.
 - **Space Complexity**: O(n) — A new array is created to hold the result, so the space complexity is linear.
@@ -110,27 +110,31 @@ console.log(result); // Output: [1, 3, 12, 0, 0]
 ### **4. Fourth Approach: Using `reduce()`**
 
 ```javascript
-function moveZeroesToEnd(arr) {
-  return arr
-    .reduce((acc, num) => {
+function moveZeroesToEnd(numbers) {
+  return numbers
+    .reduce((nonZeroNumbers, currentNumber) => {
       // If the number is not zero, push it to the accumulator
-      if (num !== 0) {
-        acc.push(num);
+      if (currentNumber !== 0) {
+        nonZeroNumbers.push(currentNumber);
       }
-      return acc;
+      return nonZeroNumbers;
     }, [])
-    .concat(Array(arr.length - arr.filter((num) => num !== 0).length).fill(0));
+    .concat(
+      Array(
+        numbers.length - numbers.filter((currentNumber) => currentNumber !== 0).length,
+      ).fill(0),
+    );
 }
 
 // Example usage:
-const input = [0, 1, 0, 3, 12];
-const result = moveZeroesToEnd(input);
-console.log(result); // Output: [1, 3, 12, 0, 0]
+const sampleNumbers = [0, 1, 0, 3, 12];
+const reorderedNumbers = moveZeroesToEnd(sampleNumbers);
+console.log(reorderedNumbers); // Output: [1, 3, 12, 0, 0]
 ```
 
 #### **Explanation**
 
-- This approach uses `reduce()` to accumulate non-zero elements in the `acc` array.
+- This approach uses `reduce()` to accumulate non-zero elements in the `nonZeroNumbers` array.
 - It then calculates the number of zeros needed by subtracting the length of the filtered array (non-zero elements) from the original array length.
 - Finally, it concatenates the zeros to the non-zero elements array using `concat()`.
 - **Time Complexity**: O(n) — Both `reduce()` and `filter()` iterate over the array.
@@ -141,30 +145,30 @@ console.log(result); // Output: [1, 3, 12, 0, 0]
 ### **5. Fifth Approach: Using `reduce()` with manual zero count calculation**
 
 ```javascript
-function moveZeroesToEnd(arr) {
-  const result = arr.reduce((acc, num) => {
-    if (num !== 0) {
-      acc.push(num); // Push non-zero numbers to the accumulator
+function moveZeroesToEnd(numbers) {
+  const nonZeroNumbers = numbers.reduce((accumulator, currentNumber) => {
+    if (currentNumber !== 0) {
+      accumulator.push(currentNumber); // Push non-zero numbers to the accumulator
     }
-    return acc; // Return the accumulator
+    return accumulator; // Return the accumulator
   }, []);
 
   // Calculate the number of zeros to add
-  const zeroCount = arr.length - result.length;
+  const zeroCount = numbers.length - nonZeroNumbers.length;
 
   // Combine the non-zero elements with the zeros
-  return [...result, ...Array(zeroCount).fill(0)];
+  return [...nonZeroNumbers, ...Array(zeroCount).fill(0)];
 }
 
 // Example usage:
-const input = [0, 1, 0, 3, 12];
-const result = moveZeroesToEnd(input);
-console.log(result); // Output: [1, 3, 12, 0, 0]
+const sampleNumbers = [0, 1, 0, 3, 12];
+const reorderedNumbers = moveZeroesToEnd(sampleNumbers);
+console.log(reorderedNumbers); // Output: [1, 3, 12, 0, 0]
 ```
 
 #### **Explanation**
 
-- This approach is similar to the previous one but stores the non-zero elements in `result` using `reduce()`.
+- This approach is similar to the previous one but stores the non-zero elements in `nonZeroNumbers` using `reduce()`.
 - Afterward, it calculates the number of zeros and concatenates them to the result array.
 - **Time Complexity**: O(n) — Both `reduce()` and `concat()` iterate over the array.
 - **Space Complexity**: O(n) — A new array is created to store the result.
@@ -191,7 +195,7 @@ console.log(result); // Output: [1, 3, 12, 0, 0]
 Instead of shifting elements repeatedly or using an extra array, we use a **two-pointer technique**:
 
 1. **`writeIndex` (Slow Pointer):** Tracks the position where the next non-zero element should be placed.
-2. **`i` (Fast Pointer):** Iterates through the array to find non-zero elements.
+2. **`readIndex` (Fast Pointer):** Iterates through the array to find non-zero elements.
 
 As we iterate, whenever we find a non-zero element, we swap it with the element at `writeIndex` and increment `writeIndex`.
 
@@ -206,18 +210,21 @@ As we iterate, whenever we find a non-zero element, we swap it with the element 
 
 ```javascript
 /**
- * Modifies nums in-place to move all 0's to the end.
- * @param {number[]} nums
+ * Modifies numbers in-place to move all 0's to the end.
+ * @param {number[]} numbers
  * @return {void}
  */
-function moveZeroes(nums) {
+function moveZeroes(numbers) {
   let writeIndex = 0;
 
-  for (let i = 0; i < nums.length; i++) {
-    if (nums[i] !== 0) {
+  for (let readIndex = 0; readIndex < numbers.length; readIndex++) {
+    if (numbers[readIndex] !== 0) {
       // Swap non-zero element with writeIndex position
-      if (i !== writeIndex) {
-        [nums[writeIndex], nums[i]] = [nums[i], nums[writeIndex]];
+      if (readIndex !== writeIndex) {
+        [numbers[writeIndex], numbers[readIndex]] = [
+          numbers[readIndex],
+          numbers[writeIndex],
+        ];
       }
       writeIndex++;
     }
@@ -225,9 +232,9 @@ function moveZeroes(nums) {
 }
 
 // --- Example Walkthrough ---
-const numbers = [0, 1, 0, 3, 12];
-moveZeroes(numbers);
-console.log(numbers); // Output: [1, 3, 12, 0, 0]
+const sampleNumbers = [0, 1, 0, 3, 12];
+moveZeroes(sampleNumbers);
+console.log(sampleNumbers); // Output: [1, 3, 12, 0, 0]
 ```
 
 ---
@@ -257,11 +264,11 @@ print(numbers) # Output: [1, 3, 12, 0, 0]
 
 Given input `[0, 1, 0, 3, 12]`:
 
-| Step      | `i` | `nums[i]` | Action                                     | Array State        | `writeIndex` |
-| --------- | --- | --------- | ------------------------------------------ | ------------------ | ------------ |
-| **Start** | -   | -         | Initial state                              | `[0, 1, 0, 3, 12]` | `0`          |
-| 1         | `0` | `0`       | Is `0` $\rightarrow$ Skip                  | `[0, 1, 0, 3, 12]` | `0`          |
-| 2         | `1` | `1`       | Non-zero $\rightarrow$ Swap with `nums[0]` | `[1, 0, 0, 3, 12]` | `1`          |
-| 3         | `2` | `0`       | Is `0` $\rightarrow$ Skip                  | `[1, 0, 0, 3, 12]` | `1`          |
-| 4         | `3` | `3`       | Non-zero $\rightarrow$ Swap with `nums[1]` | `[1, 3, 0, 0, 12]` | `2`          |
-| 5         | `4` | `12`      | Non-zero $\rightarrow$ Swap with `nums[2]` | `[1, 3, 12, 0, 0]` | `3`          |
+| Step      | `readIndex` | `numbers[readIndex]` | Action                                        | Array State        | `writeIndex` |
+| --------- | ----------- | -------------------- | --------------------------------------------- | ------------------ | ------------ |
+| **Start** | -           | -                    | Initial state                                 | `[0, 1, 0, 3, 12]` | `0`          |
+| 1         | `0`         | `0`                  | Is `0` $\rightarrow$ Skip                     | `[0, 1, 0, 3, 12]` | `0`          |
+| 2         | `1`         | `1`                  | Non-zero $\rightarrow$ Swap with `numbers[0]` | `[1, 0, 0, 3, 12]` | `1`          |
+| 3         | `2`         | `0`                  | Is `0` $\rightarrow$ Skip                     | `[1, 0, 0, 3, 12]` | `1`          |
+| 4         | `3`         | `3`                  | Non-zero $\rightarrow$ Swap with `numbers[1]` | `[1, 3, 0, 0, 12]` | `2`          |
+| 5         | `4`         | `12`                 | Non-zero $\rightarrow$ Swap with `numbers[2]` | `[1, 3, 12, 0, 0]` | `3`          |

@@ -13,57 +13,57 @@ Notice how you can use the nullish coalescing operator (??) to initialize the va
 
 Finally, you can use Object.entries() and Array.prototype.reduce() again to find the most frequent value.
 
-const mostFrequent = arr =>
+const mostFrequent = elements =>
   Object.entries(
-    arr.reduce((a, v) => {
-      a[v] = (a[v] ?? 0) + 1;
-      return a;
+    elements.reduce((frequencyCounts, currentElement) => {
+      frequencyCounts[currentElement] = (frequencyCounts[currentElement] ?? 0) + 1;
+      return frequencyCounts;
     }, {})
-  ).reduce((a, v) => (v[1] >= a[1] ? v : a), [null, 0])[0];
+  ).reduce((mostFrequentEntry, currentEntry) => (currentEntry[1] >= mostFrequentEntry[1] ? currentEntry : mostFrequentEntry), [null, 0])[0];
 
 mostFrequent(['a', 'b', 'a', 'c', 'a', 'a', 'b']); // 'a'
 Most frequent element in an array of objects
 When dealing with objects, you can use the same approach, but you'll need a mapping function to extract the value you want to compare. As primitive values can be compared using the === operator, you can provide a default mapping function that returns the value itself. This allows for the same implementation to work with both primitive and object values. Apart from this change, the implementation is the same.
 
-const mostFrequent = (arr, mapFn = x => x) =>
+const mostFrequent = (items, keySelector = item => item) =>
   Object.entries(
-    arr.reduce((a, v) => {
-      const k = mapFn(v);
-      a[k] = (a[k] ?? 0) + 1;
-      return a;
+    items.reduce((frequencyCounts, currentItem) => {
+      const extractedKey = keySelector(currentItem);
+      frequencyCounts[extractedKey] = (frequencyCounts[extractedKey] ?? 0) + 1;
+      return frequencyCounts;
     }, {})
-  ).reduce((a, v) => (v[1] >= a[1] ? v : a), [null, 0])[0];
+  ).reduce((mostFrequentEntry, currentEntry) => (currentEntry[1] >= mostFrequentEntry[1] ? currentEntry : mostFrequentEntry), [null, 0])[0];
 
 const people = [
   { name: 'John', age: 30 },
   { name: 'Jane', age: 28 },
   { name: 'John', age: 30 },
 ];
-mostFrequent(people, p => p.age); // '30'
+mostFrequent(people, person => person.age); // '30'
 
-const nums = [1, 2, 3, 1, 2, 1];
-mostFrequent(nums); // '1'
+const numbers = [1, 2, 3, 1, 2, 1];
+mostFrequent(numbers); // '1'
 A more robust implementation, using Map
 Both of the previous implementations suffer from the same issue: the resulting value is always a string, even if the original values were of a different type. To address this, you can use a Map to store the frequencies and then find the most frequent value, as keys in a Map can be of any type.
 
 The only changes you need to make to the previous implementation is to create a Map as the accumulator of Array.prototype.reduce() and use Map.prototype.get() and Map.prototype.set() to interact with it. Finally, you can use the spread operator (...) to convert the Map to an array and find the most frequent value, instead of using Object.entries().
 
-const mostFrequent = (arr, mapFn = x => x) =>
+const mostFrequent = (items, keySelector = item => item) =>
   [
-    ...arr.reduce((a, v) => {
-      const k = mapFn(v);
-      a.set(k, (a.get(k) ?? 0) + 1);
-      return a;
+    ...items.reduce((frequencyMap, currentItem) => {
+      const extractedKey = keySelector(currentItem);
+      frequencyMap.set(extractedKey, (frequencyMap.get(extractedKey) ?? 0) + 1);
+      return frequencyMap;
     }, new Map()),
-  ].reduce((a, v) => (v[1] >= a[1] ? v : a), [null, 0])[0];
+  ].reduce((mostFrequentEntry, currentEntry) => (currentEntry[1] >= mostFrequentEntry[1] ? currentEntry : mostFrequentEntry), [null, 0])[0];
 
 const people = [
   { name: 'John', age: 30 },
   { name: 'Jane', age: 28 },
   { name: 'John', age: 30 },
 ];
-mostFrequent(people, p => p.age); // 30
+mostFrequent(people, person => person.age); // 30
 
-const nums = [1, 2, 3, 1, 2, 1];
-mostFrequent(nums); // 1
+const numbers = [1, 2, 3, 1, 2, 1];
+mostFrequent(numbers); // 1
 ```

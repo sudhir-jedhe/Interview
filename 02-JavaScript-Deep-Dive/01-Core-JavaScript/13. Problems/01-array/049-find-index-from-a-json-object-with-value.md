@@ -1,7 +1,7 @@
 # find index-from-a-json-object-with-value
 
 ```js
-let data = [
+let technologies = [
   {
     name: "HTML",
     description: "HyperText Markup Language",
@@ -15,23 +15,23 @@ let data = [
     description: "JavaScript",
   },
 ];
-let index = -1;
-let val = "JS";
-let filteredObj = data.find(function (item, i) {
-  if (item.name === val) {
-    index = i;
-    return i;
+let matchingIndex = -1;
+let targetName = "JS";
+let matchedTechnology = technologies.find(function (technology, currentIndex) {
+  if (technology.name === targetName) {
+    matchingIndex = currentIndex;
+    return currentIndex;
   }
 });
 
-if (index == -1) {
+if (matchingIndex == -1) {
   console.log("Data not found!");
 } else {
-  console.log(filteredObj.name, "is at index", index);
+  console.log(matchedTechnology.name, "is at index", matchingIndex);
 }
 
 /********************************************* */
-let data = [
+let technologies = [
   {
     name: "HTML",
     description: "HyperText Markup Language",
@@ -45,12 +45,12 @@ let data = [
     description: "JavaScript",
   },
 ];
-let index = -1;
-index = data.findIndex((obj) => obj.name == "CSS");
+let matchingIndex = -1;
+matchingIndex = technologies.findIndex((technology) => technology.name == "CSS");
 
-if (index == -1) {
+if (matchingIndex == -1) {
   console.log("Data not found!");
 } else {
-  console.log("Index is", index);
+  console.log("Index is", matchingIndex);
 }
 ```

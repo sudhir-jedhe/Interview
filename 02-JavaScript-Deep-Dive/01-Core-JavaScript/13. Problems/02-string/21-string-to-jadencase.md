@@ -5,43 +5,43 @@ Input: "How can mirrors be real if our eyes aren't real";
 
 Output: "How Can Mirrors Be Real If Our Eyes Aren't Real";
 
-let toJadenCase = (str) => {
+let toJadenCase = (sentence) => {
   //create an array of words
-  let x = str.split(" ");
+  let words = sentence.split(" ");
 
   //create an empty array to store the converted words
-  let y = [];
+  let jadenCasedWords = [];
 
   //loop through each words
-  for (let i = 0; i < x.length; i++) {
+  for (let wordIndex = 0; wordIndex < words.length; wordIndex++) {
     //splite each words to an array of characters
-    let s = x[i].split("");
+    let wordCharacters = words[wordIndex].split("");
 
     //convert the first letter to uppercase
-    let temp = s[0];
-    s[0] = temp.toUpperCase();
+    let firstCharacter = wordCharacters[0];
+    wordCharacters[0] = firstCharacter.toUpperCase();
 
     //push the converted word
-    y.push(s.join(""));
+    jadenCasedWords.push(wordCharacters.join(""));
   }
   //Join the converted words and return the string
-  return y.join(" ");
+  return jadenCasedWords.join(" ");
 };
 
 /************************** */
-let toJadenCase = (str) => {
-  return str
+let toJadenCase = (sentence) => {
+  return sentence
     .split(" ")
-    .map(function (word) {
-      return word.charAt(0).toUpperCase() + word.slice(1);
+    .map(function (currentWord) {
+      return currentWord.charAt(0).toUpperCase() + currentWord.slice(1);
     })
     .join(" ");
 };
 
 /************************************** */
-let toJadenCase = (str) => {
-  return str.replace(/(^|\s)[a-z]/g, (x) => {
-    return x.toUpperCase();
+let toJadenCase = (sentence) => {
+  return sentence.replace(/(^|\s)[a-z]/g, (matchedChar) => {
+    return matchedChar.toUpperCase();
   });
 };
 ```

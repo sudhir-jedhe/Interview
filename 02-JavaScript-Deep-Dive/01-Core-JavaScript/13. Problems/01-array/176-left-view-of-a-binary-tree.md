@@ -22,36 +22,36 @@ Input :
 Output :1 2 4 5 6
 
 
-let max_level = 0;
-const leftViewRecursive = (node, level) => {
-  if(node === null){
+let maxVisitedLevel = 0;
+const printLeftViewRecursive = (currentNode, currentLevel) => {
+  if (currentNode === null) {
     return;
   }
-  
-  if(max_level < level){
-    console.log(node.val);
-    max_level = level;
+
+  if (maxVisitedLevel < currentLevel) {
+    console.log(currentNode.value);
+    maxVisitedLevel = currentLevel;
   }
-  
-  leftViewRecursive(node.left, level+1);
-  leftViewRecursive(node.right, level+1);
-}
+
+  printLeftViewRecursive(currentNode.left, currentLevel + 1);
+  printLeftViewRecursive(currentNode.right, currentLevel + 1);
+};
 
 Input:
-function Node(val) {
-  this.val = val;
+function TreeNode(nodeValue) {
+  this.value = nodeValue;
   this.left = null;
   this.right = null;
 }
 
-let tree = new Node(4);  
-tree.left = new Node(5); 
-tree.right = new Node(2); 
-tree.left.left = new Node(3); 
-tree.left.right = new Node(1);
-tree.right.right = new Node(6);
+let rootNode = new TreeNode(4);
+rootNode.left = new TreeNode(5);
+rootNode.right = new TreeNode(2);
+rootNode.left.left = new TreeNode(3);
+rootNode.left.right = new TreeNode(1);
+rootNode.right.right = new TreeNode(6);
 
-leftViewRecursive(tree, 1);
+printLeftViewRecursive(rootNode, 1);
 
 Output:
 4
@@ -61,74 +61,67 @@ Output:
 
 /***************************** */
 
-const leftViewIterative = (node) => {
-    if(node === null){
-      return;
-    }
-    
-    let q = [];
-    
-    q.unshift(node);
-    
-    q.unshift(null);
-    
-     while (q.length > 0)  
-      { 
-          let temp = q[q.length - 1]; 
-    
-          if (temp !== null) 
-          { 
-    
-              // Prints first node 
-              // of each level 
-              console.log(temp.val); 
-    
-              // add children of all nodes at 
-              // current level 
-              while (q[q.length - 1] !== null) 
-              { 
-                  // If left child is present 
-                  // add into queue 
-                  if (temp.left !== null) 
-                      q.unshift(temp.left); 
-    
-                  // If right child is present 
-                  // add into queue 
-                  if (temp.right !== null) 
-                      q.unshift(temp.right); 
-    
-                  // remove the current node 
-                  q.pop(); 
-    
-                  temp = q[q.length - 1]; 
-              } 
-    
-              // add delimiter 
-              // for the next level 
-              q.unshift(null); 
-          } 
-    
-          // remove the delimiter of 
-          // the previous level 
-          q.pop(); 
-      } 
-    
+const printLeftViewIterative = (rootNode) => {
+  if (rootNode === null) {
+    return;
   }
 
-  Input:
-function Node(val) {
-  this.val = val;
+  let levelQueue = [];
+
+  levelQueue.unshift(rootNode);
+
+  levelQueue.unshift(null);
+
+  while (levelQueue.length > 0) {
+    let currentNode = levelQueue[levelQueue.length - 1];
+
+    if (currentNode !== null) {
+      // Prints first node
+      // of each level
+      console.log(currentNode.value);
+
+      // add children of all nodes at
+      // current level
+      while (levelQueue[levelQueue.length - 1] !== null) {
+        // If left child is present
+        // add into queue
+        if (currentNode.left !== null) levelQueue.unshift(currentNode.left);
+
+        // If right child is present
+        // add into queue
+        if (currentNode.right !== null) levelQueue.unshift(currentNode.right);
+
+        // remove the current node
+        levelQueue.pop();
+
+        currentNode = levelQueue[levelQueue.length - 1];
+      }
+
+      // add delimiter
+      // for the next level
+      levelQueue.unshift(null);
+    }
+
+    // remove the delimiter of
+    // the previous level
+    levelQueue.pop();
+  }
+};
+
+Input:
+function TreeNodeIterative(nodeValue) {
+  this.value = nodeValue;
   this.left = null;
   this.right = null;
 }
 
-let tree = new Node(4);  
-tree.left = new Node(5); 
-tree.right = new Node(2); 
-tree.left.left = new Node(3); 
-tree.left.right = new Node(1);
-tree.right.right = new Node(6);
-leftViewIterative(tree);
+let iterativeRootNode = new TreeNodeIterative(4);
+iterativeRootNode.left = new TreeNodeIterative(5);
+iterativeRootNode.right = new TreeNodeIterative(2);
+iterativeRootNode.left.left = new TreeNodeIterative(3);
+iterativeRootNode.left.right = new TreeNodeIterative(1);
+iterativeRootNode.right.right = new TreeNodeIterative(6);
+printLeftViewIterative(iterativeRootNode);
 
 Output:
 4

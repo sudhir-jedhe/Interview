@@ -9,41 +9,41 @@
 // Input: arr[] = {“abm”, “bmt”, “cd”, “tca”}
 // Output: abctdm
 
-function minSubstr(s) {
+function findSmallestContainingString(stringList) {
   // Stores the concatenated string
   // of all the given strings
-  var str = "";
+  var concatenatedString = "";
 
   // Loop to iterate through all
   // the given strings
-  for (var i = 0; i < s.length; i++) {
-    str += s[i];
+  for (var stringIndex = 0; stringIndex < stringList.length; stringIndex++) {
+    concatenatedString += stringList[stringIndex];
   }
 
   // Set to store the characters
-  var set = new Set();
+  var uniqueCharacters = new Set();
 
   // Loop to iterate over all
-  // the characters in str
-  for (var i = 0; i < str.length; i++) {
-    set.add(str.charAt(i));
+  // the characters in concatenatedString
+  for (var charIndex = 0; charIndex < concatenatedString.length; charIndex++) {
+    uniqueCharacters.add(concatenatedString.charAt(charIndex));
   }
 
   // Stores the required answer
-  var res = "";
+  var smallestString = "";
 
   // Loop to iterate over the set
-  for (let itr of set) {
-    res += itr;
+  for (let uniqueChar of uniqueCharacters) {
+    smallestString += uniqueChar;
   }
 
   // Return Answer
-  return res;
+  return smallestString;
 }
 
 // Driver Code
-var arr = ["your", "you", "or", "yo"];
-document.write(minSubstr(arr));
+var inputStrings = ["your", "you", "or", "yo"];
+document.write(findSmallestContainingString(inputStrings));
 
 // This code is contributed by 29AjayKumar
 ```

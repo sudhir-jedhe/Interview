@@ -1,70 +1,70 @@
 # split-map-keys-and-values-into-separate-arrays
 
 ```js
-const map = new Map([
+const countryMap = new Map([
   ["India", 1],
   ["USA", 2],
   ["Russia", 3],
   ["Canada", 4],
 ]);
 
-let keys = Array.from(map.keys());
-let values = Array.from(map.values());
+let countryNames = Array.from(countryMap.keys());
+let countryCodes = Array.from(countryMap.values());
 
-console.log("Keys are :", keys);
-console.log("Values are :", values);
+console.log("Keys are :", countryNames);
+console.log("Values are :", countryCodes);
 /*
 Keys are : [ 'India', 'USA', 'Russia', 'Canada' ]
 Values are : [ 1, 2, 3, 4 ]
 */
 
 /************************************************************** */
-const language = new Map([
+const languageMap = new Map([
   ["HTML", 1],
   ["CSS", 2],
   ["JavaScript", 3],
 ]);
 
-let keys = [];
-let values = [];
+let languageNames = [];
+let languageIds = [];
 
-language.forEach((value, key) => {
-  keys.push(key);
-  values.push(value);
+languageMap.forEach((languageId, languageName) => {
+  languageNames.push(languageName);
+  languageIds.push(languageId);
 });
 
-console.log(keys);
-console.log(values);
+console.log(languageNames);
+console.log(languageIds);
 
 /******************************************************* */
-const map = new Map([
+const playerJerseyMap = new Map([
   ["Virat kohli", 18],
   ["Rohit sharma", 45],
   ["M.s Dhoni", 7],
 ]);
 
-let entries = [...map.entries()];
-let keys = entries.map(([key, value]) => key);
-let values = entries.map(([key, value]) => value);
+let playerEntries = [...playerJerseyMap.entries()];
+let playerNames = playerEntries.map(([playerName, jerseyNumber]) => playerName);
+let jerseyNumbers = playerEntries.map(([playerName, jerseyNumber]) => jerseyNumber);
 
-console.log(keys);
-console.log(values);
+console.log(playerNames);
+console.log(jerseyNumbers);
 
 /****************************************************** */
-const map = new Map([
+const indexedLanguages = new Map([
   [1, "HTML"],
   [2, "CSS"],
   [3, "JavaScript"],
 ]);
 
-let keys = [];
-let values = [];
+let languageIdList = [];
+let languageLabelList = [];
 
-for (const [key, value] of map) {
-  keys.push(key);
-  values.push(value);
+for (const [languageId, languageLabel] of indexedLanguages) {
+  languageIdList.push(languageId);
+  languageLabelList.push(languageLabel);
 }
 
-console.log(keys);
-console.log(values);
+console.log(languageIdList);
+console.log(languageLabelList);
 ```

@@ -25,54 +25,67 @@ Output : 1 2
 // right by k times
 
 // size of matrix
-var M = 3;
-var N = 3;
+var columnCount = 3;
+var rowCount = 3;
 
-// function to rotate matrix by k times
-function rotateMatrix(matrix, k) {
-  // temporary array of size M
-  var temp = Array(M).fill(0);
+// function to rotate matrix by rotationCount times
+function rotateMatrixRight(matrix, rotationCount) {
+  // temporary array of size columnCount
+  var overflowElements = Array(columnCount).fill(0);
 
   // within the size of matrix
-  k = k % M;
+  rotationCount = rotationCount % columnCount;
 
-  for (i = 0; i < N; i++) {
-    // copy first M-k elements
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    // copy first columnCount - rotationCount elements
     // to temporary array
-    for (t = 0; t < M - k; t++) temp[t] = matrix[i][t];
+    for (
+      let colIndex = 0;
+      colIndex < columnCount - rotationCount;
+      colIndex++
+    )
+      overflowElements[colIndex] = matrix[rowIndex][colIndex];
 
-    // copy the elements from k
+    // copy the elements from rotationCount
     // to end to starting
-    for (j = M - k; j < M; j++) matrix[i][j - M + k] = matrix[i][j];
+    for (
+      let colIndex = columnCount - rotationCount;
+      colIndex < columnCount;
+      colIndex++
+    )
+      matrix[rowIndex][colIndex - columnCount + rotationCount] =
+        matrix[rowIndex][colIndex];
 
     // copy elements from
     // temporary array to end
-    for (j = k; j < M; j++) matrix[i][j] = temp[j - k];
+    for (let colIndex = rotationCount; colIndex < columnCount; colIndex++)
+      matrix[rowIndex][colIndex] = overflowElements[colIndex - rotationCount];
   }
 }
 
 // function to display the matrix
 function displayMatrix(matrix) {
-  for (i = 0; i < N; i++) {
-    for (j = 0; j < M; j++) document.write(matrix[i][j] + " ");
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let colIndex = 0; colIndex < columnCount; colIndex++)
+      document.write(matrix[rowIndex][colIndex] + " ");
     document.write("<br/>");
   }
 }
 
 // Driver code
 
-var matrix = [
+var inputMatrix = [
   [12, 23, 34],
   [45, 56, 67],
   [78, 89, 91],
 ];
-var k = 2;
+var rotationCount = 2;
 
-// rotate matrix by k
-rotateMatrix(matrix, k);
+// rotate matrix by rotationCount
+rotateMatrixRight(inputMatrix, rotationCount);
 
 // display rotated matrix
-displayMatrix(matrix);
+displayMatrix(inputMatrix);
 
 // This code contributed by umadevi9616
 

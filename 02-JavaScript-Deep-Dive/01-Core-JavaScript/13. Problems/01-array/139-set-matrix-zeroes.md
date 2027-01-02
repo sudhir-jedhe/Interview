@@ -23,33 +23,33 @@ We are going to use two different sets to for the columns and the rows which con
 Then iterate the matrix and check if the current element is zero or not, if it is then store its row and column value in the set.
 Then get all the rows and columns from the set and update all the values of them to zero in matrix.
 
-const setZeroes = (matrix) => {
-    const zeroRow = new Set();
-    const zeroCol = new Set();
+const setMatrixZeroes = (matrix) => {
+    const zeroRowIndices = new Set();
+    const zeroColumnIndices = new Set();
     
     //Iterate matrix
-    for(let i = 0; i < matrix.length; i++) {
+    for(let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
         
-        for(let j = 0; j < matrix[0].length; j++) {
+        for(let columnIndex = 0; columnIndex < matrix[0].length; columnIndex++) {
             //if zero found then store its row and column
-            if(matrix[i][j] === 0) {
-                zeroRow.add(i);
-                zeroCol.add(j);
+            if(matrix[rowIndex][columnIndex] === 0) {
+                zeroRowIndices.add(rowIndex);
+                zeroColumnIndices.add(columnIndex);
             }
         }
     }
     
     //Update all the values of rows to 0
-    for(let r of zeroRow) {
-        for(let j = 0; j < matrix[0].length; j++) {
-            matrix[r][j] = 0;
+    for(let zeroRowIndex of zeroRowIndices) {
+        for(let columnIndex = 0; columnIndex < matrix[0].length; columnIndex++) {
+            matrix[zeroRowIndex][columnIndex] = 0;
         }
     }
     
     //Update all the values of columns to 0
-    for(let c of zeroCol) {
-        for(let i = 0; i < matrix.length; i++) {
-            matrix[i][c] = 0;
+    for(let zeroColumnIndex of zeroColumnIndices) {
+        for(let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+            matrix[rowIndex][zeroColumnIndex] = 0;
         }
     }
 };
@@ -57,23 +57,23 @@ const setZeroes = (matrix) => {
 
 /************************** */
 
-const setZeroes = function(matrix) {
-    let col0 = 1, row = matrix.length, col = matrix[0].length;
+const setMatrixZeroes = function(matrix) {
+    let firstColumnFlag = 1, rowCount = matrix.length, columnCount = matrix[0].length;
     
-    for(let i = 0; i < row; i++) {
-        if(matrix[i][0] === 0) col0 = 0;
-        for(let j = 1; j < col; j++) {
-            if(matrix[i][j] === 0) {
-                matrix[i][0] =  matrix[0][j] = 0;
+    for(let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        if(matrix[rowIndex][0] === 0) firstColumnFlag = 0;
+        for(let columnIndex = 1; columnIndex < columnCount; columnIndex++) {
+            if(matrix[rowIndex][columnIndex] === 0) {
+                matrix[rowIndex][0] = matrix[0][columnIndex] = 0;
             }
         }
     }
     
-    for(let i = row-1; i >= 0; i--) {
-        for(let j = col-1; j > 0; j--) {
-            if(matrix[i][0] === 0 || matrix[0][j] === 0) matrix[i][j] = 0;
+    for(let rowIndex = rowCount - 1; rowIndex >= 0; rowIndex--) {
+        for(let columnIndex = columnCount - 1; columnIndex > 0; columnIndex--) {
+            if(matrix[rowIndex][0] === 0 || matrix[0][columnIndex] === 0) matrix[rowIndex][columnIndex] = 0;
         }
-        if(col0 === 0) matrix[i][0] = 0;
+        if(firstColumnFlag === 0) matrix[rowIndex][0] = 0;
     }
 };
 ```

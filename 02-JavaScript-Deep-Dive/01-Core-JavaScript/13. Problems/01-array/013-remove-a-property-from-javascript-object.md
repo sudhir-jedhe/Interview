@@ -33,15 +33,15 @@ const person = {
 Your first implementation:
 
 ```javascript
-const p = {
+const person = {
   name: "person1",
   age: 50,
   address: "address1",
 };
 
-const { age, ...updatedObject } = p;
+const { age, ...updatedPerson } = person;
 
-console.log(updatedObject);
+console.log(updatedPerson);
 
 // {
 //   name: "person1",
@@ -52,16 +52,16 @@ console.log(updatedObject);
 ### **Explanation**
 
 ```javascript
-const { age, ...updatedObject } = p;
+const { age, ...updatedPerson } = person;
 ```
 
 - `age` extracts the `age` property.
-- `...updatedObject` collects all remaining enumerable own properties into a new object.
+- `...updatedPerson` collects all remaining enumerable own properties into a new object.
 - The original object remains unchanged.
 
 ```javascript
-console.log(p.age); // 50
-console.log(updatedObject.age); // undefined
+console.log(person.age); // 50
+console.log(updatedPerson.age); // undefined
 ```
 
 **Complexity:**
@@ -72,9 +72,9 @@ console.log(updatedObject.age); // undefined
 ### **Remove multiple properties**
 
 ```javascript
-const { age, address, ...updatedObject } = p;
+const { age, address, ...updatedPerson } = person;
 
-console.log(updatedObject);
+console.log(updatedPerson);
 
 // { name: "person1" }
 ```
@@ -82,9 +82,9 @@ console.log(updatedObject);
 ### **Create a reusable function**
 
 ```javascript
-function omitProperty(obj, property) {
-  const { [property]: removed, ...rest } = obj;
-  return rest;
+function omitProperty(sourceObject, propertyName) {
+  const { [propertyName]: removedValue, ...remainingProperties } = sourceObject;
+  return remainingProperties;
 }
 
 const person = {
@@ -103,15 +103,15 @@ console.log(omitProperty(person, "age"));
 Your second implementation:
 
 ```javascript
-let p = {
+let person = {
   name: "person1",
   age: 50,
   address: "address1",
 };
 
-delete p.age;
+delete person.age;
 
-console.log(p);
+console.log(person);
 
 // { name: "person1", address: "address1" }
 ```
@@ -119,7 +119,7 @@ console.log(p);
 ### **Explanation**
 
 ```javascript
-delete p.age;
+delete person.age;
 ```
 
 - Removes the `age` property from the object.
@@ -129,7 +129,7 @@ delete p.age;
 Your original output:
 
 ```javascript
-console.log(p.name + " is " + p.age + " years old.");
+console.log(person.name + " is " + person.age + " years old.");
 ```
 
 Output:
@@ -145,11 +145,11 @@ This happens because `age` no longer exists.
 ### **Delete using a dynamic property name**
 
 ```javascript
-const property = "age";
+const propertyName = "age";
 
-delete p[property];
+delete person[propertyName];
 
-console.log(p);
+console.log(person);
 ```
 
 ## **6. Difference between Destructuring and&#x20;**`delete`
@@ -170,9 +170,11 @@ console.log(p);
 You can also remove a property by filtering object entries.
 
 ```javascript
-function omitProperty(obj, property) {
+function omitProperty(sourceObject, propertyName) {
   return Object.fromEntries(
-    Object.entries(obj).filter(([key]) => key !== property),
+    Object.entries(sourceObject).filter(
+      ([propertyKey]) => propertyKey !== propertyName,
+    ),
   );
 }
 
@@ -200,12 +202,12 @@ console.log(omitProperty(person, "age"));
 ### **Case 1: Delete a non-existing property**
 
 ```javascript
-const obj = { name: "Alex" };
+const userProfile = { name: "Alex" };
 
-console.log(delete obj.age);
+console.log(delete userProfile.age);
 // true
 
-console.log(obj);
+console.log(userProfile);
 // { name: "Alex" }
 ```
 
@@ -262,14 +264,14 @@ Why? The nested `address` object is shared between the original and the new obje
 ### **Case 4: Non-configurable properties**
 
 ```javascript
-const obj = {};
+const user = {};
 
-Object.defineProperty(obj, "name", {
+Object.defineProperty(user, "name", {
   value: "Alex",
   configurable: false,
 });
 
-console.log(delete obj.name);
+console.log(delete user.name);
 // false (in non-strict mode)
 ```
 
@@ -278,14 +280,14 @@ In strict mode, attempting to delete a non-configurable property throws a `TypeE
 ### **Case 5: Arrays**
 
 ```javascript
-const arr = [10, 20, 30];
+const numbers = [10, 20, 30];
 
-delete arr[1];
+delete numbers[1];
 
-console.log(arr);
+console.log(numbers);
 // [10, empty, 30]
 
-console.log(arr.length);
+console.log(numbers.length);
 // 3
 ```
 
@@ -294,7 +296,7 @@ console.log(arr.length);
 To remove an array element and shift subsequent elements, use:
 
 ```javascript
-arr.splice(1, 1);
+numbers.splice(1, 1);
 ```
 
 ## **9. Interview Follow-up Questions**
@@ -402,15 +404,15 @@ The property exists and explicitly contains `null`.
 Example:
 
 ```javascript
-const obj = {
+const sampleObject = {
   a: undefined,
   b: null,
   c: 10,
 };
 
-delete obj.c;
+delete sampleObject.c;
 
-console.log(JSON.stringify(obj));
+console.log(JSON.stringify(sampleObject));
 // {"b":null}
 ```
 
@@ -423,12 +425,12 @@ Suppose you want to remove `age` and `email`.
 ### **Approach A: Using a loop and&#x20;**`delete`
 
 ```javascript
-function removeProperties(obj, properties) {
-  for (const property of properties) {
-    delete obj[property];
+function removeProperties(targetObject, propertiesToRemove) {
+  for (const propertyName of propertiesToRemove) {
+    delete targetObject[propertyName];
   }
 
-  return obj;
+  return targetObject;
 }
 
 const user = {
@@ -448,11 +450,13 @@ This modifies the original object.
 ### **Approach B: Immutable approach using&#x20;**`Object.entries()`
 
 ```javascript
-function removeProperties(obj, properties) {
-  const removeSet = new Set(properties);
+function removeProperties(sourceObject, propertiesToRemove) {
+  const propertiesToRemoveSet = new Set(propertiesToRemove);
 
   return Object.fromEntries(
-    Object.entries(obj).filter(([key]) => !removeSet.has(key)),
+    Object.entries(sourceObject).filter(
+      ([propertyKey]) => !propertiesToRemoveSet.has(propertyKey),
+    ),
   );
 }
 
@@ -463,9 +467,9 @@ const user = {
   city: "Pune",
 };
 
-const result = removeProperties(user, ["age", "email"]);
+const updatedUser = removeProperties(user, ["age", "email"]);
 
-console.log(result);
+console.log(updatedUser);
 // { name: "Alex", city: "Pune" }
 
 console.log(user);
@@ -486,11 +490,13 @@ An `omit()` function creates a new object without specified properties.
 ### **Implementation**
 
 ```javascript
-function omit(obj, keys) {
-  const keysToOmit = new Set(keys);
+function omit(sourceObject, keysToRemove) {
+  const omittedKeysSet = new Set(keysToRemove);
 
   return Object.fromEntries(
-    Object.entries(obj).filter(([key]) => !keysToOmit.has(key)),
+    Object.entries(sourceObject).filter(
+      ([propertyKey]) => !omittedKeysSet.has(propertyKey),
+    ),
   );
 }
 ```
@@ -505,9 +511,9 @@ const user = {
   city: "Pune",
 };
 
-const result = omit(user, ["age", "email"]);
+const updatedUser = omit(user, ["age", "email"]);
 
-console.log(result);
+console.log(updatedUser);
 
 // {
 //   name: "Alex",
@@ -544,29 +550,29 @@ Suppose we want to remove `city` from the nested `address` object.
 ### **Approach A: Modify the original object**
 
 ```javascript
-function deleteNestedProperty(obj, path) {
-  const keys = path.split(".");
-  const lastKey = keys.pop();
+function deleteNestedProperty(targetObject, propertyPath) {
+  const pathSegments = propertyPath.split(".");
+  const finalPropertyKey = pathSegments.pop();
 
-  let current = obj;
+  let currentTarget = targetObject;
 
-  for (const key of keys) {
+  for (const segmentKey of pathSegments) {
     if (
-      current === null ||
-      typeof current !== "object" ||
-      !Object.hasOwn(current, key)
+      currentTarget === null ||
+      typeof currentTarget !== "object" ||
+      !Object.hasOwn(currentTarget, segmentKey)
     ) {
       return false;
     }
 
-    current = current[key];
+    currentTarget = currentTarget[segmentKey];
   }
 
-  if (current === null || typeof current !== "object") {
+  if (currentTarget === null || typeof currentTarget !== "object") {
     return false;
   }
 
-  return delete current[lastKey];
+  return delete currentTarget[finalPropertyKey];
 }
 
 const user = {
@@ -598,31 +604,36 @@ Output:
 If you don't want to modify the original object, copy each level along the path.
 
 ```javascript
-function omitNested(obj, path) {
-  const keys = path.split(".");
+function omitNested(sourceObject, propertyPath) {
+  const pathSegments = propertyPath.split(".");
 
-  function remove(current, index) {
+  function removeAtDepth(currentValue, segmentIndex) {
     if (
-      current === null ||
-      typeof current !== "object" ||
-      !Object.hasOwn(current, keys[index])
+      currentValue === null ||
+      typeof currentValue !== "object" ||
+      !Object.hasOwn(currentValue, pathSegments[segmentIndex])
     ) {
-      return current;
+      return currentValue;
     }
 
-    const key = keys[index];
-    const copy = Array.isArray(current) ? current.slice() : { ...current };
+    const currentKey = pathSegments[segmentIndex];
+    const shallowCopy = Array.isArray(currentValue)
+      ? currentValue.slice()
+      : { ...currentValue };
 
-    if (index === keys.length - 1) {
-      delete copy[key];
+    if (segmentIndex === pathSegments.length - 1) {
+      delete shallowCopy[currentKey];
     } else {
-      copy[key] = remove(current[key], index + 1);
+      shallowCopy[currentKey] = removeAtDepth(
+        currentValue[currentKey],
+        segmentIndex + 1,
+      );
     }
 
-    return copy;
+    return shallowCopy;
   }
 
-  return remove(obj, 0);
+  return removeAtDepth(sourceObject, 0);
 }
 ```
 
@@ -792,12 +803,12 @@ Object.assign(target, { name: "Alex" });
 With spread:
 
 ```javascript
-const result = {
+const updatedTarget = {
   ...target,
   name: "Alex",
 };
 
-console.log(result.name);
+console.log(updatedTarget.name);
 // Alex
 ```
 
@@ -901,12 +912,12 @@ Here:
 ### **Approach A: Object spread**
 
 ```javascript
-const copy = { ...user };
+const copiedUser = { ...user };
 
-console.log(copy);
+console.log(copiedUser);
 // { name: "Alex", age: 25 }
 
-console.log(Object.hasOwn(copy, "country"));
+console.log(Object.hasOwn(copiedUser, "country"));
 // false
 ```
 
@@ -915,11 +926,11 @@ Object spread copies enumerable own properties only.
 ### **Approach B:&#x20;**`Object.keys()`**&#x20;+&#x20;**`Object.fromEntries()`
 
 ```javascript
-function omitOwnProperty(obj, property) {
+function omitOwnProperty(sourceObject, propertyName) {
   return Object.fromEntries(
-    Object.keys(obj)
-      .filter((key) => key !== property)
-      .map((key) => [key, obj[key]]),
+    Object.keys(sourceObject)
+      .filter((propertyKey) => propertyKey !== propertyName)
+      .map((propertyKey) => [propertyKey, sourceObject[propertyKey]]),
   );
 }
 
@@ -934,18 +945,21 @@ console.log(updatedUser);
 If you need to preserve getters, setters, enumerability, writability, and configurability:
 
 ```javascript
-function omitWithDescriptors(obj, property) {
-  const copy = Object.create(Object.getPrototypeOf(obj));
+function omitWithDescriptors(sourceObject, propertyName) {
+  const clonedObject = Object.create(Object.getPrototypeOf(sourceObject));
 
-  for (const key of Reflect.ownKeys(obj)) {
-    if (key === property) continue;
+  for (const propertyKey of Reflect.ownKeys(sourceObject)) {
+    if (propertyKey === propertyName) continue;
 
-    const descriptor = Object.getOwnPropertyDescriptor(obj, key);
+    const propertyDescriptor = Object.getOwnPropertyDescriptor(
+      sourceObject,
+      propertyKey,
+    );
 
-    Object.defineProperty(copy, key, descriptor);
+    Object.defineProperty(clonedObject, propertyKey, propertyDescriptor);
   }
 
-  return copy;
+  return clonedObject;
 }
 ```
 
@@ -1011,24 +1025,24 @@ console.log(numbers.indexOf(undefined));
 
 ### **D. Compare array operations**
 
-| Operation        | Removes property                   | Shifts elements    | Changes length     |
-| ---------------- | ---------------------------------- | ------------------ | ------------------ |
-| `delete arr[i]`  | Yes                                | No                 | No                 |
-| `splice(i, 1)`   | Yes                                | Yes                | Yes                |
-| `filter()`       | Creates new array                  | Compacts result    | Original unchanged |
-| `arr.length = n` | Removes elements beyond new length | No shifting needed | Yes                |
+| Operation                    | Removes property                   | Shifts elements    | Changes length     |
+| ---------------------------- | ---------------------------------- | ------------------ | ------------------ |
+| `delete numbers[index]`      | Yes                                | No                 | No                 |
+| `splice(index, 1)`           | Yes                                | Yes                | Yes                |
+| `filter()`                   | Creates new array                  | Compacts result    | Original unchanged |
+| `numbers.length = newLength` | Removes elements beyond new length | No shifting needed | Yes                |
 
 ### **E. Does&#x20;**`map()`**&#x20;preserve holes?**
 
 ```javascript
 const numbers = [10, , 30];
 
-const result = numbers.map((value) => value * 2);
+const doubledNumbers = numbers.map((currentNumber) => currentNumber * 2);
 
-console.log(result);
+console.log(doubledNumbers);
 // [20, empty, 60]
 
-console.log(1 in result);
+console.log(1 in doubledNumbers);
 // false
 ```
 
@@ -1053,9 +1067,9 @@ Object.defineProperty(user, "secret", {
   enumerable: false,
 });
 
-const id = Symbol("id");
+const userIdSymbol = Symbol("id");
 
-user[id] = 101;
+user[userIdSymbol] = 101;
 ```
 
 ### **A.&#x20;**`Object.keys()`
@@ -1121,8 +1135,8 @@ const user = Object.create(parent);
 
 user.name = "Alex";
 
-for (const key in user) {
-  console.log(key);
+for (const propertyKey in user) {
+  console.log(propertyKey);
 }
 ```
 
@@ -1138,9 +1152,9 @@ country
 To restrict it to own properties:
 
 ```javascript
-for (const key in user) {
-  if (Object.hasOwn(user, key)) {
-    console.log(key);
+for (const propertyKey in user) {
+  if (Object.hasOwn(user, propertyKey)) {
+    console.log(propertyKey);
   }
 }
 ```

@@ -6,43 +6,45 @@
 
 // This is a Geeks f...
 
-function truncateString(str, maxLength) {
-  if (str.length > maxLength) {
-    return str.slice(0, maxLength - 3) + "...";
+function truncateString(inputText, maxLength) {
+  if (inputText.length > maxLength) {
+    return inputText.slice(0, maxLength - 3) + "...";
   }
-  return str;
+  return inputText;
 }
 
-let inputString = "This is a Geeks for geeks article";
-let truncatedString = truncateString(inputString, 20);
-console.log(truncatedString);
+let inputText = "This is a Geeks for geeks article";
+let truncatedText = truncateString(inputText, 20);
+console.log(truncatedText);
 
 /*************************************** */
-function truncateString(str, maxLength) {
-  if (str.length > maxLength) {
-    return str.substring(0, maxLength - 3) + "...";
+function truncateString(inputText, maxLength) {
+  if (inputText.length > maxLength) {
+    return inputText.substring(0, maxLength - 3) + "...";
   }
-  return str;
+  return inputText;
 }
 
-let inputString = "This is a Geeks for geeks article";
-let truncatedString = truncateString(inputString, 25);
-console.log(truncatedString);
+let inputText = "This is a Geeks for geeks article";
+let truncatedText = truncateString(inputText, 25);
+console.log(truncatedText);
 
 /************************************************ */
-function truncateString(str, maxLength) {
-  return str.length > maxLength ? `${str.slice(0, maxLength - 3)}...` : str;
+function truncateString(inputText, maxLength) {
+  return inputText.length > maxLength
+    ? `${inputText.slice(0, maxLength - 3)}...`
+    : inputText;
 }
 
-let inputString = "This is a Geeks for geeks article";
-let truncatedString = truncateString(inputString, 30);
-console.log(truncatedString);
+let inputText = "This is a Geeks for geeks article";
+let truncatedText = truncateString(inputText, 30);
+console.log(truncatedText);
 
-export const truncateWithEllipsis = (str, n) => {
-  if (str.length <= n) {
-    return str;
+export const truncateWithEllipsis = (inputText, maxLength) => {
+  if (inputText.length <= maxLength) {
+    return inputText;
   }
 
-  return str.substring(0, n) + "...";
+  return inputText.substring(0, maxLength) + "...";
 };
 ```

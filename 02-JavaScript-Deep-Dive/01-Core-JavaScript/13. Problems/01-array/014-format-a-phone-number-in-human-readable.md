@@ -14,13 +14,13 @@ We can solve this using either **regular expressions** or **string methods**.
 ## **2. Approach 1: Using Regular Expressions**
 
 ```javascript
-const phoneNo = "4445556678";
+const rawPhoneNumber = "4445556678";
 
-function formatNumber() {
-  console.log(phoneNo.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"));
+function formatPhoneNumber() {
+  console.log(rawPhoneNumber.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"));
 }
 
-formatNumber();
+formatPhoneNumber();
 
 // Output: 444-555-6678
 ```
@@ -56,42 +56,46 @@ Final result: `444-555-6678`.
 ## **3. Approach 2: Using String Methods**
 
 ```javascript
-const phoneNo = "4445556678";
+const rawPhoneNumber = "4445556678";
 
-function formatNumber() {
-  const formatted =
-    phoneNo.substr(0, 3) +
+function formatPhoneNumber() {
+  const formattedPhoneNumber =
+    rawPhoneNumber.substr(0, 3) +
     "-" +
-    phoneNo.substr(3, 3) +
+    rawPhoneNumber.substr(3, 3) +
     "-" +
-    phoneNo.substr(6, 4);
+    rawPhoneNumber.substr(6, 4);
 
-  console.log(formatted);
+  console.log(formattedPhoneNumber);
 }
 
-formatNumber();
+formatPhoneNumber();
 
 // Output: 444-555-6678
 ```
 
 ### **Explanation**
 
-| Code                   | Result |
-| ---------------------- | ------ |
-| `phoneNo.substr(0, 3)` | `444`  |
-| `phoneNo.substr(3, 3)` | `555`  |
-| `phoneNo.substr(6, 4)` | `6678` |
+| Code                          | Result |
+| ----------------------------- | ------ |
+| `rawPhoneNumber.substr(0, 3)` | `444`  |
+| `rawPhoneNumber.substr(3, 3)` | `555`  |
+| `rawPhoneNumber.substr(6, 4)` | `6678` |
 
 **Note:** `substr()` is deprecated. Prefer `slice()` in modern JavaScript.
 
 ```javascript
-function formatNumber(phoneNo) {
+function formatPhoneNumber(phoneNumber) {
   return (
-    phoneNo.slice(0, 3) + "-" + phoneNo.slice(3, 6) + "-" + phoneNo.slice(6, 10)
+    phoneNumber.slice(0, 3) +
+    "-" +
+    phoneNumber.slice(3, 6) +
+    "-" +
+    phoneNumber.slice(6, 10)
   );
 }
 
-console.log(formatNumber("4445556678"));
+console.log(formatPhoneNumber("4445556678"));
 // 444-555-6678
 ```
 
@@ -100,12 +104,12 @@ console.log(formatNumber("4445556678"));
 The previous implementations assume the input always contains exactly 10 digits. A production-ready implementation should validate the input first.
 
 ```javascript
-function formatPhoneNumber(phoneNo) {
-  if (!/^\d{10}$/.test(phoneNo)) {
+function formatPhoneNumber(phoneNumber) {
+  if (!/^\d{10}$/.test(phoneNumber)) {
     throw new Error("Phone number must contain exactly 10 digits");
   }
 
-  return phoneNo.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+  return phoneNumber.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
 }
 
 console.log(formatPhoneNumber("4445556678"));
@@ -115,14 +119,14 @@ console.log(formatPhoneNumber("4445556678"));
 ## **5. Alternative: Using&#x20;**`match()`**&#x20;and&#x20;**`join()`
 
 ```javascript
-function formatPhoneNumber(phoneNo) {
-  const groups = phoneNo.match(/^(\d{3})(\d{3})(\d{4})$/);
+function formatPhoneNumber(phoneNumber) {
+  const matchedDigitGroups = phoneNumber.match(/^(\d{3})(\d{3})(\d{4})$/);
 
-  if (!groups) {
+  if (!matchedDigitGroups) {
     throw new Error("Invalid phone number");
   }
 
-  return groups.slice(1).join("-");
+  return matchedDigitGroups.slice(1).join("-");
 }
 
 console.log(formatPhoneNumber("4445556678"));
@@ -163,14 +167,14 @@ For a fixed 10-digit input, these operations take constant practical time and sp
 Use a string because phone numbers can contain a leading `+`.
 
 ```javascript
-function formatInternationalNumber(phone) {
-  const digits = phone.replace(/\D/g, "");
+function formatInternationalNumber(phoneNumber) {
+  const extractedDigits = phoneNumber.replace(/\D/g, "");
 
-  if (digits.length < 10 || digits.length > 15) {
+  if (extractedDigits.length < 10 || extractedDigits.length > 15) {
     throw new Error("Invalid phone number length");
   }
 
-  return `+${digits}`;
+  return `+${extractedDigits}`;
 }
 
 console.log(formatInternationalNumber("+91 98765 43210"));
@@ -186,14 +190,14 @@ For real international validation and formatting, use a phone-number library suc
 First normalize the input, then apply the desired output format.
 
 ```javascript
-function formatPhoneNumber(phone) {
-  const digits = phone.replace(/\D/g, "");
+function formatPhoneNumber(phoneNumber) {
+  const extractedDigits = phoneNumber.replace(/\D/g, "");
 
-  if (digits.length !== 10) {
+  if (extractedDigits.length !== 10) {
     throw new Error("Enter a 10-digit phone number");
   }
 
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  return `(${extractedDigits.slice(0, 3)}) ${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6)}`;
 }
 
 console.log(formatPhoneNumber("4445556678"));
@@ -208,19 +212,19 @@ console.log(formatPhoneNumber("(444) 555-6678"));
 Use `replace()` with a regular expression.
 
 ```javascript
-const phone = "+91 (98765)-43210";
+const rawPhoneNumber = "+91 (98765)-43210";
 
-const cleaned = phone.replace(/[()\s-]/g, "");
+const cleanedPhoneNumber = rawPhoneNumber.replace(/[()\s-]/g, "");
 
-console.log(cleaned);
+console.log(cleanedPhoneNumber);
 // +919876543210
 ```
 
 Alternatively, remove everything except digits and an optional leading `+`:
 
 ```javascript
-function cleanPhoneNumber(phone) {
-  return phone.replace(/[^\d+]/g, "");
+function cleanPhoneNumber(phoneNumber) {
+  return phoneNumber.replace(/[^\d+]/g, "");
 }
 
 console.log(cleanPhoneNumber("+91 (98765)-43210"));
@@ -234,27 +238,27 @@ Note that this second version does not validate that `+` appears only once at th
 Use an input handler and format the digits entered so far.
 
 ```javascript
-function formatAsYouType(value) {
-  const digits = value.replace(/\D/g, "").slice(0, 10);
+function formatPhoneAsYouType(inputValue) {
+  const extractedDigits = inputValue.replace(/\D/g, "").slice(0, 10);
 
-  if (digits.length <= 3) {
-    return digits;
+  if (extractedDigits.length <= 3) {
+    return extractedDigits;
   }
 
-  if (digits.length <= 6) {
-    return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  if (extractedDigits.length <= 6) {
+    return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3)}`;
   }
 
-  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+  return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6)}`;
 }
 
-console.log(formatAsYouType("444"));
+console.log(formatPhoneAsYouType("444"));
 // 444
 
-console.log(formatAsYouType("444555"));
+console.log(formatPhoneAsYouType("444555"));
 // 444-555
 
-console.log(formatAsYouType("4445556678"));
+console.log(formatPhoneAsYouType("4445556678"));
 // 444-555-6678
 ```
 
@@ -264,17 +268,17 @@ console.log(formatAsYouType("4445556678"));
 import { useState } from "react";
 
 function PhoneInput() {
-  const [phone, setPhone] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
 
-  const handleChange = (event) => {
-    setPhone(formatAsYouType(event.target.value));
+  const handlePhoneChange = (event) => {
+    setPhoneNumber(formatPhoneAsYouType(event.target.value));
   };
 
   return (
     <input
       type="tel"
-      value={phone}
-      onChange={handleChange}
+      value={phoneNumber}
+      onChange={handlePhoneChange}
       placeholder="444-555-6678"
     />
   );
@@ -302,15 +306,15 @@ function PhoneInput() {
 Example:
 
 ```javascript
-const str = "JavaScript";
+const languageName = "JavaScript";
 
-console.log(str.slice(0, 4));
+console.log(languageName.slice(0, 4));
 // Java
 
-console.log(str.substring(4, 0));
+console.log(languageName.substring(4, 0));
 // Java
 
-console.log(str.substr(4, 6));
+console.log(languageName.substr(4, 6));
 // Script
 ```
 
@@ -325,30 +329,30 @@ Remember:
 `replace()` replaces the first matching occurrence when given a string.
 
 ```javascript
-const phone = "444-555-6678-999";
+const phoneNumberWithExtraSegment = "444-555-6678-999";
 
-console.log(phone.replace("-", ""));
+console.log(phoneNumberWithExtraSegment.replace("-", ""));
 // 444555-6678-999
 ```
 
 `replaceAll()` replaces all matching occurrences.
 
 ```javascript
-const phone = "444-555-6678-999";
+const phoneNumberWithExtraSegment = "444-555-6678-999";
 
-console.log(phone.replaceAll("-", ""));
+console.log(phoneNumberWithExtraSegment.replaceAll("-", ""));
 // 4445556678999
 ```
 
 With regular expressions:
 
 ```javascript
-const phone = "444-555-6678";
+const formattedPhoneNumber = "444-555-6678";
 
-console.log(phone.replace(/-/g, ""));
+console.log(formattedPhoneNumber.replace(/-/g, ""));
 // 4445556678
 
-console.log(phone.replaceAll(/-/g, ""));
+console.log(formattedPhoneNumber.replaceAll(/-/g, ""));
 // 4445556678
 ```
 
@@ -359,18 +363,18 @@ Important: `replaceAll()` requires a global regular expression when its pattern 
 Validate the input before formatting.
 
 ```javascript
-function formatPhoneNumber(phone) {
-  const digits = phone.replace(/\D/g, "");
+function formatPhoneNumber(phoneNumber) {
+  const extractedDigits = phoneNumber.replace(/\D/g, "");
 
-  if (digits.length < 10) {
+  if (extractedDigits.length < 10) {
     return "Phone number is too short";
   }
 
-  if (digits.length > 10) {
+  if (extractedDigits.length > 10) {
     return "Phone number is too long";
   }
 
-  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+  return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6)}`;
 }
 
 console.log(formatPhoneNumber("4445556678"));
@@ -389,16 +393,16 @@ Separate the country-code prefix from the national number according to a known f
 For example, if the input is an Indian number:
 
 ```javascript
-function formatIndianNumber(phone) {
-  const cleaned = phone.replace(/[^\d+]/g, "");
+function formatIndianNumber(phoneNumber) {
+  const cleanedPhoneNumber = phoneNumber.replace(/[^\d+]/g, "");
 
-  const match = cleaned.match(/^\+91(\d{10})$/);
+  const matchedParts = cleanedPhoneNumber.match(/^\+91(\d{10})$/);
 
-  if (!match) {
+  if (!matchedParts) {
     throw new Error("Invalid Indian phone number format");
   }
 
-  const nationalNumber = match[1];
+  const nationalNumber = matchedParts[1];
 
   return `+91 ${nationalNumber.slice(0, 5)} ${nationalNumber.slice(5)}`;
 }
@@ -416,11 +420,11 @@ Phone numbers are identifiers, not quantities.
 Consider:
 
 ```javascript
-const phone = "0987654321";
-const numericPhone = 987654321;
+const phoneNumberString = "0987654321";
+const numericPhoneNumber = 987654321;
 
-console.log(phone); // 0987654321
-console.log(numericPhone); // 987654321
+console.log(phoneNumberString); // 0987654321
+console.log(numericPhoneNumber); // 987654321
 ```
 
 Converting to a number removes leading zeros.
@@ -440,18 +444,18 @@ Other reasons:
 Implementation:
 
 ```javascript
-export function formatPhoneNumber(phone) {
-  if (typeof phone !== "string") {
+export function formatPhoneNumber(phoneNumber) {
+  if (typeof phoneNumber !== "string") {
     throw new TypeError("Phone number must be a string");
   }
 
-  const digits = phone.replace(/\D/g, "");
+  const extractedDigits = phoneNumber.replace(/\D/g, "");
 
-  if (!/^\d{10}$/.test(digits)) {
+  if (!/^\d{10}$/.test(extractedDigits)) {
     throw new Error("Invalid phone number");
   }
 
-  return digits.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+  return extractedDigits.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
 }
 ```
 
@@ -547,47 +551,49 @@ Maintain country-specific formatting configuration instead of hardcoding formatt
 const countryFormats = {
   US: {
     countryCode: "+1",
-    format: (digits) => {
-      if (digits.length !== 10) return null;
+    format: (phoneDigits) => {
+      if (phoneDigits.length !== 10) return null;
 
-      return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      return `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`;
     },
   },
 
   IN: {
     countryCode: "+91",
-    format: (digits) => {
-      if (digits.length !== 10) return null;
+    format: (phoneDigits) => {
+      if (phoneDigits.length !== 10) return null;
 
-      return `${digits.slice(0, 5)} ${digits.slice(5)}`;
+      return `${phoneDigits.slice(0, 5)} ${phoneDigits.slice(5)}`;
     },
   },
 
   UK: {
     countryCode: "+44",
-    format: (digits) => {
-      if (digits.length !== 11) return null;
+    format: (phoneDigits) => {
+      if (phoneDigits.length !== 11) return null;
 
-      return `${digits.slice(0, 3)} ${digits.slice(3, 7)} ${digits.slice(7)}`;
+      return `${phoneDigits.slice(0, 3)} ${phoneDigits.slice(3, 7)} ${phoneDigits.slice(7)}`;
     },
   },
 };
 
-function formatPhoneNumber(phone, country) {
-  const config = countryFormats[country];
+function formatPhoneNumber(phoneNumber, countryCodeKey) {
+  const countryFormatConfig = countryFormats[countryCodeKey];
 
-  if (!config) {
+  if (!countryFormatConfig) {
     throw new Error("Unsupported country");
   }
 
-  const digits = phone.replace(/\D/g, "");
-  const formatted = config.format(digits);
+  const extractedDigits = phoneNumber.replace(/\D/g, "");
+  const formattedNationalNumber = countryFormatConfig.format(extractedDigits);
 
-  if (!formatted) {
+  if (!formattedNationalNumber) {
     throw new Error("Invalid phone number length");
   }
 
-  return country === "US" ? formatted : `${config.countryCode} ${formatted}`;
+  return countryCodeKey === "US"
+    ? formattedNationalNumber
+    : `${countryFormatConfig.countryCode} ${formattedNationalNumber}`;
 }
 
 console.log(formatPhoneNumber("4445556678", "US"));
@@ -643,75 +649,85 @@ The key idea is:
 ```javascript
 import { useLayoutEffect, useRef, useState } from "react";
 
-function formatUSPhone(digits) {
-  const value = digits.slice(0, 10);
+function formatUSPhoneNumber(phoneDigits) {
+  const cappedDigits = phoneDigits.slice(0, 10);
 
-  if (value.length <= 3) return value;
-  if (value.length <= 6) {
-    return `${value.slice(0, 3)}-${value.slice(3)}`;
+  if (cappedDigits.length <= 3) return cappedDigits;
+  if (cappedDigits.length <= 6) {
+    return `${cappedDigits.slice(0, 3)}-${cappedDigits.slice(3)}`;
   }
 
-  return `${value.slice(0, 3)}-${value.slice(3, 6)}-${value.slice(6)}`;
+  return `${cappedDigits.slice(0, 3)}-${cappedDigits.slice(3, 6)}-${cappedDigits.slice(6)}`;
 }
 
-function countDigits(value) {
-  return value.replace(/\D/g, "").length;
+function countDigits(phoneText) {
+  return phoneText.replace(/\D/g, "").length;
 }
 
-function findCaretPosition(formatted, digitCount) {
-  if (digitCount === 0) return 0;
+function findCaretPosition(formattedPhoneNumber, targetDigitCount) {
+  if (targetDigitCount === 0) return 0;
 
-  let count = 0;
+  let matchedDigitCount = 0;
 
-  for (let i = 0; i < formatted.length; i++) {
-    if (/\d/.test(formatted[i])) {
-      count++;
+  for (
+    let charIndex = 0;
+    charIndex < formattedPhoneNumber.length;
+    charIndex++
+  ) {
+    if (/\d/.test(formattedPhoneNumber[charIndex])) {
+      matchedDigitCount++;
     }
 
-    if (count === digitCount) {
-      return i + 1;
+    if (matchedDigitCount === targetDigitCount) {
+      return charIndex + 1;
     }
   }
 
-  return formatted.length;
+  return formattedPhoneNumber.length;
 }
 
 export default function PhoneInput() {
-  const [phone, setPhone] = useState("");
-  const inputRef = useRef(null);
-  const pendingCaret = useRef(null);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const phoneInputRef = useRef(null);
+  const pendingCaretPositionRef = useRef(null);
 
-  function handleChange(event) {
-    const input = event.target;
-    const cursor = input.selectionStart ?? input.value.length;
+  function handlePhoneChange(event) {
+    const inputElement = event.target;
+    const cursorPosition =
+      inputElement.selectionStart ?? inputElement.value.length;
 
-    const digitsBeforeCursor = countDigits(input.value.slice(0, cursor));
+    const digitsBeforeCursor = countDigits(
+      inputElement.value.slice(0, cursorPosition),
+    );
 
-    const digits = input.value.replace(/\D/g, "");
-    const formatted = formatUSPhone(digits);
+    const extractedDigits = inputElement.value.replace(/\D/g, "");
+    const formattedPhoneNumber = formatUSPhoneNumber(extractedDigits);
 
-    pendingCaret.current = findCaretPosition(formatted, digitsBeforeCursor);
+    pendingCaretPositionRef.current = findCaretPosition(
+      formattedPhoneNumber,
+      digitsBeforeCursor,
+    );
 
-    setPhone(formatted);
+    setPhoneNumber(formattedPhoneNumber);
   }
 
   useLayoutEffect(() => {
-    if (pendingCaret.current !== null && inputRef.current) {
-      inputRef.current.setSelectionRange(
-        pendingCaret.current,
-        pendingCaret.current,
+    if (pendingCaretPositionRef.current !== null && phoneInputRef.current) {
+      phoneInputRef.current.setSelectionRange(
+        pendingCaretPositionRef.current,
+        pendingCaretPositionRef.current,
       );
 
-      pendingCaret.current = null;
+      pendingCaretPositionRef.current = null;
     }
-  }, [phone]);
+  }, [phoneNumber]);
 
   return (
     <input
-      ref={inputRef}
+      ref={phoneInputRef}
       type="tel"
-      value={phone}
-      onChange={handleChange}
+      value={phoneNumber}
+      onChange={handlePhoneChange}
       placeholder="444-555-6678"
     />
   );
@@ -765,33 +781,37 @@ Do not use regular expressions.
 Use a loop and character comparisons.
 
 ```javascript
-function formatPhoneNumber(phone) {
-  let digits = "";
+function formatPhoneNumber(phoneNumber) {
+  let numericDigits = "";
 
   // Keep only numeric characters.
-  for (let i = 0; i < phone.length; i++) {
-    const char = phone[i];
+  for (let charIndex = 0; charIndex < phoneNumber.length; charIndex++) {
+    const currentChar = phoneNumber[charIndex];
 
-    if (char >= "0" && char <= "9") {
-      digits += char;
+    if (currentChar >= "0" && currentChar <= "9") {
+      numericDigits += currentChar;
     }
   }
 
-  if (digits.length !== 10) {
+  if (numericDigits.length !== 10) {
     throw new Error("Phone number must contain 10 digits");
   }
 
-  let result = "";
+  let formattedPhoneNumber = "";
 
-  for (let i = 0; i < digits.length; i++) {
-    if (i === 3 || i === 6) {
-      result += "-";
+  for (
+    let digitIndex = 0;
+    digitIndex < numericDigits.length;
+    digitIndex++
+  ) {
+    if (digitIndex === 3 || digitIndex === 6) {
+      formattedPhoneNumber += "-";
     }
 
-    result += digits[i];
+    formattedPhoneNumber += numericDigits[digitIndex];
   }
 
-  return result;
+  return formattedPhoneNumber;
 }
 
 console.log(formatPhoneNumber("(444) 555-6678"));
@@ -859,24 +879,27 @@ Implementation:
 ```javascript
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-function validatePhoneNumber(phone, country) {
-  const parsed = parsePhoneNumberFromString(phone, country);
+function validatePhoneNumber(phoneNumber, countryCode) {
+  const parsedPhoneNumber = parsePhoneNumberFromString(
+    phoneNumber,
+    countryCode,
+  );
 
-  if (!parsed) {
+  if (!parsedPhoneNumber) {
     return {
       valid: false,
       message: "Unable to parse phone number",
     };
   }
 
-  if (!parsed.isPossible()) {
+  if (!parsedPhoneNumber.isPossible()) {
     return {
       valid: false,
       message: "Invalid phone number length",
     };
   }
 
-  if (!parsed.isValid()) {
+  if (!parsedPhoneNumber.isValid()) {
     return {
       valid: false,
       message: "Invalid phone number",
@@ -885,11 +908,11 @@ function validatePhoneNumber(phone, country) {
 
   return {
     valid: true,
-    country: parsed.country,
-    countryCode: `+${parsed.countryCallingCode}`,
-    internationalFormat: parsed.formatInternational(),
-    nationalFormat: parsed.formatNational(),
-    number: parsed.number,
+    country: parsedPhoneNumber.country,
+    countryCode: `+${parsedPhoneNumber.countryCallingCode}`,
+    internationalFormat: parsedPhoneNumber.formatInternational(),
+    nationalFormat: parsedPhoneNumber.formatNational(),
+    number: parsedPhoneNumber.number,
   };
 }
 
@@ -932,23 +955,29 @@ Output: 444-555-6678 ext. 123
 ### **Solution using regular expressions**
 
 ```javascript
-function formatPhoneWithExtension(phone) {
-  const match = phone.match(/(?:ext\.?|x|#)\s*(\d+)$/i);
+function formatPhoneWithExtension(phoneNumber) {
+  const extensionMatch = phoneNumber.match(/(?:ext\.?|x|#)\s*(\d+)$/i);
 
-  const extension = match ? match[1] : "";
+  const extensionDigits = extensionMatch ? extensionMatch[1] : "";
 
-  const mainNumber = match ? phone.slice(0, match.index) : phone;
+  const mainPhonePart = extensionMatch
+    ? phoneNumber.slice(0, extensionMatch.index)
+    : phoneNumber;
 
-  const digits = mainNumber.replace(/\D/g, "");
+  const extractedDigits = mainPhonePart.replace(/\D/g, "");
 
-  if (digits.length !== 10) {
+  if (extractedDigits.length !== 10) {
     throw new Error("Invalid phone number");
   }
 
-  const formatted =
-    `${digits.slice(0, 3)}-` + `${digits.slice(3, 6)}-` + `${digits.slice(6)}`;
+  const formattedMainNumber =
+    `${extractedDigits.slice(0, 3)}-` +
+    `${extractedDigits.slice(3, 6)}-` +
+    `${extractedDigits.slice(6)}`;
 
-  return extension ? `${formatted} ext. ${extension}` : formatted;
+  return extensionDigits
+    ? `${formattedMainNumber} ext. ${extensionDigits}`
+    : formattedMainNumber;
 }
 
 console.log(formatPhoneWithExtension("4445556678 ext. 123"));
@@ -1077,38 +1106,38 @@ import { useState } from "react";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 function PhoneCountryInput() {
-  const [country, setCountry] = useState("IN");
-  const [phone, setPhone] = useState("");
-  const [error, setError] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState("IN");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [validationError, setValidationError] = useState("");
 
   function handleCountryChange(event) {
     const nextCountry = event.target.value;
-    setCountry(nextCountry);
+    setSelectedCountry(nextCountry);
 
-    if (!phone) {
-      setError("");
+    if (!phoneNumber) {
+      setValidationError("");
       return;
     }
 
-    const parsed = parsePhoneNumberFromString(phone);
+    const parsedPhoneNumber = parsePhoneNumberFromString(phoneNumber);
 
-    if (!parsed) {
-      setError("Invalid phone number");
+    if (!parsedPhoneNumber) {
+      setValidationError("Invalid phone number");
       return;
     }
 
-    if (parsed.country !== nextCountry) {
-      setError("Number does not belong to selected country");
+    if (parsedPhoneNumber.country !== nextCountry) {
+      setValidationError("Number does not belong to selected country");
       return;
     }
 
-    setPhone(parsed.formatNational());
-    setError("");
+    setPhoneNumber(parsedPhoneNumber.formatNational());
+    setValidationError("");
   }
 
   return (
     <>
-      <select value={country} onChange={handleCountryChange}>
+      <select value={selectedCountry} onChange={handleCountryChange}>
         <option value="IN">India</option>
         <option value="US">USA</option>
         <option value="GB">UK</option>
@@ -1116,11 +1145,11 @@ function PhoneCountryInput() {
 
       <input
         type="tel"
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
+        value={phoneNumber}
+        onChange={(event) => setPhoneNumber(event.target.value)}
       />
 
-      {error && <p role="alert">{error}</p>}
+      {validationError && <p role="alert">{validationError}</p>}
     </>
   );
 }
@@ -1145,17 +1174,17 @@ Use a phone-number parser instead of assuming the selected country determines th
 ```javascript
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-function parsePastedPhone(value, selectedCountry) {
-  const input = value.trim();
+function parsePastedPhone(pastedValue, selectedCountry) {
+  const trimmedInput = pastedValue.trim();
 
-  const hasInternationalPrefix = input.startsWith("+");
+  const hasInternationalPrefix = trimmedInput.startsWith("+");
 
-  const parsed = parsePhoneNumberFromString(
-    input,
+  const parsedPhoneNumber = parsePhoneNumberFromString(
+    trimmedInput,
     hasInternationalPrefix ? undefined : selectedCountry,
   );
 
-  if (!parsed) {
+  if (!parsedPhoneNumber) {
     return {
       valid: false,
       error: "Unable to parse phone number",
@@ -1163,11 +1192,11 @@ function parsePastedPhone(value, selectedCountry) {
   }
 
   return {
-    valid: parsed.isValid(),
-    country: parsed.country,
-    internationalNumber: parsed.number,
-    nationalNumber: parsed.nationalNumber,
-    display: parsed.formatInternational(),
+    valid: parsedPhoneNumber.isValid(),
+    country: parsedPhoneNumber.country,
+    internationalNumber: parsedPhoneNumber.number,
+    nationalNumber: parsedPhoneNumber.nationalNumber,
+    display: parsedPhoneNumber.formatInternational(),
   };
 }
 
@@ -1187,8 +1216,8 @@ A common mistake is updating state from an effect that depends on the same state
 ```javascript
 // Avoid this pattern.
 useEffect(() => {
-  setPhone(formatPhoneNumber(phone));
-}, [phone]);
+  setPhoneNumber(formatPhoneNumber(phoneNumber));
+}, [phoneNumber]);
 ```
 
 This can repeatedly trigger updates if the formatter returns a new value each time or is not idempotent.
@@ -1197,22 +1226,26 @@ This can repeatedly trigger updates if the formatter returns a new value each ti
 
 ```javascript
 function PhoneInput() {
-  const [phone, setPhone] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
 
-  function handleChange(event) {
-    const digits = event.target.value.replace(/\D/g, "");
+  function handlePhoneChange(event) {
+    const extractedDigits = event.target.value.replace(/\D/g, "");
 
-    const formatted =
-      digits.length > 6
-        ? `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6, 10)}`
-        : digits.length > 3
-          ? `${digits.slice(0, 3)}-${digits.slice(3)}`
-          : digits;
+    const formattedPhoneNumber =
+      extractedDigits.length > 6
+        ? `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6, 10)}`
+        : extractedDigits.length > 3
+          ? `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3)}`
+          : extractedDigits;
 
-    setPhone((previous) => (previous === formatted ? previous : formatted));
+    setPhoneNumber((previousPhoneNumber) =>
+      previousPhoneNumber === formattedPhoneNumber
+        ? previousPhoneNumber
+        : formattedPhoneNumber,
+    );
   }
 
-  return <input value={phone} onChange={handleChange} />;
+  return <input value={phoneNumber} onChange={handlePhoneChange} />;
 }
 ```
 
@@ -1221,16 +1254,16 @@ function PhoneInput() {
 A formatter should satisfy:
 
 ```javascript
-format(format(value)) === format(value);
+formatPhone(formatPhone(inputValue)) === formatPhone(inputValue);
 ```
 
 For example:
 
 ```javascript
-const once = formatPhoneNumber("4445556678");
-const twice = formatPhoneNumber(once);
+const firstFormattedPhone = formatPhoneNumber("4445556678");
+const secondFormattedPhone = formatPhoneNumber(firstFormattedPhone);
 
-console.log(once === twice);
+console.log(firstFormattedPhone === secondFormattedPhone);
 ```
 
 This prevents formatting from repeatedly changing an already formatted value.
@@ -1258,41 +1291,41 @@ Use two events:
 import { useState } from "react";
 
 function PhoneInput() {
-  const [phone, setPhone] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [isComposing, setIsComposing] = useState(false);
 
-  function formatPhone(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 10);
+  function formatPhoneNumber(rawInputValue) {
+    const extractedDigits = rawInputValue.replace(/\D/g, "").slice(0, 10);
 
-    if (digits.length <= 3) return digits;
-    if (digits.length <= 6) {
-      return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+    if (extractedDigits.length <= 3) return extractedDigits;
+    if (extractedDigits.length <= 6) {
+      return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3)}`;
     }
 
-    return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+    return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6)}`;
   }
 
-  function handleChange(event) {
-    const value = event.target.value;
+  function handlePhoneChange(event) {
+    const inputValue = event.target.value;
 
     if (isComposing || event.nativeEvent.isComposing) {
-      setPhone(value);
+      setPhoneNumber(inputValue);
       return;
     }
 
-    setPhone(formatPhone(value));
+    setPhoneNumber(formatPhoneNumber(inputValue));
   }
 
   function handleCompositionEnd(event) {
     setIsComposing(false);
-    setPhone(formatPhone(event.currentTarget.value));
+    setPhoneNumber(formatPhoneNumber(event.currentTarget.value));
   }
 
   return (
     <input
       type="tel"
-      value={phone}
-      onChange={handleChange}
+      value={phoneNumber}
+      onChange={handlePhoneChange}
       onCompositionStart={() => setIsComposing(true)}
       onCompositionEnd={handleCompositionEnd}
     />
@@ -1332,34 +1365,34 @@ Selection:              ^---^
 ### **Implementation**
 
 ```javascript
-function countDigitsBefore(value, position) {
-  let count = 0;
+function countDigitsBefore(phoneText, cursorPosition) {
+  let matchedDigitCount = 0;
 
-  for (let i = 0; i < position; i++) {
-    if (value[i] >= "0" && value[i] <= "9") {
-      count++;
+  for (let charIndex = 0; charIndex < cursorPosition; charIndex++) {
+    if (phoneText[charIndex] >= "0" && phoneText[charIndex] <= "9") {
+      matchedDigitCount++;
     }
   }
 
-  return count;
+  return matchedDigitCount;
 }
 
-function findPositionByDigitCount(value, digitCount) {
-  if (digitCount === 0) return 0;
+function findPositionByDigitCount(phoneText, targetDigitCount) {
+  if (targetDigitCount === 0) return 0;
 
-  let count = 0;
+  let matchedDigitCount = 0;
 
-  for (let i = 0; i < value.length; i++) {
-    if (value[i] >= "0" && value[i] <= "9") {
-      count++;
+  for (let charIndex = 0; charIndex < phoneText.length; charIndex++) {
+    if (phoneText[charIndex] >= "0" && phoneText[charIndex] <= "9") {
+      matchedDigitCount++;
     }
 
-    if (count === digitCount) {
-      return i + 1;
+    if (matchedDigitCount === targetDigitCount) {
+      return charIndex + 1;
     }
   }
 
-  return value.length;
+  return phoneText.length;
 }
 ```
 
@@ -1369,54 +1402,62 @@ React implementation:
 import { useLayoutEffect, useRef, useState } from "react";
 
 function PhoneInput() {
-  const [phone, setPhone] = useState("");
-  const inputRef = useRef(null);
-  const selectionRef = useRef(null);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const phoneInputRef = useRef(null);
+  const pendingSelectionRef = useRef(null);
 
-  function formatPhone(value) {
-    const digits = value.replace(/\D/g, "").slice(0, 10);
+  function formatPhoneNumber(rawInputValue) {
+    const extractedDigits = rawInputValue.replace(/\D/g, "").slice(0, 10);
 
-    if (digits.length <= 3) return digits;
+    if (extractedDigits.length <= 3) return extractedDigits;
 
-    if (digits.length <= 6) {
-      return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+    if (extractedDigits.length <= 6) {
+      return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3)}`;
     }
 
-    return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+    return `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3, 6)}-${extractedDigits.slice(6)}`;
   }
 
-  function handleChange(event) {
-    const input = event.target;
-    const value = input.value;
+  function handlePhoneChange(event) {
+    const inputElement = event.target;
+    const currentValue = inputElement.value;
 
-    const start = input.selectionStart ?? value.length;
-    const end = input.selectionEnd ?? start;
+    const selectionStart = inputElement.selectionStart ?? currentValue.length;
+    const selectionEnd = inputElement.selectionEnd ?? selectionStart;
 
-    const startDigits = countDigitsBefore(value, start);
-    const endDigits = countDigitsBefore(value, end);
+    const digitsBeforeStart = countDigitsBefore(currentValue, selectionStart);
+    const digitsBeforeEnd = countDigitsBefore(currentValue, selectionEnd);
 
-    const formatted = formatPhone(value);
+    const formattedPhoneNumber = formatPhoneNumber(currentValue);
 
-    selectionRef.current = {
-      start: findPositionByDigitCount(formatted, startDigits),
-      end: findPositionByDigitCount(formatted, endDigits),
+    pendingSelectionRef.current = {
+      start: findPositionByDigitCount(formattedPhoneNumber, digitsBeforeStart),
+      end: findPositionByDigitCount(formattedPhoneNumber, digitsBeforeEnd),
     };
 
-    setPhone(formatted);
+    setPhoneNumber(formattedPhoneNumber);
   }
 
   useLayoutEffect(() => {
-    const selection = selectionRef.current;
-    const input = inputRef.current;
+    const pendingSelection = pendingSelectionRef.current;
+    const inputElement = phoneInputRef.current;
 
-    if (!selection || !input) return;
+    if (!pendingSelection || !inputElement) return;
 
-    input.setSelectionRange(selection.start, selection.end);
-    selectionRef.current = null;
-  }, [phone]);
+    inputElement.setSelectionRange(
+      pendingSelection.start,
+      pendingSelection.end,
+    );
+    pendingSelectionRef.current = null;
+  }, [phoneNumber]);
 
   return (
-    <input ref={inputRef} type="tel" value={phone} onChange={handleChange} />
+    <input
+      ref={phoneInputRef}
+      type="tel"
+      value={phoneNumber}
+      onChange={handlePhoneChange}
+    />
   );
 }
 ```
@@ -1456,42 +1497,42 @@ import { useState } from "react";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 function PhoneInput() {
-  const [draft, setDraft] = useState("");
-  const [formatted, setFormatted] = useState("");
-  const [error, setError] = useState("");
+  const [draftPhoneInput, setDraftPhoneInput] = useState("");
+  const [formattedPhoneNumber, setFormattedPhoneNumber] = useState("");
+  const [validationError, setValidationError] = useState("");
 
-  function validatePhone(value) {
-    const parsed = parsePhoneNumberFromString(value, "IN");
+  function validatePhoneNumber(phoneInput) {
+    const parsedPhoneNumber = parsePhoneNumberFromString(phoneInput, "IN");
 
-    if (!parsed || !parsed.isPossible()) {
-      setError("Please enter a possible phone number");
+    if (!parsedPhoneNumber || !parsedPhoneNumber.isPossible()) {
+      setValidationError("Please enter a possible phone number");
       return null;
     }
 
-    if (!parsed.isValid()) {
-      setError("Invalid phone number");
+    if (!parsedPhoneNumber.isValid()) {
+      setValidationError("Invalid phone number");
       return null;
     }
 
-    setError("");
-    return parsed;
+    setValidationError("");
+    return parsedPhoneNumber;
   }
 
   function handleBlur() {
-    const parsed = validatePhone(draft);
+    const parsedPhoneNumber = validatePhoneNumber(draftPhoneInput);
 
-    if (parsed) {
-      setFormatted(parsed.formatNational());
+    if (parsedPhoneNumber) {
+      setFormattedPhoneNumber(parsedPhoneNumber.formatNational());
     }
   }
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    const parsed = validatePhone(draft);
+    const parsedPhoneNumber = validatePhoneNumber(draftPhoneInput);
 
-    if (parsed) {
-      console.log("Submit:", parsed.number);
+    if (parsedPhoneNumber) {
+      console.log("Submit:", parsedPhoneNumber.number);
     }
   }
 
@@ -1499,17 +1540,17 @@ function PhoneInput() {
     <form onSubmit={handleSubmit}>
       <input
         type="tel"
-        value={draft}
-        onChange={(e) => {
-          setDraft(e.target.value);
-          setFormatted("");
+        value={draftPhoneInput}
+        onChange={(event) => {
+          setDraftPhoneInput(event.target.value);
+          setFormattedPhoneNumber("");
         }}
         onBlur={handleBlur}
       />
 
-      {error && <p role="alert">{error}</p>}
+      {validationError && <p role="alert">{validationError}</p>}
 
-      <p>{formatted}</p>
+      <p>{formattedPhoneNumber}</p>
 
       <button type="submit">Submit</button>
     </form>
@@ -1546,10 +1587,10 @@ Use the selected country as context, and let the phone-number library determine 
 ```javascript
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-function identifyCountry(phone) {
-  const parsed = parsePhoneNumberFromString(phone);
+function identifyCountry(phoneNumber) {
+  const parsedPhoneNumber = parsePhoneNumberFromString(phoneNumber);
 
-  if (!parsed) {
+  if (!parsedPhoneNumber) {
     return {
       valid: false,
       message: "Unable to parse number",
@@ -1557,10 +1598,10 @@ function identifyCountry(phone) {
   }
 
   return {
-    valid: parsed.isValid(),
-    callingCode: `+${parsed.countryCallingCode}`,
-    country: parsed.country ?? null,
-    international: parsed.formatInternational(),
+    valid: parsedPhoneNumber.isValid(),
+    callingCode: `+${parsedPhoneNumber.countryCallingCode}`,
+    country: parsedPhoneNumber.country ?? null,
+    international: parsedPhoneNumber.formatInternational(),
   };
 }
 
@@ -1607,18 +1648,21 @@ Store the phone number and extension separately.
 ```javascript
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-function parsePhoneWithExtension(value, country) {
-  const parsed = parsePhoneNumberFromString(value, country);
+function parsePhoneWithExtension(rawPhoneInput, countryCode) {
+  const parsedPhoneNumber = parsePhoneNumberFromString(
+    rawPhoneInput,
+    countryCode,
+  );
 
-  if (!parsed) {
+  if (!parsedPhoneNumber) {
     throw new Error("Invalid phone number");
   }
 
   return {
-    number: parsed.number,
-    country: parsed.country,
-    extension: parsed.ext ?? "",
-    valid: parsed.isValid(),
+    number: parsedPhoneNumber.number,
+    country: parsedPhoneNumber.country,
+    extension: parsedPhoneNumber.ext ?? "",
+    valid: parsedPhoneNumber.isValid(),
   };
 }
 
@@ -1667,41 +1711,41 @@ Use a dedicated international phone parser and validate the result.
 ```javascript
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
-function validateInternationalPhone(value) {
-  if (typeof value !== "string") {
+function validateInternationalPhone(rawPhoneInput) {
+  if (typeof rawPhoneInput !== "string") {
     return {
       valid: false,
       error: "Phone number must be a string",
     };
   }
 
-  const input = value.trim();
+  const trimmedPhoneInput = rawPhoneInput.trim();
 
   // Reject multiple or misplaced plus signs.
-  if ((input.match(/\+/g) || []).length > 1) {
+  if ((trimmedPhoneInput.match(/\+/g) || []).length > 1) {
     return {
       valid: false,
       error: "Invalid country code format",
     };
   }
 
-  if (input.includes("+") && !input.startsWith("+")) {
+  if (trimmedPhoneInput.includes("+") && !trimmedPhoneInput.startsWith("+")) {
     return {
       valid: false,
       error: "Country code must start with +",
     };
   }
 
-  const parsed = parsePhoneNumberFromString(input);
+  const parsedPhoneNumber = parsePhoneNumberFromString(trimmedPhoneInput);
 
-  if (!parsed) {
+  if (!parsedPhoneNumber) {
     return {
       valid: false,
       error: "Unable to parse phone number",
     };
   }
 
-  if (!parsed.isValid()) {
+  if (!parsedPhoneNumber.isValid()) {
     return {
       valid: false,
       error: "Invalid international phone number",
@@ -1710,9 +1754,9 @@ function validateInternationalPhone(value) {
 
   return {
     valid: true,
-    number: parsed.number,
-    country: parsed.country,
-    countryCode: `+${parsed.countryCallingCode}`,
+    number: parsedPhoneNumber.number,
+    country: parsedPhoneNumber.country,
+    countryCode: `+${parsedPhoneNumber.countryCallingCode}`,
   };
 }
 ```
@@ -1752,22 +1796,24 @@ Test the phone input for:
 import { useState } from "react";
 
 export function PhoneInput() {
-  const [phone, setPhone] = useState("");
-  const [country, setCountry] = useState("US");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState("US");
 
-  function handleChange(event) {
-    const digits = event.target.value.replace(/\D/g, "").slice(0, 10);
+  function handlePhoneChange(event) {
+    const extractedDigits = event.target.value.replace(/\D/g, "").slice(0, 10);
 
-    let formatted = digits;
+    let formattedPhoneNumber = extractedDigits;
 
-    if (digits.length > 6) {
-      formatted =
-        `${digits.slice(0, 3)}-` + `${digits.slice(3, 6)}-` + digits.slice(6);
-    } else if (digits.length > 3) {
-      formatted = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+    if (extractedDigits.length > 6) {
+      formattedPhoneNumber =
+        `${extractedDigits.slice(0, 3)}-` +
+        `${extractedDigits.slice(3, 6)}-` +
+        extractedDigits.slice(6);
+    } else if (extractedDigits.length > 3) {
+      formattedPhoneNumber = `${extractedDigits.slice(0, 3)}-${extractedDigits.slice(3)}`;
     }
 
-    setPhone(formatted);
+    setPhoneNumber(formattedPhoneNumber);
   }
 
   return (
@@ -1776,8 +1822,8 @@ export function PhoneInput() {
 
       <select
         id="country"
-        value={country}
-        onChange={(e) => setCountry(e.target.value)}
+        value={selectedCountry}
+        onChange={(event) => setSelectedCountry(event.target.value)}
       >
         <option value="US">USA</option>
         <option value="IN">India</option>
@@ -1785,7 +1831,12 @@ export function PhoneInput() {
 
       <label htmlFor="phone">Phone number</label>
 
-      <input id="phone" type="tel" value={phone} onChange={handleChange} />
+      <input
+        id="phone"
+        type="tel"
+        value={phoneNumber}
+        onChange={handlePhoneChange}
+      />
     </div>
   );
 }
@@ -1818,65 +1869,65 @@ describe("PhoneInput", () => {
   });
 
   test("formats phone number while typing", async () => {
-    const user = userEvent.setup();
+    const userAction = userEvent.setup();
 
     render(<PhoneInput />);
 
-    const input = screen.getByLabelText("Phone number");
+    const phoneInput = screen.getByLabelText("Phone number");
 
-    await user.type(input, "4445556678");
+    await userAction.type(phoneInput, "4445556678");
 
-    expect(input).toHaveValue("444-555-6678");
+    expect(phoneInput).toHaveValue("444-555-6678");
   });
 
   test("supports pasted phone numbers", async () => {
-    const user = userEvent.setup();
+    const userAction = userEvent.setup();
 
     render(<PhoneInput />);
 
-    const input = screen.getByLabelText("Phone number");
+    const phoneInput = screen.getByLabelText("Phone number");
 
-    await user.click(input);
+    await userAction.click(phoneInput);
 
-    await user.paste("4445556678");
+    await userAction.paste("4445556678");
 
-    expect(input).toHaveValue("444-555-6678");
+    expect(phoneInput).toHaveValue("444-555-6678");
   });
 
   test("limits input to 10 digits", async () => {
-    const user = userEvent.setup();
+    const userAction = userEvent.setup();
 
     render(<PhoneInput />);
 
-    const input = screen.getByLabelText("Phone number");
+    const phoneInput = screen.getByLabelText("Phone number");
 
-    await user.type(input, "444555667899");
+    await userAction.type(phoneInput, "444555667899");
 
-    expect(input).toHaveValue("444-555-6678");
+    expect(phoneInput).toHaveValue("444-555-6678");
   });
 
   test("changes selected country", async () => {
-    const user = userEvent.setup();
+    const userAction = userEvent.setup();
 
     render(<PhoneInput />);
 
-    const country = screen.getByLabelText("Country");
+    const countrySelect = screen.getByLabelText("Country");
 
-    await user.selectOptions(country, "IN");
+    await userAction.selectOptions(countrySelect, "IN");
 
-    expect(country).toHaveValue("IN");
+    expect(countrySelect).toHaveValue("IN");
   });
 
   test("ignores non-digit characters", async () => {
-    const user = userEvent.setup();
+    const userAction = userEvent.setup();
 
     render(<PhoneInput />);
 
-    const input = screen.getByLabelText("Phone number");
+    const phoneInput = screen.getByLabelText("Phone number");
 
-    await user.type(input, "444-555-6678");
+    await userAction.type(phoneInput, "444-555-6678");
 
-    expect(input).toHaveValue("444-555-6678");
+    expect(phoneInput).toHaveValue("444-555-6678");
   });
 });
 ```

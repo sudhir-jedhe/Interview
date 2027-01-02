@@ -14,54 +14,60 @@
 // Output: 2845
 
 // javascript implementation of the approach
-// Creating the bblSort function
-function bblSort(arr) {
-  for (var i = 0; i < arr.length; i++) {
-    // Last i elements are already in place
-    for (var j = 0; j < arr.length - i - 1; j++) {
+// Creating the bubbleSortAscending function
+function bubbleSortAscending(numbers) {
+  for (var passIndex = 0; passIndex < numbers.length; passIndex++) {
+    // Last passIndex elements are already in place
+    for (
+      var innerIndex = 0;
+      innerIndex < numbers.length - passIndex - 1;
+      innerIndex++
+    ) {
       // Checking if the item at present iteration
       // is greater than the next iteration
-      if (arr[j] > arr[j + 1]) {
+      if (numbers[innerIndex] > numbers[innerIndex + 1]) {
         // If the condition is true then swap them
-        var temp = arr[j];
-        arr[j] = arr[j + 1];
-        arr[j + 1] = temp;
+        var swappedValue = numbers[innerIndex];
+        numbers[innerIndex] = numbers[innerIndex + 1];
+        numbers[innerIndex + 1] = swappedValue;
       }
     }
   }
-  // return the sorted array
-  return arr;
+  // Return the sorted array
+  return numbers;
 }
 // Function to return the maximum sum of the
 // square of the sum of two subsets of an array
-function maxSquareSubsetSum(A, N) {
+function maxSumOfSquaredSubsetSums(numbers, arrayLength) {
   // Initialize variables to store
   // the sum of subsets
-  var sub1 = 0,
-    sub2 = 0;
+  var smallerSubsetSum = 0,
+    largerSubsetSum = 0;
 
   // Sorting the array
-  A = bblSort(A);
+  numbers = bubbleSortAscending(numbers);
 
   // Loop through the array
-  for (i = 0; i < N; i++) {
+  for (var index = 0; index < arrayLength; index++) {
     // Sum of the first subset
-    if (i < N / 2 - 1) sub1 += A[i];
+    if (index < arrayLength / 2 - 1) smallerSubsetSum += numbers[index];
     // Sum of the second subset
-    else sub2 += A[i];
+    else largerSubsetSum += numbers[index];
   }
 
   // Return the maximum sum of
   // the square of the sum of subsets
-  return sub1 * sub1 + sub2 * sub2;
+  return (
+    smallerSubsetSum * smallerSubsetSum + largerSubsetSum * largerSubsetSum
+  );
 }
 
 // Driver code
 
-var arr = [7, 2, 13, 4, 25, 8];
-var N = arr.length;
+var inputNumbers = [7, 2, 13, 4, 25, 8];
+var elementCount = inputNumbers.length;
 
-document.write(maxSquareSubsetSum(arr, N));
+document.write(maxSumOfSquaredSubsetSums(inputNumbers, elementCount));
 
 // This code is contributed by todaysgaurav
 ```

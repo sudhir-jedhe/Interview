@@ -1,41 +1,41 @@
 # remove-last-character-from-the-string
 
 ```js
-function removeCharacter(str) {
-  let n = str.length;
-  let newString = "";
-  for (let i = 0; i < n - 1; i++) {
-    newString += str[i];
+function removeLastCharacterWithLoop(inputText) {
+  const textLength = inputText.length;
+  let trimmedText = "";
+  for (let charIndex = 0; charIndex < textLength - 1; charIndex++) {
+    trimmedText += inputText[charIndex];
   }
-  return newString;
+  return trimmedText;
 }
 
-let str = "Geeksforgeeks";
-console.log(removeCharacter(str));
+const loopSampleText = "Geeksforgeeks";
+console.log(removeLastCharacterWithLoop(loopSampleText));
 
 /************************** */
-function removeCharacter(str) {
-  let newString = str.slice(0, -1);
-  return newString;
+function removeLastCharacterWithSlice(inputText) {
+  const trimmedText = inputText.slice(0, -1);
+  return trimmedText;
 }
-let str = "Geeksforgeeks";
-console.log(removeCharacter(str));
+const sliceSampleText = "Geeksforgeeks";
+console.log(removeLastCharacterWithSlice(sliceSampleText));
 
 /**************************** */
-function removeCharacter(str) {
-  let newString = str.substring(0, str.length - 1);
-  return newString;
+function removeLastCharacterWithSubstring(inputText) {
+  const trimmedText = inputText.substring(0, inputText.length - 1);
+  return trimmedText;
 }
-let str = "Geeksforgeeks";
-console.log(removeCharacter(str));
+const substringSampleText = "Geeksforgeeks";
+console.log(removeLastCharacterWithSubstring(substringSampleText));
 
 /*************************************************** */
 
-function removeCharacter(str) {
-  let splitString = str.split("");
-  splitString.pop();
-  return splitString.join("");
+function removeLastCharacterWithSplit(inputText) {
+  const characters = inputText.split("");
+  characters.pop();
+  return characters.join("");
 }
-let str = "Geeksforgeeks";
-console.log(removeCharacter(str));
+const splitSampleText = "Geeksforgeeks";
+console.log(removeLastCharacterWithSplit(splitSampleText));
 ```

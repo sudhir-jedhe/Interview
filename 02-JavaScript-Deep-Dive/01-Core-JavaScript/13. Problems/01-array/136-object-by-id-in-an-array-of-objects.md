@@ -2,7 +2,7 @@
 
 ```js
 // This is our array of Objects
-let data = [
+let records = [
   { id: 1, name: "a" },
   { id: 2, name: "b" },
   { id: 3, name: "c" },
@@ -11,8 +11,8 @@ let data = [
   { id: 6, name: "f" },
 ];
 
-let idYouWant = 1;
-let propertyYouWant = "name";
+let targetId = 1;
+let targetProperty = "name";
 
 // Using Array.filter( ) method
 // we are iterating through each
@@ -20,23 +20,23 @@ let propertyYouWant = "name";
 // which item's id value is equal
 // to the id we want
 
-let res = data.filter((item) => {
-  return item.id == idYouWant;
+let matchingRecords = records.filter((record) => {
+  return record.id == targetId;
 });
 
 // After using filter method we got
 // an array of object. Now take its
 // first element and use its
-// 'propertyYouWant' key
-let exactRes = res[0][propertyYouWant];
+// 'targetProperty' key
+let propertyValue = matchingRecords[0][targetProperty];
 
 // Printing the property we want
-console.log(exactRes);
+console.log(propertyValue);
 
 /****************************************** */
 
 // This is our array of Objects
-let data = [
+let records = [
   { id: 1, name: "a" },
   { id: 2, name: "b" },
   { id: 3, name: "c" },
@@ -45,24 +45,24 @@ let data = [
   { id: 6, name: "f" },
 ];
 
-let idYouWant = 2;
-let propertyYouWant = "name";
+let targetId = 2;
+let targetProperty = "name";
 
 // Using Array.find( ) we are searching
 // in which object our searching id present
 
-let res = data.find((item) => {
-  return item.id == idYouWant;
+let matchingRecord = records.find((record) => {
+  return record.id == targetId;
 });
 
 // Now print the property which you want
-// from the object res
-// console.log(res[propertyYouWant])
-console.log(res[propertyYouWant]);
+// from the object matchingRecord
+// console.log(matchingRecord[targetProperty])
+console.log(matchingRecord[targetProperty]);
 
 /************************************** */
 // This is our array of objects
-let data = [
+let records = [
   { id: 1, name: "a" },
   { id: 2, name: "b" },
   { id: 3, name: "c" },
@@ -71,8 +71,8 @@ let data = [
   { id: 6, name: "f" },
 ];
 
-let idYouWant = 2;
-let propertyYouWant = "name";
+let targetId = 2;
+let targetProperty = "name";
 
 // Iterating over the array using for
 // loop and searching in which object
@@ -80,9 +80,9 @@ let propertyYouWant = "name";
 // After getting the object we print the
 // property we wanted from the object
 
-for (let i = 0; i < data.length; i++) {
-  if (data[i].id == idYouWant) {
-    console.log(data[i][propertyYouWant]);
+for (let recordIndex = 0; recordIndex < records.length; recordIndex++) {
+  if (records[recordIndex].id == targetId) {
+    console.log(records[recordIndex][targetProperty]);
   }
 }
 ```

@@ -5,14 +5,14 @@ Here's an enhanced version of the function:
 ### Improved `descendingOrder` Function
 
 ```javascript
-function descendingOrder(n) {
+function descendingOrder(startNumber) {
   // Check if the input is a positive integer
-  if (typeof n !== "number" || n <= 0 || !Number.isInteger(n)) {
+  if (typeof startNumber !== "number" || startNumber <= 0 || !Number.isInteger(startNumber)) {
     return "Invalid input";
   }
 
-  // Create an array with a sequence from n to 1 using Array.from and reverse
-  return Array.from({ length: n }, (_, i) => n - i);
+  // Create an array with a sequence from startNumber to 1 using Array.from
+  return Array.from({ length: startNumber }, (_, index) => startNumber - index);
 }
 
 // Example usage:
@@ -23,12 +23,12 @@ console.log(sequence); // [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 ### Explanation of the Changes
 
 1. **Input Validation**:
-   - We added an extra check to make sure `n` is a number (`typeof n !== 'number'`). This helps catch cases where the input isn't a number (e.g., a string or an object).
-   - The check for `n <= 0` and `!Number.isInteger(n)` is kept to ensure that `n` is a positive integer.
+   - We added an extra check to make sure `startNumber` is a number (`typeof startNumber !== 'number'`). This helps catch cases where the input isn't a number (e.g., a string or an object).
+   - The check for `startNumber <= 0` and `!Number.isInteger(startNumber)` is kept to ensure that `startNumber` is a positive integer.
 
 2. **Array Creation**:
-   - Instead of manually pushing values in a loop, we used `Array.from` to create the array. `Array.from` allows us to create an array of a given length (`n`) and populate it with values.
-   - The value of each index is computed using `n - i`, where `i` is the current index in the generated array. This ensures the numbers are in descending order from `n` to `1`.
+   - Instead of manually pushing values in a loop, we used `Array.from` to create the array. `Array.from` allows us to create an array of a given length (`startNumber`) and populate it with values.
+   - The value of each index is computed using `startNumber - index`, where `index` is the current index in the generated array. This ensures the numbers are in descending order from `startNumber` to `1`.
 
 ### Example Usage
 
@@ -59,11 +59,11 @@ Depending on whether you are working with an array of items or rearranging the d
 **JavaScript**
 
 ```javascript
-function descendingOrder(n) {
+function descendingOrder(inputNumber) {
   return parseInt(
-    String(n)
+    String(inputNumber)
       .split("")
-      .sort((a, b) => b - a)
+      .sort((firstDigit, secondDigit) => secondDigit - firstDigit)
       .join(""),
     10,
   );
@@ -92,7 +92,7 @@ print(descending_order(42145)) # Output: 54241
 
 ```javascript
 const numbers = [3, 1, 4, 1, 5, 9];
-numbers.sort((a, b) => b - a);
+numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
 
 console.log(numbers); // Output: [9, 5, 4, 3, 1, 1]
 ```
@@ -116,7 +116,7 @@ The implementation details vary depending on whether the property contains numbe
 
 ## 1. Sorting by Numeric Properties
 
-For numeric values (such as ages, prices, or scores), you subtract the property value of the first object (a) from the property value of the second object (b) using the formula b.property - a.property. [5, 6]
+For numeric values (such as ages, prices, or scores), you subtract the property value of the first object (firstItem) from the property value of the second object (secondItem) using the formula secondItem.property - firstItem.property. [5, 6]
 
 const items = [
 { name: "Laptop", price: 1000 },
@@ -124,7 +124,7 @@ const items = [
 { name: "Tablet", price: 800 }
 ];
 // Sort by price descending
-items.sort((a, b) => b.price - a.price);
+items.sort((firstItem, secondItem) => secondItem.price - firstItem.price);
 
 console.log(items);/_Output:
 [
@@ -136,7 +136,7 @@ _/
 
 ## 2. Sorting by String Properties
 
-For string values (such as names or categories), you should use the [String.prototype.localeCompare()](https://coreui.io/blog/how-to-sort-an-array-of-objects-by-string-property-value-in-javascript/) method. Invoking b.property.localeCompare(a.property) correctly handles alphabetical ordering, case sensitivity, and accents in descending order. [7, 8, 9]
+For string values (such as names or categories), you should use the [String.prototype.localeCompare()](https://coreui.io/blog/how-to-sort-an-array-of-objects-by-string-property-value-in-javascript/) method. Invoking secondUser.property.localeCompare(firstUser.property) correctly handles alphabetical ordering, case sensitivity, and accents in descending order. [7, 8, 9]
 
 const users = [
 { name: "Charlie" },
@@ -144,7 +144,7 @@ const users = [
 { name: "Bob" }
 ];
 // Sort by name descending
-users.sort((a, b) => b.name.localeCompare(a.name));
+users.sort((firstUser, secondUser) => secondUser.name.localeCompare(firstUser.name));
 
 console.log(users);/_Output:
 [ { name: 'Charlie' }, { name: 'Bob' }, { name: 'Alice' } ]
@@ -152,7 +152,7 @@ _/
 
 ## 3. Sorting by Date Properties
 
-For date objects or date strings, convert the properties into timestamps using new Date() or .getTime() and subtract a from b. [10, 11, 12]
+For date objects or date strings, convert the properties into timestamps using new Date() or .getTime() and subtract firstPost from secondPost. [10, 11, 12]
 
 const posts = [
 { id: 1, date: "2026-01-15" },
@@ -160,15 +160,15 @@ const posts = [
 { id: 3, date: "2026-03-10" }
 ];
 // Sort by date descending (Newest first)
-posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+posts.sort((firstPost, secondPost) => new Date(secondPost.date) - new Date(firstPost.date));
 
 ## Quick Reference Table
 
-| Property Type | Comparison Syntax for Descending Order                |
-| ------------- | ----------------------------------------------------- |
-| Numbers       | (a, b) => b.property - a.property                     |
-| Strings       | (a, b) => b.property.localeCompare(a.property)        |
-| Dates         | (a, b) => new Date(b.property) - new Date(a.property) |
+| Property Type | Comparison Syntax for Descending Order                                     |
+| ------------- | -------------------------------------------------------------------------- |
+| Numbers       | (firstItem, secondItem) => secondItem.property - firstItem.property        |
+| Strings       | (firstItem, secondItem) => secondItem.property.localeCompare(firstItem.property) |
+| Dates         | (firstItem, secondItem) => new Date(secondItem.property) - new Date(firstItem.property) |
 
 If you are dealing with a complex data set, let me know:
 
@@ -203,7 +203,7 @@ Your notes contain several different problems that use the name `descendingOrder
 
 There are four different use cases:
 
-1. Generate numbers from `n` down to `1`.
+1. Generate numbers from `startNumber` down to `1`.
 2. Rearrange the digits of a number in descending order.
 3. Sort an array of numbers.
 4. Sort an array of objects by a property.
@@ -217,18 +217,18 @@ Let's understand each one, including edge cases and senior-level considerations.
 ### **Approach 1: Using a for loop**
 
 ```javascript
-function descendingOrder(n) {
-  if (!Number.isSafeInteger(n) || n <= 0) {
+function descendingOrder(startNumber) {
+  if (!Number.isSafeInteger(startNumber) || startNumber <= 0) {
     return "Invalid input";
   }
 
-  const result = [];
+  const descendingSequence = [];
 
-  for (let i = n; i >= 1; i--) {
-    result.push(i);
+  for (let currentNumber = startNumber; currentNumber >= 1; currentNumber--) {
+    descendingSequence.push(currentNumber);
   }
 
-  return result;
+  return descendingSequence;
 }
 
 console.log(descendingOrder(5));
@@ -238,33 +238,33 @@ console.log(descendingOrder(5));
 **How to derive this solution without memorizing it:**
 
 1. We need to generate multiple numbers, so create an array.
-2. We need to start at `n`, so initialize `i = n`.
-3. We need to move downward, so use `i--`.
-4. We need to stop at `1`, so use `i >= 1`.
+2. We need to start at `startNumber`, so initialize `currentNumber = startNumber`.
+3. We need to move downward, so use `currentNumber--`.
+4. We need to stop at `1`, so use `currentNumber >= 1`.
 5. Add each number using `push()`.
 
 ### **Dry run**
 
 Input: `descendingOrder(5)`
 
-| Iteration | `i` | Result            |
-| --------- | --- | ----------------- |
-| 1         | 5   | `[5]`             |
-| 2         | 4   | `[5, 4]`          |
-| 3         | 3   | `[5, 4, 3]`       |
-| 4         | 2   | `[5, 4, 3, 2]`    |
-| 5         | 1   | `[5, 4, 3, 2, 1]` |
-| Stop      | 0   | Loop ends         |
+| Iteration | `currentNumber` | `descendingSequence` |
+| --------- | --------------- | -------------------- |
+| 1         | 5               | `[5]`                |
+| 2         | 4               | `[5, 4]`             |
+| 3         | 3               | `[5, 4, 3]`          |
+| 4         | 2               | `[5, 4, 3, 2]`       |
+| 5         | 1               | `[5, 4, 3, 2, 1]`    |
+| Stop      | 0               | Loop ends            |
 
 ### **Approach 2: Using Array.from()**
 
 ```javascript
-function descendingOrder(n) {
-  if (!Number.isSafeInteger(n) || n <= 0) {
+function descendingOrder(startNumber) {
+  if (!Number.isSafeInteger(startNumber) || startNumber <= 0) {
     return "Invalid input";
   }
 
-  return Array.from({ length: n }, (_, i) => n - i);
+  return Array.from({ length: startNumber }, (_, index) => startNumber - index);
 }
 
 console.log(descendingOrder(5));
@@ -273,24 +273,24 @@ console.log(descendingOrder(5));
 
 Explanation:
 
-- `Array.from()` creates an array of length `n`.
+- `Array.from()` creates an array of length `startNumber`.
 - `_` represents the current array element, which is unused.
-- `i` represents the current index.
-- `n - i` calculates the descending value.
+- `index` represents the current index.
+- `startNumber - index` calculates the descending value.
 
-For example, when `n = 5`:
+For example, when `startNumber = 5`:
 
-| Index `i` | `n - i` |
-| --------- | ------- |
-| 0         | 5       |
-| 1         | 4       |
-| 2         | 3       |
-| 3         | 2       |
-| 4         | 1       |
+| Index `index` | `startNumber - index` |
+| ------------- | --------------------- |
+| 0             | 5                     |
+| 1             | 4                     |
+| 2             | 3                     |
+| 3             | 2                     |
+| 4             | 1                     |
 
 **Complexity:** Both approaches take O(n) time and O(n) space.
 
-Note: The original validation `typeof n === "number"` plus `Number.isInteger()` accepts unsafe integers. `Number.isSafeInteger()` is a stronger validation for this use case. Very large sequences also require practical memory limits.
+Note: The original validation `typeof startNumber === "number"` plus `Number.isInteger()` accepts unsafe integers. `Number.isSafeInteger()` is a stronger validation for this use case. Very large sequences also require practical memory limits.
 
 ## **2. Rearrange digits of a number in descending order**
 
@@ -303,15 +303,15 @@ Common coding interview problem
 ### **Approach 1: Using split(), sort() and join()**
 
 ```javascript
-function descendingOrder(n) {
-  if (!Number.isSafeInteger(n) || n < 0) {
+function descendingOrder(inputNumber) {
+  if (!Number.isSafeInteger(inputNumber) || inputNumber < 0) {
     throw new TypeError("Input must be a non-negative safe integer");
   }
 
   return Number(
-    String(n)
+    String(inputNumber)
       .split("")
-      .sort((a, b) => Number(b) - Number(a))
+      .sort((firstDigit, secondDigit) => Number(secondDigit) - Number(firstDigit))
       .join("")
   );
 }
@@ -325,13 +325,13 @@ console.log(descendingOrder(145263)); // 654321
 Input:
 
 ```javascript
-const n = 42145;
+const inputNumber = 42145;
 ```
 
 **Step 1: Convert the number to a string.**
 
 ```javascript
-String(n); // "42145"
+String(inputNumber); // "42145"
 ```
 
 Why?
@@ -348,16 +348,16 @@ Numbers do not have string methods such as `split()`. We convert the number into
 **Step 3: Sort the digits.**
 
 ```javascript
-["4", "2", "1", "4", "5"].sort((a, b) => b - a);
+["4", "2", "1", "4", "5"].sort((firstDigit, secondDigit) => secondDigit - firstDigit);
 // ["5", "4", "4", "2", "1"]
 ```
 
-Why `b - a`?
+Why `secondDigit - firstDigit`?
 
 JavaScript's default `sort()` compares values as strings. For numeric descending order, we provide a comparator.
 
-- Negative result: put `a` before `b`.
-- Positive result: put `b` before `a`.
+- Negative result: put `firstDigit` before `secondDigit`.
+- Positive result: put `secondDigit` before `firstDigit`.
 - Zero: their relative order is unchanged by the comparator.
 
 **Step 4: Join the digits.**
@@ -378,21 +378,21 @@ Number("54421"); // 54421
 You can also solve it without converting the number into a string.
 
 ```javascript
-function descendingOrder(n) {
-  if (!Number.isSafeInteger(n) || n < 0) {
+function descendingOrder(inputNumber) {
+  if (!Number.isSafeInteger(inputNumber) || inputNumber < 0) {
     throw new TypeError("Invalid input");
   }
 
   const digits = [];
 
-  if (n === 0) return 0;
+  if (inputNumber === 0) return 0;
 
-  while (n > 0) {
-    digits.push(n % 10);
-    n = Math.floor(n / 10);
+  while (inputNumber > 0) {
+    digits.push(inputNumber % 10);
+    inputNumber = Math.floor(inputNumber / 10);
   }
 
-  digits.sort((a, b) => b - a);
+  digits.sort((firstDigit, secondDigit) => secondDigit - firstDigit);
 
   return Number(digits.join(""));
 }
@@ -402,20 +402,20 @@ console.log(descendingOrder(42145)); // 54421
 
 The key operations:
 
-- `n % 10` extracts the last digit.
-- `Math.floor(n / 10)` removes the last digit.
+- `inputNumber % 10` extracts the last digit.
+- `Math.floor(inputNumber / 10)` removes the last digit.
 - `push()` collects digits.
 - `sort()` arranges them in descending order.
 
 Example:
 
-| Number | `n % 10` | Remaining number |
-| ------ | -------- | ---------------- |
-| 42145  | 5        | 4214             |
-| 4214   | 4        | 421              |
-| 421    | 1        | 42               |
-| 42     | 2        | 4                |
-| 4      | 4        | 0                |
+| Number | `inputNumber % 10` | Remaining number |
+| ------ | ------------------ | ---------------- |
+| 42145  | 5                  | 4214             |
+| 4214   | 4                  | 421              |
+| 421    | 1                  | 42               |
+| 42     | 2                  | 4                |
+| 4      | 4                  | 0                |
 
 ### **Edge cases**
 
@@ -439,39 +439,41 @@ Important: If leading zeros must be preserved, return a string instead of a numb
 ```javascript
 const numbers = [3, 1, 4, 1, 5, 9];
 
-numbers.sort((a, b) => b - a);
+numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
 
 console.log(numbers);
 // [9, 5, 4, 3, 1, 1]
 ```
 
-### **Why use **`(a, b) => b - a`**?**
+### **Why use **`(firstNumber, secondNumber) => secondNumber - firstNumber`**?**
 
 The comparator determines the order of two elements.
 
 ```javascript
 const numbers = [10, 5, 20];
 
-numbers.sort((a, b) => b - a);
+numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
 ```
 
-For `a = 10` and `b = 5`:
+For `firstNumber = 10` and `secondNumber = 5`:
 
 ```javascript
 5 - 10; // -5
 ```
 
-A negative result means `a` should appear before `b`.
+A negative result means `firstNumber` should appear before `secondNumber`.
 
 ### **Important: sort() mutates the original array**
 
 ```javascript
 const numbers = [3, 1, 4, 2];
 
-const result = numbers.sort((a, b) => b - a);
+const sortedNumbers = numbers.sort(
+  (firstNumber, secondNumber) => secondNumber - firstNumber
+);
 
-console.log(numbers); // [4, 3, 2, 1]
-console.log(result);  // [4, 3, 2, 1]
+console.log(numbers);       // [4, 3, 2, 1]
+console.log(sortedNumbers); // [4, 3, 2, 1]
 ```
 
 Both variables reference the same sorted array.
@@ -483,10 +485,12 @@ If you don't want to mutate the original array:
 ```javascript
 const numbers = [3, 1, 4, 2];
 
-const result = numbers.toSorted((a, b) => b - a);
+const sortedNumbers = numbers.toSorted(
+  (firstNumber, secondNumber) => secondNumber - firstNumber
+);
 
-console.log(numbers); // [3, 1, 4, 2]
-console.log(result);  // [4, 3, 2, 1]
+console.log(numbers);       // [3, 1, 4, 2]
+console.log(sortedNumbers); // [4, 3, 2, 1]
 ```
 
 `toSorted()` is the non-mutating alternative to `sort()` in modern JavaScript environments.
@@ -496,7 +500,7 @@ console.log(result);  // [4, 3, 2, 1]
 ```javascript
 function ProductList({ products }) {
   const sortedProducts = products.toSorted(
-    (a, b) => b.price - a.price
+    (firstProduct, secondProduct) => secondProduct.price - firstProduct.price
   );
 
   return (
@@ -522,11 +526,11 @@ const products = [
   { name: "Tablet", price: 800 }
 ];
 
-const result = products.toSorted(
-  (a, b) => b.price - a.price
+const sortedProducts = products.toSorted(
+  (firstProduct, secondProduct) => secondProduct.price - firstProduct.price
 );
 
-console.log(result);
+console.log(sortedProducts);
 ```
 
 Output:
@@ -542,12 +546,12 @@ Output:
 ### **Understand the comparator**
 
 ```javascript
-(a, b) => b.price - a.price
+(firstProduct, secondProduct) => secondProduct.price - firstProduct.price
 ```
 
-- `a` is the first object being compared.
-- `b` is the second object being compared.
-- `b.price - a.price` arranges higher prices first.
+- `firstProduct` is the first object being compared.
+- `secondProduct` is the second object being compared.
+- `secondProduct.price - firstProduct.price` arranges higher prices first.
 
 ### **Sort by multiple properties**
 
@@ -561,14 +565,14 @@ const products = [
   { name: "Camera", price: 500 }
 ];
 
-const result = products.toSorted((a, b) => {
+const sortedProducts = products.toSorted((firstProduct, secondProduct) => {
   return (
-    b.price - a.price ||
-    a.name.localeCompare(b.name)
+    secondProduct.price - firstProduct.price ||
+    firstProduct.name.localeCompare(secondProduct.name)
   );
 });
 
-console.log(result);
+console.log(sortedProducts);
 ```
 
 Output:
@@ -585,7 +589,7 @@ Output:
 Explanation:
 
 1. First, compare prices in descending order.
-2. If prices are equal, `b.price - a.price` returns `0`.
+2. If prices are equal, `secondProduct.price - firstProduct.price` returns `0`.
 3. JavaScript then evaluates the second expression.
 4. `localeCompare()` sorts names alphabetically.
 
@@ -600,11 +604,11 @@ const users = [
   { name: "Bob" }
 ];
 
-const result = users.toSorted((a, b) =>
-  b.name.localeCompare(a.name)
+const sortedUsers = users.toSorted((firstUser, secondUser) =>
+  secondUser.name.localeCompare(firstUser.name)
 );
 
-console.log(result);
+console.log(sortedUsers);
 ```
 
 Output:
@@ -632,8 +636,8 @@ const collator = new Intl.Collator("en", {
   sensitivity: "base"
 });
 
-const result = users.toSorted((a, b) =>
-  collator.compare(b.name, a.name)
+const sortedUsers = users.toSorted((firstUser, secondUser) =>
+  collator.compare(secondUser.name, firstUser.name)
 );
 ```
 
@@ -648,11 +652,11 @@ const posts = [
   { id: 3, date: "2026-03-10" }
 ];
 
-const result = posts.toSorted(
-  (a, b) => new Date(b.date) - new Date(a.date)
+const sortedPosts = posts.toSorted(
+  (firstPost, secondPost) => new Date(secondPost.date) - new Date(firstPost.date)
 );
 
-console.log(result);
+console.log(sortedPosts);
 ```
 
 Output order:
@@ -664,12 +668,12 @@ Output order:
 For large arrays, converting the same date strings repeatedly inside the comparator can be inefficient. You can precompute timestamps:
 
 ```javascript
-const result = posts
+const sortedPosts = posts
   .map(post => ({
     ...post,
     timestamp: Date.parse(post.date)
   }))
-  .toSorted((a, b) => b.timestamp - a.timestamp)
+  .toSorted((firstPost, secondPost) => secondPost.timestamp - firstPost.timestamp)
   .map(({ timestamp, ...post }) => post);
 ```
 
@@ -693,11 +697,11 @@ JavaScript does not guarantee a particular sorting algorithm in its language spe
 
 | Mistake                                        | Why it is wrong                           | Correct approach                                        |
 | ---------------------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
-| `sort()` without comparator for numbers        | Sorts values lexicographically by default | `(a, b) => a - b` or `(a, b) => b - a`                  |
-| `a.price - b.price`                            | Ascending order                           | `b.price - a.price`                                     |
-| Sorting React props directly                   | Mutates original array                    | Use `toSorted()` or copy first                          |
-| Subtracting string values                      | Can produce `NaN`                         | Use `localeCompare()`                                   |
-| Using `typeof n === "number"` alone            | Allows `NaN` and infinity                 | Validate with `Number.isSafeInteger()` when appropriate |
+| `sort()` without comparator for numbers        | Sorts values lexicographically by default | `(firstNumber, secondNumber) => firstNumber - secondNumber` or `(firstNumber, secondNumber) => secondNumber - firstNumber` |
+| `firstProduct.price - secondProduct.price`     | Ascending order                           | `secondProduct.price - firstProduct.price`                                                                                   |
+| Sorting React props directly                   | Mutates original array                    | Use `toSorted()` or copy first                                                                                               |
+| Subtracting string values                      | Can produce `NaN`                         | Use `localeCompare()`                                                                                                        |
+| Using `typeof inputNumber === "number"` alone  | Allows `NaN` and infinity                 | Validate with `Number.isSafeInteger()` when appropriate                                                                      |
 | Converting large numeric identifiers to Number | May lose precision                        | Keep identifiers as strings                             |
 
 ## **Senior React / JavaScript interview questions**

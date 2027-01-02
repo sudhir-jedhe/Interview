@@ -2,10 +2,10 @@
 
 ```js
 // Function for number checking
-function NumberSignChecker(n) {
-  if (n > 0) {
+function checkNumberSign(targetNumber) {
+  if (targetNumber > 0) {
     console.log("Positive number");
-  } else if (n < 0) {
+  } else if (targetNumber < 0) {
     console.log("Negative number");
   } else {
     console.log("Zero");
@@ -13,34 +13,35 @@ function NumberSignChecker(n) {
 }
 
 // Variables holding values
-let number1 = -5;
-let number2 = 5;
-let number3 = 0;
+const negativeSample = -5;
+const positiveSample = 5;
+const zeroSample = 0;
 
-NumberSignChecker(number1); // Negative number
-NumberSignChecker(number2); // Positive number
-NumberSignChecker(number3); // Zero
+checkNumberSign(negativeSample); // Negative number
+checkNumberSign(positiveSample); // Positive number
+checkNumberSign(zeroSample); // Zero
 /************************************************ */
-let n = 0;
+const testInteger = 0;
 
 // Using ternary operator
 // for solving the
 // problem
-let ans = n < 0 ? "Negative" : n > 0 ? "Positive" : "Zero";
+const signClassification =
+  testInteger < 0 ? "Negative" : testInteger > 0 ? "Positive" : "Zero";
 
 // Printing result in
 // console
-console.log(ans);
+console.log(signClassification);
 
 /*************************** */
 
 // JavaScript program for checking if number
 // is positive, negative or zero
 
-let num = 10;
+const candidateInteger = 10;
 
 // Switch-case statement
-switch (num / num) {
+switch (candidateInteger / candidateInteger) {
   case 1:
     console.log("Positive nunber");
     break;

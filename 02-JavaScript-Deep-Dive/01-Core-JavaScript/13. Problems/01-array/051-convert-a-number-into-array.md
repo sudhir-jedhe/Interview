@@ -1,46 +1,46 @@
 # convert-a-number-into-array
 
 ```js
-let myInt = 235345;
+let inputNumber = 235345;
 
 // Getting the string as a parameter
 // and typecasting it into an integer
-let myFunc = (num) => Number(num);
+let parseDigit = (digitChar) => Number(digitChar);
 
-let intArr = Array.from(String(myInt), myFunc);
+let digits = Array.from(String(inputNumber), parseDigit);
 
 // Print the result array
-console.log(intArr);
+console.log(digits);
 // [2, 3, 5, 3, 4, 5 ]
 
 /********************************************* */
 // Declare a variable and store an
 // integer value
-let num = 235345;
+let inputNumber = 235345;
 
-// Here we typecasting the num
-// Splitting the num, so that
+// Here we are typecasting inputNumber
+// Splitting inputNumber, so that
 // we got an array of strings
 // Then use map function to
 // convert the array of strings
 // into array of numbers
 
-let myArr = String(num)
+let digits = String(inputNumber)
   .split("")
-  .map((num) => {
-    return Number(num);
+  .map((digitChar) => {
+    return Number(digitChar);
   });
 
-console.log(myArr);
+console.log(digits);
 
 /************************************************************* */
-let myInt = 235345;
+let inputNumber = 235345;
 
 // number to string conversion
-let temp = "" + myInt;
+let numberAsString = "" + inputNumber;
 // forming array with numbers as element
-let intArr = [...temp].reduce((acc, n) => acc.concat(+n), []);
+let digits = [...numberAsString].reduce((digitsAccumulator, digitChar) => digitsAccumulator.concat(+digitChar), []);
 
 // Print the result array
-console.log(intArr);
+console.log(digits);
 ```

@@ -46,11 +46,11 @@ The explanation you've provided covers a great foundational approach to modeling
    - **Solution**: For more flexibility, the `add` and `subtract` methods can automatically convert one currency to the other if the currencies don't match.
 
    ```javascript
-   add(money) {
-     if (this.currency !== money.currency) {
-       money = money.exchangeTo(this.currency); // Convert to this currency
+   add(otherMoney) {
+     if (this.currency !== otherMoney.currency) {
+       otherMoney = otherMoney.exchangeTo(this.currency); // Convert to this currency
      }
-     return new Money(this.value + money.value, this.currency);
+     return new Money(this.value + otherMoney.value, this.currency);
    }
    ```
 
@@ -70,44 +70,44 @@ Here's a modified version of your code with **Decimal.js** for precise decimal o
 const Decimal = require("decimal.js");
 
 class Currency {
-  static get(code) {
+  static get(currencyCode) {
     // Assuming this method exists as per your previous code.
     // Returns a currency object based on the ISO code.
   }
 
-  static wrap(currency) {
+  static wrap(currencyInput) {
     // Same as above, ensures we get a valid currency object
   }
 }
 
 class Money {
-  constructor(value, currency) {
-    this.value = new Decimal(value);
-    this.currency = Currency.wrap(currency);
+  constructor(amount, currencyInput) {
+    this.value = new Decimal(amount);
+    this.currency = Currency.wrap(currencyInput);
   }
 
   format(currencyDisplay = "symbol") {
     return this.currency.format(currencyDisplay)(this.value.toNumber());
   }
 
-  add(money) {
-    if (this.currency !== money.currency)
+  add(otherMoney) {
+    if (this.currency !== otherMoney.currency)
       throw new Error("Cannot add money with different currencies");
-    return new Money(this.value.plus(money.value), this.currency);
+    return new Money(this.value.plus(otherMoney.value), this.currency);
   }
 
-  subtract(money) {
-    if (this.currency !== money.currency)
+  subtract(otherMoney) {
+    if (this.currency !== otherMoney.currency)
       throw new Error("Cannot subtract money with different currencies");
-    return new Money(this.value.minus(money.value), this.currency);
+    return new Money(this.value.minus(otherMoney.value), this.currency);
   }
 
-  multiply(num) {
-    return new Money(this.value.times(num), this.currency);
+  multiply(multiplier) {
+    return new Money(this.value.times(multiplier), this.currency);
   }
 
-  divide(num) {
-    return new Money(this.value.dividedBy(num), this.currency);
+  divide(divisor) {
+    return new Money(this.value.dividedBy(divisor), this.currency);
   }
 
   round() {
@@ -118,22 +118,22 @@ class Money {
     );
   }
 
-  equals(money) {
-    if (this.currency !== money.currency)
+  equals(otherMoney) {
+    if (this.currency !== otherMoney.currency)
       throw new Error("Cannot compare money with different currencies");
-    return this.value.equals(money.value);
+    return this.value.equals(otherMoney.value);
   }
 
-  greaterThan(money) {
-    if (this.currency !== money.currency)
+  greaterThan(otherMoney) {
+    if (this.currency !== otherMoney.currency)
       throw new Error("Cannot compare money with different currencies");
-    return this.value.greaterThan(money.value);
+    return this.value.greaterThan(otherMoney.value);
   }
 
-  lessThan(money) {
-    if (this.currency !== money.currency)
+  lessThan(otherMoney) {
+    if (this.currency !== otherMoney.currency)
       throw new Error("Cannot compare money with different currencies");
-    return this.value.lessThan(money.value);
+    return this.value.lessThan(otherMoney.value);
   }
 }
 
@@ -143,42 +143,44 @@ class Bank {
     this.exchangeRates = new Map();
   }
 
-  setRate(from, to, rate) {
+  setRate(sourceCurrencyInput, targetCurrencyInput, exchangeRate) {
     // Assuming Currency.wrap() works for currency code and returns the currency object
-    const fromCurrency = Currency.wrap(from);
-    const toCurrency = Currency.wrap(to);
+    const sourceCurrency = Currency.wrap(sourceCurrencyInput);
+    const targetCurrency = Currency.wrap(targetCurrencyInput);
     this.exchangeRates.set(
-      `${fromCurrency.code} -> ${toCurrency.code}`,
-      new Decimal(rate),
+      `${sourceCurrency.code} -> ${targetCurrency.code}`,
+      new Decimal(exchangeRate),
     );
   }
 
-  getRate(from, to) {
-    const fromCurrency = Currency.wrap(from);
-    const toCurrency = Currency.wrap(to);
-    return this.exchangeRates.get(`${fromCurrency.code} -> ${toCurrency.code}`);
+  getRate(sourceCurrencyInput, targetCurrencyInput) {
+    const sourceCurrency = Currency.wrap(sourceCurrencyInput);
+    const targetCurrency = Currency.wrap(targetCurrencyInput);
+    return this.exchangeRates.get(
+      `${sourceCurrency.code} -> ${targetCurrency.code}`,
+    );
   }
 
-  exchange(money, to) {
-    const toCurrency = Currency.wrap(to);
-    if (toCurrency === money.currency) return money;
+  exchange(sourceMoney, targetCurrencyInput) {
+    const targetCurrency = Currency.wrap(targetCurrencyInput);
+    if (targetCurrency === sourceMoney.currency) return sourceMoney;
 
-    const exchangeRate = this.getRate(money.currency, toCurrency);
+    const exchangeRate = this.getRate(sourceMoney.currency, targetCurrency);
     if (!exchangeRate)
       throw new Error(
-        `No exchange rate found for ${money.currency} to ${toCurrency.code}`,
+        `No exchange rate found for ${sourceMoney.currency} to ${targetCurrency.code}`,
       );
-    return new Money(money.value.times(exchangeRate), toCurrency);
+    return new Money(sourceMoney.value.times(exchangeRate), targetCurrency);
   }
 }
 
-const bank = new Bank();
-bank.setRate("usd", "eur", 0.85);
+const exchangeBank = new Bank();
+exchangeBank.setRate("usd", "eur", 0.85);
 
-Bank.defaultBank = bank;
+Bank.defaultBank = exchangeBank;
 
-const money = new Money(1000, "usd");
-const moneyInEUR = money.exchangeTo("eur");
+const usdMoney = new Money(1000, "usd");
+const moneyInEUR = usdMoney.exchangeTo("eur");
 
 console.log(moneyInEUR.format()); // '€850.00'
 ```

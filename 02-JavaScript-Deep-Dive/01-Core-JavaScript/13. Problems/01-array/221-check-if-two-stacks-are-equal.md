@@ -9,18 +9,18 @@ Output:
 true
 
 
-let equalStacks = (stack1, stack2) => {
+let areStacksEqual = (firstStack, secondStack) => {
     //If length is not equal
     //Then return false
-    if(stack1.size() !== stack2.size()){
+    if(firstStack.size() !== secondStack.size()){
       return false;
     }
     
     //Check if each element in both the stack are equal
-    while(!stack1.isEmpty()){
-      if(stack1.peek() === stack2.peek()){
-        stack1.pop();
-        stack2.pop();
+    while(!firstStack.isEmpty()){
+      if(firstStack.peek() === secondStack.peek()){
+        firstStack.pop();
+        secondStack.pop();
       }else{
         return false;
       }
@@ -31,21 +31,21 @@ let equalStacks = (stack1, stack2) => {
 
 
   Input:
-let stack1 = new stackUsingLL();
-stack1.push(2);
-stack1.push(9);
-stack1.push(3);
-stack1.push(7);
-stack1.push(5);
+let firstStack = new LinkedListStack();
+firstStack.push(2);
+firstStack.push(9);
+firstStack.push(3);
+firstStack.push(7);
+firstStack.push(5);
 
-let stack2 = new stackUsingLL();
-stack2.push(2);
-stack2.push(9);
-stack2.push(3);
-stack2.push(7);
-stack2.push(5);
+let secondStack = new LinkedListStack();
+secondStack.push(2);
+secondStack.push(9);
+secondStack.push(3);
+secondStack.push(7);
+secondStack.push(5);
 
-console.log(equalStacks(stack1, stack2));
+console.log(areStacksEqual(firstStack, secondStack));
 
 Output:
 true

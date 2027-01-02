@@ -2,37 +2,41 @@
 
 /**
 
-* @param {number[]} nums
-* @param {number} target
+* @param {number[]} numbers
+* @param {number} targetSum
 * @return {number[]}
  */
-var twoSum = function (nums, target) {
-  let first, second;
-  // second  = target - fisrt;
-  // check whether second no present in array
-  // if present index
+var twoSum = function (numbers, targetSum) {
+  let firstNumber, secondNumber;
+  // secondNumber = targetSum - firstNumber;
+  // check whether secondNumber is present in array
+  // if present, return indices
 
-  for (let i = 0; i < nums.length; i++) {
-    for (let j = i + 1; j < nums.length; j++) {
-      if (nums[i] + nums[j] === target) {
-        return [i, j];
+  for (let firstIndex = 0; firstIndex < numbers.length; firstIndex++) {
+    for (
+      let secondIndex = firstIndex + 1;
+      secondIndex < numbers.length;
+      secondIndex++
+    ) {
+      if (numbers[firstIndex] + numbers[secondIndex] === targetSum) {
+        return [firstIndex, secondIndex];
       }
     }
   }
 };
 
 /*********************************** */
-export const twoSum = (nums, target) => {
-  const map = new Map();
+export const twoSum = (numbers, targetSum) => {
+  const numberToIndexMap = new Map();
 
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    const complement = targetSum - numbers[currentIndex];
 
-    if (map.has(complement)) {
-      return [map.get(complement), i];
+    if (numberToIndexMap.has(complement)) {
+      return [numberToIndexMap.get(complement), currentIndex];
     }
 
-    map.set(nums[i], i);
+    numberToIndexMap.set(numbers[currentIndex], currentIndex);
   }
 
   return [];
@@ -40,58 +44,64 @@ export const twoSum = (nums, target) => {
 
 /************************************* */
 
-function twoSumHashTable(nums, target) {
-  const seen = {};
-  for (let i = 0; i < nums.length; i++) {
-    const difference = target - nums[i];
-    if (difference in seen) {
-      return [seen[difference], i];
+function twoSumHashTable(numbers, targetSum) {
+  const seenNumberIndices = {};
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    const difference = targetSum - numbers[currentIndex];
+    if (difference in seenNumberIndices) {
+      return [seenNumberIndices[difference], currentIndex];
     }
-    seen[nums[i]] = i;
+    seenNumberIndices[numbers[currentIndex]] = currentIndex;
   }
   return []; // No solution found
 }
 
-const nums = [2, 7, 11, 15];
-const target = 9;
-const result = twoSumHashTable(nums, target);
-console.log(result); // Output: [0, 1]
+const sampleNumbers = [2, 7, 11, 15];
+const sampleTargetSum = 9;
+const matchingIndices = twoSumHashTable(sampleNumbers, sampleTargetSum);
+console.log(matchingIndices); // Output: [0, 1]
 
 /************************************** */
 
-function twoSum(nums, target) {
-  const numMap = {}; // Object to store numbers and their indices
-  
-  for (let i = 0; i < nums.length; i++) {
-      const complement = target - nums[i];
+function twoSum(numbers, targetSum) {
+  const numberIndexLookup = {}; // Object to store numbers and their indices
 
-      if (complement in numMap) {
-          return [numMap[complement], i];
-      }
-      
-      numMap[nums[i]] = i;
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    const complement = targetSum - numbers[currentIndex];
+
+    if (complement in numberIndexLookup) {
+      return [numberIndexLookup[complement], currentIndex];
+    }
+
+    numberIndexLookup[numbers[currentIndex]] = currentIndex;
   }
-  
+
   return []; // In case no solution is found (though problem guarantees there will be exactly one solution)
 }
 
 /*************************************** */
-export const twoSum = (nums, target) => {
-  const sortedNums = nums.slice().sort((a, b) => a - b);
-  let left = 0,
-    right = sortedNums.length - 1;
+export const twoSum = (numbers, targetSum) => {
+  const sortedNumbers = numbers
+    .slice()
+    .sort((firstNumber, secondNumber) => firstNumber - secondNumber);
+  let leftPointer = 0,
+    rightPointer = sortedNumbers.length - 1;
 
-  while (left < right) {
-    const sum = sortedNums[left] + sortedNums[right];
+  while (leftPointer < rightPointer) {
+    const currentSum =
+      sortedNumbers[leftPointer] + sortedNumbers[rightPointer];
 
-    if (sum === target) {
-      const index1 = nums.indexOf(sortedNums[left]);
-      const index2 = nums.indexOf(sortedNums[right], index1 + 1);
-      return [index1, index2];
-    } else if (sum < target) {
-      left++;
+    if (currentSum === targetSum) {
+      const firstOriginalIndex = numbers.indexOf(sortedNumbers[leftPointer]);
+      const secondOriginalIndex = numbers.indexOf(
+        sortedNumbers[rightPointer],
+        firstOriginalIndex + 1
+      );
+      return [firstOriginalIndex, secondOriginalIndex];
+    } else if (currentSum < targetSum) {
+      leftPointer++;
     } else {
-      right--;
+      rightPointer--;
     }
   }
 
@@ -100,27 +110,30 @@ export const twoSum = (nums, target) => {
 
 /******************************* */
 
-function twoSumSorting(nums, target) {
+function twoSumSorting(numbers, targetSum) {
   // Sort the array in ascending order
-  nums.sort((a, b) => a - b);
+  numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
 
-  let left = 0;
-  let right = nums.length - 1;
+  let leftPointer = 0;
+  let rightPointer = numbers.length - 1;
 
-  while (left <= right) {
-    const currentSum = nums[left] + nums[right];
-    if (currentSum === target) {
-      return [left, right];
-    } else if (currentSum < target) {
-      left++;
+  while (leftPointer <= rightPointer) {
+    const currentSum = numbers[leftPointer] + numbers[rightPointer];
+    if (currentSum === targetSum) {
+      return [leftPointer, rightPointer];
+    } else if (currentSum < targetSum) {
+      leftPointer++;
     } else {
-      right--;
+      rightPointer--;
     }
   }
   return []; // No solution found
 }
 
-const nums = [2, 7, 11, 15];
-const target = 9;
-const result = twoSumSorting(nums.slice(), target); // Slice to avoid modifying the original array
-console.log(result); // Output: [0, 1]
+const exampleNumbers = [2, 7, 11, 15];
+const exampleTargetSum = 9;
+const sortedMatchingIndices = twoSumSorting(
+  exampleNumbers.slice(),
+  exampleTargetSum
+); // Slice to avoid modifying the original array
+console.log(sortedMatchingIndices); // Output: [0, 1]

@@ -9,28 +9,28 @@ Output:
 true
 false
 
-let isPalindrome = (head) => {
-    let stack = new Stack();
-    let current = head;
+let isLinkedListPalindrome = (headNode) => {
+    let nodeValuesStack = new Stack();
+    let currentNode = headNode;
     
     //Copy linked list elements to the stack
-    while(current){
-      stack.push(current.element);
-      current = current.next;
+    while(currentNode){
+      nodeValuesStack.push(currentNode.element);
+      currentNode = currentNode.next;
     }
     
     //Check each elements with the one in stack
-    current = head;
-    while(current){
+    currentNode = headNode;
+    while(currentNode){
       //Get element from the stack
-      let elm = stack.pop();
+      let poppedValue = nodeValuesStack.pop();
       
       //If mismatch then return false
-      if(current.element !== elm){
+      if(currentNode.element !== poppedValue){
         return false;
       }
       
-      current = current.next;
+      currentNode = currentNode.next;
     }
     
     //Return true if palindrome
@@ -39,55 +39,55 @@ let isPalindrome = (head) => {
 
 
   Input:
-let ll = new LinkedList();
-ll.append('D');
-ll.append('E');
-ll.append('N');
-ll.append('N');
-ll.append('E');
-ll.append('D');
-let head = ll.getHead();
-console.log(isPalindrome(head));
+let linkedList = new LinkedList();
+linkedList.append('D');
+linkedList.append('E');
+linkedList.append('N');
+linkedList.append('N');
+linkedList.append('E');
+linkedList.append('D');
+let headNode = linkedList.getHead();
+console.log(isLinkedListPalindrome(headNode));
 
 Output:
 true
 
 
-//Function to reverse the LL
-let reverse = (head) => {
-    let prev = null;
-    let current = head;
-    let next = null;
+//Function to reverse the linked list
+let reverseLinkedList = (headNode) => {
+    let previousNode = null;
+    let currentNode = headNode;
+    let nextNode = null;
     
-    while(current !== null){
-       next = current.next; 
-       current.next = prev; 
-       prev = current; 
-       current = next;
+    while(currentNode !== null){
+       nextNode = currentNode.next; 
+       currentNode.next = previousNode; 
+       previousNode = currentNode; 
+       currentNode = nextNode;
     }
     
-    head = prev; 
-    return head; 
+    headNode = previousNode; 
+    return headNode; 
   }
   
-  let isPalindrome = (head) => {
+  let isLinkedListPalindrome = (headNode) => {
     //Original list
-    let current = head;
+    let currentNode = headNode;
     
     //Reversed list with copy of original
-    let listCopy = JSON.parse(JSON.stringify(head));
-    let reversed = reverse(listCopy);
+    let clonedHeadNode = JSON.parse(JSON.stringify(headNode));
+    let reversedNode = reverseLinkedList(clonedHeadNode);
     
     //Check each element
-    while(current){
+    while(currentNode){
       //If elements are not equal
       //Then return false
-      if(current.element !== reversed.element){
+      if(currentNode.element !== reversedNode.element){
         return false;
       }
       
-      current = current.next;
-      reversed = reversed.next;
+      currentNode = currentNode.next;
+      reversedNode = reversedNode.next;
     }
     
     //Return true if palindrome
@@ -96,98 +96,98 @@ let reverse = (head) => {
 
 
 
-  //Function to reverse the LL
-const reverse = (head) => {
-    let prev = null;
-    let current = head;
-    let next = null;
+  //Function to reverse the linked list
+const reverseLinkedList = (headNode) => {
+    let previousNode = null;
+    let currentNode = headNode;
+    let nextNode = null;
     
-    while(current !== null){
-       next = current.next; 
-       current.next = prev; 
-       prev = current; 
-       current = next;
+    while(currentNode !== null){
+       nextNode = currentNode.next; 
+       currentNode.next = previousNode; 
+       previousNode = currentNode; 
+       currentNode = nextNode;
     }
     
-    head = prev; 
-    return head; 
+    headNode = previousNode; 
+    return headNode; 
   }
   
-  const getMiddle = (head) => {
-    let prev = null;
-    let slow = head, fast = head;
-    let odd = false;
+  const getMiddleNode = (headNode) => {
+    let previousNode = null;
+    let slowPointer = headNode, fastPointer = headNode;
+    let hasOddLength = false;
     
     //Find middle node
-    while(fast !== null && fast.next !== null){
-      prev = slow;
-      slow = slow.next;
-      fast = fast.next.next;
+    while(fastPointer !== null && fastPointer.next !== null){
+      previousNode = slowPointer;
+      slowPointer = slowPointer.next;
+      fastPointer = fastPointer.next.next;
     }
     
     //For odd nodes, there is still last element in the fast pointer
-    if(fast !== null){
-      odd = true;
+    if(fastPointer !== null){
+      hasOddLength = true;
     }
      
-    //Make next of prev node null
-    if(prev){
-      prev.next = null;
+    //Make next of previous node null
+    if(previousNode){
+      previousNode.next = null;
     }
     
     //Return middle node based on the list type
-    return odd ? slow.next : slow;
+    return hasOddLength ? slowPointer.next : slowPointer;
   }
   
-  const isPalindrome = (head) => {
-    //If not head return true
-    if(!head){
+  const isLinkedListPalindrome = (headNode) => {
+    //If not headNode return true
+    if(!headNode){
       return true;
     }
     
     //Get the middle of the node
-    let mid = getMiddle(head);
+    let secondHalfNode = getMiddleNode(headNode);
     
-    //Reverse the value of mid
-    mid = reverse(mid);
+    //Reverse the value of secondHalfNode
+    secondHalfNode = reverseLinkedList(secondHalfNode);
     
     //Compare the first half with second half
-    while(head && mid){
-      if(head.element !== mid.element){
+    while(headNode && secondHalfNode){
+      if(headNode.element !== secondHalfNode.element){
         return false;
       }
       
-      head = head.next;
-      mid = mid.next;
+      headNode = headNode.next;
+      secondHalfNode = secondHalfNode.next;
     }
     
     return true;
   }
 
 
-  let isPalindrome = (head, right = head) => {
-    left = head;
+  let isLinkedListPalindrome = (headNode, rightPointer = headNode) => {
+    leftPointer = headNode;
     
     //stop recursion
-    if (!right) {
+    if (!rightPointer) {
       return true;
     } 
     
     //Check sublist 
-    let result = isPalindrome(head, right.next);
+    let isSublistPalindrome = isLinkedListPalindrome(headNode, rightPointer.next);
     
     //If sublist is not palindrome 
     //Then return false
-    if(!result){
+    if(!isSublistPalindrome){
       return false;
     }
     
     //Check if elements are equal
-    result = (right.element === left.element);
+    isSublistPalindrome = (rightPointer.element === leftPointer.element);
     
     //Move the left pointer
-    left = left.next;
+    leftPointer = leftPointer.next;
     
-    return result;
+    return isSublistPalindrome;
   }
 ```

@@ -21,43 +21,46 @@
 
 // javaScript code for the above approach
 // Function to convert the integer part
-function convertInteger(num) {
-  let str = "";
-  while (num > 0) {
-    const rem = num % 8;
-    str = rem.toString() + str;
-    num = Math.floor(num / 8);
+function convertIntegerPartToOctal(integerPart) {
+  let octalIntegerPart = "";
+  while (integerPart > 0) {
+    const octalDigit = integerPart % 8;
+    octalIntegerPart = octalDigit.toString() + octalIntegerPart;
+    integerPart = Math.floor(integerPart / 8);
   }
-  return str;
+  return octalIntegerPart;
 }
 
 // Function to convert the fractional part
-function convertFractional(num, p) {
-  let str = ".";
-  while (p > 0) {
-    num *= 8;
-    const integer = Math.floor(num);
-    str += integer.toString();
-    num -= integer;
-    p--;
+function convertFractionalPartToOctal(fractionalPart, precision) {
+  let octalFractionalPart = ".";
+  while (precision > 0) {
+    fractionalPart *= 8;
+    const octalDigit = Math.floor(fractionalPart);
+    octalFractionalPart += octalDigit.toString();
+    fractionalPart -= octalDigit;
+    precision--;
   }
-  return str;
+  return octalFractionalPart;
 }
 
 // Function to convert float decimal to octal
-function decimalToOctal(num, p) {
-  const integer = Math.floor(num);
-  const dec = num - integer;
-  const s1 = convertInteger(integer);
-  const s2 = convertFractional(dec, p);
-  return s1 + s2;
+function convertDecimalFloatToOctal(decimalNumber, precision) {
+  const integerPart = Math.floor(decimalNumber);
+  const fractionalPart = decimalNumber - integerPart;
+  const octalIntegerPart = convertIntegerPartToOctal(integerPart);
+  const octalFractionalPart = convertFractionalPartToOctal(
+    fractionalPart,
+    precision
+  );
+  return octalIntegerPart + octalFractionalPart;
 }
 
 // Driver code
-const num = 123.45;
-const p = 2;
-const ans = decimalToOctal(num, p);
+const decimalInput = 123.45;
+const decimalPrecision = 2;
+const octalOutput = convertDecimalFloatToOctal(decimalInput, decimalPrecision);
 
 // Output
-console.log("Octal Number: " + ans);
+console.log("Octal Number: " + octalOutput);
 ```

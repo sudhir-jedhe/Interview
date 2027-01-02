@@ -1,34 +1,38 @@
 # last-n-characters-of-a-string
 
 ```js
-function getCharacter(str, n) {
-  let newString = str.slice(-n);
-  return newString;
+function getLastCharacters(inputText, characterCount) {
+  const lastCharacters = inputText.slice(-characterCount);
+  return lastCharacters;
 }
-let str = "Hello Geeks!";
-let n = 6;
-console.log(getCharacter(str, n));
+const greetingText = "Hello Geeks!";
+const greetingCharCount = 6;
+console.log(getLastCharacters(greetingText, greetingCharCount));
 
 /******************************* */
 
-function getLastCharacter(str, n) {
-  let newString = str.substring(str.length - n);
-  return newString;
+function getLastCharactersBySubstring(inputText, characterCount) {
+  const lastCharacters = inputText.substring(inputText.length - characterCount);
+  return lastCharacters;
 }
-let str = "Geeksforgeeks";
-let n = 5;
-console.log(getLastCharacter(str, n));
+const brandName = "Geeksforgeeks";
+const brandCharCount = 5;
+console.log(getLastCharactersBySubstring(brandName, brandCharCount));
 
 /**************************************************** */
 
-function getCharacter(str, n) {
-  let newString = "";
-  for (let i = str.length - n; i < str.length; i++) {
-    newString += str[i];
+function getLastCharactersWithLoop(inputText, characterCount) {
+  let lastCharacters = "";
+  for (
+    let charIndex = inputText.length - characterCount;
+    charIndex < inputText.length;
+    charIndex++
+  ) {
+    lastCharacters += inputText[charIndex];
   }
-  return newString;
+  return lastCharacters;
 }
-let str = "Hello Geeks!";
-let n = 6;
-console.log(getCharacter(str, n));
+const sampleText = "Hello Geeks!";
+const sampleCharCount = 6;
+console.log(getLastCharactersWithLoop(sampleText, sampleCharCount));
 ```

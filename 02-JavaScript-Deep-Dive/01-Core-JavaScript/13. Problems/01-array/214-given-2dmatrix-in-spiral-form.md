@@ -18,425 +18,446 @@
 // Then iterate through the matrix, printing elements in a clockwise spiral pattern: top row, right column, bottom row, left column. Adjust boundaries after each step and continue until all elements are printed.
 
 // Initialize four variables to represent the boundaries of the matrix:
-// top: The topmost row.
-// bottom: The bottommost row.
-// left: The leftmost column.
-// right: The rightmost column.
+// topRow: The topmost row.
+// bottomRow: The bottommost row.
+// leftCol: The leftmost column.
+// rightCol: The rightmost column.
 
 function printSpiral(matrix) {
-  let result = [];
-  let top = 0;
-  let bottom = matrix.length - 1;
-  let left = 0;
-  let right = matrix[0].length - 1;
+  let spiralElements = [];
+  let topRow = 0;
+  let bottomRow = matrix.length - 1;
+  let leftCol = 0;
+  let rightCol = matrix[0].length - 1;
 
   // Loop while the elements
   // are within the boundaries.
-  while (top <= bottom && left <= right) {
+  while (topRow <= bottomRow && leftCol <= rightCol) {
     // Print top row
-    for (let i = left; i <= right; i++) {
-      result.push(matrix[top][i]);
+    for (let colIndex = leftCol; colIndex <= rightCol; colIndex++) {
+      spiralElements.push(matrix[topRow][colIndex]);
     }
     // Move the top boundary down.
-    top++;
+    topRow++;
 
     // Print right column
-    for (let i = top; i <= bottom; i++) {
-      result.push(matrix[i][right]);
+    for (let rowIndex = topRow; rowIndex <= bottomRow; rowIndex++) {
+      spiralElements.push(matrix[rowIndex][rightCol]);
     }
     // Move the right boundary to the left.
-    right--;
+    rightCol--;
 
     // Check if there are more rows
-    if (top <= bottom) {
+    if (topRow <= bottomRow) {
       // Print bottom row
-      for (let i = right; i >= left; i--) {
-        result.push(matrix[bottom][i]);
+      for (let colIndex = rightCol; colIndex >= leftCol; colIndex--) {
+        spiralElements.push(matrix[bottomRow][colIndex]);
       }
       // Move the bottom boundary up.
-      bottom--;
+      bottomRow--;
     }
 
     // Check if there are more columns
-    if (left <= right) {
+    if (leftCol <= rightCol) {
       // Print left column
-      for (let i = bottom; i >= top; i--) {
-        result.push(matrix[i][left]);
+      for (let rowIndex = bottomRow; rowIndex >= topRow; rowIndex--) {
+        spiralElements.push(matrix[rowIndex][leftCol]);
       }
       // Move the left boundary to the right.
-      left++;
+      leftCol++;
     }
   }
 
   // Print the result
-  console.log(result.join(" "));
+  console.log(spiralElements.join(" "));
 }
 
 // Example
-const matrix = [
+const boundaryMatrix = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11, 12],
   [13, 14, 15, 16],
 ];
-printSpiral(matrix);
+printSpiral(boundaryMatrix);
 
 /******************************************************** */
 // Simulation Approach
-// We are given a matrix of ‘N’ rows and ‘M’ columns.
-// Use a visited array where vis[n][m] indicates whether the cell at row ‘n’ and column ‘m’ has been visited.
-// Our current position is denoted by (n, m), and we’re facing a certain direction d. We have to visit
-// all the N x M cells in the matrix.
-// As we traverse through the matrix, we continuously calculate a cell’s next position, denoted as (nrow, ncol).
-// If the cell’s position is within the bounds of the matrix and has not been visited (!vis[nrow][nrow]),
+// We are given a matrix of ‘rowCount’ rows and ‘colCount’ columns.
+// Use a visited array where visitedCells[currentRow][currentCol] indicates whether the cell at row ‘currentRow’ and column ‘currentCol’ has been visited.
+// Our current position is denoted by (currentRow, currentCol), and we’re facing a certain direction directionIndex. We have to visit
+// all the rowCount x colCount cells in the matrix.
+// As we traverse through the matrix, we continuously calculate a cell’s next position, denoted as (nextRow, nextCol).
+// If the cell’s position is within the bounds of the matrix and has not been visited (!visitedCells[nextRow][nextCol]),
 // it becomes our next position.
 // If the cell’s position is out of bounds or has already been visited, we change our next position
 // to the one by performing a clockwise turn.
 // JavaScript code for the above approach
 
 function spiralOrder(matrix) {
-  let result = [];
+  let spiralElements = [];
 
   if (matrix.length === 0) {
-    return result;
+    return spiralElements;
   }
 
-  let N = matrix.length;
-  let M = matrix[0].length;
+  let rowCount = matrix.length;
+  let colCount = matrix[0].length;
   // Create a visited matrix
-  let vis = new Array(N);
-  for (let n = 0; n < N; n++) {
-    vis[n] = new Array(M).fill(false);
+  let visitedCells = new Array(rowCount);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    visitedCells[rowIndex] = new Array(colCount).fill(false);
   }
 
-  let dx = [0, 1, 0, -1];
-  let dy = [1, 0, -1, 0];
-  let n = 0,
-    m = 0,
-    d = 0;
+  let rowDirections = [0, 1, 0, -1];
+  let colDirections = [1, 0, -1, 0];
+  let currentRow = 0,
+    currentCol = 0,
+    directionIndex = 0;
 
   // Traverse through the matrix
-  for (let i = 0; i < N * M; i++) {
-    result.push(matrix[n][m]);
-    vis[n][m] = true;
+  for (let stepCount = 0; stepCount < rowCount * colCount; stepCount++) {
+    spiralElements.push(matrix[currentRow][currentCol]);
+    visitedCells[currentRow][currentCol] = true;
 
     // Calculate the next
     // cell's position
-    let nrow = n + dx[d];
-    let ncol = m + dy[d];
+    let nextRow = currentRow + rowDirections[directionIndex];
+    let nextCol = currentCol + colDirections[directionIndex];
 
     // Check the valid positions
     // of the cell
-    if (nrow >= 0 && nrow < N && ncol >= 0 && ncol < M && !vis[nrow][ncol]) {
-      n = nrow;
-      m = ncol;
+    if (
+      nextRow >= 0 &&
+      nextRow < rowCount &&
+      nextCol >= 0 &&
+      nextCol < colCount &&
+      !visitedCells[nextRow][nextCol]
+    ) {
+      currentRow = nextRow;
+      currentCol = nextCol;
     } else {
       // Perform a clockwise
       // turn to change direction
-      d = (d + 1) % 4;
-      n += dx[d];
-      m += dy[d];
+      directionIndex = (directionIndex + 1) % 4;
+      currentRow += rowDirections[directionIndex];
+      currentCol += colDirections[directionIndex];
     }
   }
 
-  return result.join(" ");
+  return spiralElements.join(" ");
 }
 
 // Example
-const matrix = [
+const simulationMatrix = [
   [1, 2, 3, 4],
   [12, 13, 14, 5],
   [11, 16, 15, 6],
   [10, 9, 8, 7],
 ];
 
-let spiralResult = spiralOrder(matrix);
+let spiralResult = spiralOrder(simulationMatrix);
 console.log(spiralResult);
 
-/*************************************************************s */
+/************************************************************* */
 // Recursion in JavaScript
-// Create a recursive function that takes a matrix and four variables: k (starting row index), m (ending row index),
-// l (starting column index), and n (ending column index) as the parameters.
+// Create a recursive function that takes a matrix and four variables: startRow (starting row index), endRow (ending row index),
+// startCol (starting column index), and endCol (ending column index) as the parameters.
 // As a base case, the starting index should be less than or equal to the ending index for both rows and columns.
 // Now print the boundary elements in a clockwise manner as given in below steps:
-// First, print the top row elements. This means print the elements of the k-th row from column
-// index l to n. Then increment the value of k.
-// Next, print the right column elements. Print the last column from row index k to m. Then decrease the value of n.
-// If k is greater than m, print the bottom row elements. That is, the elements of the (m-1)th row from
-// column n-1 to l and decrement the value of m.
-// If l is less than n, print the left column elements of the l-th column from the (m-1)th row to k
-// and increment the value of l.
+// First, print the top row elements. This means print the elements of the startRow-th row from column
+// index startCol to endCol. Then increment the value of startRow.
+// Next, print the right column elements. Print the last column from row index startRow to endRow. Then decrease the value of endCol.
+// If startRow is less than or equal to endRow, print the bottom row elements. That is, the elements of the endRow-th row from
+// column endCol to startCol and decrement the value of endRow.
+// If startCol is less than or equal to endCol, print the left column elements of the startCol-th column from endRow to startRow
+// and increment the value of startCol.
 // Recursively call the function with the updated values of starting and ending indices for rows and columns.
 // JavaScript code for the above approach
 
-function printSpiralRecursive(matrix, k, m, l, n) {
+function printSpiralRecursive(matrix, startRow, endRow, startCol, endCol) {
   // Base case
-  if (k > m || l > n) {
+  if (startRow > endRow || startCol > endCol) {
     return "";
   }
 
-  let result = "";
+  let spiralOutput = "";
   // Print the top row from left to right
-  for (let i = l; i <= n; i++) {
-    result += matrix[k][i] + " ";
+  for (let colIndex = startCol; colIndex <= endCol; colIndex++) {
+    spiralOutput += matrix[startRow][colIndex] + " ";
   }
   // Increment the row index from start
-  k++;
+  startRow++;
 
   // Print the right column from top to bottom
-  for (let i = k; i <= m; i++) {
-    result += matrix[i][n] + " ";
+  for (let rowIndex = startRow; rowIndex <= endRow; rowIndex++) {
+    spiralOutput += matrix[rowIndex][endCol] + " ";
   }
   // Decrement the column index from end
-  n--;
+  endCol--;
 
   // Check if there is a bottom row to print
-  if (k <= m) {
-    for (let i = n; i >= l; i--) {
-      result += matrix[m][i] + " ";
+  if (startRow <= endRow) {
+    for (let colIndex = endCol; colIndex >= startCol; colIndex--) {
+      spiralOutput += matrix[endRow][colIndex] + " ";
     }
     // Decrement the row index from end
-    m--;
+    endRow--;
   }
 
   // Check if there is a left column to print
-  if (l <= n) {
-    for (let i = m; i >= k; i--) {
-      result += matrix[i][l] + " ";
+  if (startCol <= endCol) {
+    for (let rowIndex = endRow; rowIndex >= startRow; rowIndex--) {
+      spiralOutput += matrix[rowIndex][startCol] + " ";
     }
     // Increment the column index from start
-    l++;
+    startCol++;
   }
 
   // Recursive Call
-  return result + printSpiralRecursive(matrix, k, m, l, n);
+  return (
+    spiralOutput +
+    printSpiralRecursive(matrix, startRow, endRow, startCol, endCol)
+  );
 }
 
 // Function to print the matrix in spiral form
-function printSpiral(matrix) {
-  const rows = matrix.length;
-  const columns = matrix[0].length;
-  const spiralResult = printSpiralRecursive(
+function printSpiralWithRecursion(matrix) {
+  const totalRows = matrix.length;
+  const totalCols = matrix[0].length;
+  const spiralOutput = printSpiralRecursive(
     matrix,
     0,
-    rows - 1,
+    totalRows - 1,
     0,
-    columns - 1
+    totalCols - 1
   );
-  console.log(spiralResult);
+  console.log(spiralOutput);
 }
 
 // Example
-const matrix = [
+const recursiveMatrix = [
   [1, 2, 3],
   [4, 5, 6],
   [7, 8, 9],
 ];
 
-printSpiral(matrix);
+printSpiralWithRecursion(recursiveMatrix);
 
 /**************************************************************** */
 // Depth First Search (DFS)
-// Create an array of N*M for marking the visited cells so far. Initially, all the cells will be unvisited.
-// Create arrays called dx (for rows) and dy (for columns) to represent the four possible adjacent directions
+// Create an array of rowCount*colCount for marking the visited cells so far. Initially, all the cells will be unvisited.
+// Create arrays called rowDirections (for rows) and colDirections (for columns) to represent the four possible adjacent directions
 // for each cell.
-// Now, in the recursive DFS function, the current row, column and the direction will be the parameters.
+// Now, in the recursive DFS function, the current row and column will be the parameters.
 // As a base case, check if the current cell is within the bounds of the given matrix and if
 // the cell has not been visited earlier.
-// If not, then mark it as visited and print its value.
-// Calculate the value of the next row and column by adding the respective values from dx and dy
+// If not, then mark it as visited and record its value.
+// Calculate the value of the next row and column by adding the respective values from rowDirections and colDirections
 // arrays. Make a recursive call in the new indices of those directions.
 // When one traversal gets complete, change the direction to the next clockwise direction to print the matrix spirally.
 // Start the DFS from the top-left corner of the given matrix which will be the first cell.
 // JavaScript code for the above approach
 
 function spiralDFS(matrix) {
-  const N = matrix.length;
-  const M = matrix[0].length;
+  const rowCount = matrix.length;
+  const colCount = matrix[0].length;
 
   // Initialize a visited array
-  let vis = new Array(N);
-  for (let n = 0; n < N; n++) {
-    vis[n] = new Array(M).fill(false);
+  let visitedCells = new Array(rowCount);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    visitedCells[rowIndex] = new Array(colCount).fill(false);
   }
 
   // Row and column directions for
   // right, down, left, and up
-  const dx = [0, 1, 0, -1];
-  const dy = [1, 0, -1, 0];
+  const rowDirections = [0, 1, 0, -1];
+  const colDirections = [1, 0, -1, 0];
 
-  let i = 0;
-  let row = 0;
-  let col = 0;
+  let directionIndex = 0;
+  let startRow = 0;
+  let startCol = 0;
 
-  const result = [];
+  const spiralElements = [];
 
   // DFS function
-  function dfs(row, col) {
+  function traverseSpiral(currentRow, currentCol) {
     // Base case: Check if the current
     // cell is within bounds and unvisited
-    if (row < 0 || row >= N || col < 0 || col >= M || vis[row][col]) {
+    if (
+      currentRow < 0 ||
+      currentRow >= rowCount ||
+      currentCol < 0 ||
+      currentCol >= colCount ||
+      visitedCells[currentRow][currentCol]
+    ) {
       return;
     }
 
     // Mark the cell as visited
     // and add it to the result
-    result.push(matrix[row][col]);
-    vis[row][col] = true;
+    spiralElements.push(matrix[currentRow][currentCol]);
+    visitedCells[currentRow][currentCol] = true;
 
     // Calculate the next row and column
-    const nrow = row + dx[i];
-    const ncol = col + dy[i];
+    const nextRow = currentRow + rowDirections[directionIndex];
+    const nextCol = currentCol + colDirections[directionIndex];
 
     // Recursively call DFS with the new indices
-    dfs(nrow, ncol);
+    traverseSpiral(nextRow, nextCol);
 
     // If DFS completes in the current
     // direction, change direction clockwise
-    if (nrow < 0 || nrow >= N || ncol < 0 || ncol >= M || vis[nrow][ncol]) {
-      i = (i + 1) % 4;
-      const nrow = row + dx[i];
-      const ncol = col + dy[i];
-      dfs(nrow, ncol);
+    if (
+      nextRow < 0 ||
+      nextRow >= rowCount ||
+      nextCol < 0 ||
+      nextCol >= colCount ||
+      visitedCells[nextRow][nextCol]
+    ) {
+      directionIndex = (directionIndex + 1) % 4;
+      const turnedRow = currentRow + rowDirections[directionIndex];
+      const turnedCol = currentCol + colDirections[directionIndex];
+      traverseSpiral(turnedRow, turnedCol);
     }
   }
 
   // Start DFS from the top-left
   // corner of the matrix
-  dfs(row, col);
+  traverseSpiral(startRow, startCol);
 
-  console.log(result.join(" "));
+  console.log(spiralElements.join(" "));
 }
 
 // Example
-const matrix = [
+const dfsMatrix = [
   [1, 2, 3],
   [6, 5, 7],
   [4, 8, 11],
   [12, 0, 16],
 ];
 
-spiralDFS(matrix);
+spiralDFS(dfsMatrix);
 
 /********************************** */
-const spiralTraversal = (arr) => {
-  let result = [];
+const spiralTraversal = (matrix) => {
+  let spiralElements = [];
   let startRow = 0;
-  let endRow = arr.length - 1;
+  let endRow = matrix.length - 1;
   let startCol = 0;
-  let endCol = arr[0].length - 1;
+  let endCol = matrix[0].length - 1;
 
   while (startRow <= endRow && startCol <= endCol) {
     // top row
-    for (let i = startCol; i <= endCol; i++) {
-      result.push(arr[startRow][i]);
+    for (let colIndex = startCol; colIndex <= endCol; colIndex++) {
+      spiralElements.push(matrix[startRow][colIndex]);
     }
     startRow++;
 
     // right col
-    for (let i = startRow; i <= endRow; i++) {
-      result.push(arr[i][endCol]);
+    for (let rowIndex = startRow; rowIndex <= endRow; rowIndex++) {
+      spiralElements.push(matrix[rowIndex][endCol]);
     }
     endCol--;
 
     // bottom row
-    for (let i = endCol; i >= startCol; i--) {
-      result.push(arr[endRow][i]);
+    for (let colIndex = endCol; colIndex >= startCol; colIndex--) {
+      spiralElements.push(matrix[endRow][colIndex]);
     }
     endRow--;
 
     // left col
-    for (let i = endRow; i >= startRow; i--) {
-      result.push(arr[i][startCol]);
+    for (let rowIndex = endRow; rowIndex >= startRow; rowIndex--) {
+      spiralElements.push(matrix[rowIndex][startCol]);
     }
     startCol++;
   }
 
-  return result;
+  return spiralElements;
 };
 
-const arr = [
+const traversalMatrix = [
   [1, 2, 3, 4],
   [12, 13, 14, 5],
   [11, 16, 15, 6],
   [10, 9, 8, 7],
 ];
 
-console.log(spiralTraversal(arr));
+console.log(spiralTraversal(traversalMatrix));
 
 
 /********************************************************** */
-const spiralTraversalRecursive = (arr) => {
-  let result = [];
+const spiralTraversalRecursive = (matrix) => {
+  let spiralElements = [];
   let startRow = 0;
-  let endRow = arr.length - 1;
+  let endRow = matrix.length - 1;
   let startCol = 0;
-  let endCol = arr[0].length - 1;
+  let endCol = matrix[0].length - 1;
 
   spiralTraversalRecursiveHelper(
-    arr,
+    matrix,
     startRow,
     endRow,
     startCol,
     endCol,
-    result
+    spiralElements
   );
 
-  return result;
+  return spiralElements;
 };
 
 const spiralTraversalRecursiveHelper = (
-  arr,
+  matrix,
   startRow,
   endRow,
   startCol,
   endCol,
-  result
+  spiralElements
 ) => {
   if (startRow > endRow || startCol > endCol) {
     return;
   }
 
   // top row
-  for (let i = startCol; i <= endCol; i++) {
-    result.push(arr[startRow][i]);
+  for (let colIndex = startCol; colIndex <= endCol; colIndex++) {
+    spiralElements.push(matrix[startRow][colIndex]);
   }
   startRow++;
 
   // right col
-  for (let i = startRow; i <= endRow; i++) {
-    result.push(arr[i][endCol]);
+  for (let rowIndex = startRow; rowIndex <= endRow; rowIndex++) {
+    spiralElements.push(matrix[rowIndex][endCol]);
   }
   endCol--;
 
   // bottom row
-  for (let i = endCol; i >= startCol; i--) {
-    result.push(arr[endRow][i]);
+  for (let colIndex = endCol; colIndex >= startCol; colIndex--) {
+    spiralElements.push(matrix[endRow][colIndex]);
   }
   endRow--;
 
   // left col
-  for (let i = endRow; i >= startRow; i--) {
-    result.push(arr[i][startCol]);
+  for (let rowIndex = endRow; rowIndex >= startRow; rowIndex--) {
+    spiralElements.push(matrix[rowIndex][startCol]);
   }
   startCol++;
 
   spiralTraversalRecursiveHelper(
-    arr,
+    matrix,
     startRow,
     endRow,
     startCol,
     endCol,
-    result
+    spiralElements
   );
 };
 
-const arr = [
+const recursiveTraversalMatrix = [
   [1, 2, 3, 4],
   [12, 13, 14, 5],
   [11, 16, 15, 6],
   [10, 9, 8, 7],
 ];
 
-console.log(spiralTraversalRecursive(arr));
+console.log(spiralTraversalRecursive(recursiveTraversalMatrix));
 ```

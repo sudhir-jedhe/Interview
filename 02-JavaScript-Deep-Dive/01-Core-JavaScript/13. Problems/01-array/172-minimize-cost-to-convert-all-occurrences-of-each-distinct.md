@@ -13,81 +13,96 @@
 // Function to find the minimum cost
 // to convert all distinct characters
 // to either uppercase or lowercase
-function minimumCost(str, L, U) {
+function findMinimumConversionCost(inputString, lowercaseCost, uppercaseCost) {
   // Store the size of the string
-  var N = str.length;
-  var s = str.split("");
-
-  // string ans = "";
+  var stringLength = inputString.length;
+  var characters = inputString.split("");
 
   // Stores the frequency of lowercase
   // & uppercase characters respectively
-  var lowerFreq = new Array(26).fill(0);
-  var upperFreq = new Array(26).fill(0);
+  var lowercaseFrequencies = new Array(26).fill(0);
+  var uppercaseFrequencies = new Array(26).fill(0);
 
-  // Traverse the string S
-  for (var i = 0; i < N; i++) {
+  // Traverse the input string
+  for (var charIndex = 0; charIndex < stringLength; charIndex++) {
     // Update uppercase
-    // frequency of s[i]
-    if (s[i] === s[i].toUpperCase())
-      upperFreq[s[i].charCodeAt(0) - "A".charCodeAt(0)]++;
+    // frequency of characters[charIndex]
+    if (characters[charIndex] === characters[charIndex].toUpperCase())
+      uppercaseFrequencies[
+        characters[charIndex].charCodeAt(0) - "A".charCodeAt(0)
+      ]++;
     // Otherwise, update lowercase
-    // frequency of s[i]
-    else lowerFreq[s[i].charCodeAt(0) - "a".charCodeAt(0)]++;
+    // frequency of characters[charIndex]
+    else
+      lowercaseFrequencies[
+        characters[charIndex].charCodeAt(0) - "a".charCodeAt(0)
+      ]++;
   }
 
-  // Stores if the i-th character
+  // Stores if the alphabetIndex-th character
   // should be lowercase or not
-  var result = new Array(26).fill(0);
+  var shouldConvertToLowercase = new Array(26).fill(0);
 
   // Iterate over the range [0, 25]
-  for (var i = 0; i < 26; i++) {
+  for (var alphabetIndex = 0; alphabetIndex < 26; alphabetIndex++) {
     // If the character is present
     // in the string
-    if (lowerFreq[i] !== 0 || upperFreq[i] !== 0) {
+    if (
+      lowercaseFrequencies[alphabetIndex] !== 0 ||
+      uppercaseFrequencies[alphabetIndex] !== 0
+    ) {
       // Store the cost to convert
-      // every occurrence of i to
+      // every occurrence of alphabetIndex to
       // uppercase and lowercase
-      var costToUpper = U * lowerFreq[i];
-      var costToLower = L * upperFreq[i];
+      var convertToUppercaseCost =
+        uppercaseCost * lowercaseFrequencies[alphabetIndex];
+      var convertToLowercaseCost =
+        lowercaseCost * uppercaseFrequencies[alphabetIndex];
 
-      // Update result[i] to 1 if
+      // Update shouldConvertToLowercase[alphabetIndex] to 1 if
       // lowercase cost is less
-      if (costToLower < costToUpper) {
-        result[i] = 1;
+      if (convertToLowercaseCost < convertToUppercaseCost) {
+        shouldConvertToLowercase[alphabetIndex] = 1;
       }
     }
   }
 
-  // Traverse the string S
-  for (var i = 0; i < N; i++) {
-    // Store the index
+  // Traverse the input string
+  for (var charIndex = 0; charIndex < stringLength; charIndex++) {
+    // Store the alphabet position
     // of the character
-    var index = 0;
+    var alphabetPosition = 0;
 
-    if (s[i] === s[i].toLowerCase())
-      index = s[i].charCodeAt(0) - "a".charCodeAt(0);
-    else index = s[i].charCodeAt(0) - "A".charCodeAt(0);
+    if (characters[charIndex] === characters[charIndex].toLowerCase())
+      alphabetPosition =
+        characters[charIndex].charCodeAt(0) - "a".charCodeAt(0);
+    else
+      alphabetPosition =
+        characters[charIndex].charCodeAt(0) - "A".charCodeAt(0);
 
     // Convert the current character
     // to uppercase or lowercase
     // according to the condition
-    if (result[index] === 1) {
-      // Update s[i]
-      s[i] = s[i].toLowerCase();
+    if (shouldConvertToLowercase[alphabetPosition] === 1) {
+      // Update characters[charIndex]
+      characters[charIndex] = characters[charIndex].toLowerCase();
     } else {
-      // Update s[i]
-      s[i] = s[i].toUpperCase();
+      // Update characters[charIndex]
+      characters[charIndex] = characters[charIndex].toUpperCase();
     }
   }
 
   // Print the modified string
-  document.write(s.join(""));
+  document.write(characters.join(""));
 }
 
 // Driver Code
-var S = "aabbAA";
-var L = 1,
-  U = 1;
-minimumCost(S, L, U);
+var sampleString = "aabbAA";
+var lowercaseConversionCost = 1,
+  uppercaseConversionCost = 1;
+findMinimumConversionCost(
+  sampleString,
+  lowercaseConversionCost,
+  uppercaseConversionCost
+);
 ```

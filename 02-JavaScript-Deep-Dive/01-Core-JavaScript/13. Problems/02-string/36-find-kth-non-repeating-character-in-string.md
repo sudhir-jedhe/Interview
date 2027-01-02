@@ -11,79 +11,83 @@
 // Explanation: In the given string, the 4th non-repeating character is 'c' as 'j', 'v', and 's' are the characters
 // that appears only once and 'c' is the next character following it.
 
-function kthNonRepeating(s, K) {
-  const n = s.length;
-  let cnt = 0,
-    ans = null;
+function findKthNonRepeatingChar(inputText, targetRank) {
+  const textLength = inputText.length;
+  let nonRepeatingCount = 0,
+    kthCharacter = null;
 
-  for (let i = 0; i < n; i++) {
-    let flag = 0;
-    for (let j = i + 1; j < n; j++) {
-      if (s[i] == s[j]) {
-        flag = 1;
+  for (let charIndex = 0; charIndex < textLength; charIndex++) {
+    let hasDuplicate = 0;
+    for (
+      let compareIndex = charIndex + 1;
+      compareIndex < textLength;
+      compareIndex++
+    ) {
+      if (inputText[charIndex] == inputText[compareIndex]) {
+        hasDuplicate = 1;
         break;
       }
     }
 
-    if (!flag) {
-      cnt++;
-      if (cnt == K) {
-        ans = s[i];
+    if (!hasDuplicate) {
+      nonRepeatingCount++;
+      if (nonRepeatingCount == targetRank) {
+        kthCharacter = inputText[charIndex];
         break;
       }
     }
   }
-  return ans;
+  return kthCharacter;
 }
 
-let s = "geeksforgeeks";
-let K = 3;
+let sampleText = "geeksforgeeks";
+let targetRank = 3;
 
-let res = kthNonRepeating(s, K);
+let kthCharacterResult = findKthNonRepeatingChar(sampleText, targetRank);
 
-if (res == null) {
+if (kthCharacterResult == null) {
   console.log(-1);
 } else {
-  console.log(res);
+  console.log(kthCharacterResult);
 }
 
 /********************************* */
-function KthNonRepeatingChar(s, K) {
-  const n = s.length;
+function findKthNonRepeatingWithMap(inputText, remainingRank) {
+  const textLength = inputText.length;
 
   // Create a map
-  let mp = {};
-  let ans = null;
+  let charFrequency = {};
+  let kthCharacter = null;
 
   // Iterate through the string
-  for (let i = 0; i < n; i++) {
-    let ch = s[i];
-    if (mp[ch] == undefined) {
-      mp[ch] = 1;
+  for (let charIndex = 0; charIndex < textLength; charIndex++) {
+    let currentChar = inputText[charIndex];
+    if (charFrequency[currentChar] == undefined) {
+      charFrequency[currentChar] = 1;
     } else {
-      mp[ch]++;
+      charFrequency[currentChar]++;
     }
   }
 
   // Iterate through the string again
   // and find the Kth non-repeating character
-  for (let i = 0; i < n; i++) {
-    let ch = s[i];
-    if (mp[ch] == 1) {
-      K--;
-      if (K == 0) {
-        ans = ch;
+  for (let charIndex = 0; charIndex < textLength; charIndex++) {
+    let currentChar = inputText[charIndex];
+    if (charFrequency[currentChar] == 1) {
+      remainingRank--;
+      if (remainingRank == 0) {
+        kthCharacter = currentChar;
       }
     }
   }
 
-  return ans;
+  return kthCharacter;
 }
 
-let s = "geeksforgeeks";
-const K = 3;
+let sampleText = "geeksforgeeks";
+const targetPosition = 3;
 
 // Function call
-let ans = KthNonRepeatingChar(s, K);
-console.log(ans);
+let kthCharacter = findKthNonRepeatingWithMap(sampleText, targetPosition);
+console.log(kthCharacter);
 ```

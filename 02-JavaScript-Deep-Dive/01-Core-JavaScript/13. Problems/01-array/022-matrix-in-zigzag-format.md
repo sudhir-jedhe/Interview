@@ -46,22 +46,22 @@ const matrix = [
 | 1 (odd)   | Right → Left | 8, 7, 6, 5 |
 | 2 (even)  | Left → Right | 9, 0, 1, 2 |
 
-The condition `i % 2 !== 0` identifies odd-indexed rows.
+The condition `rowIndex % 2 !== 0` identifies odd-indexed rows.
 
 ## **5. Your Code Explained**
 
 ```javascript
-function zigzagMatrix(arr) {
-  for (let i = 0; i < arr.length; i++) {
-    if (i % 2 !== 0) {
+function printZigzagMatrix(matrix) {
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    if (rowIndex % 2 !== 0) {
       // Odd row: traverse right to left
-      for (let j = arr[i].length - 1; j >= 0; j--) {
-        console.log(arr[i][j]);
+      for (let columnIndex = matrix[rowIndex].length - 1; columnIndex >= 0; columnIndex--) {
+        console.log(matrix[rowIndex][columnIndex]);
       }
     } else {
       // Even row: traverse left to right
-      for (let j = 0; j < arr[i].length; j++) {
-        console.log(arr[i][j]);
+      for (let columnIndex = 0; columnIndex < matrix[rowIndex].length; columnIndex++) {
+        console.log(matrix[rowIndex][columnIndex]);
       }
     }
   }
@@ -77,21 +77,21 @@ Small improvement: use `!==` instead of `!=` to follow JavaScript strict compari
 Instead of checking the row index directly, maintain a direction flag.
 
 ```javascript
-function zigzagMatrix(matrix) {
-  let leftToRight = true;
+function printZigzagMatrix(matrix) {
+  let isLeftToRight = true;
 
   for (const row of matrix) {
-    if (leftToRight) {
-      for (const value of row) {
-        console.log(value);
+    if (isLeftToRight) {
+      for (const cellValue of row) {
+        console.log(cellValue);
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        console.log(row[j]);
+      for (let columnIndex = row.length - 1; columnIndex >= 0; columnIndex--) {
+        console.log(row[columnIndex]);
       }
     }
 
-    leftToRight = !leftToRight;
+    isLeftToRight = !isLeftToRight;
   }
 }
 ```
@@ -103,26 +103,26 @@ This approach is useful when you want to control the traversal direction indepen
 In interviews, returning the result is often more reusable than printing each element.
 
 ```javascript
-function zigzagMatrix(matrix) {
-  const result = [];
+function getZigzagMatrix(matrix) {
+  const zigzagElements = [];
 
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i];
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex];
 
-    if (i % 2 === 0) {
-      result.push(...row);
+    if (rowIndex % 2 === 0) {
+      zigzagElements.push(...currentRow);
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
 console.log(
-  zigzagMatrix([
+  getZigzagMatrix([
     [1, 2, 3, 4],
     [5, 6, 7, 8],
     [9, 0, 1, 2],
@@ -198,29 +198,29 @@ const matrix = [
 **Code:**
 
 ```javascript
-function columnZigzag(matrix) {
+function getColumnZigzag(matrix) {
   if (!matrix.length) return [];
 
-  const rows = matrix.length;
-  const cols = matrix[0].length;
-  const result = [];
+  const rowCount = matrix.length;
+  const columnCount = matrix[0].length;
+  const zigzagElements = [];
 
-  for (let col = 0; col < cols; col++) {
-    if (col % 2 === 0) {
-      for (let row = 0; row < rows; row++) {
-        result.push(matrix[row][col]);
+  for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+    if (columnIndex % 2 === 0) {
+      for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+        zigzagElements.push(matrix[rowIndex][columnIndex]);
       }
     } else {
-      for (let row = rows - 1; row >= 0; row--) {
-        result.push(matrix[row][col]);
+      for (let rowIndex = rowCount - 1; rowIndex >= 0; rowIndex--) {
+        zigzagElements.push(matrix[rowIndex][columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(columnZigzag(matrix));
+console.log(getColumnZigzag(matrix));
 ```
 
 **Output:**
@@ -247,36 +247,36 @@ For every diagonal:
 **Code:**
 
 ```javascript
-function diagonalZigzag(matrix) {
-  const rows = matrix.length;
-  if (!rows) return [];
+function getDiagonalZigzag(matrix) {
+  const rowCount = matrix.length;
+  if (!rowCount) return [];
 
-  const cols = matrix[0].length;
-  const result = [];
+  const columnCount = matrix[0].length;
+  const zigzagElements = [];
 
-  for (let d = 0; d < rows + cols - 1; d++) {
-    const diagonal = [];
+  for (let diagonalIndex = 0; diagonalIndex < rowCount + columnCount - 1; diagonalIndex++) {
+    const diagonalElements = [];
 
-    let row = Math.max(0, d - cols + 1);
-    let col = d - row;
+    let rowIndex = Math.max(0, diagonalIndex - columnCount + 1);
+    let columnIndex = diagonalIndex - rowIndex;
 
-    while (row < rows && col >= 0) {
-      diagonal.push(matrix[row][col]);
-      row++;
-      col--;
+    while (rowIndex < rowCount && columnIndex >= 0) {
+      diagonalElements.push(matrix[rowIndex][columnIndex]);
+      rowIndex++;
+      columnIndex--;
     }
 
-    if (d % 2 === 0) {
-      diagonal.reverse();
+    if (diagonalIndex % 2 === 0) {
+      diagonalElements.reverse();
     }
 
-    result.push(...diagonal);
+    zigzagElements.push(...diagonalElements);
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(diagonalZigzag(matrix));
+console.log(getDiagonalZigzag(matrix));
 ```
 
 **Output:**
@@ -285,7 +285,7 @@ console.log(diagonalZigzag(matrix));
 [1, 2, 5, 9, 6, 3, 4, 7, 10, 13, 14, 11, 8, 12, 15, 16];
 ```
 
-**Key concept:** Elements belong to the same diagonal when `row + col` is equal.
+**Key concept:** Elements belong to the same diagonal when `rowIndex + columnIndex` is equal.
 
 **Complexity:** O(R × C) time and O(R × C) output space.
 
@@ -295,10 +295,10 @@ console.log(diagonalZigzag(matrix));
 
 Maintain four boundaries:
 
-- `top`
-- `bottom`
-- `left`
-- `right`
+- `topRow`
+- `bottomRow`
+- `leftColumn`
+- `rightColumn`
 
 Traverse in four directions:
 
@@ -312,50 +312,50 @@ After each traversal, update the corresponding boundary.
 **Code:**
 
 ```javascript
-function spiralTraversal(matrix) {
+function getSpiralTraversal(matrix) {
   if (!matrix.length || !matrix[0].length) return [];
 
-  let top = 0;
-  let bottom = matrix.length - 1;
-  let left = 0;
-  let right = matrix[0].length - 1;
+  let topRow = 0;
+  let bottomRow = matrix.length - 1;
+  let leftColumn = 0;
+  let rightColumn = matrix[0].length - 1;
 
-  const result = [];
+  const spiralElements = [];
 
-  while (top <= bottom && left <= right) {
+  while (topRow <= bottomRow && leftColumn <= rightColumn) {
     // Left to right
-    for (let col = left; col <= right; col++) {
-      result.push(matrix[top][col]);
+    for (let columnIndex = leftColumn; columnIndex <= rightColumn; columnIndex++) {
+      spiralElements.push(matrix[topRow][columnIndex]);
     }
-    top++;
+    topRow++;
 
     // Top to bottom
-    for (let row = top; row <= bottom; row++) {
-      result.push(matrix[row][right]);
+    for (let rowIndex = topRow; rowIndex <= bottomRow; rowIndex++) {
+      spiralElements.push(matrix[rowIndex][rightColumn]);
     }
-    right--;
+    rightColumn--;
 
     // Right to left
-    if (top <= bottom) {
-      for (let col = right; col >= left; col--) {
-        result.push(matrix[bottom][col]);
+    if (topRow <= bottomRow) {
+      for (let columnIndex = rightColumn; columnIndex >= leftColumn; columnIndex--) {
+        spiralElements.push(matrix[bottomRow][columnIndex]);
       }
-      bottom--;
+      bottomRow--;
     }
 
     // Bottom to top
-    if (left <= right) {
-      for (let row = bottom; row >= top; row--) {
-        result.push(matrix[row][left]);
+    if (leftColumn <= rightColumn) {
+      for (let rowIndex = bottomRow; rowIndex >= topRow; rowIndex--) {
+        spiralElements.push(matrix[rowIndex][leftColumn]);
       }
-      left++;
+      leftColumn++;
     }
   }
 
-  return result;
+  return spiralElements;
 }
 
-console.log(spiralTraversal(matrix));
+console.log(getSpiralTraversal(matrix));
 ```
 
 **Output:**
@@ -373,24 +373,24 @@ The original implementation already doesn't modify the matrix because it only re
 For an explicit non-mutating implementation:
 
 ```javascript
-function zigzag(matrix) {
-  const result = [];
+function getZigzagTraversal(matrix) {
+  const zigzagElements = [];
 
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i];
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex];
 
-    if (i % 2 === 0) {
-      for (const value of row) {
-        result.push(value);
+    if (rowIndex % 2 === 0) {
+      for (const cellValue of currentRow) {
+        zigzagElements.push(cellValue);
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 ```
 
@@ -421,27 +421,27 @@ We should use each row's own length rather than assuming every row has the same 
 **Code:**
 
 ```javascript
-function zigzagJagged(matrix) {
-  const result = [];
+function getJaggedZigzag(matrix) {
+  const zigzagElements = [];
 
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i] ?? [];
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex] ?? [];
 
-    if (i % 2 === 0) {
-      for (let j = 0; j < row.length; j++) {
-        result.push(row[j]);
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = 0; columnIndex < currentRow.length; columnIndex++) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(zigzagJagged(matrix));
+console.log(getJaggedZigzag(matrix));
 ```
 
 **Output:**
@@ -461,13 +461,13 @@ Instead of pushing individual elements into one result array, push each traverse
 **Code:**
 
 ```javascript
-function zigzag2D(matrix) {
-  return matrix.map((row, index) => {
-    return index % 2 === 0 ? [...row] : [...row].reverse();
+function getZigzagRows(matrix) {
+  return matrix.map((currentRow, rowIndex) => {
+    return rowIndex % 2 === 0 ? [...currentRow] : [...currentRow].reverse();
   });
 }
 
-console.log(zigzag2D(matrix));
+console.log(getZigzagRows(matrix));
 ```
 
 **Output:**
@@ -498,26 +498,26 @@ A helper function traverses the current row in the appropriate direction.
 **Code:**
 
 ```javascript
-function zigzagRecursive(matrix) {
-  const result = [];
+function getZigzagRecursive(matrix) {
+  const zigzagElements = [];
 
-  function traverseRow(row, col, step) {
-    if (col < 0 || col >= row.length) return;
+  function traverseRow(currentRow, columnIndex, columnStep) {
+    if (columnIndex < 0 || columnIndex >= currentRow.length) return;
 
-    result.push(row[col]);
+    zigzagElements.push(currentRow[columnIndex]);
 
-    traverseRow(row, col + step, step);
+    traverseRow(currentRow, columnIndex + columnStep, columnStep);
   }
 
   function traverseMatrix(rowIndex) {
     if (rowIndex >= matrix.length) return;
 
-    const row = matrix[rowIndex];
+    const currentRow = matrix[rowIndex];
 
     if (rowIndex % 2 === 0) {
-      traverseRow(row, 0, 1);
+      traverseRow(currentRow, 0, 1);
     } else {
-      traverseRow(row, row.length - 1, -1);
+      traverseRow(currentRow, currentRow.length - 1, -1);
     }
 
     traverseMatrix(rowIndex + 1);
@@ -525,10 +525,10 @@ function zigzagRecursive(matrix) {
 
   traverseMatrix(0);
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(zigzagRecursive(matrix));
+console.log(getZigzagRecursive(matrix));
 ```
 
 **Complexity:**
@@ -548,15 +548,15 @@ Use `reduce()` to accumulate the traversal result.
 **Code:**
 
 ```javascript
-function zigzagReduce(matrix) {
-  return matrix.reduce((result, row, index) => {
-    const values = index % 2 === 0 ? row : [...row].reverse();
+function getZigzagWithReduce(matrix) {
+  return matrix.reduce((accumulatedElements, currentRow, rowIndex) => {
+    const rowElements = rowIndex % 2 === 0 ? currentRow : [...currentRow].reverse();
 
-    return result.concat(values);
+    return accumulatedElements.concat(rowElements);
   }, []);
 }
 
-console.log(zigzagReduce(matrix));
+console.log(getZigzagWithReduce(matrix));
 ```
 
 **Output:**
@@ -570,17 +570,17 @@ console.log(zigzagReduce(matrix));
 Repeated `concat()` creates intermediate arrays. For large matrices, `push()` into an accumulator is preferable.
 
 ```javascript
-function zigzagReduceOptimized(matrix) {
-  return matrix.reduce((result, row, index) => {
-    if (index % 2 === 0) {
-      result.push(...row);
+function getZigzagWithReduceOptimized(matrix) {
+  return matrix.reduce((accumulatedElements, currentRow, rowIndex) => {
+    if (rowIndex % 2 === 0) {
+      accumulatedElements.push(...currentRow);
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        accumulatedElements.push(currentRow[columnIndex]);
       }
     }
 
-    return result;
+    return accumulatedElements;
   }, []);
 }
 ```
@@ -594,27 +594,27 @@ There are two possible interpretations. Here, reverse zigzag means starting from
 **Code:**
 
 ```javascript
-function reverseZigzag(matrix) {
-  const result = [];
+function getReverseZigzag(matrix) {
+  const zigzagElements = [];
 
-  for (let i = matrix.length - 1; i >= 0; i--) {
-    const row = matrix[i];
+  for (let rowIndex = matrix.length - 1; rowIndex >= 0; rowIndex--) {
+    const currentRow = matrix[rowIndex];
 
-    if (i % 2 === 0) {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     } else {
-      for (let j = 0; j < row.length; j++) {
-        result.push(row[j]);
+      for (let columnIndex = 0; columnIndex < currentRow.length; columnIndex++) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(reverseZigzag(matrix));
+console.log(getReverseZigzag(matrix));
 ```
 
 **Output:**
@@ -636,36 +636,36 @@ Notice that the traversal starts at the bottom-right and alternates direction.
 **Code:**
 
 ```javascript
-function* zigzagGenerator(matrix) {
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i] ?? [];
+function* generateZigzagElements(matrix) {
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex] ?? [];
 
-    if (i % 2 === 0) {
-      for (const value of row) {
-        yield value;
+    if (rowIndex % 2 === 0) {
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        yield row[j];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
   }
 }
 
-const iterator = zigzagGenerator(matrix);
+const zigzagIterator = generateZigzagElements(matrix);
 
-for (const value of iterator) {
-  console.log(value);
+for (const cellValue of zigzagIterator) {
+  console.log(cellValue);
 }
 ```
 
 **Alternative: Consume only the first few values**
 
 ```javascript
-const generator = zigzagGenerator(matrix);
+const zigzagGenerator = generateZigzagElements(matrix);
 
-for (let i = 0; i < 5; i++) {
-  const { value, done } = generator.next();
+for (let stepIndex = 0; stepIndex < 5; stepIndex++) {
+  const { value, done } = zigzagGenerator.next();
 
   if (done) break;
 
@@ -737,10 +737,10 @@ const matrix = [
 Suppose a 3 × 4 matrix is stored as a one-dimensional array.
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const flatMatrix = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-const rows = 3;
-const cols = 4;
+const rowCount = 3;
+const columnCount = 4;
 ```
 
 We need to traverse it in zigzag order without converting it into a 2D matrix.
@@ -749,7 +749,7 @@ We need to traverse it in zigzag order without converting it into a 2D matrix.
 
 For a row-major flat array:
 
-\\[ index = row \times cols + col \\]
+\\[ flatIndex = rowIndex \times columnCount + columnIndex \\]
 
 - Even rows: columns move from left to right.
 - Odd rows: columns move from right to left.
@@ -757,27 +757,27 @@ For a row-major flat array:
 ### **Solution**
 
 ```javascript
-function zigzagFlat(arr, rows, cols) {
-  const result = [];
+function getFlatMatrixZigzag(flatMatrix, rowCount, columnCount) {
+  const zigzagElements = [];
 
-  for (let row = 0; row < rows; row++) {
-    if (row % 2 === 0) {
-      for (let col = 0; col < cols; col++) {
-        const index = row * cols + col;
-        result.push(arr[index]);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+        const flatIndex = rowIndex * columnCount + columnIndex;
+        zigzagElements.push(flatMatrix[flatIndex]);
       }
     } else {
-      for (let col = cols - 1; col >= 0; col--) {
-        const index = row * cols + col;
-        result.push(arr[index]);
+      for (let columnIndex = columnCount - 1; columnIndex >= 0; columnIndex--) {
+        const flatIndex = rowIndex * columnCount + columnIndex;
+        zigzagElements.push(flatMatrix[flatIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(zigzagFlat(arr, 3, 4));
+console.log(getFlatMatrixZigzag(flatMatrix, 3, 4));
 ```
 
 **Output:**
@@ -788,15 +788,15 @@ console.log(zigzagFlat(arr, 3, 4));
 
 ### **Complexity**
 
-- Time: O(rows × cols).
+- Time: O(rowCount × columnCount).
 - Auxiliary space: O(1).
-- Output space: O(rows × cols).
+- Output space: O(rowCount × columnCount).
 
 **Interview follow-up:** How do you convert a flat index back into row and column?
 
 ```javascript
-const row = Math.floor(index / cols);
-const col = index % cols;
+const rowIndex = Math.floor(flatIndex / columnCount);
+const columnIndex = flatIndex % columnCount;
 ```
 
 ## **2. How would you traverse a matrix when elements are loaded asynchronously?**
@@ -811,26 +811,26 @@ For this example, the API is simulated using an asynchronous function.
 
 ```javascript
 async function fetchRow(rowIndex) {
-  const data = [
+  const matrixRows = [
     [1, 2, 3, 4],
     [5, 6, 7, 8],
     [9, 10, 11, 12],
   ];
 
-  return data[rowIndex];
+  return matrixRows[rowIndex];
 }
 
-async function* asyncZigzag(rows) {
-  for (let i = 0; i < rows; i++) {
-    const row = await fetchRow(i);
+async function* generateAsyncZigzag(rowCount) {
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    const currentRow = await fetchRow(rowIndex);
 
-    if (i % 2 === 0) {
-      for (const value of row) {
-        yield value;
+    if (rowIndex % 2 === 0) {
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        yield row[j];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
   }
@@ -840,13 +840,13 @@ async function* asyncZigzag(rows) {
 ### **Consume the generator**
 
 ```javascript
-async function main() {
-  for await (const value of asyncZigzag(3)) {
-    console.log(value);
+async function runAsyncZigzag() {
+  for await (const cellValue of generateAsyncZigzag(3)) {
+    console.log(cellValue);
   }
 }
 
-main();
+runAsyncZigzag();
 ```
 
 **Output:**
@@ -915,28 +915,28 @@ Here, the Map keys are flat indexes.
 ### **Solution**
 
 ```javascript
-function sparseZigzag(matrix) {
-  const { rows, cols, values } = matrix;
-  const result = [];
+function getSparseMatrixZigzag(sparseMatrix) {
+  const { rows: rowCount, cols: columnCount, values: nonZeroValues } = sparseMatrix;
+  const zigzagElements = [];
 
-  for (let row = 0; row < rows; row++) {
-    if (row % 2 === 0) {
-      for (let col = 0; col < cols; col++) {
-        const index = row * cols + col;
-        result.push(values.get(index) ?? 0);
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+        const flatIndex = rowIndex * columnCount + columnIndex;
+        zigzagElements.push(nonZeroValues.get(flatIndex) ?? 0);
       }
     } else {
-      for (let col = cols - 1; col >= 0; col--) {
-        const index = row * cols + col;
-        result.push(values.get(index) ?? 0);
+      for (let columnIndex = columnCount - 1; columnIndex >= 0; columnIndex--) {
+        const flatIndex = rowIndex * columnCount + columnIndex;
+        zigzagElements.push(nonZeroValues.get(flatIndex) ?? 0);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-console.log(sparseZigzag(sparseMatrix));
+console.log(getSparseMatrixZigzag(sparseMatrix));
 ```
 
 **Output:**
@@ -950,28 +950,28 @@ console.log(sparseZigzag(sparseMatrix));
 If the requirement is to visit only stored entries, rather than produce a dense traversal:
 
 ```javascript
-function sparseZigzagNonZero(matrix) {
-  const { rows, cols, values } = matrix;
-  const result = [];
+function getSparseNonZeroZigzag(sparseMatrix) {
+  const { rows: rowCount, cols: columnCount, values: nonZeroValues } = sparseMatrix;
+  const nonZeroElements = [];
 
-  for (let row = 0; row < rows; row++) {
-    const start = row * cols;
-    const end = start + cols;
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    const rowStartIndex = rowIndex * columnCount;
+    const rowEndIndex = rowStartIndex + columnCount;
 
-    const entries = [...values.entries()]
-      .filter(([index]) => index >= start && index < end)
-      .sort(([a], [b]) => a - b);
+    const rowEntries = [...nonZeroValues.entries()]
+      .filter(([flatIndex]) => flatIndex >= rowStartIndex && flatIndex < rowEndIndex)
+      .sort(([firstIndex], [secondIndex]) => firstIndex - secondIndex);
 
-    if (row % 2 !== 0) {
-      entries.reverse();
+    if (rowIndex % 2 !== 0) {
+      rowEntries.reverse();
     }
 
-    for (const [, value] of entries) {
-      result.push(value);
+    for (const [, cellValue] of rowEntries) {
+      nonZeroElements.push(cellValue);
     }
   }
 
-  return result;
+  return nonZeroElements;
 }
 ```
 
@@ -999,17 +999,17 @@ JavaScript generators already support early termination through `return()`.
 ### **Solution**
 
 ```javascript
-function* zigzagGenerator(matrix) {
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i];
+function* generateZigzagElements(matrix) {
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex];
 
-    if (i % 2 === 0) {
-      for (const value of row) {
-        yield value;
+    if (rowIndex % 2 === 0) {
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        yield row[j];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
   }
@@ -1019,17 +1019,17 @@ function* zigzagGenerator(matrix) {
 ### **Cancel after five values**
 
 ```javascript
-const iterator = zigzagGenerator(matrix);
+const zigzagIterator = generateZigzagElements(matrix);
 
-for (let i = 0; i < 5; i++) {
-  const result = iterator.next();
+for (let stepIndex = 0; stepIndex < 5; stepIndex++) {
+  const stepResult = zigzagIterator.next();
 
-  if (result.done) break;
+  if (stepResult.done) break;
 
-  console.log(result.value);
+  console.log(stepResult.value);
 }
 
-iterator.return();
+zigzagIterator.return();
 ```
 
 **Output:**
@@ -1047,18 +1047,18 @@ Calling `return()` tells the generator to finish.
 ### **Using try/finally for cleanup**
 
 ```javascript
-function* zigzagGenerator(matrix) {
+function* generateZigzagElements(matrix) {
   try {
-    for (let i = 0; i < matrix.length; i++) {
-      const row = matrix[i];
+    for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+      const currentRow = matrix[rowIndex];
 
-      if (i % 2 === 0) {
-        for (const value of row) {
-          yield value;
+      if (rowIndex % 2 === 0) {
+        for (const cellValue of currentRow) {
+          yield cellValue;
         }
       } else {
-        for (let j = row.length - 1; j >= 0; j--) {
-          yield row[j];
+        for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+          yield currentRow[columnIndex];
         }
       }
     }
@@ -1090,26 +1090,26 @@ Instead of loading everything:
 ```javascript
 async function fetchRow(rowIndex) {
   // Simulated chunked data source
-  const data = [
+  const matrixRows = [
     [1, 2, 3, 4],
     [5, 6, 7, 8],
     [9, 10, 11, 12],
   ];
 
-  return data[rowIndex];
+  return matrixRows[rowIndex];
 }
 
-async function* chunkedZigzag(totalRows) {
+async function* generateChunkedZigzag(totalRows) {
   for (let rowIndex = 0; rowIndex < totalRows; rowIndex++) {
-    const row = await fetchRow(rowIndex);
+    const currentRow = await fetchRow(rowIndex);
 
     if (rowIndex % 2 === 0) {
-      for (const value of row) {
-        yield value;
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let col = row.length - 1; col >= 0; col--) {
-        yield row[col];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
   }
@@ -1119,14 +1119,14 @@ async function* chunkedZigzag(totalRows) {
 ### **Process incrementally**
 
 ```javascript
-async function processMatrix() {
-  for await (const value of chunkedZigzag(3)) {
+async function processChunkedMatrix() {
+  for await (const cellValue of generateChunkedZigzag(3)) {
     // Process one element at a time.
-    console.log(value);
+    console.log(cellValue);
   }
 }
 
-processMatrix();
+processChunkedMatrix();
 ```
 
 ### **Production considerations**
@@ -1165,61 +1165,61 @@ npm install -D vitest
 ### **Implementation**
 
 ```javascript
-export function zigzag(matrix) {
-  const result = [];
+export function getZigzagTraversal(matrix) {
+  const zigzagElements = [];
 
-  for (let i = 0; i < matrix.length; i++) {
-    const row = matrix[i] ?? [];
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex] ?? [];
 
-    if (i % 2 === 0) {
-      result.push(...row);
+    if (rowIndex % 2 === 0) {
+      zigzagElements.push(...currentRow);
     } else {
-      for (let j = row.length - 1; j >= 0; j--) {
-        result.push(row[j]);
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        zigzagElements.push(currentRow[columnIndex]);
       }
     }
   }
 
-  return result;
+  return zigzagElements;
 }
 
-export function spiral(matrix) {
+export function getSpiralTraversal(matrix) {
   if (!matrix.length || !matrix[0].length) return [];
 
-  let top = 0;
-  let bottom = matrix.length - 1;
-  let left = 0;
-  let right = matrix[0].length - 1;
+  let topRow = 0;
+  let bottomRow = matrix.length - 1;
+  let leftColumn = 0;
+  let rightColumn = matrix[0].length - 1;
 
-  const result = [];
+  const spiralElements = [];
 
-  while (top <= bottom && left <= right) {
-    for (let col = left; col <= right; col++) {
-      result.push(matrix[top][col]);
+  while (topRow <= bottomRow && leftColumn <= rightColumn) {
+    for (let columnIndex = leftColumn; columnIndex <= rightColumn; columnIndex++) {
+      spiralElements.push(matrix[topRow][columnIndex]);
     }
-    top++;
+    topRow++;
 
-    for (let row = top; row <= bottom; row++) {
-      result.push(matrix[row][right]);
+    for (let rowIndex = topRow; rowIndex <= bottomRow; rowIndex++) {
+      spiralElements.push(matrix[rowIndex][rightColumn]);
     }
-    right--;
+    rightColumn--;
 
-    if (top <= bottom) {
-      for (let col = right; col >= left; col--) {
-        result.push(matrix[bottom][col]);
+    if (topRow <= bottomRow) {
+      for (let columnIndex = rightColumn; columnIndex >= leftColumn; columnIndex--) {
+        spiralElements.push(matrix[bottomRow][columnIndex]);
       }
-      bottom--;
+      bottomRow--;
     }
 
-    if (left <= right) {
-      for (let row = bottom; row >= top; row--) {
-        result.push(matrix[row][left]);
+    if (leftColumn <= rightColumn) {
+      for (let rowIndex = bottomRow; rowIndex >= topRow; rowIndex--) {
+        spiralElements.push(matrix[rowIndex][leftColumn]);
       }
-      left++;
+      leftColumn++;
     }
   }
 
-  return result;
+  return spiralElements;
 }
 ```
 
@@ -1229,7 +1229,7 @@ Create `matrix.test.js`:
 
 ```javascript
 import { describe, it, expect } from "vitest";
-import { zigzag, spiral } from "./matrix.js";
+import { getZigzagTraversal, getSpiralTraversal } from "./matrix.js";
 
 describe("Matrix traversal", () => {
   const matrix = [
@@ -1239,39 +1239,39 @@ describe("Matrix traversal", () => {
   ];
 
   it("should perform zigzag traversal", () => {
-    expect(zigzag(matrix)).toEqual([1, 2, 3, 4, 8, 7, 6, 5, 9, 10, 11, 12]);
+    expect(getZigzagTraversal(matrix)).toEqual([1, 2, 3, 4, 8, 7, 6, 5, 9, 10, 11, 12]);
   });
 
   it("should perform spiral traversal", () => {
-    expect(spiral(matrix)).toEqual([1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]);
+    expect(getSpiralTraversal(matrix)).toEqual([1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]);
   });
 
   it("should handle an empty matrix", () => {
-    expect(zigzag([])).toEqual([]);
-    expect(spiral([])).toEqual([]);
+    expect(getZigzagTraversal([])).toEqual([]);
+    expect(getSpiralTraversal([])).toEqual([]);
   });
 
   it("should handle a single row", () => {
-    expect(zigzag([[1, 2, 3]])).toEqual([1, 2, 3]);
-    expect(spiral([[1, 2, 3]])).toEqual([1, 2, 3]);
+    expect(getZigzagTraversal([[1, 2, 3]])).toEqual([1, 2, 3]);
+    expect(getSpiralTraversal([[1, 2, 3]])).toEqual([1, 2, 3]);
   });
 
   it("should handle a single column", () => {
-    expect(zigzag([[1], [2], [3]])).toEqual([1, 2, 3]);
-    expect(spiral([[1], [2], [3]])).toEqual([1, 2, 3]);
+    expect(getZigzagTraversal([[1], [2], [3]])).toEqual([1, 2, 3]);
+    expect(getSpiralTraversal([[1], [2], [3]])).toEqual([1, 2, 3]);
   });
 
   it("should not modify the original matrix", () => {
-    const original = structuredClone(matrix);
+    const originalMatrix = structuredClone(matrix);
 
-    zigzag(matrix);
-    spiral(matrix);
+    getZigzagTraversal(matrix);
+    getSpiralTraversal(matrix);
 
-    expect(matrix).toEqual(original);
+    expect(matrix).toEqual(originalMatrix);
   });
 
   it("should handle empty rows in zigzag traversal", () => {
-    expect(zigzag([[], [1, 2], [], [3, 4]])).toEqual([2, 1, 4, 3]);
+    expect(getZigzagTraversal([[], [1, 2], [], [3, 4]])).toEqual([2, 1, 4, 3]);
   });
 });
 ```
@@ -1303,19 +1303,19 @@ npx vitest run
 import { it, expect } from "vitest";
 
 it("should traverse asynchronously in zigzag order", async () => {
-  async function* generate() {
+  async function* generateTestValues() {
     yield 1;
     yield 2;
     yield 3;
   }
 
-  const result = [];
+  const collectedValues = [];
 
-  for await (const value of generate()) {
-    result.push(value);
+  for await (const cellValue of generateTestValues()) {
+    collectedValues.push(cellValue);
   }
 
-  expect(result).toEqual([1, 2, 3]);
+  expect(collectedValues).toEqual([1, 2, 3]);
 });
 ```
 
@@ -1323,7 +1323,7 @@ it("should traverse asynchronously in zigzag order", async () => {
 
 ```javascript
 it("should stop when the generator is cancelled", () => {
-  function* generate() {
+  function* generateTestValues() {
     try {
       yield 1;
       yield 2;
@@ -1333,13 +1333,13 @@ it("should stop when the generator is cancelled", () => {
     }
   }
 
-  const iterator = generate();
+  const valueIterator = generateTestValues();
 
-  expect(iterator.next().value).toBe(1);
+  expect(valueIterator.next().value).toBe(1);
 
-  iterator.return();
+  valueIterator.return();
 
-  expect(iterator.next().done).toBe(true);
+  expect(valueIterator.next().done).toBe(true);
 });
 ```
 
@@ -1399,79 +1399,79 @@ This design provides:
 ### **Implementation**
 
 ```javascript
-function* zigzagTraversal(matrix) {
-  for (let row = 0; row < matrix.length; row++) {
-    const current = matrix[row] ?? [];
+function* generateZigzagTraversal(matrix) {
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const currentRow = matrix[rowIndex] ?? [];
 
-    if (row % 2 === 0) {
-      for (const value of current) {
-        yield value;
+    if (rowIndex % 2 === 0) {
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let col = current.length - 1; col >= 0; col--) {
-        yield current[col];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
   }
 }
 
-function* spiralTraversal(matrix) {
+function* generateSpiralTraversal(matrix) {
   if (!matrix.length || !matrix[0].length) return;
 
-  let top = 0;
-  let bottom = matrix.length - 1;
-  let left = 0;
-  let right = matrix[0].length - 1;
+  let topRow = 0;
+  let bottomRow = matrix.length - 1;
+  let leftColumn = 0;
+  let rightColumn = matrix[0].length - 1;
 
-  while (top <= bottom && left <= right) {
-    for (let col = left; col <= right; col++) {
-      yield matrix[top][col];
+  while (topRow <= bottomRow && leftColumn <= rightColumn) {
+    for (let columnIndex = leftColumn; columnIndex <= rightColumn; columnIndex++) {
+      yield matrix[topRow][columnIndex];
     }
-    top++;
+    topRow++;
 
-    for (let row = top; row <= bottom; row++) {
-      yield matrix[row][right];
+    for (let rowIndex = topRow; rowIndex <= bottomRow; rowIndex++) {
+      yield matrix[rowIndex][rightColumn];
     }
-    right--;
+    rightColumn--;
 
-    if (top <= bottom) {
-      for (let col = right; col >= left; col--) {
-        yield matrix[bottom][col];
+    if (topRow <= bottomRow) {
+      for (let columnIndex = rightColumn; columnIndex >= leftColumn; columnIndex--) {
+        yield matrix[bottomRow][columnIndex];
       }
-      bottom--;
+      bottomRow--;
     }
 
-    if (left <= right) {
-      for (let row = bottom; row >= top; row--) {
-        yield matrix[row][left];
+    if (leftColumn <= rightColumn) {
+      for (let rowIndex = bottomRow; rowIndex >= topRow; rowIndex--) {
+        yield matrix[rowIndex][leftColumn];
       }
-      left++;
+      leftColumn++;
     }
   }
 }
 
-function* diagonalTraversal(matrix) {
+function* generateDiagonalTraversal(matrix) {
   if (!matrix.length || !matrix[0].length) return;
 
-  const rows = matrix.length;
-  const cols = matrix[0].length;
+  const rowCount = matrix.length;
+  const columnCount = matrix[0].length;
 
-  for (let d = 0; d < rows + cols - 1; d++) {
-    const diagonal = [];
+  for (let diagonalIndex = 0; diagonalIndex < rowCount + columnCount - 1; diagonalIndex++) {
+    const diagonalElements = [];
 
-    const startRow = Math.max(0, d - cols + 1);
-    const endRow = Math.min(rows - 1, d);
+    const startRowIndex = Math.max(0, diagonalIndex - columnCount + 1);
+    const endRowIndex = Math.min(rowCount - 1, diagonalIndex);
 
-    for (let row = startRow; row <= endRow; row++) {
-      const col = d - row;
-      diagonal.push(matrix[row][col]);
+    for (let rowIndex = startRowIndex; rowIndex <= endRowIndex; rowIndex++) {
+      const columnIndex = diagonalIndex - rowIndex;
+      diagonalElements.push(matrix[rowIndex][columnIndex]);
     }
 
-    if (d % 2 === 0) {
-      diagonal.reverse();
+    if (diagonalIndex % 2 === 0) {
+      diagonalElements.reverse();
     }
 
-    yield* diagonal;
+    yield* diagonalElements;
   }
 }
 ```
@@ -1480,19 +1480,19 @@ function* diagonalTraversal(matrix) {
 
 ```javascript
 function traverseMatrix(matrix, mode = "zigzag") {
-  const strategies = {
-    zigzag: zigzagTraversal,
-    spiral: spiralTraversal,
-    diagonal: diagonalTraversal,
+  const traversalStrategies = {
+    zigzag: generateZigzagTraversal,
+    spiral: generateSpiralTraversal,
+    diagonal: generateDiagonalTraversal,
   };
 
-  const strategy = strategies[mode];
+  const traversalGenerator = traversalStrategies[mode];
 
-  if (!strategy) {
+  if (!traversalGenerator) {
     throw new Error(`Unsupported traversal mode: ${mode}`);
   }
 
-  return strategy(matrix);
+  return traversalGenerator(matrix);
 }
 ```
 
@@ -1550,7 +1550,7 @@ Use:
 ### **Implementation**
 
 ```javascript
-async function* parallelZigzag(totalRows, fetchRow, concurrency = 3) {
+async function* generateParallelZigzag(totalRows, fetchRow, concurrency = 3) {
   if (!Number.isInteger(totalRows) || totalRows < 0) {
     throw new RangeError("Invalid row count");
   }
@@ -1563,47 +1563,47 @@ async function* parallelZigzag(totalRows, fetchRow, concurrency = 3) {
   let nextToFetch = 0;
   let nextToProcess = 0;
 
-  const active = new Map();
+  const activeRequests = new Map();
 
-  function startRequest(index) {
-    const promise = Promise.resolve()
-      .then(() => fetchRow(index))
-      .then((row) => {
-        completedRows.set(index, row);
+  function startRowRequest(rowIndex) {
+    const requestPromise = Promise.resolve()
+      .then(() => fetchRow(rowIndex))
+      .then((fetchedRow) => {
+        completedRows.set(rowIndex, fetchedRow);
       });
 
-    active.set(index, promise);
+    activeRequests.set(rowIndex, requestPromise);
   }
 
   while (nextToProcess < totalRows) {
-    while (nextToFetch < totalRows && active.size < concurrency) {
-      startRequest(nextToFetch++);
+    while (nextToFetch < totalRows && activeRequests.size < concurrency) {
+      startRowRequest(nextToFetch++);
     }
 
-    const currentPromise = active.get(nextToProcess);
+    const nextRowPromise = activeRequests.get(nextToProcess);
 
-    if (!currentPromise) {
+    if (!nextRowPromise) {
       throw new Error("Missing row request");
     }
 
-    await currentPromise;
+    await nextRowPromise;
 
-    active.delete(nextToProcess);
+    activeRequests.delete(nextToProcess);
 
-    const row = completedRows.get(nextToProcess);
+    const currentRow = completedRows.get(nextToProcess);
     completedRows.delete(nextToProcess);
 
-    if (!Array.isArray(row)) {
+    if (!Array.isArray(currentRow)) {
       throw new Error(`Invalid row: ${nextToProcess}`);
     }
 
     if (nextToProcess % 2 === 0) {
-      for (const value of row) {
-        yield value;
+      for (const cellValue of currentRow) {
+        yield cellValue;
       }
     } else {
-      for (let col = row.length - 1; col >= 0; col--) {
-        yield row[col];
+      for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+        yield currentRow[columnIndex];
       }
     }
 
@@ -1615,8 +1615,8 @@ async function* parallelZigzag(totalRows, fetchRow, concurrency = 3) {
 ### **Usage**
 
 ```javascript
-async function fetchRow(index) {
-  const rows = [
+async function fetchRow(rowIndex) {
+  const matrixRows = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9],
@@ -1626,16 +1626,16 @@ async function fetchRow(index) {
   // Simulate different network response times.
   await new Promise((resolve) => setTimeout(resolve, Math.random() * 500));
 
-  return rows[index];
+  return matrixRows[rowIndex];
 }
 
-async function main() {
-  for await (const value of parallelZigzag(4, fetchRow, 2)) {
-    console.log(value);
+async function runParallelZigzag() {
+  for await (const cellValue of generateParallelZigzag(4, fetchRow, 2)) {
+    console.log(cellValue);
   }
 }
 
-main();
+runParallelZigzag();
 ```
 
 **Output:**
@@ -1702,7 +1702,7 @@ Use a `Map` keyed by row ID to deduplicate chunks and preserve their ordering.
 
 ```javascript
 function processChunks(chunks, totalRows) {
-  const rows = new Map();
+  const rowsById = new Map();
 
   for (const chunk of chunks) {
     const { rowId, data } = chunk;
@@ -1717,23 +1717,23 @@ function processChunks(chunks, totalRows) {
     }
 
     // Ignore duplicate rows.
-    if (!rows.has(rowId)) {
-      rows.set(rowId, data);
+    if (!rowsById.has(rowId)) {
+      rowsById.set(rowId, data);
     }
   }
 
   const missingRows = [];
 
-  for (let i = 0; i < totalRows; i++) {
-    if (!rows.has(i)) {
-      missingRows.push(i);
+  for (let rowIndex = 0; rowIndex < totalRows; rowIndex++) {
+    if (!rowsById.has(rowIndex)) {
+      missingRows.push(rowIndex);
     }
   }
 
   return {
     missingRows,
     complete: missingRows.length === 0,
-    rows,
+    rows: rowsById,
   };
 }
 ```
@@ -1748,10 +1748,10 @@ const chunks = [
   { rowId: 2, data: [7, 8, 9] },
 ];
 
-const result = processChunks(chunks, 4);
+const chunkAnalysis = processChunks(chunks, 4);
 
-console.log(result.missingRows);
-console.log(result.complete);
+console.log(chunkAnalysis.missingRows);
+console.log(chunkAnalysis.complete);
 ```
 
 **Output:**
@@ -1775,24 +1775,24 @@ For example:
 A production system should use a version number or checksum to identify conflicting chunks.
 
 ```javascript
-function addChunk(rows, chunk) {
-  const existing = rows.get(chunk.rowId);
+function addChunk(chunksByRowId, chunk) {
+  const existingChunk = chunksByRowId.get(chunk.rowId);
 
-  if (!existing) {
-    rows.set(chunk.rowId, chunk);
+  if (!existingChunk) {
+    chunksByRowId.set(chunk.rowId, chunk);
     return;
   }
 
-  if (existing.version === chunk.version) {
-    if (existing.checksum !== chunk.checksum) {
+  if (existingChunk.version === chunk.version) {
+    if (existingChunk.checksum !== chunk.checksum) {
       throw new Error("Conflicting duplicate chunk");
     }
 
     return; // Identical duplicate
   }
 
-  if (chunk.version > existing.version) {
-    rows.set(chunk.rowId, chunk);
+  if (chunk.version > existingChunk.version) {
+    chunksByRowId.set(chunk.rowId, chunk);
   }
 }
 ```
@@ -1835,7 +1835,7 @@ We need:
 ### **Step 1: Implement retry with exponential backoff**
 
 ```javascript
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 async function retryRequest(request, maxRetries = 3) {
   for (let attempt = 0; ; attempt++) {
@@ -1849,7 +1849,7 @@ async function retryRequest(request, maxRetries = 3) {
       const exponentialDelay = 500 * 2 ** attempt;
       const jitter = Math.random() * 200;
 
-      await sleep(exponentialDelay + jitter);
+      await delay(exponentialDelay + jitter);
     }
   }
 }
@@ -1870,17 +1870,17 @@ In production, retry only transient failures, such as temporary network errors o
 For simplicity, assume each row is processed completely before its checkpoint is advanced.
 
 ```javascript
-async function processMatrix({ totalRows, fetchRow, processRow, checkpoint }) {
-  let nextRow = checkpoint.lastCompletedRow + 1;
+async function processMatrixWithCheckpoints({ totalRows, fetchRow, processRow, checkpoint }) {
+  let nextRowIndex = checkpoint.lastCompletedRow + 1;
 
-  for (; nextRow < totalRows; nextRow++) {
-    const row = await retryRequest(() => fetchRow(nextRow));
+  for (; nextRowIndex < totalRows; nextRowIndex++) {
+    const currentRow = await retryRequest(() => fetchRow(nextRowIndex));
 
-    await processRow(row, nextRow);
+    await processRow(currentRow, nextRowIndex);
 
     // Save progress only after successful processing.
     await checkpoint.save({
-      lastCompletedRow: nextRow,
+      lastCompletedRow: nextRowIndex,
     });
   }
 }
@@ -1892,8 +1892,8 @@ async function processMatrix({ totalRows, fetchRow, processRow, checkpoint }) {
 const checkpoint = {
   lastCompletedRow: -1,
 
-  async save(data) {
-    this.lastCompletedRow = data.lastCompletedRow;
+  async save(checkpointState) {
+    this.lastCompletedRow = checkpointState.lastCompletedRow;
   },
 };
 ```
@@ -1901,22 +1901,22 @@ const checkpoint = {
 ### **Usage**
 
 ```javascript
-async function fetchRow(index) {
-  const rows = [
+async function fetchRow(rowIndex) {
+  const matrixRows = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9],
     [10, 11, 12],
   ];
 
-  return rows[index];
+  return matrixRows[rowIndex];
 }
 
-async function processRow(row, index) {
-  console.log("Processing row:", index, row);
+async function processRow(currentRow, rowIndex) {
+  console.log("Processing row:", rowIndex, currentRow);
 }
 
-await processMatrix({
+await processMatrixWithCheckpoints({
   totalRows: 4,
   fetchRow,
   processRow,
@@ -1937,8 +1937,8 @@ Row 2 → Failed
 On restart:
 
 ```javascript
-nextRow = checkpoint.lastCompletedRow + 1;
-// nextRow = 2
+nextRowIndex = checkpoint.lastCompletedRow + 1;
+// nextRowIndex = 2
 ```
 
 Processing resumes at row 2.
@@ -1966,14 +1966,14 @@ Solutions include:
 For example:
 
 ```javascript
-async function processRowIdempotently(row, rowId) {
-  await database.transaction(async (tx) => {
-    const alreadyProcessed = await tx.hasProcessed(rowId);
+async function processRowIdempotently(currentRow, rowId) {
+  await database.transaction(async (transaction) => {
+    const alreadyProcessed = await transaction.hasProcessed(rowId);
 
     if (alreadyProcessed) return;
 
-    await tx.saveResult(rowId, row);
-    await tx.markProcessed(rowId);
+    await transaction.saveResult(rowId, currentRow);
+    await transaction.markProcessed(rowId);
   });
 }
 ```
@@ -2008,13 +2008,13 @@ We want to compare:
 ### **Step 1: Generate a large matrix**
 
 ```javascript
-function createMatrix(rows, cols) {
-  return Array.from({ length: rows }, (_, row) =>
-    Array.from({ length: cols }, (_, col) => row * cols + col),
+function createMatrix(rowCount, columnCount) {
+  return Array.from({ length: rowCount }, (_unusedRow, rowIndex) =>
+    Array.from({ length: columnCount }, (_unusedColumn, columnIndex) => rowIndex * columnCount + columnIndex),
   );
 }
 
-const matrix = createMatrix(1000, 1000);
+const largeMatrix = createMatrix(1000, 1000);
 ```
 
 This creates one million elements.
@@ -2026,27 +2026,27 @@ Use Node.js `performance.now()` to measure execution time.
 ```javascript
 const { performance } = require("node:perf_hooks");
 
-function benchmark(name, traversal, matrix) {
-  const memoryBefore = process.memoryUsage().heapUsed;
-  const start = performance.now();
+function benchmarkTraversal(algorithmName, traversalGenerator, matrix) {
+  const heapUsedBeforeBytes = process.memoryUsage().heapUsed;
+  const startTimeMs = performance.now();
 
-  let count = 0;
+  let elementCount = 0;
 
-  for (const value of traversal(matrix)) {
-    count++;
+  for (const cellValue of traversalGenerator(matrix)) {
+    elementCount++;
   }
 
-  const end = performance.now();
-  const memoryAfter = process.memoryUsage().heapUsed;
+  const endTimeMs = performance.now();
+  const heapUsedAfterBytes = process.memoryUsage().heapUsed;
 
-  const duration = end - start;
+  const durationMs = endTimeMs - startTimeMs;
 
   return {
-    name,
-    elements: count,
-    durationMs: duration.toFixed(2),
-    elementsPerSecond: Math.round(count / (duration / 1000)),
-    heapDeltaMB: ((memoryAfter - memoryBefore) / 1024 / 1024).toFixed(2),
+    name: algorithmName,
+    elements: elementCount,
+    durationMs: durationMs.toFixed(2),
+    elementsPerSecond: Math.round(elementCount / (durationMs / 1000)),
+    heapDeltaMB: ((heapUsedAfterBytes - heapUsedBeforeBytes) / 1024 / 1024).toFixed(2),
   };
 }
 ```
@@ -2056,13 +2056,13 @@ function benchmark(name, traversal, matrix) {
 Use the generator implementations from Question 1.
 
 ```javascript
-const results = [
-  benchmark("Zigzag", zigzagTraversal, matrix),
-  benchmark("Spiral", spiralTraversal, matrix),
-  benchmark("Diagonal", diagonalTraversal, matrix),
+const benchmarkResults = [
+  benchmarkTraversal("Zigzag", generateZigzagTraversal, largeMatrix),
+  benchmarkTraversal("Spiral", generateSpiralTraversal, largeMatrix),
+  benchmarkTraversal("Diagonal", generateDiagonalTraversal, largeMatrix),
 ];
 
-console.table(results);
+console.table(benchmarkResults);
 ```
 
 ### **Example output (illustrative only)**
@@ -2090,43 +2090,43 @@ A single measurement is not sufficient because of:
 Run warm-up iterations and multiple measurements.
 
 ```javascript
-function reliableBenchmark(name, traversal, matrix) {
+function runReliableBenchmark(algorithmName, traversalGenerator, matrix) {
   // Warm-up
-  for (let i = 0; i < 5; i++) {
-    for (const value of traversal(matrix)) {
+  for (let warmupIndex = 0; warmupIndex < 5; warmupIndex++) {
+    for (const cellValue of traversalGenerator(matrix)) {
       // Consume values
     }
   }
 
   const measurements = [];
 
-  for (let i = 0; i < 10; i++) {
-    const start = performance.now();
+  for (let runIndex = 0; runIndex < 10; runIndex++) {
+    const startTimeMs = performance.now();
 
-    let count = 0;
+    let elementCount = 0;
 
-    for (const value of traversal(matrix)) {
-      count++;
+    for (const cellValue of traversalGenerator(matrix)) {
+      elementCount++;
     }
 
-    const duration = performance.now() - start;
+    const durationMs = performance.now() - startTimeMs;
 
     measurements.push({
-      duration,
-      count,
+      duration: durationMs,
+      count: elementCount,
     });
   }
 
-  const durations = measurements
-    .map((item) => item.duration)
-    .sort((a, b) => a - b);
+  const sortedDurationsMs = measurements
+    .map((measurement) => measurement.duration)
+    .sort((firstDuration, secondDuration) => firstDuration - secondDuration);
 
-  const median = durations[Math.floor(durations.length / 2)];
+  const medianDurationMs = sortedDurationsMs[Math.floor(sortedDurationsMs.length / 2)];
 
   return {
-    algorithm: name,
-    medianMs: median.toFixed(2),
-    throughput: Math.round(measurements[0].count / (median / 1000)),
+    algorithm: algorithmName,
+    medianMs: medianDurationMs.toFixed(2),
+    throughput: Math.round(measurements[0].count / (medianDurationMs / 1000)),
   };
 }
 ```
@@ -2137,16 +2137,16 @@ For Node.js:
 
 ```javascript
 function getMemoryUsage() {
-  const memory = process.memoryUsage();
+  const memoryStats = process.memoryUsage();
 
   return {
-    heapUsedMB: (memory.heapUsed / 1024 / 1024).toFixed(2),
+    heapUsedMB: (memoryStats.heapUsed / 1024 / 1024).toFixed(2),
 
-    heapTotalMB: (memory.heapTotal / 1024 / 1024).toFixed(2),
+    heapTotalMB: (memoryStats.heapTotal / 1024 / 1024).toFixed(2),
 
-    externalMB: (memory.external / 1024 / 1024).toFixed(2),
+    externalMB: (memoryStats.external / 1024 / 1024).toFixed(2),
 
-    rssMB: (memory.rss / 1024 / 1024).toFixed(2),
+    rssMB: (memoryStats.rss / 1024 / 1024).toFixed(2),
   };
 }
 
@@ -2175,13 +2175,13 @@ For more reliable memory profiling:
 For browser-based JavaScript, you can use:
 
 ```javascript
-const start = performance.now();
+const startTimeMs = performance.now();
 
 // Run traversal here.
 
-const duration = performance.now() - start;
+const durationMs = performance.now() - startTimeMs;
 
-console.log("Execution time:", duration);
+console.log("Execution time:", durationMs);
 ```
 
 Browser memory APIs vary by browser and are not universally available. Avoid relying on non-standard memory measurements for production decisions.
@@ -2272,73 +2272,73 @@ class MatrixIterator {
     const matrix = this.matrix;
 
     if (this.mode === "zigzag") {
-      for (let i = 0; i < matrix.length; i++) {
-        const row = matrix[i];
+      for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+        const currentRow = matrix[rowIndex];
 
-        if (i % 2 === 0) {
-          for (const value of row) {
-            yield value;
+        if (rowIndex % 2 === 0) {
+          for (const cellValue of currentRow) {
+            yield cellValue;
           }
         } else {
-          for (let j = row.length - 1; j >= 0; j--) {
-            yield row[j];
+          for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+            yield currentRow[columnIndex];
           }
         }
       }
     } else if (this.mode === "spiral") {
       if (!matrix.length || !matrix[0].length) return;
 
-      let top = 0;
-      let bottom = matrix.length - 1;
-      let left = 0;
-      let right = matrix[0].length - 1;
+      let topRow = 0;
+      let bottomRow = matrix.length - 1;
+      let leftColumn = 0;
+      let rightColumn = matrix[0].length - 1;
 
-      while (top <= bottom && left <= right) {
-        for (let col = left; col <= right; col++) {
-          yield matrix[top][col];
+      while (topRow <= bottomRow && leftColumn <= rightColumn) {
+        for (let columnIndex = leftColumn; columnIndex <= rightColumn; columnIndex++) {
+          yield matrix[topRow][columnIndex];
         }
-        top++;
+        topRow++;
 
-        for (let row = top; row <= bottom; row++) {
-          yield matrix[row][right];
+        for (let rowIndex = topRow; rowIndex <= bottomRow; rowIndex++) {
+          yield matrix[rowIndex][rightColumn];
         }
-        right--;
+        rightColumn--;
 
-        if (top <= bottom) {
-          for (let col = right; col >= left; col--) {
-            yield matrix[bottom][col];
+        if (topRow <= bottomRow) {
+          for (let columnIndex = rightColumn; columnIndex >= leftColumn; columnIndex--) {
+            yield matrix[bottomRow][columnIndex];
           }
-          bottom--;
+          bottomRow--;
         }
 
-        if (left <= right) {
-          for (let row = bottom; row >= top; row--) {
-            yield matrix[row][left];
+        if (leftColumn <= rightColumn) {
+          for (let rowIndex = bottomRow; rowIndex >= topRow; rowIndex--) {
+            yield matrix[rowIndex][leftColumn];
           }
-          left++;
+          leftColumn++;
         }
       }
     } else if (this.mode === "diagonal") {
       if (!matrix.length || !matrix[0].length) return;
 
-      const rows = matrix.length;
-      const cols = matrix[0].length;
+      const rowCount = matrix.length;
+      const columnCount = matrix[0].length;
 
-      for (let d = 0; d < rows + cols - 1; d++) {
-        const diagonal = [];
+      for (let diagonalIndex = 0; diagonalIndex < rowCount + columnCount - 1; diagonalIndex++) {
+        const diagonalElements = [];
 
-        const start = Math.max(0, d - cols + 1);
-        const end = Math.min(rows - 1, d);
+        const startRowIndex = Math.max(0, diagonalIndex - columnCount + 1);
+        const endRowIndex = Math.min(rowCount - 1, diagonalIndex);
 
-        for (let row = start; row <= end; row++) {
-          diagonal.push(matrix[row][d - row]);
+        for (let rowIndex = startRowIndex; rowIndex <= endRowIndex; rowIndex++) {
+          diagonalElements.push(matrix[rowIndex][diagonalIndex - rowIndex]);
         }
 
-        if (d % 2 === 0) {
-          diagonal.reverse();
+        if (diagonalIndex % 2 === 0) {
+          diagonalElements.reverse();
         }
 
-        yield* diagonal;
+        yield* diagonalElements;
       }
     } else {
       throw new Error(`Unsupported mode: ${this.mode}`);
@@ -2350,13 +2350,13 @@ class MatrixIterator {
       return { value: undefined, done: true };
     }
 
-    const result = this.iterator.next();
+    const nextStep = this.iterator.next();
 
-    if (result.done) {
+    if (nextStep.done) {
       this.closed = true;
     }
 
-    return result;
+    return nextStep;
   }
 
   return() {
@@ -2378,11 +2378,11 @@ class MatrixIterator {
 ### **Usage**
 
 ```javascript
-const iterator = new MatrixIterator(matrix, "zigzag");
+const matrixIterator = new MatrixIterator(matrix, "zigzag");
 
-console.log(iterator.next());
-console.log(iterator.next());
-console.log(iterator.next());
+console.log(matrixIterator.next());
+console.log(matrixIterator.next());
+console.log(matrixIterator.next());
 ```
 
 Output:
@@ -2396,23 +2396,23 @@ Output:
 Use `for...of`:
 
 ```javascript
-const iterator = new MatrixIterator(matrix, "spiral");
+const spiralIterator = new MatrixIterator(matrix, "spiral");
 
-for (const value of iterator) {
-  console.log(value);
+for (const cellValue of spiralIterator) {
+  console.log(cellValue);
 }
 ```
 
 Early termination:
 
 ```javascript
-const iterator = new MatrixIterator(matrix);
+const zigzagIterator = new MatrixIterator(matrix);
 
-console.log(iterator.next());
+console.log(zigzagIterator.next());
 
-iterator.return();
+zigzagIterator.return();
 
-console.log(iterator.next());
+console.log(zigzagIterator.next());
 // { value: undefined, done: true }
 ```
 
@@ -2455,30 +2455,30 @@ class AsyncQueue {
     }
 
     this.capacity = capacity;
-    this.items = [];
-    this.readers = [];
-    this.writers = [];
+    this.bufferedValues = [];
+    this.waitingReaders = [];
+    this.waitingWriters = [];
     this.closed = false;
   }
 
-  async enqueue(value) {
+  async enqueue(itemValue) {
     if (this.closed) {
       throw new Error("Queue is closed");
     }
 
     // Deliver directly to a waiting consumer.
-    if (this.readers.length > 0) {
-      this.readers.shift().resolve({
-        value,
+    if (this.waitingReaders.length > 0) {
+      this.waitingReaders.shift().resolve({
+        value: itemValue,
         done: false,
       });
       return;
     }
 
     // Wait until space becomes available.
-    while (this.items.length >= this.capacity && !this.closed) {
+    while (this.bufferedValues.length >= this.capacity && !this.closed) {
       await new Promise((resolve, reject) => {
-        this.writers.push({ resolve, reject });
+        this.waitingWriters.push({ resolve, reject });
       });
     }
 
@@ -2486,16 +2486,16 @@ class AsyncQueue {
       throw new Error("Queue is closed");
     }
 
-    this.items.push(value);
+    this.bufferedValues.push(itemValue);
   }
 
   async dequeue() {
-    if (this.items.length > 0) {
-      const value = this.items.shift();
+    if (this.bufferedValues.length > 0) {
+      const itemValue = this.bufferedValues.shift();
 
-      this.writers.shift()?.resolve();
+      this.waitingWriters.shift()?.resolve();
 
-      return { value, done: false };
+      return { value: itemValue, done: false };
     }
 
     if (this.closed) {
@@ -2503,24 +2503,24 @@ class AsyncQueue {
     }
 
     return new Promise((resolve) => {
-      this.readers.push({ resolve });
+      this.waitingReaders.push({ resolve });
     });
   }
 
   close() {
     this.closed = true;
 
-    for (const reader of this.readers) {
-      reader.resolve({ value: undefined, done: true });
+    for (const waitingReader of this.waitingReaders) {
+      waitingReader.resolve({ value: undefined, done: true });
     }
 
-    this.readers = [];
+    this.waitingReaders = [];
 
-    for (const writer of this.writers) {
-      writer.reject(new Error("Queue closed"));
+    for (const waitingWriter of this.waitingWriters) {
+      waitingWriter.reject(new Error("Queue closed"));
     }
 
-    this.writers = [];
+    this.waitingWriters = [];
   }
 
   [Symbol.asyncIterator]() {
@@ -2542,33 +2542,36 @@ class AsyncQueue {
 ### **Usage**
 
 ```javascript
-async function producer(queue, matrix) {
+async function produceMatrixValues(boundedQueue, matrix) {
   try {
-    for (const row of matrix) {
-      for (const value of row) {
-        await queue.enqueue(value);
+    for (const currentRow of matrix) {
+      for (const cellValue of currentRow) {
+        await boundedQueue.enqueue(cellValue);
       }
     }
   } finally {
-    queue.close();
+    boundedQueue.close();
   }
 }
 
-async function consumer(queue) {
-  for await (const value of queue) {
-    console.log("Processing:", value);
+async function consumeMatrixValues(boundedQueue) {
+  for await (const cellValue of boundedQueue) {
+    console.log("Processing:", cellValue);
 
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
 }
 
-async function main() {
-  const queue = new AsyncQueue(5);
+async function runBoundedQueueExample() {
+  const boundedQueue = new AsyncQueue(5);
 
-  await Promise.all([producer(queue, matrix), consumer(queue)]);
+  await Promise.all([
+    produceMatrixValues(boundedQueue, matrix),
+    consumeMatrixValues(boundedQueue),
+  ]);
 }
 
-main();
+runBoundedQueueExample();
 ```
 
 ### **Why does this work?**
@@ -2629,7 +2632,7 @@ Next window: 3, 4, 5
 ### **Implementation**
 
 ```javascript
-async function* orderedRowStream({ totalRows, fetchRow, concurrency = 3 }) {
+async function* streamOrderedRows({ totalRows, fetchRow, concurrency = 3 }) {
   if (!Number.isInteger(totalRows) || totalRows < 0) {
     throw new RangeError("Invalid totalRows");
   }
@@ -2638,41 +2641,41 @@ async function* orderedRowStream({ totalRows, fetchRow, concurrency = 3 }) {
     throw new RangeError("Invalid concurrency");
   }
 
-  let nextToProcess = 0;
+  let nextRowToProcess = 0;
 
-  while (nextToProcess < totalRows) {
-    const windowEnd = Math.min(totalRows, nextToProcess + concurrency);
+  while (nextRowToProcess < totalRows) {
+    const windowEndRow = Math.min(totalRows, nextRowToProcess + concurrency);
 
     // Fetch only the current bounded window.
-    const requests = [];
+    const rowRequests = [];
 
-    for (let rowId = nextToProcess; rowId < windowEnd; rowId++) {
-      requests.push(Promise.resolve().then(() => fetchRow(rowId)));
+    for (let rowId = nextRowToProcess; rowId < windowEndRow; rowId++) {
+      rowRequests.push(Promise.resolve().then(() => fetchRow(rowId)));
     }
 
     // Results retain input order, regardless of completion order.
-    const rows = await Promise.all(requests);
+    const fetchedRows = await Promise.all(rowRequests);
 
-    for (let i = 0; i < rows.length; i++) {
-      const rowId = nextToProcess + i;
-      const row = rows[i];
+    for (let offsetIndex = 0; offsetIndex < fetchedRows.length; offsetIndex++) {
+      const rowId = nextRowToProcess + offsetIndex;
+      const currentRow = fetchedRows[offsetIndex];
 
-      if (!Array.isArray(row)) {
+      if (!Array.isArray(currentRow)) {
         throw new Error(`Invalid row ${rowId}`);
       }
 
       if (rowId % 2 === 0) {
-        for (const value of row) {
-          yield value;
+        for (const cellValue of currentRow) {
+          yield cellValue;
         }
       } else {
-        for (let col = row.length - 1; col >= 0; col--) {
-          yield row[col];
+        for (let columnIndex = currentRow.length - 1; columnIndex >= 0; columnIndex--) {
+          yield currentRow[columnIndex];
         }
       }
     }
 
-    nextToProcess = windowEnd;
+    nextRowToProcess = windowEndRow;
   }
 }
 ```
@@ -2681,7 +2684,7 @@ async function* orderedRowStream({ totalRows, fetchRow, concurrency = 3 }) {
 
 ```javascript
 async function fetchRow(rowId) {
-  const rows = [
+  const matrixRows = [
     [1, 2, 3],
     [4, 5, 6],
     [7, 8, 9],
@@ -2690,20 +2693,20 @@ async function fetchRow(rowId) {
 
   await new Promise((resolve) => setTimeout(resolve, Math.random() * 1000));
 
-  return rows[rowId];
+  return matrixRows[rowId];
 }
 
-async function main() {
-  for await (const value of orderedRowStream({
+async function runOrderedRowStream() {
+  for await (const cellValue of streamOrderedRows({
     totalRows: 4,
     fetchRow,
     concurrency: 2,
   })) {
-    console.log(value);
+    console.log(cellValue);
   }
 }
 
-main();
+runOrderedRowStream();
 ```
 
 ### **Why use&#x20;**`Promise.all()`**?**
@@ -2713,10 +2716,10 @@ main();
 For example:
 
 ```javascript
-const results = await Promise.all([fetchRow(0), fetchRow(1), fetchRow(2)]);
+const orderedRows = await Promise.all([fetchRow(0), fetchRow(1), fetchRow(2)]);
 ```
 
-Even if row 2 finishes first, `results[0]` still belongs to row 0.
+Even if row 2 finishes first, `orderedRows[0]` still belongs to row 0.
 
 ### **Complexity**
 
@@ -2786,16 +2789,16 @@ class ResumableZigzagIterator {
     }
 
     if (this.row < this.matrix.length) {
-      const row = this.matrix[this.row] ?? [];
+      const currentRow = this.matrix[this.row] ?? [];
 
       const direction = this.row % 2 === 0 ? 1 : -1;
 
-      const validCol =
+      const isValidColumn =
         direction === 1
-          ? this.col >= 0 && this.col <= row.length
-          : this.col < row.length && this.col >= -1;
+          ? this.col >= 0 && this.col <= currentRow.length
+          : this.col < currentRow.length && this.col >= -1;
 
-      if (!validCol) {
+      if (!isValidColumn) {
         throw new RangeError("Invalid column cursor");
       }
     } else if (this.col !== 0) {
@@ -2809,21 +2812,21 @@ class ResumableZigzagIterator {
 
       if (this.row % 2 === 0) {
         if (this.col < currentRow.length) {
-          const value = currentRow[this.col];
+          const cellValue = currentRow[this.col];
           this.col++;
 
           return {
-            value,
+            value: cellValue,
             done: false,
           };
         }
       } else {
         if (this.col >= 0 && this.col < currentRow.length) {
-          const value = currentRow[this.col];
+          const cellValue = currentRow[this.col];
           this.col--;
 
           return {
-            value,
+            value: cellValue,
             done: false,
           };
         }
@@ -2861,13 +2864,13 @@ class ResumableZigzagIterator {
 ### **Usage**
 
 ```javascript
-const iterator = new ResumableZigzagIterator(matrix);
+const zigzagIterator = new ResumableZigzagIterator(matrix);
 
-console.log(iterator.next()); // 1
-console.log(iterator.next()); // 2
-console.log(iterator.next()); // 3
+console.log(zigzagIterator.next()); // 1
+console.log(zigzagIterator.next()); // 2
+console.log(zigzagIterator.next()); // 3
 
-const checkpoint = iterator.getCheckpoint();
+const checkpoint = zigzagIterator.getCheckpoint();
 
 console.log(checkpoint);
 // { row: 0, col: 3 }
@@ -2876,9 +2879,9 @@ console.log(checkpoint);
 Resume:
 
 ```javascript
-const resumed = new ResumableZigzagIterator(matrix, checkpoint);
+const resumedIterator = new ResumableZigzagIterator(matrix, checkpoint);
 
-console.log([...resumed]);
+console.log([...resumedIterator]);
 ```
 
 Output:
@@ -2938,23 +2941,23 @@ Instead of storing the complete traversal result, generate coordinates.
 
 ```javascript
 function getZigzagPositions(matrix) {
-  const positions = [];
+  const zigzagPositions = [];
 
-  for (let row = 0; row < matrix.length; row++) {
-    const cols = matrix[row].length;
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const columnCount = matrix[rowIndex].length;
 
-    if (row % 2 === 0) {
-      for (let col = 0; col < cols; col++) {
-        positions.push({ row, col });
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+        zigzagPositions.push({ row: rowIndex, col: columnIndex });
       }
     } else {
-      for (let col = cols - 1; col >= 0; col--) {
-        positions.push({ row, col });
+      for (let columnIndex = columnCount - 1; columnIndex >= 0; columnIndex--) {
+        zigzagPositions.push({ row: rowIndex, col: columnIndex });
       }
     }
   }
 
-  return positions;
+  return zigzagPositions;
 }
 ```
 
@@ -2963,7 +2966,7 @@ function getZigzagPositions(matrix) {
 ```javascript
 import React from "react";
 
-const MatrixCell = React.memo(function MatrixCell({ value, active, onClick }) {
+const MatrixCell = React.memo(function MatrixCell({ value, isActive, onClick }) {
   return (
     <button
       onClick={onClick}
@@ -2971,7 +2974,7 @@ const MatrixCell = React.memo(function MatrixCell({ value, active, onClick }) {
         width: 50,
         height: 50,
         border: "1px solid #999",
-        background: active ? "#facc15" : "#fff",
+        background: isActive ? "#facc15" : "#fff",
         color: "#111",
       }}
     >
@@ -2995,26 +2998,26 @@ const matrix = [
 ];
 
 function getZigzagPositions(matrix) {
-  const positions = [];
+  const zigzagPositions = [];
 
-  for (let row = 0; row < matrix.length; row++) {
-    const cols = matrix[row].length;
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    const columnCount = matrix[rowIndex].length;
 
-    if (row % 2 === 0) {
-      for (let col = 0; col < cols; col++) {
-        positions.push({ row, col });
+    if (rowIndex % 2 === 0) {
+      for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+        zigzagPositions.push({ row: rowIndex, col: columnIndex });
       }
     } else {
-      for (let col = cols - 1; col >= 0; col--) {
-        positions.push({ row, col });
+      for (let columnIndex = columnCount - 1; columnIndex >= 0; columnIndex--) {
+        zigzagPositions.push({ row: rowIndex, col: columnIndex });
       }
     }
   }
 
-  return positions;
+  return zigzagPositions;
 }
 
-const MatrixCell = React.memo(function MatrixCell({ value, active }) {
+const MatrixCell = React.memo(function MatrixCell({ value, isActive }) {
   return (
     <div
       style={{
@@ -3023,7 +3026,7 @@ const MatrixCell = React.memo(function MatrixCell({ value, active }) {
         display: "grid",
         placeItems: "center",
         border: "1px solid #999",
-        background: active ? "#facc15" : "#fff",
+        background: isActive ? "#facc15" : "#fff",
         color: "#111",
       }}
     >
@@ -3033,34 +3036,34 @@ const MatrixCell = React.memo(function MatrixCell({ value, active }) {
 });
 
 export default function MatrixVisualizer() {
-  const positions = useMemo(() => getZigzagPositions(matrix), []);
+  const zigzagPositions = useMemo(() => getZigzagPositions(matrix), []);
 
   const [currentIndex, setCurrentIndex] = useState(-1);
-  const [playing, setPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const next = useCallback(() => {
-    setCurrentIndex((index) => Math.min(index + 1, positions.length - 1));
-  }, [positions.length]);
+  const handleNextStep = useCallback(() => {
+    setCurrentIndex((prevIndex) => Math.min(prevIndex + 1, zigzagPositions.length - 1));
+  }, [zigzagPositions.length]);
 
-  const reset = useCallback(() => {
-    setPlaying(false);
+  const handleReset = useCallback(() => {
+    setIsPlaying(false);
     setCurrentIndex(-1);
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!isPlaying) return;
 
-    if (currentIndex >= positions.length - 1) {
-      setPlaying(false);
+    if (currentIndex >= zigzagPositions.length - 1) {
+      setIsPlaying(false);
       return;
     }
 
-    const timer = setTimeout(() => {
-      setCurrentIndex((index) => index + 1);
+    const stepTimerId = setTimeout(() => {
+      setCurrentIndex((prevIndex) => prevIndex + 1);
     }, 500);
 
-    return () => clearTimeout(timer);
-  }, [playing, currentIndex, positions.length]);
+    return () => clearTimeout(stepTimerId);
+  }, [isPlaying, currentIndex, zigzagPositions.length]);
 
   return (
     <div>
@@ -3073,19 +3076,19 @@ export default function MatrixVisualizer() {
           gap: 4,
         }}
       >
-        {matrix.map((row, rowIndex) =>
-          row.map((value, colIndex) => {
-            const activePosition = positions[currentIndex];
+        {matrix.map((currentRow, rowIndex) =>
+          currentRow.map((cellValue, columnIndex) => {
+            const activePosition = zigzagPositions[currentIndex];
 
-            const active =
+            const isCurrentCellActive =
               activePosition?.row === rowIndex &&
-              activePosition?.col === colIndex;
+              activePosition?.col === columnIndex;
 
             return (
               <MatrixCell
-                key={`${rowIndex}-${colIndex}`}
-                value={value}
-                active={active}
+                key={`${rowIndex}-${columnIndex}`}
+                value={cellValue}
+                isActive={isCurrentCellActive}
               />
             );
           }),
@@ -3093,21 +3096,21 @@ export default function MatrixVisualizer() {
       </div>
 
       <div style={{ marginTop: 16 }}>
-        <button onClick={() => setPlaying(true)} disabled={playing}>
+        <button onClick={() => setIsPlaying(true)} disabled={isPlaying}>
           Play
         </button>
 
-        <button onClick={() => setPlaying(false)}>Pause</button>
+        <button onClick={() => setIsPlaying(false)}>Pause</button>
 
-        <button onClick={next} disabled={currentIndex >= positions.length - 1}>
+        <button onClick={handleNextStep} disabled={currentIndex >= zigzagPositions.length - 1}>
           Next
         </button>
 
-        <button onClick={reset}>Reset</button>
+        <button onClick={handleReset}>Reset</button>
       </div>
 
       <p>
-        Current step: {currentIndex + 1} / {positions.length}
+        Current step: {currentIndex + 1} / {zigzagPositions.length}
       </p>
     </div>
   );
@@ -3120,8 +3123,8 @@ export default function MatrixVisualizer() {
 
 Suppose the current cell changes from `(0, 0)` to `(0, 1)`.
 
-- Previous cell receives `active=false`.
-- New cell receives `active=true`.
+- Previous cell receives `isActive={false}`.
+- New cell receives `isActive={true}`.
 - Other cells receive unchanged props.
 - `React.memo` can skip rendering the unchanged cells.
 

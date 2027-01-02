@@ -20,17 +20,17 @@ true
 false
 
 
-let isPrime = (n) => {
-    //if n is less than 2 return false
-    if(n < 2){
+let isPrimeNumber = (candidateNumber) => {
+    //if candidateNumber is less than 2 return false
+    if(candidateNumber < 2){
       return false;
     }
     
-    //check if n is divisible number less than its sqaure root
-    for(let i = 2; i  <= Math.sqrt(n); i++) {
+    //check if candidateNumber is divisible by number less than its square root
+    for(let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) {
   
-       //if it divisible then return false
-       if(n % i == 0){
+       //if it is divisible then return false
+       if(candidateNumber % divisor == 0){
           return false;
        }
     }
@@ -40,43 +40,43 @@ let isPrime = (n) => {
   }
 
 
-  let primeNumberRecursive = (n, i = 2) => {
+  let isPrimeRecursive = (candidateNumber, divisor = 2) => {
     //Check if number is less than or equal 2  
-    if(n <= 2){
+    if(candidateNumber <= 2){
         //if number is equal to 2 then return true
-        return (n == 2 )? true : false;
+        return (candidateNumber == 2 )? true : false;
      }
      
      //if number is divisible by any number then return false
-     if( n % i == 0){
+     if( candidateNumber % divisor == 0){
         return false;
      }
      
-     //if number is greater than square root of the given number this return true
-     // it is same as i > Math.sqrt(n)
-     if( i * i > n ){
+     //if divisor squared is greater than the given number this returns true
+     // it is same as divisor > Math.sqrt(candidateNumber)
+     if( divisor * divisor > candidateNumber ){
         return true;
       }
     
-    //call the same function with incremented value of i  
-    return primeNumberRecursive(n, i+1);
+    //call the same function with incremented value of divisor  
+    return isPrimeRecursive(candidateNumber, divisor+1);
   }
 
 
-  function isPrime(num) {
-   if(num === 1) return false;
-   const max = Math.round(Math.sqrt(num));
+  function checkPrimeOptimized(candidateNumber) {
+   if(candidateNumber === 1) return false;
+   const maxDivisor = Math.round(Math.sqrt(candidateNumber));
    
-   for(let i=2; i<=max; i++){
-     if(num % i === 0) return false;
+   for(let divisor=2; divisor<=maxDivisor; divisor++){
+     if(candidateNumber % divisor === 0) return false;
    }
    return true;
  }
 
  
- function isPrime(num) {
+ function isPrimeCompact(candidateNumber) {
    // your code here
-   for(let index = 2; index <= Math.sqrt(num); index++) if(num%index === 0) return false;
-   return num === 1 ? false : true;
+   for(let divisor = 2; divisor <= Math.sqrt(candidateNumber); divisor++) if(candidateNumber%divisor === 0) return false;
+   return candidateNumber === 1 ? false : true;
  }
 ```

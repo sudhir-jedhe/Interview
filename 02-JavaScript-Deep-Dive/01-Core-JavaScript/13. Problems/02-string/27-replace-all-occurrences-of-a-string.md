@@ -2,41 +2,41 @@
 
 ```js
 // Origin String
-const str = "Welcome GeeksforGeeks, Welcome geeks";
+const originalText = "Welcome GeeksforGeeks, Welcome geeks";
 
 // Replace all occurrence of Welcome with Hello
-const newString = str.replace(/Welcome/gi, "Hello");
+const updatedText = originalText.replace(/Welcome/gi, "Hello");
 
 // Display the result
-console.log(newString); // Hello GeeksforGeeks, Hello geeks
+console.log(updatedText); // Hello GeeksforGeeks, Hello geeks
 
 /****************************************** */
 // Original String
-const str = "Welcome GeeksforGeeks, Welcome geeks";
+const originalText = "Welcome GeeksforGeeks, Welcome geeks";
 
 // Replace all occurrence of Welcome with Hello
-const newString = str.split("Welcome").join("Hello");
+const updatedText = originalText.split("Welcome").join("Hello");
 
 // Display the result
-console.log(newString);
+console.log(updatedText);
 
 /********************************************************** */
 
 // Original String
-const str = "Welcome GeeksforGeeks, Welcome geeks";
+const originalText = "Welcome GeeksforGeeks, Welcome geeks";
 
 // Replace all occurrences of Welcome with Hello
-const newString = str.replaceAll("Welcome", "Hello");
+const updatedText = originalText.replaceAll("Welcome", "Hello");
 
 // Display the result
-console.log(newString);
+console.log(updatedText);
 
 /***************************************************** */
-const str = "Welcome GeeksforGeeks, Welcome geeks";
+const originalText = "Welcome GeeksforGeeks, Welcome geeks";
 const searchString = "Welcome";
 const replacementString = "Hello";
 
-let regex = new RegExp(searchString, "g");
-let replacedString = str.replace(regex, replacementString);
-console.log(replacedString);
+let searchRegex = new RegExp(searchString, "g");
+let replacedText = originalText.replace(searchRegex, replacementString);
+console.log(replacedText);
 ```

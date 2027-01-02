@@ -4,8 +4,8 @@ The problem you're trying to solve is calculating the sum of all subarrays of od
 
 ### Issues
 
-1. **Incorrect Calculation of Odd-Length Subarrays**: The line `if (right - left + (1 % 2) === 1)` doesn't correctly identify odd-length subarrays. Specifically, the expression `(1 % 2)` always evaluates to `1`, so this condition doesn't behave as expected.
-2. **Window Sum Calculation**: You're adding both `arr[left]` and `arr[right]` in the same iteration without considering the correct logic for subarray sums. For subarrays of odd lengths, you need to make sure you're summing up only the relevant elements in each subarray.
+1. **Incorrect Calculation of Odd-Length Subarrays**: The line `if (rightIndex - leftIndex + (1 % 2) === 1)` doesn't correctly identify odd-length subarrays. Specifically, the expression `(1 % 2)` always evaluates to `1`, so this condition doesn't behave as expected.
+2. **Window Sum Calculation**: You're adding both `numbers[leftIndex]` and `numbers[rightIndex]` in the same iteration without considering the correct logic for subarray sums. For subarrays of odd lengths, you need to make sure you're summing up only the relevant elements in each subarray.
 
 ### Approach to Fix
 
@@ -20,41 +20,41 @@ The problem you're trying to solve is calculating the sum of all subarrays of od
 Here's a revised and fixed version of your function:
 
 ```typescript
-export function sumOddLengthSubarrays(arr: number[]): number {
-  let sum = 0;
+export function sumOddLengthSubarrays(numbers: number[]): number {
+  let totalSum = 0;
 
   // Iterate through the array to consider every possible odd-length subarray
-  for (let start = 0; start < arr.length; start++) {
-    // Generate odd-length subarrays starting from `start`
-    for (let length = 1; start + length <= arr.length; length += 2) {
+  for (let startIndex = 0; startIndex < numbers.length; startIndex++) {
+    // Generate odd-length subarrays starting from `startIndex`
+    for (let subarrayLength = 1; startIndex + subarrayLength <= numbers.length; subarrayLength += 2) {
       let windowSum = 0;
 
       // Calculate sum of the current subarray
-      for (let i = start; i < start + length; i++) {
-        windowSum += arr[i];
+      for (let elementIndex = startIndex; elementIndex < startIndex + subarrayLength; elementIndex++) {
+        windowSum += numbers[elementIndex];
       }
 
       // Add the sum of this odd-length subarray to the total sum
-      sum += windowSum;
+      totalSum += windowSum;
     }
   }
 
-  return sum;
+  return totalSum;
 }
 
 import { sumOddLengthSubarrays } from "./sumOddLengthSubarrays";
 
-const arr = [1, 4, 2, 5, 3];
-console.log(sumOddLengthSubarrays(arr)); // Output: 58
+const numbers = [1, 4, 2, 5, 3];
+console.log(sumOddLengthSubarrays(numbers)); // Output: 58
 ```
 
 ### Explanation
 
-1. **Outer Loop (`start`)**: This loop iterates through every starting index in the array. For each `start` index, we consider all possible odd-length subarrays.
-2. **Inner Loop (`length`)**: For each `start` index, this loop considers every odd length starting from `1` and increasing by `2` (i.e., `1, 3, 5, ...`). This ensures that we only consider odd-length subarrays.
+1. **Outer Loop (`startIndex`)**: This loop iterates through every starting index in the array. For each `startIndex` index, we consider all possible odd-length subarrays.
+2. **Inner Loop (`subarrayLength`)**: For each `startIndex` index, this loop considers every odd length starting from `1` and increasing by `2` (i.e., `1, 3, 5, ...`). This ensures that we only consider odd-length subarrays.
 3. **Subarray Sum Calculation (`windowSum`)**: For each subarray, we calculate its sum by iterating over its elements and adding them up.
 
-4. **Adding to Total (`sum`)**: Once the sum for an odd-length subarray is calculated, it's added to the overall `sum`.
+4. **Adding to Total (`totalSum`)**: Once the sum for an odd-length subarray is calculated, it's added to the overall `totalSum`.
 
 ### Output Walkthrough for `[1, 4, 2, 5, 3]`
 

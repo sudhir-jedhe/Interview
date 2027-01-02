@@ -1,50 +1,62 @@
 # binary-representation-of-next-numbe
 
 ```js
-function nextGreater(num) {
-  let i = num.length - 1;
+function getNextBinaryString(binaryString) {
+  let bitIndex = binaryString.length - 1;
 
-  while (i >= 0) {
-    if (num[i] === "0") {
-      num = num.substring(0, i) + "1" + num.substring(i + 1);
+  while (bitIndex >= 0) {
+    if (binaryString[bitIndex] === "0") {
+      binaryString =
+        binaryString.substring(0, bitIndex) +
+        "1" +
+        binaryString.substring(bitIndex + 1);
       break;
     } else {
-      num = num.substring(0, i) + "0" + num.substring(i + 1);
+      binaryString =
+        binaryString.substring(0, bitIndex) +
+        "0" +
+        binaryString.substring(bitIndex + 1);
     }
-    i--;
+    bitIndex--;
   }
 
-  if (i < 0) {
-    num = "1" + num;
+  if (bitIndex < 0) {
+    binaryString = "1" + binaryString;
   }
 
-  return num;
+  return binaryString;
 }
 
 // Driver program to test above
-let num = "1101";
-console.log("Binary representation of next number = " + nextGreater(num));
+const firstBinaryInput = "1101";
+console.log(
+  "Binary representation of next number = " +
+    getNextBinaryString(firstBinaryInput)
+);
 
 /****************************************** */
 
 // JavaScript Code for the above approach
-function nextGreater(num) {
+function getNextBinaryViaDecimal(binaryString) {
   // Convert binary string to integer
-  const n = parseInt(num, 2);
+  const decimalValue = parseInt(binaryString, 2);
 
   // Increment integer by 1
-  const nextNum = n + 1;
+  const nextDecimalValue = decimalValue + 1;
 
   // Convert integer back to binary string
-  let result = nextNum.toString(2);
+  let nextBinaryString = nextDecimalValue.toString(2);
 
   // Remove leading zeros
-  result = result.replace(/^0+/, "");
+  nextBinaryString = nextBinaryString.replace(/^0+/, "");
 
-  return result;
+  return nextBinaryString;
 }
 
 // Driver code
-const num = "110011";
-console.log("Binary representation of next number =", nextGreater(num));
+const secondBinaryInput = "110011";
+console.log(
+  "Binary representation of next number =",
+  getNextBinaryViaDecimal(secondBinaryInput)
+);
 ```

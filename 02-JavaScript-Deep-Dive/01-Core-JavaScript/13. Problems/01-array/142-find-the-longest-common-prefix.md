@@ -11,78 +11,78 @@ Output: ""
 There is no common prefix among the input strings.
 
 
-const longestCommonPrefix = (strs) => {
+const findLongestCommonPrefix = (words) => {
     //If empty array return empty string
-    if(strs.length === 0){
+    if(words.length === 0){
         return "";
     }
     
     //To track the prefix
-    let lc = "";
+    let commonPrefix = "";
     
     //Sort the string in ascending order
-    strs.sort((a, b) => ('' + a).localeCompare(b));
+    words.sort((firstWord, secondWord) => ('' + firstWord).localeCompare(secondWord));
     
     //Get the smallest string.
-    let smallest = strs[0];
+    let firstSortedWord = words[0];
    
     //so that we have to iterate for it only.
-    for(let i = 0; i < smallest.length; i++){
+    for(let charIndex = 0; charIndex < firstSortedWord.length; charIndex++){
           //Get the first letter
-          let current = smallest[i];
+          let currentChar = firstSortedWord[charIndex];
          
           //Flag to check if prefix is present in the remaining string
-          let isPresent = true;
+          let matchesAllWords = true;
           
-         for(let values of strs){
+         for(let word of words){
             //Break if different letter
-            if(values[i] !== current){
-               isPresent = false;
+            if(word[charIndex] !== currentChar){
+               matchesAllWords = false;
                break;
             }
          }
          
          //Break the loop if no prefix
-         if(i === 0 && !isPresent){
+         if(charIndex === 0 && !matchesAllWords){
              break;
          }
          
          //Add the prefix
-         lc += isPresent ? current : ''; 
+         commonPrefix += matchesAllWords ? currentChar : ''; 
     }
     
    //return the prefix
-   return lc;
+   return commonPrefix;
 };
 
 
 /****************************** */
 
-const longestCommonPrefix = (strs) => {
+const findLongestCommonPrefix = (words) => {
     //If empty array
-    if(strs.length == 0) {
+    if(words.length == 0) {
         return "";
     }
     
     //Get the first word
-    let str = strs[0];
+    let prefixCandidate = words[0];
     
     //look for prefix in each word
-    for (const word of strs) {
-        while (word.indexOf(str) !== 0) {
+    for (const word of words) {
+        while (word.indexOf(prefixCandidate) !== 0) {
             // remove one character from the end
-            str = str.substring(0, str.length - 1);
-            if (str === ""){
+            prefixCandidate = prefixCandidate.substring(0, prefixCandidate.length - 1);
+            if (prefixCandidate === ""){
                 break;
             }
         }
     }
-    return str;
+    return prefixCandidate;
 };
 
 
 Input:
-console.log(longestCommonPrefix(["flower","flow","flight"]));
+console.log(findLongestCommonPrefix(["flower","flow","flight"]));
 
 Output:
 "f1"

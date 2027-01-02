@@ -11,9 +11,9 @@ A **Chainable Currency Calculator** is a popular JavaScript interview question t
 # Expected Usage
 
 ```js
-const result = Currency(100).add(50).subtract(20).multiply(2).divide(5).value();
+const calculatedAmount = Currency(100).add(50).subtract(20).multiply(2).divide(5).value();
 
-console.log(result); // 52
+console.log(calculatedAmount); // 52
 ```
 
 ---
@@ -59,9 +59,9 @@ function Currency(initialAmount = 0) {
 ### Usage
 
 ```js
-const total = Currency(100).add(50).subtract(10).multiply(2).divide(4).value();
+const finalAmount = Currency(100).add(50).subtract(10).multiply(2).divide(4).value();
 
-console.log(total);
+console.log(finalAmount);
 ```
 
 Output:
@@ -124,14 +124,14 @@ class CurrencyCalculator {
 ### Usage
 
 ```js
-const result = new CurrencyCalculator(100)
+const calculatedAmount = new CurrencyCalculator(100)
   .add(50)
   .subtract(20)
   .multiply(2)
   .divide(5)
   .value();
 
-console.log(result); // 52
+console.log(calculatedAmount); // 52
 ```
 
 ---
@@ -149,7 +149,7 @@ Currency(100, "USD").add(50).convert("INR").value();
 ### Example
 
 ```js
-const rates = {
+const exchangeRates = {
   USD: 1,
   INR: 83,
   EUR: 0.92,
@@ -171,12 +171,12 @@ class CurrencyCalculator {
     return this;
   }
 
-  convert(toCurrency) {
-    const usdAmount = this.amount / rates[this.currency];
+  convert(targetCurrency) {
+    const amountInUsd = this.amount / exchangeRates[this.currency];
 
-    this.amount = usdAmount * rates[toCurrency];
+    this.amount = amountInUsd * exchangeRates[targetCurrency];
 
-    this.currency = toCurrency;
+    this.currency = targetCurrency;
 
     return this;
   }
@@ -193,12 +193,12 @@ class CurrencyCalculator {
 ### Usage
 
 ```js
-const result = new CurrencyCalculator(100, "USD")
+const convertedBalance = new CurrencyCalculator(100, "USD")
   .add(50)
   .convert("INR")
   .value();
 
-console.log(result);
+console.log(convertedBalance);
 ```
 
 Output:
@@ -341,14 +341,14 @@ class CurrencyCalculator {
   }
 
   // Method to add money
-  add(val) {
-    this.amount += val;
+  add(amountToAdd) {
+    this.amount += amountToAdd;
     return this; // Enables chaining!
   }
 
   // Method to subtract money
-  subtract(val) {
-    this.amount -= val;
+  subtract(amountToSubtract) {
+    this.amount -= amountToSubtract;
     return this;
   }
 
@@ -373,12 +373,12 @@ class CurrencyCalculator {
 }
 
 // Factory helper function for concise syntax
-const calc = (amount, currency) => new CurrencyCalculator(amount, currency);
+const createCurrency = (initialAmount, currency) => new CurrencyCalculator(initialAmount, currency);
 
 // Usage
-const result = calc(100, "USD").add(50).subtract(20).multiply(2).format();
+const formattedAmount = createCurrency(100, "USD").add(50).subtract(20).multiply(2).format();
 
-console.log(result); // "$260.00"
+console.log(formattedAmount); // "$260.00"
 ```
 
 ---
@@ -391,18 +391,18 @@ Interviewer constraint: *"Can you implement this using pure functions and closur
 function createCurrencyCalculator(initialAmount = 0, currency = "USD") {
   let amount = initialAmount; // Private state held in closure
 
-  const api = {
-    add(val) {
-      amount += val;
-      return api; // Return the closure object
+  const calculatorApi = {
+    add(amountToAdd) {
+      amount += amountToAdd;
+      return calculatorApi; // Return the closure object
     },
-    subtract(val) {
-      amount -= val;
-      return api;
+    subtract(amountToSubtract) {
+      amount -= amountToSubtract;
+      return calculatorApi;
     },
     multiply(factor) {
       amount *= factor;
-      return api;
+      return calculatorApi;
     },
     format(locale = "en-US") {
       return new Intl.NumberFormat(locale, {
@@ -415,16 +415,16 @@ function createCurrencyCalculator(initialAmount = 0, currency = "USD") {
     },
   };
 
-  return api;
+  return calculatorApi;
 }
 
 // Usage
-const total = createCurrencyCalculator(50, "EUR")
+const formattedTotal = createCurrencyCalculator(50, "EUR")
   .add(100)
   .multiply(1.5)
   .format("de-DE");
 
-console.log(total); // "225,00 €"
+console.log(formattedTotal); // "225,00 €"
 ```
 
 ---
@@ -440,7 +440,7 @@ class MultiCurrencyCalculator {
     this.currency = currency;
 
     // Fixed exchange rates relative to USD (1 USD = X)
-    this.rates = {
+    this.exchangeRates = {
       USD: 1,
       EUR: 0.92,
       GBP: 0.78,
@@ -449,21 +449,21 @@ class MultiCurrencyCalculator {
   }
 
   // Add an amount in a different currency!
-  add(val, valCurrency = this.currency) {
-    const valInUSD = val / this.rates[valCurrency];
-    const valInTarget = valInUSD * this.rates[this.currency];
-    this.amount += valInTarget;
+  add(amountToAdd, sourceCurrency = this.currency) {
+    const amountInUsd = amountToAdd / this.exchangeRates[sourceCurrency];
+    const convertedAmount = amountInUsd * this.exchangeRates[this.currency];
+    this.amount += convertedAmount;
     return this;
   }
 
   // Convert the whole running balance to a new currency
   convertTo(targetCurrency) {
-    if (!this.rates[targetCurrency]) {
+    if (!this.exchangeRates[targetCurrency]) {
       throw new Error(`Unsupported currency: ${targetCurrency}`);
     }
     // Convert current amount to USD, then to target currency
-    const amountInUSD = this.amount / this.rates[this.currency];
-    this.amount = amountInUSD * this.rates[targetCurrency];
+    const amountInUsd = this.amount / this.exchangeRates[this.currency];
+    this.amount = amountInUsd * this.exchangeRates[targetCurrency];
     this.currency = targetCurrency;
     return this;
   }
@@ -492,27 +492,27 @@ console.log(formattedTotal); // "£120.38"
 Advanced interview question: *"Write a function `calc(10)(20)(30)` that can be invoked indefinitely and automatically evaluates to its numeric value when used in math expressions."*
 
 ```javascript
-function curriedCalc(initialVal = 0) {
-  let sum = initialVal;
+function createCurriedCalculator(initialValue = 0) {
+  let runningTotal = initialValue;
 
-  function fn(nextVal) {
-    if (nextVal !== undefined) {
-      sum += nextVal;
-      return fn; // Return function itself for infinite invocation
+  function accumulate(nextValue) {
+    if (nextValue !== undefined) {
+      runningTotal += nextValue;
+      return accumulate; // Return function itself for infinite invocation
     }
-    return sum;
+    return runningTotal;
   }
 
   // Override valueOf / toString for implicit type coercion
-  fn.valueOf = () => sum;
-  fn.toString = () => String(sum);
+  accumulate.valueOf = () => runningTotal;
+  accumulate.toString = () => String(runningTotal);
 
-  return fn;
+  return accumulate;
 }
 
 // Invocation
-console.log(curriedCalc(10)(20)(30) + 0); // 60
-console.log(curriedCalc(5)(15) * 2); // 40
+console.log(createCurriedCalculator(10)(20)(30) + 0); // 60
+console.log(createCurriedCalculator(5)(15) * 2); // 40
 ```
 
 ---
@@ -540,18 +540,18 @@ Looking at your list, each tool uses chaining to solve a specific problem in a d
 
 ```javascript
 // How Jest's expect() works under the hood
-function expect(actual) {
+function expect(actualValue) {
   return {
-    toBe(expected) {
-      if (actual !== expected) {
-        throw new Error(`Expected ${expected} but received ${actual}`);
+    toBe(expectedValue) {
+      if (actualValue !== expectedValue) {
+        throw new Error(`Expected ${expectedValue} but received ${actualValue}`);
       }
       return true;
     },
     not: {
-      toBe(expected) {
-        if (actual === expected) {
-          throw new Error(`Expected not ${expected}`);
+      toBe(expectedValue) {
+        if (actualValue === expectedValue) {
+          throw new Error(`Expected not ${expectedValue}`);
         }
         return true;
       },
@@ -614,15 +614,15 @@ class CypressRunner {
 
 ```javascript
 // Simplified Lodash _.chain implementation
-function chain(value) {
+function chain(initialValue) {
   const wrapper = {
-    _value: value,
-    map(fn) {
-      this._value = this._value.map(fn);
+    _value: initialValue,
+    map(transformFn) {
+      this._value = this._value.map(transformFn);
       return this; // Return wrapper for chaining
     },
-    filter(fn) {
-      this._value = this._value.filter(fn);
+    filter(predicate) {
+      this._value = this._value.filter(predicate);
       return this;
     },
     value() {
@@ -633,9 +633,9 @@ function chain(value) {
 }
 
 // Usage
-const result = chain([1, 2, 3, 4, 5])
-  .filter((x) => x % 2 === 0)
-  .map((x) => x * 10)
+const transformedNumbers = chain([1, 2, 3, 4, 5])
+  .filter((number) => number % 2 === 0)
+  .map((number) => number * 10)
   .value(); // [20, 40]
 ```
 
@@ -698,22 +698,22 @@ function createDynamicCalculator(initialValue = 0) {
   };
 
   const handler = {
-    get(target, prop) {
+    get(target, propertyName) {
       // 1. If the user calls .value(), exit the chain and return the final result
-      if (prop === "valueOf" || prop === "getValue") {
+      if (propertyName === "valueOf" || propertyName === "getValue") {
         return () => target.value;
       }
 
       // 2. Dynamically return a function for ANY method name called
-      return function (...args) {
-        // Record or execute the operation dynamically based on the method name (`prop`)
-        target.operations.push({ method: prop, args });
+      return function (...operationArgs) {
+        // Record or execute the operation dynamically based on the method name (`propertyName`)
+        target.operations.push({ method: propertyName, args: operationArgs });
 
         // Perform basic mock math operations based on the method name dynamically
-        if (prop === "add") target.value += args[0];
-        if (prop === "subtract") target.value -= args[0];
-        if (prop === "multiply") target.value *= args[0];
-        if (prop === "divide") target.value /= args[0];
+        if (propertyName === "add") target.value += operationArgs[0];
+        if (propertyName === "subtract") target.value -= operationArgs[0];
+        if (propertyName === "multiply") target.value *= operationArgs[0];
+        if (propertyName === "divide") target.value /= operationArgs[0];
 
         // 3. Return the proxy object itself to keep the method chain alive
         return new Proxy(target, handler);
@@ -733,16 +733,16 @@ function createDynamicCalculator(initialValue = 0) {
 Notice that methods like `.add()`, `.multiply()`, or even completely custom methods like `.customOperation()` can be chained seamlessly without writing explicit class definitions for them:
 
 ```javascript
-const calc = createDynamicCalculator(10);
+const dynamicCalculator = createDynamicCalculator(10);
 
-const result = calc
+const finalValue = dynamicCalculator
   .add(30)       // 10 + 30 = 40
   .multiply(3)   // 40 * 3 = 120
   .subtract(20)  // 120 - 20 = 100
   .divide(4)     // 100 / 4 = 25
   .getValue();   // Terminal method to unwrap
 
-console.log(result); // 25
+console.log(finalValue); // 25
 
 ```
 
@@ -750,8 +750,8 @@ console.log(result); // 25
 
 ### How It Works Under the Hood
 
-1. **Trap Interception (`get`)**: When you invoke `.add(30)` on the proxy, JavaScript triggers the `get` trap where `prop` equals `"add"`.
-2. **Dynamic Function Generation**: Instead of checking if an `add` method exists on an object, the trap dynamically returns a wrapper function that accepts arguments (`...args`).
+1. **Trap Interception (`get`)**: When you invoke `.add(30)` on the proxy, JavaScript triggers the `get` trap where `propertyName` equals `"add"`.
+2. **Dynamic Function Generation**: Instead of checking if an `add` method exists on an object, the trap dynamically returns a wrapper function that accepts arguments (`...operationArgs`).
 3. **Maintaining the Chain**: That wrapper function executes the logic and returns `new Proxy(target, handler)` (the proxy instance), allowing the next dot-notation call to execute immediately.
 
 [Learn JS METHOD CHAINING in 5 minutes!](https://www.youtube.com/watch?v=J4YhlDsNqeE)

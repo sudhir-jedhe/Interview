@@ -32,41 +32,47 @@ As each digit is computed, prepend the new node to the front of the result list 
  * }
  */
 
-var addTwoNumbers = function (l1, l2) {
-  const stack1 = [];
-  const stack2 = [];
+var addTwoNumbers = function (firstListHead, secondListHead) {
+  const firstDigitsStack = [];
+  const secondDigitsStack = [];
 
   // Step 1: Push all digits onto stacks
-  let curr1 = l1;
-  while (curr1) {
-    stack1.push(curr1.val);
-    curr1 = curr1.next;
+  let firstCurrentNode = firstListHead;
+  while (firstCurrentNode) {
+    firstDigitsStack.push(firstCurrentNode.val);
+    firstCurrentNode = firstCurrentNode.next;
   }
 
-  let curr2 = l2;
-  while (curr2) {
-    stack2.push(curr2.val);
-    curr2 = curr2.next;
+  let secondCurrentNode = secondListHead;
+  while (secondCurrentNode) {
+    secondDigitsStack.push(secondCurrentNode.val);
+    secondCurrentNode = secondCurrentNode.next;
   }
 
-  let head = null;
+  let resultHead = null;
   let carry = 0;
 
   // Step 2: Pop and calculate sums from right to left
-  while (stack1.length > 0 || stack2.length > 0 || carry > 0) {
-    const val1 = stack1.length > 0 ? stack1.pop() : 0;
-    const val2 = stack2.length > 0 ? stack2.pop() : 0;
+  while (
+    firstDigitsStack.length > 0 ||
+    secondDigitsStack.length > 0 ||
+    carry > 0
+  ) {
+    const firstDigit =
+      firstDigitsStack.length > 0 ? firstDigitsStack.pop() : 0;
+    const secondDigit =
+      secondDigitsStack.length > 0 ? secondDigitsStack.pop() : 0;
 
-    const total = val1 + val2 + carry;
-    carry = Math.floor(total / 10);
+    const digitSum = firstDigit + secondDigit + carry;
+    carry = Math.floor(digitSum / 10);
 
     // Prepend node to the result list
-    const newNode = new ListNode(total % 10);
-    newNode.next = head;
-    head = newNode;
+    const sumNode = new ListNode(digitSum % 10);
+    sumNode.next = resultHead;
+    resultHead = sumNode;
   }
 
-  return head;
+  return resultHead;
 };
 
 ```
@@ -78,58 +84,71 @@ var addTwoNumbers = function (l1, l2) {
 If you cannot use stacks, you can align the two lists by calculating their lengths first, then recursing. The recursion call stack serves as the implicit stack:
 
 ```javascript
-var addTwoNumbersRecursive = function (l1, l2) {
-  const getLength = (node) => {
-    let len = 0;
-    while (node) {
-      len++;
-      node = node.next;
+var addTwoNumbersRecursive = function (firstListHead, secondListHead) {
+  const getListLength = (headNode) => {
+    let nodeCount = 0;
+    let currentNode = headNode;
+    while (currentNode) {
+      nodeCount++;
+      currentNode = currentNode.next;
     }
-    return len;
+    return nodeCount;
   };
 
-  const len1 = getLength(l1);
-  const len2 = getLength(l2);
+  const firstListLength = getListLength(firstListHead);
+  const secondListLength = getListLength(secondListHead);
 
   // Helper recurses down to the end and returns { node, carry }
-  function addHelper(n1, n2, diff) {
-    if (!n1 && !n2) return { node: null, carry: 0 };
+  function addAlignedLists(firstNode, secondNode, lengthDifference) {
+    if (!firstNode && !secondNode) return { node: null, carry: 0 };
 
-    let sum = 0;
-    let nextResult = null;
+    let digitSum = 0;
+    let remainingSumResult = null;
 
-    if (diff > 0) {
-      // n1 is longer: advance n1 only
-      nextResult = addHelper(n1.next, n2, diff - 1);
-      sum = n1.val + nextResult.carry;
-    } else if (diff < 0) {
-      // n2 is longer: advance n2 only
-      nextResult = addHelper(n1, n2.next, diff + 1);
-      sum = n2.val + nextResult.carry;
+    if (lengthDifference > 0) {
+      // firstNode is longer: advance firstNode only
+      remainingSumResult = addAlignedLists(
+        firstNode.next,
+        secondNode,
+        lengthDifference - 1
+      );
+      digitSum = firstNode.val + remainingSumResult.carry;
+    } else if (lengthDifference < 0) {
+      // secondNode is longer: advance secondNode only
+      remainingSumResult = addAlignedLists(
+        firstNode,
+        secondNode.next,
+        lengthDifference + 1
+      );
+      digitSum = secondNode.val + remainingSumResult.carry;
     } else {
       // Equal length: advance both
-      nextResult = addHelper(n1.next, n2.next, 0);
-      sum = n1.val + n2.val + nextResult.carry;
+      remainingSumResult = addAlignedLists(firstNode.next, secondNode.next, 0);
+      digitSum = firstNode.val + secondNode.val + remainingSumResult.carry;
     }
 
-    const newNode = new ListNode(sum % 10);
-    newNode.next = nextResult.node;
+    const currentSumNode = new ListNode(digitSum % 10);
+    currentSumNode.next = remainingSumResult.node;
 
     return {
-      node: newNode,
-      carry: Math.floor(sum / 10),
+      node: currentSumNode,
+      carry: Math.floor(digitSum / 10),
     };
   }
 
-  const { node, carry } = addHelper(l1, l2, len1 - len2);
+  const { node: resultHeadNode, carry } = addAlignedLists(
+    firstListHead,
+    secondListHead,
+    firstListLength - secondListLength
+  );
 
   if (carry > 0) {
-    const head = new ListNode(carry);
-    head.next = node;
-    return head;
+    const carryHeadNode = new ListNode(carry);
+    carryHeadNode.next = resultHeadNode;
+    return carryHeadNode;
   }
 
-  return node;
+  return resultHeadNode;
 };
 
 ```

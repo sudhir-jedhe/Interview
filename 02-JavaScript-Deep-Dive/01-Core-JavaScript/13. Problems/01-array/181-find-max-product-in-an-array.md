@@ -14,37 +14,42 @@ The maximum product of two numbers comes from either:
 #### Single-Pass Solution ($O(n)$ Time, $O(1)$ Space)
 
 ```javascript
-function maxProductPair(nums) {
-  if (nums.length < 2) return null;
+function findMaxPairProduct(numbers) {
+  if (numbers.length < 2) return null;
 
-  let max1 = -Infinity, max2 = -Infinity;
-  let min1 = Infinity, min2 = Infinity;
+  let largestNumber = -Infinity,
+    secondLargestNumber = -Infinity;
+  let smallestNumber = Infinity,
+    secondSmallestNumber = Infinity;
 
-  for (const num of nums) {
+  for (const currentNumber of numbers) {
     // Track two largest numbers
-    if (num > max1) {
-      max2 = max1;
-      max1 = num;
-    } else if (num > max2) {
-      max2 = num;
+    if (currentNumber > largestNumber) {
+      secondLargestNumber = largestNumber;
+      largestNumber = currentNumber;
+    } else if (currentNumber > secondLargestNumber) {
+      secondLargestNumber = currentNumber;
     }
 
     // Track two smallest numbers (for negative * negative)
-    if (num < min1) {
-      min2 = min1;
-      min1 = num;
-    } else if (num < min2) {
-      min2 = num;
+    if (currentNumber < smallestNumber) {
+      secondSmallestNumber = smallestNumber;
+      smallestNumber = currentNumber;
+    } else if (currentNumber < secondSmallestNumber) {
+      secondSmallestNumber = currentNumber;
     }
   }
 
-  return Math.max(max1 * max2, min1 * min2);
+  return Math.max(
+    largestNumber * secondLargestNumber,
+    smallestNumber * secondSmallestNumber
+  );
 }
 
 // Examples:
-console.log(maxProductPair([1, 10, -5, 1, -100])); // 500  (-5 * -100)
-console.log(maxProductPair([5, 20, 2, 4, 30]));     // 600  (20 * 30)
-console.log(maxProductPair([-1, -2, -3, -4]));     // 12   (-3 * -4)
+console.log(findMaxPairProduct([1, 10, -5, 1, -100])); // 500  (-5 * -100)
+console.log(findMaxPairProduct([5, 20, 2, 4, 30]));     // 600  (20 * 30)
+console.log(findMaxPairProduct([-1, -2, -3, -4]));     // 12   (-3 * -4)
 
 ```
 
@@ -57,37 +62,43 @@ For a contiguous slice of an array, a negative number can flip a small minimum i
 #### Dynamic Programming Solution ($O(n)$ Time, $O(1)$ Space)
 
 ```javascript
-function maxProductSubarray(nums) {
-  if (nums.length === 0) return 0;
+function findMaxSubarrayProduct(numbers) {
+  if (numbers.length === 0) return 0;
 
-  let maxSoFar = nums[0];
-  let minSoFar = nums[0];
-  let result = nums[0];
+  let runningMaxProduct = numbers[0];
+  let runningMinProduct = numbers[0];
+  let globalMaxProduct = numbers[0];
 
-  for (let i = 1; i < nums.length; i++) {
-    const current = nums[i];
+  for (let index = 1; index < numbers.length; index++) {
+    const currentNumber = numbers[index];
 
     // If negative, multiplying by it swaps max and min
-    if (current < 0) {
-      const temp = maxSoFar;
-      maxSoFar = minSoFar;
-      minSoFar = temp;
+    if (currentNumber < 0) {
+      const previousMaxProduct = runningMaxProduct;
+      runningMaxProduct = runningMinProduct;
+      runningMinProduct = previousMaxProduct;
     }
 
-    maxSoFar = Math.max(current, maxSoFar * current);
-    minSoFar = Math.min(current, minSoFar * current);
+    runningMaxProduct = Math.max(
+      currentNumber,
+      runningMaxProduct * currentNumber
+    );
+    runningMinProduct = Math.min(
+      currentNumber,
+      runningMinProduct * currentNumber
+    );
 
-    result = Math.max(result, maxSoFar);
+    globalMaxProduct = Math.max(globalMaxProduct, runningMaxProduct);
   }
 
-  return result;
+  return globalMaxProduct;
 }
 
 // Examples:
-console.log(maxProductSubarray([2, 3, -2, 4]));       // 6   ([2, 3])
-console.log(maxProductSubarray([-2, 0, -1]));         // 0   ([0])
-console.log(maxProductSubarray([-2, 3, -4]));         // 24  ([-2, 3, -4])
-console.log(maxProductSubarray([-1, -2, -3, 0]));     // 6   ([-2, -3])
+console.log(findMaxSubarrayProduct([2, 3, -2, 4]));       // 6   ([2, 3])
+console.log(findMaxSubarrayProduct([-2, 0, -1]));         // 0   ([0])
+console.log(findMaxSubarrayProduct([-2, 3, -4]));         // 24  ([-2, 3, -4])
+console.log(findMaxSubarrayProduct([-1, -2, -3, 0]));     // 6   ([-2, -3])
 
 ```
 

@@ -18,23 +18,23 @@
 
 // Function to find total number of subsets
 // in which product of the elements is even
-function find(a, n) {
-  var count_odd = 0;
+function countEvenProductSubsets(numbers, arrayLength) {
+  var oddCount = 0;
 
-  for (var i = 0; i < n; i++) {
+  for (var index = 0; index < arrayLength; index++) {
     // counting number of odds elements
-    if (i % 2 != 0) count_odd += 1;
+    if (index % 2 != 0) oddCount += 1;
   }
 
-  var result = Math.pow(2, n) - 1;
-  result -= Math.pow(2, count_odd) - 1;
-  document.write(result);
+  var evenProductSubsetCount = Math.pow(2, arrayLength) - 1;
+  evenProductSubsetCount -= Math.pow(2, oddCount) - 1;
+  document.write(evenProductSubsetCount);
 }
 
 // Driver code
-var a = [2, 2, 3];
-var n = a.length;
+var numbers = [2, 2, 3];
+var arrayLength = numbers.length;
 
 // function calling
-find(a, n);
+countEvenProductSubsets(numbers, arrayLength);
 ```

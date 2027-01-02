@@ -3,15 +3,15 @@
 ```js
 // Sort the array and then pick the
 // first three largest elements
-function findLargestThreeElementsUsingSort(arr) {
-  const sortedArrOutput = arr.sort((a, b) => b - a);
-  const [firstLargestEle, secondLargestEle, thirdLargestEle] =
-    sortedArrOutput.slice(0, 3);
+function findLargestThreeElementsUsingSort(numbers) {
+  const sortedNumbers = numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
+  const [firstLargest, secondLargest, thirdLargest] =
+    sortedNumbers.slice(0, 3);
 
   return {
-    "First Largest Element in Array": firstLargestEle,
-    "Second Largest Element in Array": secondLargestEle,
-    "Third Largest Element in Array": thirdLargestEle,
+    "First Largest Element in Array": firstLargest,
+    "Second Largest Element in Array": secondLargest,
+    "Third Largest Element in Array": thirdLargest,
   };
 }
 
@@ -25,57 +25,57 @@ console.log(outputElements);
 //   }
 /********************************************************** */
 //Using Loops
-function largestThreeElements(arr) {
-  let firstLargestEle = arr[0];
-  let secondLargestEle = -Infinity;
-  let thirdLargestEle = -Infinity;
+function findLargestThreeElements(numbers) {
+  let firstLargest = numbers[0];
+  let secondLargest = -Infinity;
+  let thirdLargest = -Infinity;
 
-  for (const num of arr) {
-    if (num > firstLargestEle) {
-      thirdLargestEle = secondLargestEle;
-      secondLargestEle = firstLargestEle;
-      firstLargestEle = num;
-    } else if (num > secondLargestEle) {
-      thirdLargestEle = secondLargestEle;
-      secondLargestEle = num;
-    } else if (num > thirdLargestEle) {
-      thirdLargestEle = num;
+  for (const currentNumber of numbers) {
+    if (currentNumber > firstLargest) {
+      thirdLargest = secondLargest;
+      secondLargest = firstLargest;
+      firstLargest = currentNumber;
+    } else if (currentNumber > secondLargest) {
+      thirdLargest = secondLargest;
+      secondLargest = currentNumber;
+    } else if (currentNumber > thirdLargest) {
+      thirdLargest = currentNumber;
     }
   }
 
   return {
-    "First Largest Element in Array": firstLargestEle,
-    "Second Largest Element in Array": secondLargestEle,
-    "Third Largest Element in Array": thirdLargestEle,
+    "First Largest Element in Array": firstLargest,
+    "Second Largest Element in Array": secondLargest,
+    "Third Largest Element in Array": thirdLargest,
   };
 }
 
 const inputArray = [12, 56, 7, 89, 43, 21];
-const outputElements = largestThreeElements(inputArray);
+const outputElements = findLargestThreeElements(inputArray);
 console.log(outputElements);
 
 /******************************************************************** */
 //Using Math.max() function
-function largestThreeElements(arr) {
-  const firstLargestEle = Math.max(...arr);
+function findLargestThreeElements(numbers) {
+  const firstLargest = Math.max(...numbers);
 
-  arr = arr.filter((num) => num !== firstLargestEle);
+  numbers = numbers.filter((currentNumber) => currentNumber !== firstLargest);
 
-  const secondLargestEle = Math.max(...arr);
+  const secondLargest = Math.max(...numbers);
 
-  arr = arr.filter((num) => num !== secondLargestEle);
+  numbers = numbers.filter((currentNumber) => currentNumber !== secondLargest);
 
-  const thirdLargestEle = Math.max(...arr);
+  const thirdLargest = Math.max(...numbers);
 
   return {
-    "First Largest Element in Array": firstLargestEle,
-    "Second Largest Element in Array": secondLargestEle,
-    "Third Largest Element in Array": thirdLargestEle,
+    "First Largest Element in Array": firstLargest,
+    "Second Largest Element in Array": secondLargest,
+    "Third Largest Element in Array": thirdLargest,
   };
 }
 
 const inputArray = [12, 56, 7, 89, 43, 21];
-const outputElements = largestThreeElements(inputArray);
+const outputElements = findLargestThreeElements(inputArray);
 console.log(outputElements);
 
 /*************************************************** */
@@ -84,38 +84,38 @@ console.log(outputElements);
 // Largest element in an array
 // of distinct elements
 
-function thirdLargest(arr, arr_size) {
+function findThirdLargestElement(numbers, arrayLength) {
   /* There should be 
  atleast three elements */
-  if (arr_size < 3) {
+  if (arrayLength < 3) {
     document.write(" Invalid Input ");
     return;
   }
 
   // Find first
   // largest element
-  let first = arr[0];
-  for (let i = 1; i < arr_size; i++) if (arr[i] > first) first = arr[i];
+  let firstLargest = numbers[0];
+  for (let index = 1; index < arrayLength; index++) if (numbers[index] > firstLargest) firstLargest = numbers[index];
 
   // Find second
   // largest element
-  let second = Number.MIN_VALUE;
-  for (let i = 0; i < arr_size; i++)
-    if (arr[i] > second && arr[i] < first) second = arr[i];
+  let secondLargest = Number.MIN_VALUE;
+  for (let index = 0; index < arrayLength; index++)
+    if (numbers[index] > secondLargest && numbers[index] < firstLargest) secondLargest = numbers[index];
 
   // Find third
   // largest element
-  let third = Number.MIN_VALUE;
-  for (let i = 0; i < arr_size; i++)
-    if (arr[i] > third && arr[i] < second) third = arr[i];
+  let thirdLargest = Number.MIN_VALUE;
+  for (let index = 0; index < arrayLength; index++)
+    if (numbers[index] > thirdLargest && numbers[index] < secondLargest) thirdLargest = numbers[index];
 
-  document.write("The third Largest " + "element is ", third);
+  document.write("The third Largest " + "element is ", thirdLargest);
 }
 
 // Driver Code
 
-let arr = [12, 13, 1, 10, 34, 16];
-let n = arr.length;
-thirdLargest(arr, n);
+let numbers = [12, 13, 1, 10, 34, 16];
+let arrayLength = numbers.length;
+findThirdLargestElement(numbers, arrayLength);
 /******************************************************************** */
 ```

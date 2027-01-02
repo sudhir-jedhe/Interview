@@ -15,68 +15,112 @@
 
 // Javascript program for the above approach
 
-// Stores the sum closest to K
-let ans = Number.MAX_SAFE_INTEGER;
+// Stores the sum closest to targetSum
+let closestSum = Number.MAX_SAFE_INTEGER;
 
 // Stores the minimum absolute difference
-let mini = Number.MAX_SAFE_INTEGER;
+let minimumDifference = Number.MAX_SAFE_INTEGER;
 
 // Function to choose the elements
-// from the array B[]
-function findClosestTarget(i, curr, B, M, K) {
+// from the secondArray
+function findClosestSumRecursive(
+  secondIndex,
+  currentSum,
+  secondArray,
+  secondLength,
+  targetSum
+) {
   // If absolute difference is less
   // then minimum value
-  if (Math.abs(curr - K) < mini) {
+  if (Math.abs(currentSum - targetSum) < minimumDifference) {
     // Update the minimum value
-    mini = Math.abs(curr - K);
+    minimumDifference = Math.abs(currentSum - targetSum);
 
-    // Update the value of ans
-    ans = curr;
+    // Update the value of closestSum
+    closestSum = currentSum;
   }
 
   // If absolute difference between
-  // curr and K is equal to minimum
-  if (Math.abs(curr - K) == mini) {
-    // Update the value of ans
-    ans = Math.min(ans, curr);
+  // currentSum and targetSum is equal to minimum
+  if (Math.abs(currentSum - targetSum) == minimumDifference) {
+    // Update the value of closestSum
+    closestSum = Math.min(closestSum, currentSum);
   }
 
-  // If i is greater than M - 1
-  if (i >= M) return;
+  // If secondIndex is greater than secondLength - 1
+  if (secondIndex >= secondLength) return;
 
-  // Includes the element B[i] once
-  findClosestTarget(i + 1, curr + B[i], B, M, K);
+  // Includes the element secondArray[secondIndex] once
+  findClosestSumRecursive(
+    secondIndex + 1,
+    currentSum + secondArray[secondIndex],
+    secondArray,
+    secondLength,
+    targetSum
+  );
 
-  // Includes the element B[i] twice
-  findClosestTarget(i + 1, curr + 2 * B[i], B, M, K);
+  // Includes the element secondArray[secondIndex] twice
+  findClosestSumRecursive(
+    secondIndex + 1,
+    currentSum + 2 * secondArray[secondIndex],
+    secondArray,
+    secondLength,
+    targetSum
+  );
 
-  // Excludes the element B[i]
-  findClosestTarget(i + 1, curr, B, M, K);
+  // Excludes the element secondArray[secondIndex]
+  findClosestSumRecursive(
+    secondIndex + 1,
+    currentSum,
+    secondArray,
+    secondLength,
+    targetSum
+  );
 }
 
 // Function to find a subset sum
-// whose sum is closest to K
-function findClosest(A, B, N, M, K) {
-  // Traverse the array A[]
-  for (let i = 0; i < N; i++) {
+// whose sum is closest to targetSum
+function findNearestSubsetSum(
+  firstArray,
+  secondArray,
+  firstLength,
+  secondLength,
+  targetSum
+) {
+  // Traverse the firstArray
+  for (let firstIndex = 0; firstIndex < firstLength; firstIndex++) {
     // Function Call
-    findClosestTarget(0, A[i], B, M, K);
+    findClosestSumRecursive(
+      0,
+      firstArray[firstIndex],
+      secondArray,
+      secondLength,
+      targetSum
+    );
   }
 
-  // Return the ans
-  return ans;
+  // Return the closestSum
+  return closestSum;
 }
 
 // Driver Code
 // Input
-let A = [2, 3];
-let B = [4, 5, 30];
-let N = A.length;
-let M = B.length;
-let K = 18;
+let firstArray = [2, 3];
+let secondArray = [4, 5, 30];
+let firstLength = firstArray.length;
+let secondLength = secondArray.length;
+let targetSum = 18;
 
 // Function Call
-document.write(findClosest(A, B, N, M, K));
+document.write(
+  findNearestSubsetSum(
+    firstArray,
+    secondArray,
+    firstLength,
+    secondLength,
+    targetSum
+  )
+);
 
 //This code is contributed by Hritik.
 ```

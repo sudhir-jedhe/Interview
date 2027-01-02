@@ -14,7 +14,7 @@ Given a mapping of people to their direct friends, find all reachable friends of
 ## **2. Input**
 
 ```javascript
-const mapping = {
+const friendshipGraph = {
   a: ["b", "c"],
   b: ["d", "g"],
   d: ["p", "q"],
@@ -22,7 +22,7 @@ const mapping = {
   l: ["x", "y"],
 };
 
-friends(mapping, "a");
+findAllFriends(friendshipGraph, "a");
 ```
 
 ## **3. Output**
@@ -40,7 +40,7 @@ Your code works for the given example and handles cycles because it marks friend
 However, consider this mapping:
 
 ```javascript
-const mapping = {
+const friendshipGraph = {
   a: ["b"],
   b: ["a", "c"],
   c: ["d"],
@@ -59,26 +59,26 @@ Your implementation can therefore incorrectly include the starting person when a
 ## **5. Improved optimized solution (DFS)**
 
 ```javascript
-function friends(mapping, person) {
-  const visited = new Set([person]);
-  const result = [];
+function findAllFriends(friendshipGraph, startingPerson) {
+  const visitedPeople = new Set([startingPerson]);
+  const reachableFriends = [];
 
-  function dfs(current) {
-    const friendsList = mapping[current] ?? [];
+  function exploreFriends(currentPerson) {
+    const directFriends = friendshipGraph[currentPerson] ?? [];
 
-    for (const friend of friendsList) {
-      if (visited.has(friend)) continue;
+    for (const friend of directFriends) {
+      if (visitedPeople.has(friend)) continue;
 
-      visited.add(friend);
-      result.push(friend);
+      visitedPeople.add(friend);
+      reachableFriends.push(friend);
 
-      dfs(friend);
+      exploreFriends(friend);
     }
   }
 
-  dfs(person);
+  exploreFriends(startingPerson);
 
-  return result;
+  return reachableFriends;
 }
 ```
 
@@ -87,7 +87,7 @@ function friends(mapping, person) {
 Input:
 
 ```javascript
-const mapping = {
+const friendshipGraph = {
   a: ["b", "c"],
   b: ["d", "g"],
   d: ["p", "q"],
@@ -119,26 +119,26 @@ Result:
 If you want friends grouped by their distance from the starting person, use BFS.
 
 ```javascript
-function friendsBFS(mapping, person) {
-  const visited = new Set([person]);
-  const queue = [person];
-  const result = [];
+function findAllFriendsBFS(friendshipGraph, startingPerson) {
+  const visitedPeople = new Set([startingPerson]);
+  const personQueue = [startingPerson];
+  const reachableFriends = [];
 
-  let index = 0;
+  let queueIndex = 0;
 
-  while (index < queue.length) {
-    const current = queue[index++];
+  while (queueIndex < personQueue.length) {
+    const currentPerson = personQueue[queueIndex++];
 
-    for (const friend of mapping[current] ?? []) {
-      if (visited.has(friend)) continue;
+    for (const friend of friendshipGraph[currentPerson] ?? []) {
+      if (visitedPeople.has(friend)) continue;
 
-      visited.add(friend);
-      result.push(friend);
-      queue.push(friend);
+      visitedPeople.add(friend);
+      reachableFriends.push(friend);
+      personQueue.push(friend);
     }
   }
 
-  return result;
+  return reachableFriends;
 }
 ```
 
@@ -182,7 +182,7 @@ The recursive DFS can also use O(V) call-stack space in the worst case.
 6. How would you detect cycles in a directed friendship graph?
 7. How would you return the friendship path instead of just the friend list?
 
-**My recommendation:** Use the improved DFS implementation for this problem. The most important correction is initializing `visited` with the starting person. This prevents cycles from adding the original person to the result.
+**My recommendation:** Use the improved DFS implementation for this problem. The most important correction is initializing `visitedPeople` with the starting person. This prevents cycles from adding the original person to the result.
 
 # **Graph / Friendship Problems – 7 Interview Questions**
 
@@ -191,7 +191,7 @@ We'll use the same friendship graph for all seven problems.
 ## **Common input**
 
 ```javascript
-const mapping = {
+const friendshipGraph = {
   a: ["b", "c"],
   b: ["a", "d", "g"],
   c: ["a", "d", "e"],
@@ -212,27 +212,27 @@ Use an explicit **stack** instead of the JavaScript call stack.
 ### **Solution: Iterative DFS**
 
 ```javascript
-function dfs(mapping, start) {
-  const visited = new Set([start]);
-  const result = [];
-  const stack = [start];
+function findFriendsIterativeDFS(friendshipGraph, startingPerson) {
+  const visitedPeople = new Set([startingPerson]);
+  const reachableFriends = [];
+  const personStack = [startingPerson];
 
-  while (stack.length > 0) {
-    const current = stack.pop();
+  while (personStack.length > 0) {
+    const currentPerson = personStack.pop();
 
-    for (const friend of mapping[current] ?? []) {
-      if (visited.has(friend)) continue;
+    for (const friend of friendshipGraph[currentPerson] ?? []) {
+      if (visitedPeople.has(friend)) continue;
 
-      visited.add(friend);
-      result.push(friend);
-      stack.push(friend);
+      visitedPeople.add(friend);
+      reachableFriends.push(friend);
+      personStack.push(friend);
     }
   }
 
-  return result;
+  return reachableFriends;
 }
 
-console.log(dfs(mapping, "a"));
+console.log(findFriendsIterativeDFS(friendshipGraph, "a"));
 ```
 
 ### **How it works**
@@ -265,44 +265,44 @@ Find the shortest path from `a` to `q`.
 ### **Solution**
 
 ```javascript
-function shortestPath(mapping, start, target) {
-  if (start === target) return [start];
+function findShortestFriendshipPath(friendshipGraph, startPerson, targetPerson) {
+  if (startPerson === targetPerson) return [startPerson];
 
-  const visited = new Set([start]);
-  const queue = [start];
+  const visitedPeople = new Set([startPerson]);
+  const personQueue = [startPerson];
 
-  const parent = new Map();
-  let index = 0;
+  const parentByPerson = new Map();
+  let queueIndex = 0;
 
-  while (index < queue.length) {
-    const current = queue[index++];
+  while (queueIndex < personQueue.length) {
+    const currentPerson = personQueue[queueIndex++];
 
-    for (const friend of mapping[current] ?? []) {
-      if (visited.has(friend)) continue;
+    for (const friend of friendshipGraph[currentPerson] ?? []) {
+      if (visitedPeople.has(friend)) continue;
 
-      visited.add(friend);
-      parent.set(friend, current);
+      visitedPeople.add(friend);
+      parentByPerson.set(friend, currentPerson);
 
-      if (friend === target) {
-        const path = [];
-        let node = target;
+      if (friend === targetPerson) {
+        const shortestPath = [];
+        let pathPerson = targetPerson;
 
-        while (node !== undefined) {
-          path.push(node);
-          node = parent.get(node);
+        while (pathPerson !== undefined) {
+          shortestPath.push(pathPerson);
+          pathPerson = parentByPerson.get(pathPerson);
         }
 
-        return path.reverse();
+        return shortestPath.reverse();
       }
 
-      queue.push(friend);
+      personQueue.push(friend);
     }
   }
 
   return null;
 }
 
-console.log(shortestPath(mapping, "a", "q"));
+console.log(findShortestFriendshipPath(friendshipGraph, "a", "q"));
 ```
 
 Output:
@@ -318,7 +318,7 @@ Instead of storing the entire path in every queue entry, we store only the previ
 For example:
 
 ```javascript
-parent = new Map([
+parentByPerson = new Map([
   ["b", "a"],
   ["d", "b"],
   ["q", "d"],
@@ -339,14 +339,14 @@ Mutual friends are the intersection of two people's direct friend lists.
 ### **Solution: Set**
 
 ```javascript
-function mutualFriends(mapping, person1, person2) {
-  const friends1 = new Set(mapping[person1] ?? []);
-  const friends2 = mapping[person2] ?? [];
+function findMutualFriends(friendshipGraph, firstPerson, secondPerson) {
+  const firstPersonFriends = new Set(friendshipGraph[firstPerson] ?? []);
+  const secondPersonFriends = friendshipGraph[secondPerson] ?? [];
 
-  return friends2.filter((friend) => friends1.has(friend));
+  return secondPersonFriends.filter((friend) => firstPersonFriends.has(friend));
 }
 
-console.log(mutualFriends(mapping, "b", "c"));
+console.log(findMutualFriends(friendshipGraph, "b", "c"));
 ```
 
 Output:
@@ -385,29 +385,29 @@ Interpretation:
 ### **Solution: BFS with levels**
 
 ```javascript
-function friendsAtExactlyTwoDegrees(mapping, start) {
-  const visited = new Set([start]);
-  let currentLevel = [start];
+function findFriendsAtExactlyTwoDegrees(friendshipGraph, startingPerson) {
+  const visitedPeople = new Set([startingPerson]);
+  let currentLevelPeople = [startingPerson];
 
-  for (let level = 1; level <= 2; level++) {
-    const nextLevel = [];
+  for (let degreeLevel = 1; degreeLevel <= 2; degreeLevel++) {
+    const nextLevelPeople = [];
 
-    for (const person of currentLevel) {
-      for (const friend of mapping[person] ?? []) {
-        if (visited.has(friend)) continue;
+    for (const person of currentLevelPeople) {
+      for (const friend of friendshipGraph[person] ?? []) {
+        if (visitedPeople.has(friend)) continue;
 
-        visited.add(friend);
-        nextLevel.push(friend);
+        visitedPeople.add(friend);
+        nextLevelPeople.push(friend);
       }
     }
 
-    currentLevel = nextLevel;
+    currentLevelPeople = nextLevelPeople;
   }
 
-  return currentLevel;
+  return currentLevelPeople;
 }
 
-console.log(friendsAtExactlyTwoDegrees(mapping, "a"));
+console.log(findFriendsAtExactlyTwoDegrees(friendshipGraph, "a"));
 ```
 
 Output:
@@ -444,7 +444,7 @@ For millions of users, the algorithm matters, but **data structures, storage, an
 Avoid an adjacency matrix.
 
 ```javascript
-const graph = new Map([
+const friendshipAdjacencyList = new Map([
   ["a", new Set(["b", "c"])],
   ["b", new Set(["a", "d", "g"])],
   ["c", new Set(["a", "d", "e"])],
@@ -467,10 +467,10 @@ Don't load millions of users' connections into browser memory.
 For example, retrieve a limited number of connections at a time:
 
 ```javascript
-async function getFriends(userId, cursor, limit = 100) {
+async function fetchUserFriends(userId, paginationCursor, pageLimit = 100) {
   // Illustrative API call
   return api.get(`/users/${userId}/friends`, {
-    params: { cursor, limit },
+    params: { cursor: paginationCursor, limit: pageLimit },
   });
 }
 ```
@@ -518,30 +518,30 @@ A cycle exists when DFS encounters a node that is currently `Visiting`.
 ### **Solution**
 
 ```javascript
-function hasCycle(graph) {
-  const state = new Map();
+function hasDirectedCycle(friendshipGraph) {
+  const visitationState = new Map();
 
-  function dfs(node) {
-    state.set(node, 1); // Visiting
+  function detectCycleFromPerson(person) {
+    visitationState.set(person, 1); // Visiting
 
-    for (const neighbor of graph[node] ?? []) {
-      const neighborState = state.get(neighbor) ?? 0;
+    for (const connectedPerson of friendshipGraph[person] ?? []) {
+      const connectedPersonState = visitationState.get(connectedPerson) ?? 0;
 
-      if (neighborState === 1) {
+      if (connectedPersonState === 1) {
         return true; // Back edge: cycle found
       }
 
-      if (neighborState === 0 && dfs(neighbor)) {
+      if (connectedPersonState === 0 && detectCycleFromPerson(connectedPerson)) {
         return true;
       }
     }
 
-    state.set(node, 2); // Fully visited
+    visitationState.set(person, 2); // Fully visited
     return false;
   }
 
-  for (const node of Object.keys(graph)) {
-    if ((state.get(node) ?? 0) === 0 && dfs(node)) {
+  for (const person of Object.keys(friendshipGraph)) {
+    if ((visitationState.get(person) ?? 0) === 0 && detectCycleFromPerson(person)) {
       return true;
     }
   }
@@ -553,13 +553,13 @@ function hasCycle(graph) {
 ### **Example 1: Cycle exists**
 
 ```javascript
-const graph1 = {
+const cyclicFriendshipGraph = {
   a: ["b"],
   b: ["c"],
   c: ["a"],
 };
 
-console.log(hasCycle(graph1)); // true
+console.log(hasDirectedCycle(cyclicFriendshipGraph)); // true
 ```
 
 Graph:
@@ -573,19 +573,19 @@ a → b → c
 ### **Example 2: No cycle**
 
 ```javascript
-const graph2 = {
+const acyclicFriendshipGraph = {
   a: ["b", "c"],
   b: ["d"],
   c: ["d"],
   d: [],
 };
 
-console.log(hasCycle(graph2)); // false
+console.log(hasDirectedCycle(acyclicFriendshipGraph)); // false
 ```
 
 ### **Why three states?**
 
-A simple `visited` Set is not enough to distinguish between:
+A simple `visitedPeople` Set is not enough to distinguish between:
 
 - A node currently being explored.
 - A node explored completely.
@@ -613,34 +613,34 @@ BFS is preferable when you need the shortest path in an unweighted graph.
 ### **Solution A: DFS – Return any valid path**
 
 ```javascript
-function findPathDFS(mapping, start, target) {
-  const visited = new Set();
-  const path = [];
+function findFriendshipPathDFS(friendshipGraph, startPerson, targetPerson) {
+  const visitedPeople = new Set();
+  const currentPath = [];
 
-  function dfs(current) {
-    visited.add(current);
-    path.push(current);
+  function explorePath(currentPerson) {
+    visitedPeople.add(currentPerson);
+    currentPath.push(currentPerson);
 
-    if (current === target) {
+    if (currentPerson === targetPerson) {
       return true;
     }
 
-    for (const friend of mapping[current] ?? []) {
-      if (visited.has(friend)) continue;
+    for (const friend of friendshipGraph[currentPerson] ?? []) {
+      if (visitedPeople.has(friend)) continue;
 
-      if (dfs(friend)) {
+      if (explorePath(friend)) {
         return true;
       }
     }
 
-    path.pop(); // Backtrack
+    currentPath.pop(); // Backtrack
     return false;
   }
 
-  return dfs(start) ? path : null;
+  return explorePath(startPerson) ? currentPath : null;
 }
 
-console.log(findPathDFS(mapping, "a", "q"));
+console.log(findFriendshipPathDFS(friendshipGraph, "a", "q"));
 ```
 
 Possible output:
@@ -653,7 +653,7 @@ Possible output:
 
 - Add the current person to the path.
 - Explore their friends.
-- If a route fails, remove that person with `path.pop()`.
+- If a route fails, remove that person with `currentPath.pop()`.
 - If the target is found, preserve the successful path.
 
 ### **Solution B: BFS – Return the shortest path**
@@ -661,39 +661,43 @@ Possible output:
 This is the same parent-map technique from Question 2.
 
 ```javascript
-function findShortestPath(mapping, start, target) {
-  const queue = [start];
-  const visited = new Set([start]);
-  const parent = new Map();
+function findShortestPath(friendshipGraph, startPerson, targetPerson) {
+  const personQueue = [startPerson];
+  const visitedPeople = new Set([startPerson]);
+  const parentByPerson = new Map();
 
-  let index = 0;
+  let queueIndex = 0;
 
-  while (index < queue.length) {
-    const current = queue[index++];
+  while (queueIndex < personQueue.length) {
+    const currentPerson = personQueue[queueIndex++];
 
-    if (current === target) {
-      const path = [];
+    if (currentPerson === targetPerson) {
+      const shortestPath = [];
 
-      for (let node = target; node !== undefined; node = parent.get(node)) {
-        path.push(node);
+      for (
+        let pathPerson = targetPerson;
+        pathPerson !== undefined;
+        pathPerson = parentByPerson.get(pathPerson)
+      ) {
+        shortestPath.push(pathPerson);
       }
 
-      return path.reverse();
+      return shortestPath.reverse();
     }
 
-    for (const friend of mapping[current] ?? []) {
-      if (visited.has(friend)) continue;
+    for (const friend of friendshipGraph[currentPerson] ?? []) {
+      if (visitedPeople.has(friend)) continue;
 
-      visited.add(friend);
-      parent.set(friend, current);
-      queue.push(friend);
+      visitedPeople.add(friend);
+      parentByPerson.set(friend, currentPerson);
+      personQueue.push(friend);
     }
   }
 
   return null;
 }
 
-console.log(findShortestPath(mapping, "a", "q"));
+console.log(findShortestPath(friendshipGraph, "a", "q"));
 ```
 
 Output:

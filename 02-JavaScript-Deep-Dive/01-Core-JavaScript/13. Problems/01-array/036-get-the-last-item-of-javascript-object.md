@@ -11,7 +11,7 @@ Given a JavaScript object, retrieve its last key and corresponding value.
 ## **2. Input**
 
 ```javascript
-const obj = {
+const sampleObject = {
   "1_prop": "1_Val",
   "2_prop": "2_Val",
   "3_prop": "3_Val",
@@ -30,26 +30,26 @@ The last value = '3_Val'
 Your first approach:
 
 ```javascript
-function getLastItem(obj) {
-  const keys = Object.keys(obj);
-  const lastKey = keys[keys.length - 1];
+function getLastItem(targetObject) {
+  const propertyKeys = Object.keys(targetObject);
+  const lastKey = propertyKeys[propertyKeys.length - 1];
 
   return {
     key: lastKey,
-    value: obj[lastKey],
+    value: targetObject[lastKey],
   };
 }
 
-console.log(getLastItem(obj));
+console.log(getLastItem(sampleObject));
 
 // { key: '3_prop', value: '3_Val' }
 ```
 
 ### **Explanation**
 
-1. `Object.keys(obj)` returns an array of own enumerable string keys.
-2. `keys.length - 1` identifies the last array index.
-3. `obj[lastKey]` retrieves its value.
+1. `Object.keys(targetObject)` returns an array of own enumerable string keys.
+2. `propertyKeys.length - 1` identifies the last array index.
+3. `targetObject[lastKey]` retrieves its value.
 
 **Complexity:**
 
@@ -63,11 +63,11 @@ This is the most readable approach for this problem.
 Your second approach:
 
 ```javascript
-function getLastItem(obj) {
+function getLastItem(targetObject) {
   let lastKey;
 
-  for (const key in obj) {
-    lastKey = key;
+  for (const currentKey in targetObject) {
+    lastKey = currentKey;
   }
 
   if (lastKey === undefined) {
@@ -76,11 +76,11 @@ function getLastItem(obj) {
 
   return {
     key: lastKey,
-    value: obj[lastKey],
+    value: targetObject[lastKey],
   };
 }
 
-console.log(getLastItem(obj));
+console.log(getLastItem(sampleObject));
 
 // { key: '3_prop', value: '3_Val' }
 ```
@@ -94,7 +94,7 @@ console.log(getLastItem(obj));
 **Important:** Your original code has a semicolon after the loop:
 
 ```javascript
-for (lastElement in Obj);
+for (lastElement in targetObject);
 ```
 
 That is an empty loop body. The following statement is separate:
@@ -112,13 +112,13 @@ For objects with inherited enumerable properties, `for...in` can produce a diffe
 If you need both the last key and value, `Object.entries()` is convenient.
 
 ```javascript
-function getLastItem(obj) {
-  const entries = Object.entries(obj);
+function getLastItem(targetObject) {
+  const objectEntries = Object.entries(targetObject);
 
-  return entries.at(-1);
+  return objectEntries.at(-1);
 }
 
-console.log(getLastItem(obj));
+console.log(getLastItem(sampleObject));
 
 // ['3_prop', '3_Val']
 ```
@@ -126,12 +126,12 @@ console.log(getLastItem(obj));
 If you want an object as the result:
 
 ```javascript
-function getLastItem(obj) {
-  const [key, value] = Object.entries(obj).at(-1) || [];
+function getLastItem(targetObject) {
+  const [lastKey, lastValue] = Object.entries(targetObject).at(-1) || [];
 
-  if (key === undefined) return undefined;
+  if (lastKey === undefined) return undefined;
 
-  return { key, value };
+  return { key: lastKey, value: lastValue };
 }
 ```
 
@@ -147,7 +147,7 @@ JavaScript does not always preserve the order in which properties were inserted.
 Consider:
 
 ```javascript
-const obj = {
+const mixedKeysObject = {
   10: "Ten",
   2: "Two",
   1: "One",
@@ -155,7 +155,7 @@ const obj = {
   age: 25,
 };
 
-console.log(Object.keys(obj));
+console.log(Object.keys(mixedKeysObject));
 ```
 
 Output:
@@ -177,13 +177,13 @@ Therefore, the last property in `Object.keys()` is not necessarily the last prop
 For example:
 
 ```javascript
-const obj = {};
+const dynamicObject = {};
 
-obj["10"] = "Ten";
-obj["2"] = "Two";
-obj["name"] = "React";
+dynamicObject["10"] = "Ten";
+dynamicObject["2"] = "Two";
+dynamicObject["name"] = "React";
 
-console.log(Object.keys(obj));
+console.log(Object.keys(dynamicObject));
 
 // ["2", "10", "name"]
 ```
@@ -191,9 +191,9 @@ console.log(Object.keys(obj));
 ## **8. What if the object is empty?**
 
 ```javascript
-const obj = {};
+const emptyObject = {};
 
-console.log(Object.keys(obj).at(-1));
+console.log(Object.keys(emptyObject).at(-1));
 // undefined
 ```
 
@@ -204,23 +204,23 @@ Always handle the empty-object case before accessing the corresponding value.
 If your requirement is to reliably retrieve the last inserted entry, `Map` is a better choice.
 
 ```javascript
-const map = new Map();
+const orderedEntriesMap = new Map();
 
-map.set("1_prop", "1_Val");
-map.set("2_prop", "2_Val");
-map.set("3_prop", "3_Val");
+orderedEntriesMap.set("1_prop", "1_Val");
+orderedEntriesMap.set("2_prop", "2_Val");
+orderedEntriesMap.set("3_prop", "3_Val");
 
-function getLastEntry(map) {
+function getLastEntry(entryMap) {
   let lastEntry;
 
-  for (const entry of map) {
-    lastEntry = entry;
+  for (const currentEntry of entryMap) {
+    lastEntry = currentEntry;
   }
 
   return lastEntry;
 }
 
-console.log(getLastEntry(map));
+console.log(getLastEntry(orderedEntriesMap));
 
 // ["3_prop", "3_Val"]
 ```
@@ -249,7 +249,7 @@ Note that updating an existing key does not move it to the end of the Map.
 We will use this object for the examples:
 
 ```javascript
-const obj = {
+const sampleObject = {
   "1_prop": "1_Val",
   "2_prop": "2_Val",
   "3_prop": "3_Val",
@@ -263,17 +263,17 @@ const obj = {
 Use `Object.entries()` with index `0`.
 
 ```javascript
-function getFirstItem(obj) {
-  const firstEntry = Object.entries(obj)[0];
+function getFirstItem(targetObject) {
+  const firstEntry = Object.entries(targetObject)[0];
 
   if (!firstEntry) return undefined;
 
-  const [key, value] = firstEntry;
+  const [firstKey, firstValue] = firstEntry;
 
-  return { key, value };
+  return { key: firstKey, value: firstValue };
 }
 
-console.log(getFirstItem(obj));
+console.log(getFirstItem(sampleObject));
 
 // { key: '1_prop', value: '1_Val' }
 ```
@@ -281,14 +281,14 @@ console.log(getFirstItem(obj));
 **Alternative using Object.keys():**
 
 ```javascript
-function getFirstItem(obj) {
-  const firstKey = Object.keys(obj)[0];
+function getFirstItem(targetObject) {
+  const firstKey = Object.keys(targetObject)[0];
 
   if (firstKey === undefined) return undefined;
 
   return {
     key: firstKey,
-    value: obj[firstKey],
+    value: targetObject[firstKey],
   };
 }
 ```
@@ -300,11 +300,11 @@ function getFirstItem(obj) {
 Use `Object.entries()` and `slice()`.
 
 ```javascript
-function getLastThree(obj) {
-  return Object.entries(obj).slice(-3);
+function getLastThreeProperties(targetObject) {
+  return Object.entries(targetObject).slice(-3);
 }
 
-console.log(getLastThree(obj));
+console.log(getLastThreeProperties(sampleObject));
 ```
 
 Output:
@@ -320,11 +320,11 @@ Output:
 If you want the result as an object:
 
 ```javascript
-function getLastThree(obj) {
-  return Object.fromEntries(Object.entries(obj).slice(-3));
+function getLastThreeProperties(targetObject) {
+  return Object.fromEntries(Object.entries(targetObject).slice(-3));
 }
 
-console.log(getLastThree(obj));
+console.log(getLastThreeProperties(sampleObject));
 ```
 
 Output:
@@ -350,12 +350,12 @@ Output:
 Use `for...in`.
 
 ```javascript
-function getLastItem(obj) {
+function getLastItem(targetObject) {
   let lastKey;
 
-  for (const key in obj) {
-    if (Object.hasOwn(obj, key)) {
-      lastKey = key;
+  for (const currentKey in targetObject) {
+    if (Object.hasOwn(targetObject, currentKey)) {
+      lastKey = currentKey;
     }
   }
 
@@ -365,11 +365,11 @@ function getLastItem(obj) {
 
   return {
     key: lastKey,
-    value: obj[lastKey],
+    value: targetObject[lastKey],
   };
 }
 
-console.log(getLastItem(obj));
+console.log(getLastItem(sampleObject));
 
 // { key: '5_prop', value: '5_Val' }
 ```
@@ -388,7 +388,7 @@ console.log(getLastItem(obj));
 Consider:
 
 ```javascript
-const user = {
+const userProfile = {
   name: "John",
   age: 25,
   city: "Pune",
@@ -400,7 +400,7 @@ const user = {
 Returns property names.
 
 ```javascript
-Object.keys(user);
+Object.keys(userProfile);
 // ["name", "age", "city"]
 ```
 
@@ -409,7 +409,7 @@ Object.keys(user);
 Returns property values.
 
 ```javascript
-Object.values(user);
+Object.values(userProfile);
 // ["John", 25, "Pune"]
 ```
 
@@ -418,7 +418,7 @@ Object.values(user);
 Returns key-value pairs.
 
 ```javascript
-Object.entries(user);
+Object.entries(userProfile);
 // [
 //   ["name", "John"],
 //   ["age", 25],
@@ -448,15 +448,15 @@ JavaScript follows three ordering rules for ordinary objects:
 Example:
 
 ```javascript
-const obj = {};
+const mixedKeysObject = {};
 
-obj.name = "John";
-obj["10"] = "Ten";
-obj["2"] = "Two";
-obj.age = 25;
-obj["01"] = "Leading zero";
+mixedKeysObject.name = "John";
+mixedKeysObject["10"] = "Ten";
+mixedKeysObject["2"] = "Two";
+mixedKeysObject.age = 25;
+mixedKeysObject["01"] = "Leading zero";
 
-console.log(Reflect.ownKeys(obj));
+console.log(Reflect.ownKeys(mixedKeysObject));
 ```
 
 Output:
@@ -480,13 +480,13 @@ This is an important trick question.
 Consider:
 
 ```javascript
-const obj = {};
+const mixedKeysObject = {};
 
-obj["10"] = "Ten";
-obj["2"] = "Two";
-obj.name = "John";
+mixedKeysObject["10"] = "Ten";
+mixedKeysObject["2"] = "Two";
+mixedKeysObject.name = "John";
 
-console.log(Object.keys(obj));
+console.log(Object.keys(mixedKeysObject));
 // ["2", "10", "name"]
 ```
 
@@ -495,13 +495,13 @@ The last inserted property was `"name"` in this example.
 But consider:
 
 ```javascript
-const obj = {};
+const numericKeysObject = {};
 
-obj["10"] = "Ten";
-obj["2"] = "Two";
-obj["1"] = "One";
+numericKeysObject["10"] = "Ten";
+numericKeysObject["2"] = "Two";
+numericKeysObject["1"] = "One";
 
-console.log(Object.keys(obj));
+console.log(Object.keys(numericKeysObject));
 // ["1", "2", "10"]
 ```
 
@@ -514,16 +514,16 @@ No. Once properties have been inserted, the ordinary object's enumeration order 
 ### **Recommended solution: Map**
 
 ```javascript
-const map = new Map();
+const insertionOrderMap = new Map();
 
-map.set("10", "Ten");
-map.set("2", "Two");
-map.set("1", "One");
+insertionOrderMap.set("10", "Ten");
+insertionOrderMap.set("2", "Two");
+insertionOrderMap.set("1", "One");
 
 let lastEntry;
 
-for (const entry of map) {
-  lastEntry = entry;
+for (const currentEntry of insertionOrderMap) {
+  lastEntry = currentEntry;
 }
 
 console.log(lastEntry);
@@ -541,20 +541,20 @@ Use `Object.getOwnPropertyNames()`.
 Unlike `Object.keys()`, it includes non-enumerable own string properties.
 
 ```javascript
-const obj = {
+const userWithHiddenProp = {
   name: "John",
   age: 25,
 };
 
-Object.defineProperty(obj, "secret", {
+Object.defineProperty(userWithHiddenProp, "secret", {
   value: "hidden",
   enumerable: false,
   configurable: true,
 });
 
-function getLastProperty(obj) {
-  const keys = Object.getOwnPropertyNames(obj);
-  const lastKey = keys.at(-1);
+function getLastProperty(targetObject) {
+  const propertyKeys = Object.getOwnPropertyNames(targetObject);
+  const lastKey = propertyKeys.at(-1);
 
   if (lastKey === undefined) {
     return undefined;
@@ -562,11 +562,11 @@ function getLastProperty(obj) {
 
   return {
     key: lastKey,
-    value: obj[lastKey],
+    value: targetObject[lastKey],
   };
 }
 
-console.log(getLastProperty(obj));
+console.log(getLastProperty(userWithHiddenProp));
 
 // { key: "secret", value: "hidden" }
 ```
@@ -593,18 +593,18 @@ It returns all own property keys, including:
 - Symbol keys.
 
 ```javascript
-const id = Symbol("id");
+const userIdSymbol = Symbol("id");
 
-const obj = {
+const userWithSymbol = {
   name: "John",
   age: 25,
 };
 
-obj[id] = 101;
+userWithSymbol[userIdSymbol] = 101;
 
-function getLastProperty(obj) {
-  const keys = Reflect.ownKeys(obj);
-  const lastKey = keys.at(-1);
+function getLastProperty(targetObject) {
+  const allKeys = Reflect.ownKeys(targetObject);
+  const lastKey = allKeys.at(-1);
 
   if (lastKey === undefined) {
     return undefined;
@@ -612,11 +612,11 @@ function getLastProperty(obj) {
 
   return {
     key: lastKey,
-    value: obj[lastKey],
+    value: targetObject[lastKey],
   };
 }
 
-console.log(getLastProperty(obj));
+console.log(getLastProperty(userWithSymbol));
 
 // { key: Symbol(id), value: 101 }
 ```
@@ -633,23 +633,23 @@ Remember: `Reflect.ownKeys()` includes Symbol keys, but it still follows the sta
 Use a `for...of` loop.
 
 ```javascript
-const map = new Map([
+const userDetailsMap = new Map([
   ["name", "John"],
   ["age", 25],
   ["city", "Pune"],
 ]);
 
-function getLastMapEntry(map) {
+function getLastMapEntry(entryMap) {
   let lastEntry;
 
-  for (const entry of map) {
-    lastEntry = entry;
+  for (const currentEntry of entryMap) {
+    lastEntry = currentEntry;
   }
 
   return lastEntry;
 }
 
-console.log(getLastMapEntry(map));
+console.log(getLastMapEntry(userDetailsMap));
 
 // ["city", "Pune"]
 ```
@@ -657,8 +657,8 @@ console.log(getLastMapEntry(map));
 ### **Alternative: Array.from() + at()**
 
 ```javascript
-function getLastMapEntry(map) {
-  return Array.from(map.entries()).at(-1);
+function getLastMapEntry(entryMap) {
+  return Array.from(entryMap.entries()).at(-1);
 }
 ```
 
@@ -674,25 +674,25 @@ function getLastMapEntry(map) {
 Updating an existing key does not move it to the end.
 
 ```javascript
-const map = new Map();
+const insertionOrderMap = new Map();
 
-map.set("a", 1);
-map.set("b", 2);
-map.set("c", 3);
+insertionOrderMap.set("a", 1);
+insertionOrderMap.set("b", 2);
+insertionOrderMap.set("c", 3);
 
-map.set("a", 100);
+insertionOrderMap.set("a", 100);
 
-console.log([...map.keys()]);
+console.log([...insertionOrderMap.keys()]);
 // ["a", "b", "c"]
 ```
 
 But deleting and reinserting a key moves it to the end:
 
 ```javascript
-map.delete("a");
-map.set("a", 100);
+insertionOrderMap.delete("a");
+insertionOrderMap.set("a", 100);
 
-console.log([...map.keys()]);
+console.log([...insertionOrderMap.keys()]);
 // ["b", "c", "a"]
 ```
 
@@ -703,33 +703,33 @@ JavaScript does not maintain a permanent concept of a last property.
 When you delete the current last property, the remaining properties are enumerated according to the normal ordering rules.
 
 ```javascript
-const obj = {
+const sampleObject = {
   first: 1,
   second: 2,
   third: 3,
 };
 
-delete obj.third;
+delete sampleObject.third;
 
-console.log(Object.keys(obj));
+console.log(Object.keys(sampleObject));
 // ["first", "second"]
 
-console.log(Object.keys(obj).at(-1));
+console.log(Object.keys(sampleObject).at(-1));
 // "second"
 ```
 
 ### **What if you delete a property in the middle?**
 
 ```javascript
-const obj = {
+const sampleObject = {
   first: 1,
   second: 2,
   third: 3,
 };
 
-delete obj.second;
+delete sampleObject.second;
 
-console.log(Object.keys(obj));
+console.log(Object.keys(sampleObject));
 // ["first", "third"]
 ```
 
@@ -743,31 +743,31 @@ Deleting a property:
 ### **Non-configurable property example**
 
 ```javascript
-const obj = {};
+const protectedObject = {};
 
-Object.defineProperty(obj, "name", {
+Object.defineProperty(protectedObject, "name", {
   value: "John",
   configurable: false,
 });
 
-console.log(delete obj.name);
+console.log(delete protectedObject.name);
 ```
 
 In non-strict mode, deletion returns `false`. In strict mode, attempting to delete it throws a `TypeError`.
 
 ## **Final interview revision**
 
-| Question                          | Best method                          |
-| --------------------------------- | ------------------------------------ |
-| First key/value                   | `Object.entries(obj)[0]`             |
-| Last three properties             | `Object.entries(obj).slice(-3)`      |
-| Last property without Object.keys | `for...in`                           |
-| Keys, values, entries             | `Object.keys/values/entries`         |
-| Property ordering                 | Integer-index keys, strings, symbols |
-| Last inserted numeric key         | `Map`                                |
-| Include non-enumerable strings    | `Object.getOwnPropertyNames()`       |
-| Include Symbols                   | `Reflect.ownKeys()`                  |
-| Last Map entry                    | `for...of`                           |
-| Delete last property              | `delete obj[key]`                    |
+| Question                          | Best method                             |
+| --------------------------------- | --------------------------------------- |
+| First key/value                   | `Object.entries(targetObject)[0]`       |
+| Last three properties             | `Object.entries(targetObject).slice(-3)`|
+| Last property without Object.keys | `for...in`                              |
+| Keys, values, entries             | `Object.keys/values/entries`            |
+| Property ordering                 | Integer-index keys, strings, symbols    |
+| Last inserted numeric key         | `Map`                                   |
+| Include non-enumerable strings    | `Object.getOwnPropertyNames()`          |
+| Include Symbols                   | `Reflect.ownKeys()`                     |
+| Last Map entry                    | `for...of`                              |
+| Delete last property              | `delete targetObject[propertyKey]`      |
 
 **Senior JavaScript interview takeaway:** Understand the difference between property enumeration order and actual insertion history. Ordinary objects have defined enumeration ordering, while `Map` is the better choice when insertion order is part of the requirement.

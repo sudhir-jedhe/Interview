@@ -6,78 +6,78 @@
 // Input: [“”, 0, false, undefined, NaN, null]
 // Output: []
 
-let arr = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
+let mixedValues = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
 
-function removeFalsey(arr) {
+function removeFalsyValues(values) {
   // newly created array
-  let newArr = [];
+  let truthyValues = [];
 
   // Iterate the array using the forEach loop
-  arr.forEach((k) => {
+  values.forEach((currentValue) => {
     // check for the truthy value
-    if (k) {
-      newArr.push(k);
+    if (currentValue) {
+      truthyValues.push(currentValue);
     }
   });
   // return the new array
-  return newArr;
+  return truthyValues;
 }
-console.log(removeFalsey(arr));
+console.log(removeFalsyValues(mixedValues));
 
 /************************************************************** */
 
-let arr = ["", 0, false, undefined, NaN, null];
+let falsyOnlyValues = ["", 0, false, undefined, NaN, null];
 
-function removeFalsey(arr) {
+function removeFalsyValues(values) {
   // Applying the filter method on the array
-  return arr.filter((k) => {
+  return values.filter((currentValue) => {
     // Checking if the value is truthy
-    if (k) {
-      return k;
+    if (currentValue) {
+      return currentValue;
     }
   });
 }
-console.log(removeFalsey(arr));
+console.log(removeFalsyValues(falsyOnlyValues));
 
 /**************************************** */
-let arr = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
+let mixedValues = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
 
-function removeFalsey(arr) {
+function removeFalsyValues(values) {
   // Return the first parameter of the callback function
-  return arr.filter((val) => val);
+  return values.filter((currentValue) => currentValue);
 }
 
-console.log(removeFalsey(arr));
+console.log(removeFalsyValues(mixedValues));
 
 /*****************************************************************/
-let arr = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
+let mixedValues = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
 
-function removeFalsey(arr) {
-  return arr.reduce((acc, curr) => {
-    // Check if the truthy then return concatenated value acc with curr.
-    // else return only acc.
-    if (curr) {
-      return [...acc, curr];
+function removeFalsyValues(values) {
+  return values.reduce((truthyAccumulator, currentValue) => {
+    // Check if truthy then return concatenated value truthyAccumulator with currentValue.
+    // else return only truthyAccumulator.
+    if (currentValue) {
+      return [...truthyAccumulator, currentValue];
     } else {
-      return acc;
+      return truthyAccumulator;
     }
   }, []); // Initialize with an empty array
 }
 
-console.log(removeFalsey(arr));
+console.log(removeFalsyValues(mixedValues));
 
 /************************************************* */
-let arr = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
+let mixedValues = [23, 0, "gfg", false, true, NaN, 12, "hi", undefined, [], ""];
 
-function removeFalsey(arr) {
+function removeFalsyValues(values) {
   // Create a new array
-  let output = [];
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i]) {
-      output.push(arr[i]);
+  let truthyValues = [];
+  for (let index = 0; index < values.length; index++) {
+    if (values[index]) {
+      truthyValues.push(values[index]);
     }
   }
-  return output;
+  return truthyValues;
 }
-console.log(removeFalsey(arr));
+console.log(removeFalsyValues(mixedValues));
 ```

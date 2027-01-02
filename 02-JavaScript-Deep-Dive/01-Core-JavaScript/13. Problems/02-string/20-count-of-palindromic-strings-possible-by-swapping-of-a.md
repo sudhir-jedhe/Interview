@@ -15,29 +15,30 @@
 // the above approach
 // Function to return the count of
 // possible palindromic strings
-function findNewString(s) {
-  var ans = 0;
+function countPalindromicStringsBySwapping(inputString) {
+  var palindromicSwapCount = 0;
 
   // Stores the frequencies
   // of each character
-  var freq = new Array(26).fill(0);
+  var characterFrequency = new Array(26).fill(0);
 
   // Stores the length of
   // the string
-  var n = s.length;
+  var stringLength = inputString.length;
 
-  for (let i = 0; i < n; i++) {
+  for (let charIndex = 0; charIndex < stringLength; charIndex++) {
     // Increase the number of swaps,
     // the current character make with
     // its previous occurrences
-    ans += freq[s[i].charCodeAt(0) - "a".charCodeAt(0)];
+    palindromicSwapCount +=
+      characterFrequency[inputString[charIndex].charCodeAt(0) - "a".charCodeAt(0)];
 
     // Increase frequency
-    freq[s[i].charCodeAt(0) - "a".charCodeAt(0)] += 1;
+    characterFrequency[inputString[charIndex].charCodeAt(0) - "a".charCodeAt(0)] += 1;
   }
-  return ans;
+  return palindromicSwapCount;
 }
 // Driver Code
-var s = "aaabaaa";
-document.write(findNewString(s));
+var inputString = "aaabaaa";
+document.write(countPalindromicStringsBySwapping(inputString));
 ```

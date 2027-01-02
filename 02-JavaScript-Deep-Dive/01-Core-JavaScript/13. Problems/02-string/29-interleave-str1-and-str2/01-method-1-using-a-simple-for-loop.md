@@ -3,21 +3,21 @@
 ### Method 1: Using a simple `for` loop (Clean & Readable)
 
 ```javascript
-let str1 = 'xyz';
-let str2 = 123;
+let firstInput = 'xyz';
+let secondInput = 123;
 
-const s1 = String(str1);
-const s2 = String(str2);
+const firstString = String(firstInput);
+const secondString = String(secondInput);
 
-let result = '';
-const maxLength = Math.max(s1.length, s2.length);
+let interleavedString = '';
+const maxLength = Math.max(firstString.length, secondString.length);
 
-for (let i = 0; i < maxLength; i++) {
-  if (i < s1.length) result += s1[i];
-  if (i < s2.length) result += s2[i];
+for (let charIndex = 0; charIndex < maxLength; charIndex++) {
+  if (charIndex < firstString.length) interleavedString += firstString[charIndex];
+  if (charIndex < secondString.length) interleavedString += secondString[charIndex];
 }
 
-console.log(result); // "x1y2z3"
+console.log(interleavedString); // "x1y2z3"
 
 ```
 

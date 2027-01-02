@@ -10,34 +10,34 @@ Output:
 (1 + 25 + 9) - (7 + 25 + 2) = 1
 
 
-let matrixDiff = (arr) => {
+let getDiagonalAbsoluteDifference = (matrix) => {
     //Store the sum of the diagonals
-    let d1 = 0;
-    let d2 = 0;
+    let primaryDiagonalSum = 0;
+    let secondaryDiagonalSum = 0;
   
     //Keep track of the diagonals
-    let top = 0;
-    let bottom = arr.length - 1;
+    let topRowIndex = 0;
+    let bottomRowIndex = matrix.length - 1;
   
     //Loop through the length of column 
     //and sum all the elements of the diagonals
-    for(let i = 0; i < arr[0].length; i++){
-      d1 += arr[top++][i];
-      d2 += arr[bottom--][i];
+    for(let columnIndex = 0; columnIndex < matrix[0].length; columnIndex++){
+      primaryDiagonalSum += matrix[topRowIndex++][columnIndex];
+      secondaryDiagonalSum += matrix[bottomRowIndex--][columnIndex];
     }
     
     //Return the absolute difference
-    return Math.abs(d1 - d2);
+    return Math.abs(primaryDiagonalSum - secondaryDiagonalSum);
   }
 
   Input:
-let arr = [
+let matrix = [
   [1, 2, 2],
   [4, 25, 6],
   [7, 8, 9]
 ]
 
-console.log(matrixDiff(arr));
+console.log(getDiagonalAbsoluteDifference(matrix));
 
 Output:
 1
@@ -48,8 +48,8 @@ Output:
 4, 25, 6
 7, 8, 9
 
-d1 = 1;
-d2 = 7;
+primaryDiagonalSum = 1;
+secondaryDiagonalSum = 7;
 
 /***************/
 
@@ -57,8 +57,8 @@ d2 = 7;
 4, 25, 6
 7, 8, 9
 
-d1 = 26
-d2 = 32
+primaryDiagonalSum = 26
+secondaryDiagonalSum = 32
 
 /**************/
 
@@ -66,6 +66,6 @@ d2 = 32
 4, 25, 6
 7, 8, 9
 
-d1 = 35
-d2 = 34
+primaryDiagonalSum = 35
+secondaryDiagonalSum = 34
 ```

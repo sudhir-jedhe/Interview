@@ -4,20 +4,24 @@
 // Insertion index in sorted array
 // To find the lowest insertion index of an element in a sorted array, you can use Array.prototype.findIndex() to find the appropriate index where the element should be inserted.
 
-const insertionIndex = (arr, n) => {
-  const isDescending = arr[0] > arr[arr.length - 1];
-  const index = arr.findIndex(el => (isDescending ? n >= el : n <= el));
-  return index === -1 ? arr.length : index;
+const insertionIndex = (sortedArray, targetValue) => {
+  const isDescending = sortedArray[0] > sortedArray[sortedArray.length - 1];
+  const index = sortedArray.findIndex((element) =>
+    isDescending ? targetValue >= element : targetValue <= element
+  );
+  return index === -1 ? sortedArray.length : index;
 };
 
 insertionIndex([5, 3, 2, 1], 4); // 1
 insertionIndex([30, 50], 40); // 1
 // Conversely, to find the highest insertion index of an element in a sorted array, you can use Array.prototype.findLastIndex() to find the appropriate index where the element should be inserted.
 
-const lastInsertionIndex = (arr, n) => {
-  const isDescending = arr[0] > arr[arr.length - 1];
-  const index = arr.findLastIndex(el => (isDescending ? n <= el : n >= el));
-  return index === -1 ? arr.length : index;
+const lastInsertionIndex = (sortedArray, targetValue) => {
+  const isDescending = sortedArray[0] > sortedArray[sortedArray.length - 1];
+  const index = sortedArray.findLastIndex((element) =>
+    isDescending ? targetValue <= element : targetValue >= element
+  );
+  return index === -1 ? sortedArray.length : index;
 };
 
 lastInsertionIndex([10, 20, 30, 30, 40], 30); // 3
@@ -28,11 +32,21 @@ lastInsertionIndex([10, 20, 30, 30, 40], 30); // 3
 
 // The comparator expects two elements to compare and should return 0 if they are equal, a negative number if the first element comes before the second, or a positive number if the first element comes after the second. In the case of a descending order, the order of the elements should be reversed.
 
-const insertionIndexBy = (arr, n, comparatorFn) => {
-  const index = arr.findIndex(el => comparatorFn(n, el) < 0);
-  return index === -1 ? arr.length : index;
+const insertionIndexBy = (sortedArray, targetValue, comparatorFn) => {
+  const index = sortedArray.findIndex(
+    (element) => comparatorFn(targetValue, element) < 0
+  );
+  return index === -1 ? sortedArray.length : index;
 };
 
-insertionIndexBy([{ x: 4 }, { x: 6 }], { x: 5 }, (a, b) => a.x - b.x); // 1
-insertionIndexBy([{ x: 6 }, { x: 4 }], { x: 5 }, (a, b) => b.x - a.x); // 1
+insertionIndexBy(
+  [{ x: 4 }, { x: 6 }],
+  { x: 5 },
+  (firstItem, secondItem) => firstItem.x - secondItem.x
+); // 1
+insertionIndexBy(
+  [{ x: 6 }, { x: 4 }],
+  { x: 5 },
+  (firstItem, secondItem) => secondItem.x - firstItem.x
+); // 1
 ```

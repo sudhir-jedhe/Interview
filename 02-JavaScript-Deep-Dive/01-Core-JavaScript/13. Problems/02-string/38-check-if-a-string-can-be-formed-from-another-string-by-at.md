@@ -26,31 +26,35 @@
 // X times
 
 // Function to check that all
-// characters of s1 can be
-// converted to s2 by circular
-// clockwise shift atmost X times
-function isConversionPossible(s1, s2, x) {
-  let diff = 0,
-    n;
-  n = s1.length;
+// characters of sourceText can be
+// converted to targetText by circular
+// clockwise shift atmost maxShifts times
+function canConvertByCircularShifts(sourceText, targetText, maxShifts) {
+  let shiftDistance = 0,
+    textLength;
+  textLength = sourceText.length;
 
   // Check for all characters of
   // the strings whether the
   // difference between their
   // ascii values is less than
-  // X or not
-  for (let i = 0; i < n; i++) {
+  // maxShifts or not
+  for (let charIndex = 0; charIndex < textLength; charIndex++) {
     // If both the characters
     // are same
-    if (s1[i] == s2[i]) continue;
+    if (sourceText[charIndex] == targetText[charIndex]) continue;
 
     // Calculate the difference
     // between the ASCII values
     // of the characters
-    diff = (s2[i].charCodeAt(0) - s1[i].charCodeAt(0) + 26) % 26;
+    shiftDistance =
+      (targetText[charIndex].charCodeAt(0) -
+        sourceText[charIndex].charCodeAt(0) +
+        26) %
+      26;
 
-    // If difference exceeds X
-    if (diff > x) {
+    // If difference exceeds maxShifts
+    if (shiftDistance > maxShifts) {
       document.write("NO<br>");
       return;
     }
@@ -59,12 +63,12 @@ function isConversionPossible(s1, s2, x) {
 }
 
 // Driver Code
-let s1 = "you";
-let s2 = "ara";
-let x = 6;
+let sourceString = "you";
+let targetString = "ara";
+let maxAllowedShifts = 6;
 
 // Function call
-isConversionPossible(s1, s2, x);
+canConvertByCircularShifts(sourceString, targetString, maxAllowedShifts);
 
 // This code is contributed by avanitrachhadiya2155
 ```

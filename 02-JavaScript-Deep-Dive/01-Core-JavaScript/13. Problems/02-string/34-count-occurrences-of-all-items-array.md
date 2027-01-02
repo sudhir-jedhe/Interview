@@ -1,73 +1,73 @@
 # Count occurrences of all items array
 
 ```js
-let arr = [
+let items = [
     'geeks', 2, 'geeks', 2, 'Javascript', 4,
     'Javascript', 5, 'for', 6, 'Javascript', 1,
     'for', 5, 7, 8, 'for'
 ];
  
-const counter = {};
+const itemCounts = {};
  
-arr.forEach(ele => {
-    if (counter[ele]) {
-        counter[ele] += 1;
+items.forEach((currentItem) => {
+    if (itemCounts[currentItem]) {
+        itemCounts[currentItem] += 1;
     } else {
-        counter[ele] = 1;
+        itemCounts[currentItem] = 1;
     }
 });
  
-console.log(counter)
+console.log(itemCounts)
 
 /************************************* */
 
-const arr = [
+const items = [
     'geeks', 2, 'geeks', 2, 'Javascript', 4,
     'Javascript', 5, 'for', 6, 'Javascript', 1,
     'for', 5, 7, 8, 'for'
 ];
  
-let count = arr.reduce(function (value, value2) {
+let occurrenceCounts = items.reduce(function (countsMap, currentItem) {
     return (
-        value[value2] ? ++value[value2] :(value[value2] = 1),
-        value
+        countsMap[currentItem] ? ++countsMap[currentItem] : (countsMap[currentItem] = 1),
+        countsMap
     );
 }, {});
  
-console.log(count);
+console.log(occurrenceCounts);
 
 /****************************************** */
 
 
 
-const arr = [
+const items = [
     'geeks', 2, 'geeks', 2, 'Javascript', 4,
     'Javascript', 5, 'for', 6, 'Javascript', 1,
     'for', 5, 7, 8, 'for'
 ];
  
-const itemCounter = (value, index) => {
-    return value.filter((x) => x == index).length;
+const countTargetItem = (itemsList, targetItem) => {
+    return itemsList.filter((currentItem) => currentItem == targetItem).length;
 };
  
-console.log(itemCounter(arr, 'geeks'))
+console.log(countTargetItem(items, 'geeks'))
 
 /*************************** */
-const arr = [
+const items = [
     'geeks', 2, 'geeks', 2, 'Javascript', 4,
     'Javascript', 5, 'for', 6, 'Javascript', 1,
     'for', 5, 7, 8, 'for'
 ];
  
-const count = {};
+const occurrenceCounts = {};
  
-for (let ele of arr) {
-    if (count[ele]) {
-        count[ele] += 1;
+for (let currentItem of items) {
+    if (occurrenceCounts[currentItem]) {
+        occurrenceCounts[currentItem] += 1;
     } else {
-        count[ele] = 1;
+        occurrenceCounts[currentItem] = 1;
     }
 }
  
-console.log(count);
+console.log(occurrenceCounts);
 ```

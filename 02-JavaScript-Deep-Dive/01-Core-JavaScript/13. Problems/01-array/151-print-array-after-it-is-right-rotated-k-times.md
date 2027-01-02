@@ -13,94 +13,106 @@ Output: 2 3 4 5 1
 // Javascript implementation of right rotation
 // of an array K number of times
 
-// Function to rightRotate array
-function RightRotate(a, n, k) {
+// Function to right-rotate array
+function printRightRotatedArray(numbers, arrayLength, rotationCount) {
   // If rotation is greater
   // than size of array
-  k = k % n;
+  rotationCount = rotationCount % arrayLength;
 
-  for (let i = 0; i < n; i++) {
-    if (i < k) {
+  for (let index = 0; index < arrayLength; index++) {
+    if (index < rotationCount) {
       // Printing rightmost
-      // kth elements
-      document.write(a[n + i - k] + " ");
+      // rotationCount elements
+      document.write(numbers[arrayLength + index - rotationCount] + " ");
     } else {
       // Prints array after
-      // 'k' elements
-      document.write(a[i - k] + " ");
+      // 'rotationCount' elements
+      document.write(numbers[index - rotationCount] + " ");
     }
   }
   document.write("<br>");
 }
 
 // Driver code
-let Array = [1, 2, 3, 4, 5];
-let N = Array.length;
-let K = 2;
+let inputNumbers = [1, 2, 3, 4, 5];
+let inputLength = inputNumbers.length;
+let rotationSteps = 2;
 
-RightRotate(Array, N, K);
+printRightRotatedArray(inputNumbers, inputLength, rotationSteps);
 
 // This code is contributed by gfgking.
 
 /*********************** */
 // Javascript program to rotate right an array by K times
-let arr = [1, 3, 5, 7, 9, 11];
-let n = arr.length;
-let k = 3; //No. of rotations
-k = k % n;
-let i, j;
+let values = [1, 3, 5, 7, 9, 11];
+let valuesLength = values.length;
+let rotations = 3; // No. of rotations
+rotations = rotations % valuesLength;
+let leftIndex, rightIndex;
 
-// Reverse last k numbers
-for (i = n - k, j = n - 1; i < j; i++, j--) {
-  let temp = arr[i];
-  arr[i] = arr[j];
-  arr[j] = temp;
+// Reverse last rotations numbers
+for (
+  leftIndex = valuesLength - rotations, rightIndex = valuesLength - 1;
+  leftIndex < rightIndex;
+  leftIndex++, rightIndex--
+) {
+  let swappedValue = values[leftIndex];
+  values[leftIndex] = values[rightIndex];
+  values[rightIndex] = swappedValue;
 }
 
-// Reverse the first n-k terms
-for (i = 0, j = n - k - 1; i < j; i++, j--) {
-  let temp = arr[i];
-  arr[i] = arr[j];
-  arr[j] = temp;
+// Reverse the first valuesLength - rotations terms
+for (
+  leftIndex = 0, rightIndex = valuesLength - rotations - 1;
+  leftIndex < rightIndex;
+  leftIndex++, rightIndex--
+) {
+  let swappedValue = values[leftIndex];
+  values[leftIndex] = values[rightIndex];
+  values[rightIndex] = swappedValue;
 }
 // Reverse the entire array
-for (i = 0, j = n - 1; i < j; i++, j--) {
-  let temp = arr[i];
-  arr[i] = arr[j];
-  arr[j] = temp;
+for (
+  leftIndex = 0, rightIndex = valuesLength - 1;
+  leftIndex < rightIndex;
+  leftIndex++, rightIndex--
+) {
+  let swappedValue = values[leftIndex];
+  values[leftIndex] = values[rightIndex];
+  values[rightIndex] = swappedValue;
 }
 
 // Print the rotated array
-for (let i = 0; i < n; i++) {
-  console.log(arr[i] + " ");
+for (let index = 0; index < valuesLength; index++) {
+  console.log(values[index] + " ");
 }
 
 // This code is contributed by Aman Kumar
 
 
 /*********************************************************** */
-function rotateArray(arr, n, k):
+function rotateArray(numbers, arrayLength, rotationCount):
    // Reduce the number of rotations
-   k = k % n
+   rotationCount = rotationCount % arrayLength
 
    // Reverse the first part of the array
-   reverse(arr, arr + n – k)
+   reverse(numbers, numbers + arrayLength – rotationCount)
 
    // Reverse the second part of the array
-   reverse(arr + n – k, arr + n)
+   reverse(numbers + arrayLength – rotationCount, numbers + arrayLength)
 
    // Reverse the entire array
-   reverse(arr, arr + n)
+   reverse(numbers, numbers + arrayLength)
 
 // Driver code
-arr = {1, 3, 5, 7, 9}
-n = size(arr)
-k = 2
+numbers = {1, 3, 5, 7, 9}
+arrayLength = size(numbers)
+rotationCount = 2
 
-rotateArray(arr, n, k)
+rotateArray(numbers, arrayLength, rotationCount)
 
-for i = 0 to n-1:
-   console.log(arr[i])
+for index = 0 to arrayLength-1:
+   console.log(numbers[index])
 
 // This  is contributed by  Vaibhav Saroj
 ```

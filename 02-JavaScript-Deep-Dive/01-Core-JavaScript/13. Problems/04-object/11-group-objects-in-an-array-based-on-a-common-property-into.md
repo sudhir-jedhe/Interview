@@ -19,8 +19,8 @@ let fruits = [
     fruit_color: "Green",
   },
 ];
-let filtered_fruits = fruits.filter((fruit) => fruit.fruit_color === "Red");
-console.log(filtered_fruits);
+let redFruits = fruits.filter((fruit) => fruit.fruit_color === "Red");
+console.log(redFruits);
 
 // [
 //     { fruit_name: 'Apple', fruit_color: 'Red' },
@@ -48,14 +48,15 @@ let fruits = [
   },
 ];
 
-let groupingViaCommonProperty = Object.values(
-  fruits.reduce((acc, current) => {
-    acc[current.fruit_color] = acc[current.fruit_color] ?? [];
-    acc[current.fruit_color].push(current);
-    return acc;
+let groupedFruitsByColor = Object.values(
+  fruits.reduce((colorGroups, currentFruit) => {
+    colorGroups[currentFruit.fruit_color] =
+      colorGroups[currentFruit.fruit_color] ?? [];
+    colorGroups[currentFruit.fruit_color].push(currentFruit);
+    return colorGroups;
   }, {})
 );
-console.log(groupingViaCommonProperty);
+console.log(groupedFruitsByColor);
 
 // [
 //     [
@@ -88,14 +89,14 @@ const fruits = [
   },
 ];
 
-const groupedByColor = fruits.reduce((acc, fruit) => {
-  const color = fruit.fruit_color;
-  (acc[color] = acc[color] || []).push(fruit);
-  return acc;
+const groupedByColor = fruits.reduce((colorGroups, currentFruit) => {
+  const fruitColor = currentFruit.fruit_color;
+  (colorGroups[fruitColor] = colorGroups[fruitColor] || []).push(currentFruit);
+  return colorGroups;
 }, {});
 
-const resultArray = Object.values(groupedByColor);
-console.log(resultArray);
+const groupedFruitLists = Object.values(groupedByColor);
+console.log(groupedFruitLists);
 
 /**************************************************** */
 const fruits = [
@@ -119,17 +120,17 @@ const fruits = [
 
 const groupedByColor = {};
 
-for (const fruit of fruits) {
-  const color = fruit.fruit_color;
-  if (!groupedByColor[color]) {
-    groupedByColor[color] = [fruit];
+for (const currentFruit of fruits) {
+  const fruitColor = currentFruit.fruit_color;
+  if (!groupedByColor[fruitColor]) {
+    groupedByColor[fruitColor] = [currentFruit];
   } else {
-    groupedByColor[color].push(fruit);
+    groupedByColor[fruitColor].push(currentFruit);
   }
 }
 
-const resultArray = Object.values(groupedByColor);
-console.log(resultArray);
+const groupedFruitLists = Object.values(groupedByColor);
+console.log(groupedFruitLists);
 
 /**************************************** */
 const fruits = [
@@ -153,12 +154,12 @@ const fruits = [
 
 const groupedByColor = {};
 
-fruits.forEach((fruit) => {
-  const color = fruit.fruit_color;
-  groupedByColor[color] = groupedByColor[color] || [];
-  groupedByColor[color].push(fruit);
+fruits.forEach((currentFruit) => {
+  const fruitColor = currentFruit.fruit_color;
+  groupedByColor[fruitColor] = groupedByColor[fruitColor] || [];
+  groupedByColor[fruitColor].push(currentFruit);
 });
 
-const resultArray = Object.values(groupedByColor);
-console.log(resultArray);
+const groupedFruitLists = Object.values(groupedByColor);
+console.log(groupedFruitLists);
 ```

@@ -2,48 +2,51 @@
 
 ```js
 class CustomTokenizer {
-  constructor(string, delimiters) {
-    this.string = string;
+  constructor(sourceText, delimiters) {
+    this.sourceText = sourceText;
     this.delimiters = delimiters;
-    this.position = 0;
+    this.currentPosition = 0;
   }
 
   nextToken() {
-    while (this.position < this.string.length) {
-      const currentChar = this.string[this.position];
+    while (this.currentPosition < this.sourceText.length) {
+      const currentChar = this.sourceText[this.currentPosition];
       if (this.delimiters.includes(currentChar)) {
-        this.position++;
+        this.currentPosition++;
         continue;
       }
 
-      const tokenStart = this.position;
+      const tokenStartIndex = this.currentPosition;
       while (
-        this.position < this.string.length &&
-        !this.delimiters.includes(this.string[this.position])
+        this.currentPosition < this.sourceText.length &&
+        !this.delimiters.includes(this.sourceText[this.currentPosition])
       ) {
-        this.position++;
+        this.currentPosition++;
       }
 
-      const token = this.string.substring(tokenStart, this.position);
-      return token;
+      const extractedToken = this.sourceText.substring(
+        tokenStartIndex,
+        this.currentPosition
+      );
+      return extractedToken;
     }
 
     return null;
   }
 }
 
-const string = "This is an example sentence!";
-const delimiters = [" ", ","];
+const sampleSentence = "This is an example sentence!";
+const sentenceDelimiters = [" ", ","];
 
-const tokenizer = new CustomTokenizer(string, delimiters);
+const customTokenizer = new CustomTokenizer(sampleSentence, sentenceDelimiters);
 
 while (true) {
-  const token = tokenizer.nextToken();
-  if (token === null) {
+  const nextExtractedToken = customTokenizer.nextToken();
+  if (nextExtractedToken === null) {
     break;
   }
 
-  console.log(token);
+  console.log(nextExtractedToken);
 }
 
 // This
@@ -52,27 +55,27 @@ while (true) {
 // example
 // sentence!
 
-const str = "this is some string";
-String.prototype.customSplit = (sep = "") => {
-  const res = [];
-  let temp = "";
-  for (let i = 0; i < str.length; i++) {
-    const el = str[i];
-    if (el === sep || (sep === "" && temp)) {
-      res.push(temp);
-      temp = "";
+const sampleText = "this is some string";
+String.prototype.customSplit = (separator = "") => {
+  const splitTokens = [];
+  let currentToken = "";
+  for (let charIndex = 0; charIndex < sampleText.length; charIndex++) {
+    const currentChar = sampleText[charIndex];
+    if (currentChar === separator || (separator === "" && currentToken)) {
+      splitTokens.push(currentToken);
+      currentToken = "";
     }
-    if (el !== sep) {
-      temp += el;
+    if (currentChar !== separator) {
+      currentToken += currentChar;
     }
   }
-  if (temp) {
-    res.push(temp);
-    temp = "";
+  if (currentToken) {
+    splitTokens.push(currentToken);
+    currentToken = "";
   }
-  return res;
+  return splitTokens;
 };
-console.log(str.customSplit(" "));
+console.log(sampleText.customSplit(" "));
 
 
 
@@ -84,23 +87,23 @@ class StringTokenizer {
   }
 
   // Tokenize the input string
-  tokenize(input) {
-      if (typeof input !== 'string') {
+  tokenize(inputText) {
+      if (typeof inputText !== 'string') {
           throw new TypeError('Input must be a string');
       }
 
       // Split the input string by the delimiter
-      return input.split(this.delimiter).map(token => token.trim()).filter(token => token !== '');
+      return inputText.split(this.delimiter).map(token => token.trim()).filter(token => token !== '');
   }
 }
 
 // Example usage
-const tokenizer = new StringTokenizer(','); // Create a tokenizer with a comma as the delimiter
+const commaTokenizer = new StringTokenizer(','); // Create a tokenizer with a comma as the delimiter
 
-const inputString = 'apple, banana, cherry, date,   fig,   grape';
-const tokens = tokenizer.tokenize(inputString);
+const fruitListText = 'apple, banana, cherry, date,   fig,   grape';
+const fruitTokens = commaTokenizer.tokenize(fruitListText);
 
-console.log(tokens); // Output: [ 'apple', 'banana', 'cherry', 'date', 'fig', 'grape' ]
+console.log(fruitTokens); // Output: [ 'apple', 'banana', 'cherry', 'date', 'fig', 'grape' ]
 
 
 /*********************************** */
@@ -113,44 +116,44 @@ class EnhancedStringTokenizer {
 
   // Create a regex from the delimiters
   createRegex() {
-      const escapedDelimiters = this.delimiters.map(delim => delim.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); // Escape special characters
+      const escapedDelimiters = this.delimiters.map(delimiter => delimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); // Escape special characters
       return new RegExp(`[${escapedDelimiters.join('')}]`);
   }
 
   // Tokenize the input string
-  tokenize(input) {
-      if (typeof input !== 'string') {
+  tokenize(inputText) {
+      if (typeof inputText !== 'string') {
           throw new TypeError('Input must be a string');
       }
 
-      const regex = this.createRegex();
-      return input.split(regex).map(token => token.trim()).filter(token => token !== '');
+      const delimiterRegex = this.createRegex();
+      return inputText.split(delimiterRegex).map(token => token.trim()).filter(token => token !== '');
   }
 }
 
 // Example usage
-const tokenizer = new EnhancedStringTokenizer([',', ' ']); // Create a tokenizer with comma and space as delimiters
+const enhancedTokenizer = new EnhancedStringTokenizer([',', ' ']); // Create a tokenizer with comma and space as delimiters
 
-const inputString = 'apple, banana cherry, date,   fig,   grape';
-const tokens = tokenizer.tokenize(inputString);
+const mixedDelimiterText = 'apple, banana cherry, date,   fig,   grape';
+const parsedTokens = enhancedTokenizer.tokenize(mixedDelimiterText);
 
-console.log(tokens); // Output: [ 'apple', 'banana', 'cherry', 'date', 'fig', 'grape' ]
+console.log(parsedTokens); // Output: [ 'apple', 'banana', 'cherry', 'date', 'fig', 'grape' ]
 
 
 
 /****************************** */
 
 /**
- * @param {string} str
+ * @param {string} expression
  * @return {Generator}
  */
-function* tokenize(str) {
-  let buffer = ''
+function* tokenize(expression) {
+  let tokenBuffer = ''
   
-  for (let i = 0; i < str.length; i++) {
-    const char = str[i]
+  for (let charIndex = 0; charIndex < expression.length; charIndex++) {
+    const currentChar = expression[charIndex]
     
-    switch (char) {
+    switch (currentChar) {
       case ' ':
         continue
       case '+':
@@ -159,19 +162,19 @@ function* tokenize(str) {
       case '/':
       case '(':
       case ')':
-        if (buffer != '') {
-          yield buffer
-          buffer = ''
+        if (tokenBuffer != '') {
+          yield tokenBuffer
+          tokenBuffer = ''
         }
-        yield char
+        yield currentChar
         continue
       default:
-        buffer += char
+        tokenBuffer += currentChar
     }
   }
   
-  if (buffer != '') {
-    yield buffer
+  if (tokenBuffer != '') {
+    yield tokenBuffer
   }
 }
 
@@ -179,8 +182,8 @@ function* tokenize(str) {
 /**************** */
 
 
-function* tokenize(str) {
-  let tokens = str.match(/(\d+)|[\+\-\*\/\(\)]/g)
-  for (var token of tokens) { yield token }
+function* tokenizeWithRegex(expression) {
+  const matchedTokens = expression.match(/(\d+)|[\+\-\*\/\(\)]/g)
+  for (const currentToken of matchedTokens) { yield currentToken }
 }
 ```

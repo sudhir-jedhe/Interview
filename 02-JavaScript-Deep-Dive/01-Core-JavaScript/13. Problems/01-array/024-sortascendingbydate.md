@@ -35,9 +35,9 @@ const events = [
 ## **4. Explanation of Your Code**
 
 ```javascript
-export const sortAscendingByDate = (array) => {
-  return array.sort((a, b) => {
-    return new Date(a.date) - new Date(b.date);
+export const sortAscendingByDate = (events) => {
+  return events.sort((firstEvent, secondEvent) => {
+    return new Date(firstEvent.date) - new Date(secondEvent.date);
   });
 };
 ```
@@ -47,23 +47,23 @@ Let's understand the comparator.
 **Step 1: Convert date strings into Date objects.**
 
 ```javascript
-new Date(a.date);
-new Date(b.date);
+new Date(firstEvent.date);
+new Date(secondEvent.date);
 ```
 
 **Step 2: Subtract the dates.**
 
 ```javascript
-new Date(a.date) - new Date(b.date);
+new Date(firstEvent.date) - new Date(secondEvent.date);
 ```
 
 JavaScript converts both dates into timestamps (milliseconds).
 
-| Comparator result | Meaning                    |
-| ----------------- | -------------------------- |
-| Negative          | `a` comes before `b`       |
-| Positive          | `b` comes before `a`       |
-| Zero              | Both have equal timestamps |
+| Comparator result | Meaning                                 |
+| ----------------- | --------------------------------------- |
+| Negative          | `firstEvent` comes before `secondEvent` |
+| Positive          | `secondEvent` comes before `firstEvent` |
+| Zero              | Both have equal timestamps              |
 
 **Step 3: Sort the array.**
 
@@ -76,9 +76,9 @@ JavaScript converts both dates into timestamps (milliseconds).
 Use `toSorted()`, which returns a new sorted array.
 
 ```javascript
-function sortAscendingByDate(array) {
-  return array.toSorted((a, b) => {
-    return new Date(a.date) - new Date(b.date);
+function sortAscendingByDate(events) {
+  return events.toSorted((firstEvent, secondEvent) => {
+    return new Date(firstEvent.date) - new Date(secondEvent.date);
   });
 }
 ```
@@ -86,8 +86,11 @@ function sortAscendingByDate(array) {
 Alternative for environments without `toSorted()`:
 
 ```javascript
-function sortAscendingByDate(array) {
-  return [...array].sort((a, b) => new Date(a.date) - new Date(b.date));
+function sortAscendingByDate(events) {
+  return [...events].sort(
+    (firstEvent, secondEvent) =>
+      new Date(firstEvent.date) - new Date(secondEvent.date),
+  );
 }
 ```
 
@@ -98,14 +101,14 @@ Both approaches preserve the original array order.
 If the array contains many events, avoid creating Date objects repeatedly inside the comparator.
 
 ```javascript
-function sortAscendingByDate(array) {
-  return array
-    .map((item) => ({
-      item,
-      timestamp: new Date(item.date).getTime(),
+function sortAscendingByDate(events) {
+  return events
+    .map((event) => ({
+      event,
+      timestamp: new Date(event.date).getTime(),
     }))
-    .sort((a, b) => a.timestamp - b.timestamp)
-    .map((entry) => entry.item);
+    .sort((firstEntry, secondEntry) => firstEntry.timestamp - secondEntry.timestamp)
+    .map((entry) => entry.event);
 }
 ```
 
@@ -116,8 +119,11 @@ This converts each date only once.
 Latest date first:
 
 ```javascript
-function sortDescendingByDate(array) {
-  return [...array].sort((a, b) => new Date(b.date) - new Date(a.date));
+function sortDescendingByDate(events) {
+  return [...events].sort(
+    (firstEvent, secondEvent) =>
+      new Date(secondEvent.date) - new Date(firstEvent.date),
+  );
 }
 ```
 
@@ -151,19 +157,19 @@ A comparator returning `NaN` is treated like returning zero, so invalid dates ca
 A safer implementation places invalid dates at the end:
 
 ```javascript
-function sortAscendingByDate(array) {
-  return [...array].sort((a, b) => {
-    const dateA = Date.parse(a.date);
-    const dateB = Date.parse(b.date);
+function sortAscendingByDate(events) {
+  return [...events].sort((firstEvent, secondEvent) => {
+    const firstTimestamp = Date.parse(firstEvent.date);
+    const secondTimestamp = Date.parse(secondEvent.date);
 
-    const validA = Number.isFinite(dateA);
-    const validB = Number.isFinite(dateB);
+    const isFirstValid = Number.isFinite(firstTimestamp);
+    const isSecondValid = Number.isFinite(secondTimestamp);
 
-    if (!validA && !validB) return 0;
-    if (!validA) return 1;
-    if (!validB) return -1;
+    if (!isFirstValid && !isSecondValid) return 0;
+    if (!isFirstValid) return 1;
+    if (!isSecondValid) return -1;
 
-    return dateA - dateB;
+    return firstTimestamp - secondTimestamp;
   });
 }
 ```
@@ -199,8 +205,10 @@ For ISO date strings such as:
 Lexicographical sorting also works because the format is year-month-day.
 
 ```javascript
-function sortDates(array) {
-  return [...array].sort((a, b) => a.date.localeCompare(b.date));
+function sortDates(events) {
+  return [...events].sort((firstEvent, secondEvent) =>
+    firstEvent.date.localeCompare(secondEvent.date),
+  );
 }
 ```
 
@@ -255,8 +263,8 @@ Sort events from the latest date to the earliest date.
 
 ```javascript
 function sortDescendingByDate(events) {
-  return [...events].sort((a, b) => {
-    return new Date(b.date) - new Date(a.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    return new Date(secondEvent.date) - new Date(firstEvent.date);
   });
 }
 
@@ -275,7 +283,7 @@ console.log(sortDescendingByDate(events));
 
 **Explanation:**
 
-- `new Date(b.date) - new Date(a.date)` reverses the comparison.
+- `new Date(secondEvent.date) - new Date(firstEvent.date)` reverses the comparison.
 - The spread operator prevents mutation of the original array.
 
 **Complexity:** O(n log n) time, O(n) extra space.
@@ -302,18 +310,18 @@ const events = [
 
 ```javascript
 function sortByDate(events) {
-  return [...events].sort((a, b) => {
-    const dateA = Date.parse(a.date);
-    const dateB = Date.parse(b.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    const firstTimestamp = Date.parse(firstEvent.date);
+    const secondTimestamp = Date.parse(secondEvent.date);
 
-    const validA = Number.isFinite(dateA);
-    const validB = Number.isFinite(dateB);
+    const isFirstValid = Number.isFinite(firstTimestamp);
+    const isSecondValid = Number.isFinite(secondTimestamp);
 
-    if (!validA && !validB) return 0;
-    if (!validA) return 1;
-    if (!validB) return -1;
+    if (!isFirstValid && !isSecondValid) return 0;
+    if (!isFirstValid) return 1;
+    if (!isSecondValid) return -1;
 
-    return dateA - dateB;
+    return firstTimestamp - secondTimestamp;
   });
 }
 
@@ -368,14 +376,15 @@ const events = [
 
 ```javascript
 function sortEvents(events) {
-  return [...events].sort((a, b) => {
-    const dateDifference = Date.parse(a.date) - Date.parse(b.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    const dateDifference =
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date);
 
     if (dateDifference !== 0) {
       return dateDifference;
     }
 
-    return a.name.localeCompare(b.name);
+    return firstEvent.name.localeCompare(secondEvent.name);
   });
 }
 
@@ -397,7 +406,10 @@ console.log(sortEvents(events));
 The `||` operator can also be used:
 
 ```javascript
-return Date.parse(a.date) - Date.parse(b.date) || a.name.localeCompare(b.name);
+return (
+  Date.parse(firstEvent.date) - Date.parse(secondEvent.date) ||
+  firstEvent.name.localeCompare(secondEvent.name)
+);
 ```
 
 When the dates are equal, the first comparison returns zero, so the name comparison is used.
@@ -410,7 +422,10 @@ When the dates are equal, the first comparison returns zero, so the name compari
 
 ```javascript
 function sortDates(events) {
-  return [...events].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  return [...events].sort(
+    (firstEvent, secondEvent) =>
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date),
+  );
 }
 ```
 
@@ -418,7 +433,10 @@ function sortDates(events) {
 
 ```javascript
 function sortDates(events) {
-  return events.toSorted((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  return events.toSorted(
+    (firstEvent, secondEvent) =>
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date),
+  );
 }
 ```
 
@@ -426,11 +444,11 @@ function sortDates(events) {
 
 ### **Difference**
 
-| Method            | Mutates original? |
-| ----------------- | ----------------- |
-| `sort()`          | Yes               |
-| `[...arr].sort()` | No                |
-| `toSorted()`      | No                |
+| Method               | Mutates original? |
+| -------------------- | ----------------- |
+| `sort()`             | Yes               |
+| `[...events].sort()` | No                |
+| `toSorted()`         | No                |
 
 **Important:** These methods create a new array, but the event objects themselves are still shared references. They do not deep-clone the objects.
 
@@ -454,8 +472,8 @@ const events = [
 
 ```javascript
 function sortByDateTime(events) {
-  return [...events].sort((a, b) => {
-    return Date.parse(a.date) - Date.parse(b.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    return Date.parse(firstEvent.date) - Date.parse(secondEvent.date);
   });
 }
 
@@ -514,7 +532,10 @@ const events = [
 ];
 
 function sortByTimezone(events) {
-  return [...events].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  return [...events].sort(
+    (firstEvent, secondEvent) =>
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date),
+  );
 }
 
 console.log(sortByTimezone(events));
@@ -565,7 +586,10 @@ const events = [
 
 ```javascript
 function stableDateSort(events) {
-  return [...events].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  return [...events].sort(
+    (firstEvent, secondEvent) =>
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date),
+  );
 }
 ```
 
@@ -587,13 +611,14 @@ Modern JavaScript guarantees stable sorting.
 ```javascript
 function stableDateSort(events) {
   return events
-    .map((event, index) => ({ event, index }))
-    .sort((a, b) => {
+    .map((event, originalIndex) => ({ event, originalIndex }))
+    .sort((firstEntry, secondEntry) => {
       return (
-        Date.parse(a.event.date) - Date.parse(b.event.date) || a.index - b.index
+        Date.parse(firstEntry.event.date) - Date.parse(secondEntry.event.date) ||
+        firstEntry.originalIndex - secondEntry.originalIndex
       );
     })
-    .map((item) => item.event);
+    .map((entry) => entry.event);
 }
 ```
 
@@ -622,17 +647,18 @@ const events = [
 
 ```javascript
 function sortByMonthYear(events) {
-  return [...events].sort((a, b) => {
-    const dateA = new Date(a.date);
-    const dateB = new Date(b.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    const firstDate = new Date(firstEvent.date);
+    const secondDate = new Date(secondEvent.date);
 
-    const yearDifference = dateA.getUTCFullYear() - dateB.getUTCFullYear();
+    const yearDifference =
+      firstDate.getUTCFullYear() - secondDate.getUTCFullYear();
 
     if (yearDifference !== 0) {
       return yearDifference;
     }
 
-    return dateA.getUTCMonth() - dateB.getUTCMonth();
+    return firstDate.getUTCMonth() - secondDate.getUTCMonth();
   });
 }
 
@@ -654,11 +680,11 @@ console.log(sortByMonthYear(events));
 
 ```javascript
 function sortByMonthYear(events) {
-  return [...events].sort((a, b) => {
-    const [yearA, monthA] = a.date.split("-").map(Number);
-    const [yearB, monthB] = b.date.split("-").map(Number);
+  return [...events].sort((firstEvent, secondEvent) => {
+    const [firstYear, firstMonth] = firstEvent.date.split("-").map(Number);
+    const [secondYear, secondMonth] = secondEvent.date.split("-").map(Number);
 
-    return yearA - yearB || monthA - monthB;
+    return firstYear - secondYear || firstMonth - secondMonth;
   });
 }
 ```
@@ -677,27 +703,30 @@ Convert dates to timestamps once, sort the decorated records, and extract the or
 
 ```javascript
 function sortMillionEvents(events) {
-  const indexedEvents = events.map((event, index) => ({
+  const indexedEvents = events.map((event, originalIndex) => ({
     event,
-    index,
+    originalIndex,
     timestamp: Date.parse(event.date),
   }));
 
-  indexedEvents.sort((a, b) => {
-    const validA = Number.isFinite(a.timestamp);
-    const validB = Number.isFinite(b.timestamp);
+  indexedEvents.sort((firstEntry, secondEntry) => {
+    const isFirstValid = Number.isFinite(firstEntry.timestamp);
+    const isSecondValid = Number.isFinite(secondEntry.timestamp);
 
-    if (!validA && !validB) {
-      return a.index - b.index;
+    if (!isFirstValid && !isSecondValid) {
+      return firstEntry.originalIndex - secondEntry.originalIndex;
     }
 
-    if (!validA) return 1;
-    if (!validB) return -1;
+    if (!isFirstValid) return 1;
+    if (!isSecondValid) return -1;
 
-    return a.timestamp - b.timestamp || a.index - b.index;
+    return (
+      firstEntry.timestamp - secondEntry.timestamp ||
+      firstEntry.originalIndex - secondEntry.originalIndex
+    );
   });
 
-  return indexedEvents.map((item) => item.event);
+  return indexedEvents.map((entry) => entry.event);
 }
 ```
 
@@ -745,32 +774,36 @@ function mergeSortByDate(events) {
     return events;
   }
 
-  const mid = Math.floor(events.length / 2);
+  const middleIndex = Math.floor(events.length / 2);
 
-  const left = mergeSortByDate(events.slice(0, mid));
-  const right = mergeSortByDate(events.slice(mid));
+  const leftHalf = mergeSortByDate(events.slice(0, middleIndex));
+  const rightHalf = mergeSortByDate(events.slice(middleIndex));
 
-  return merge(left, right);
+  return mergeSortedHalves(leftHalf, rightHalf);
 }
 
-function merge(left, right) {
-  const result = [];
+function mergeSortedHalves(leftEvents, rightEvents) {
+  const mergedEvents = [];
 
-  let i = 0;
-  let j = 0;
+  let leftIndex = 0;
+  let rightIndex = 0;
 
-  while (i < left.length && j < right.length) {
-    const dateA = Date.parse(left[i].date);
-    const dateB = Date.parse(right[j].date);
+  while (leftIndex < leftEvents.length && rightIndex < rightEvents.length) {
+    const leftTimestamp = Date.parse(leftEvents[leftIndex].date);
+    const rightTimestamp = Date.parse(rightEvents[rightIndex].date);
 
-    if (dateA <= dateB) {
-      result.push(left[i++]);
+    if (leftTimestamp <= rightTimestamp) {
+      mergedEvents.push(leftEvents[leftIndex++]);
     } else {
-      result.push(right[j++]);
+      mergedEvents.push(rightEvents[rightIndex++]);
     }
   }
 
-  return [...result, ...left.slice(i), ...right.slice(j)];
+  return [
+    ...mergedEvents,
+    ...leftEvents.slice(leftIndex),
+    ...rightEvents.slice(rightIndex),
+  ];
 }
 
 console.log(mergeSortByDate(events));
@@ -851,28 +884,28 @@ Events arrive one at a time. Maintain the list in ascending date order without s
 
 ```javascript
 function insertEvent(events, newEvent) {
-  const target = Date.parse(newEvent.date);
+  const targetTimestamp = Date.parse(newEvent.date);
 
-  if (!Number.isFinite(target)) {
+  if (!Number.isFinite(targetTimestamp)) {
     throw new Error("Invalid event date");
   }
 
-  let low = 0;
-  let high = events.length;
+  let lowIndex = 0;
+  let highIndex = events.length;
 
   // Upper bound: insert after existing equal dates.
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
-    const current = Date.parse(events[mid].date);
+  while (lowIndex < highIndex) {
+    const middleIndex = Math.floor((lowIndex + highIndex) / 2);
+    const currentTimestamp = Date.parse(events[middleIndex].date);
 
-    if (current <= target) {
-      low = mid + 1;
+    if (currentTimestamp <= targetTimestamp) {
+      lowIndex = middleIndex + 1;
     } else {
-      high = mid;
+      highIndex = middleIndex;
     }
   }
 
-  events.splice(low, 0, newEvent);
+  events.splice(lowIndex, 0, newEvent);
 
   return events;
 }
@@ -923,33 +956,33 @@ Sort an unsorted event array by repeatedly inserting each event into its correct
 
 ```javascript
 function binaryInsertionSort(events) {
-  const result = [];
+  const sortedEvents = [];
 
   for (const event of events) {
-    const target = Date.parse(event.date);
+    const targetTimestamp = Date.parse(event.date);
 
-    if (!Number.isFinite(target)) {
+    if (!Number.isFinite(targetTimestamp)) {
       throw new Error("Invalid event date");
     }
 
-    let low = 0;
-    let high = result.length;
+    let lowIndex = 0;
+    let highIndex = sortedEvents.length;
 
-    while (low < high) {
-      const mid = Math.floor((low + high) / 2);
-      const current = Date.parse(result[mid].date);
+    while (lowIndex < highIndex) {
+      const middleIndex = Math.floor((lowIndex + highIndex) / 2);
+      const currentTimestamp = Date.parse(sortedEvents[middleIndex].date);
 
-      if (current <= target) {
-        low = mid + 1;
+      if (currentTimestamp <= targetTimestamp) {
+        lowIndex = middleIndex + 1;
       } else {
-        high = mid;
+        highIndex = middleIndex;
       }
     }
 
-    result.splice(low, 0, event);
+    sortedEvents.splice(lowIndex, 0, event);
   }
 
-  return result;
+  return sortedEvents;
 }
 
 const events = [
@@ -999,12 +1032,12 @@ Given two arrays already sorted by date, combine them into one sorted array with
 **Input:**
 
 ```javascript
-const eventsA = [
+const firstSortedEvents = [
   { name: "A", date: "2023-01-01T09:00:00Z" },
   { name: "C", date: "2023-03-01T09:00:00Z" },
 ];
 
-const eventsB = [
+const secondSortedEvents = [
   { name: "B", date: "2023-02-01T09:00:00Z" },
   { name: "D", date: "2023-04-01T09:00:00Z" },
 ];
@@ -1013,40 +1046,40 @@ const eventsB = [
 ### **Solution: Two Pointers**
 
 ```javascript
-function mergeSortedEvents(arr1, arr2) {
-  const result = [];
+function mergeSortedEvents(firstEvents, secondEvents) {
+  const mergedEvents = [];
 
-  let i = 0;
-  let j = 0;
+  let firstIndex = 0;
+  let secondIndex = 0;
 
-  while (i < arr1.length && j < arr2.length) {
-    const dateA = Date.parse(arr1[i].date);
-    const dateB = Date.parse(arr2[j].date);
+  while (firstIndex < firstEvents.length && secondIndex < secondEvents.length) {
+    const firstTimestamp = Date.parse(firstEvents[firstIndex].date);
+    const secondTimestamp = Date.parse(secondEvents[secondIndex].date);
 
-    if (!Number.isFinite(dateA) || !Number.isFinite(dateB)) {
+    if (!Number.isFinite(firstTimestamp) || !Number.isFinite(secondTimestamp)) {
       throw new Error("Invalid event date");
     }
 
-    if (dateA <= dateB) {
-      result.push(arr1[i++]);
+    if (firstTimestamp <= secondTimestamp) {
+      mergedEvents.push(firstEvents[firstIndex++]);
     } else {
-      result.push(arr2[j++]);
+      mergedEvents.push(secondEvents[secondIndex++]);
     }
   }
 
   // Append remaining events.
-  while (i < arr1.length) {
-    result.push(arr1[i++]);
+  while (firstIndex < firstEvents.length) {
+    mergedEvents.push(firstEvents[firstIndex++]);
   }
 
-  while (j < arr2.length) {
-    result.push(arr2[j++]);
+  while (secondIndex < secondEvents.length) {
+    mergedEvents.push(secondEvents[secondIndex++]);
   }
 
-  return result;
+  return mergedEvents;
 }
 
-console.log(mergeSortedEvents(eventsA, eventsB));
+console.log(mergeSortedEvents(firstSortedEvents, secondSortedEvents));
 ```
 
 **Output:**
@@ -1062,12 +1095,12 @@ console.log(mergeSortedEvents(eventsA, eventsB));
 
 ### **How the two pointers work**
 
-| Comparison             | Action                                   |
-| ---------------------- | ---------------------------------------- |
-| A's date is earlier    | Add A and increment `i`                  |
-| B's date is earlier    | Add B and increment `j`                  |
-| Dates are equal        | Add A first and increment `i`            |
-| One array is exhausted | Append the other array's remaining items |
+| Comparison                     | Action                                           |
+| ------------------------------ | ------------------------------------------------ |
+| First event's date is earlier  | Add first event and increment `firstIndex`       |
+| Second event's date is earlier | Add second event and increment `secondIndex`     |
+| Dates are equal                | Add first event first and increment `firstIndex` |
+| One array is exhausted         | Append the other array's remaining items         |
 
 ### **Complexity**
 
@@ -1101,16 +1134,16 @@ const events = [
 
 ```javascript
 function sortByPriorityAndDate(events) {
-  return [...events].sort((a, b) => {
+  return [...events].sort((firstEvent, secondEvent) => {
     // Higher priority first.
-    const priorityDifference = b.priority - a.priority;
+    const priorityDifference = secondEvent.priority - firstEvent.priority;
 
     if (priorityDifference !== 0) {
       return priorityDifference;
     }
 
     // Earlier date first.
-    return Date.parse(a.date) - Date.parse(b.date);
+    return Date.parse(firstEvent.date) - Date.parse(secondEvent.date);
   });
 }
 
@@ -1134,8 +1167,11 @@ If priority `1` is the highest:
 
 ```javascript
 function sortByPriorityAndDate(events) {
-  return [...events].sort((a, b) => {
-    return a.priority - b.priority || Date.parse(a.date) - Date.parse(b.date);
+  return [...events].sort((firstEvent, secondEvent) => {
+    return (
+      firstEvent.priority - secondEvent.priority ||
+      Date.parse(firstEvent.date) - Date.parse(secondEvent.date)
+    );
   });
 }
 ```
@@ -1180,48 +1216,48 @@ const events = [
 ### **Solution**
 
 ```javascript
-function sortByMultipleFields(array, rules) {
-  return [...array].sort((a, b) => {
-    for (const rule of rules) {
-      const { field, direction = "asc", type = "auto" } = rule;
+function sortByMultipleFields(records, sortingRules) {
+  return [...records].sort((firstRecord, secondRecord) => {
+    for (const sortingRule of sortingRules) {
+      const { field, direction = "asc", type = "auto" } = sortingRule;
 
-      let valueA = a[field];
-      let valueB = b[field];
+      let firstValue = firstRecord[field];
+      let secondValue = secondRecord[field];
 
       // Convert date values into timestamps.
       if (type === "date") {
-        valueA = Date.parse(valueA);
-        valueB = Date.parse(valueB);
+        firstValue = Date.parse(firstValue);
+        secondValue = Date.parse(secondValue);
       }
 
       // Handle missing values consistently.
-      const missingA =
-        valueA === null ||
-        valueA === undefined ||
-        (type === "date" && !Number.isFinite(valueA));
+      const isFirstMissing =
+        firstValue === null ||
+        firstValue === undefined ||
+        (type === "date" && !Number.isFinite(firstValue));
 
-      const missingB =
-        valueB === null ||
-        valueB === undefined ||
-        (type === "date" && !Number.isFinite(valueB));
+      const isSecondMissing =
+        secondValue === null ||
+        secondValue === undefined ||
+        (type === "date" && !Number.isFinite(secondValue));
 
-      if (missingA || missingB) {
-        if (missingA && missingB) continue;
-        return missingA ? 1 : -1;
+      if (isFirstMissing || isSecondMissing) {
+        if (isFirstMissing && isSecondMissing) continue;
+        return isFirstMissing ? 1 : -1;
       }
 
-      let comparison = 0;
+      let comparisonResult = 0;
 
-      if (typeof valueA === "string" && typeof valueB === "string") {
-        comparison = valueA.localeCompare(valueB);
-      } else if (valueA < valueB) {
-        comparison = -1;
-      } else if (valueA > valueB) {
-        comparison = 1;
+      if (typeof firstValue === "string" && typeof secondValue === "string") {
+        comparisonResult = firstValue.localeCompare(secondValue);
+      } else if (firstValue < secondValue) {
+        comparisonResult = -1;
+      } else if (firstValue > secondValue) {
+        comparisonResult = 1;
       }
 
-      if (comparison !== 0) {
-        return direction === "desc" ? -comparison : comparison;
+      if (comparisonResult !== 0) {
+        return direction === "desc" ? -comparisonResult : comparisonResult;
       }
     }
 
@@ -1233,13 +1269,13 @@ function sortByMultipleFields(array, rules) {
 ### **Usage**
 
 ```javascript
-const result = sortByMultipleFields(events, [
+const sortedEvents = sortByMultipleFields(events, [
   { field: "priority", direction: "desc" },
   { field: "date", direction: "asc", type: "date" },
   { field: "name", direction: "asc" },
 ]);
 
-console.log(result);
+console.log(sortedEvents);
 ```
 
 **Output:**
@@ -1330,49 +1366,54 @@ Notice that we store `America/New_York`, not a fixed UTC offset such as `-05:00`
 The following example uses the Temporal API. Where native Temporal is unavailable, install `@js-temporal/polyfill`.
 
 ```javascript
-function generateWeeklyEvents({ startDate, localTime, timeZone, count }) {
-  const start = Temporal.PlainDate.from(startDate);
-  const time = Temporal.PlainTime.from(localTime);
+function generateWeeklyEvents({
+  startDate,
+  localTime,
+  timeZone,
+  occurrenceCount,
+}) {
+  const initialDate = Temporal.PlainDate.from(startDate);
+  const scheduledTime = Temporal.PlainTime.from(localTime);
 
-  const events = [];
+  const generatedEvents = [];
 
-  for (let i = 0; i < count; i++) {
-    const date = start.add({ days: i * 7 });
+  for (let weekOffset = 0; weekOffset < occurrenceCount; weekOffset++) {
+    const occurrenceDate = initialDate.add({ days: weekOffset * 7 });
 
     const zonedDateTime = Temporal.ZonedDateTime.from(
       {
         timeZone,
-        year: date.year,
-        month: date.month,
-        day: date.day,
-        hour: time.hour,
-        minute: time.minute,
-        second: time.second,
+        year: occurrenceDate.year,
+        month: occurrenceDate.month,
+        day: occurrenceDate.day,
+        hour: scheduledTime.hour,
+        minute: scheduledTime.minute,
+        second: scheduledTime.second,
       },
       {
         disambiguation: "compatible",
       },
     );
 
-    events.push({
-      date: date.toString(),
+    generatedEvents.push({
+      date: occurrenceDate.toString(),
       localTime,
       timeZone,
       timestamp: zonedDateTime.epochMilliseconds,
     });
   }
 
-  return events;
+  return generatedEvents;
 }
 
-const events = generateWeeklyEvents({
+const weeklyEvents = generateWeeklyEvents({
   startDate: "2027-03-07",
   localTime: "09:00",
   timeZone: "America/New_York",
-  count: 4,
+  occurrenceCount: 4,
 });
 
-console.log(events);
+console.log(weeklyEvents);
 ```
 
 The generated events retain 9:00 AM local time, even when the UTC offset changes.
@@ -1571,87 +1612,101 @@ Define the ordering:
 class PriorityQueue {
   constructor() {
     this.heap = [];
-    this.sequence = 0;
+    this.sequenceCounter = 0;
   }
 
-  compare(a, b) {
+  compare(firstTask, secondTask) {
     return (
-      b.priority - a.priority || a.time - b.time || a.sequence - b.sequence
+      secondTask.priority - firstTask.priority ||
+      firstTask.time - secondTask.time ||
+      firstTask.sequence - secondTask.sequence
     );
   }
 
   enqueue(task) {
-    const item = {
+    const queuedTask = {
       ...task,
-      sequence: this.sequence++,
+      sequence: this.sequenceCounter++,
     };
 
-    this.heap.push(item);
+    this.heap.push(queuedTask);
     this.heapifyUp(this.heap.length - 1);
   }
 
   dequeue() {
     if (this.heap.length === 0) return null;
 
-    const result = this.heap[0];
-    const last = this.heap.pop();
+    const topTask = this.heap[0];
+    const lastTask = this.heap.pop();
 
     if (this.heap.length > 0) {
-      this.heap[0] = last;
+      this.heap[0] = lastTask;
       this.heapifyDown(0);
     }
 
-    return result;
+    return topTask;
   }
 
   peek() {
     return this.heap[0] ?? null;
   }
 
-  heapifyUp(index) {
-    while (index > 0) {
-      const parent = Math.floor((index - 1) / 2);
+  heapifyUp(childIndex) {
+    let currentIndex = childIndex;
 
-      if (this.compare(this.heap[parent], this.heap[index]) <= 0) {
+    while (currentIndex > 0) {
+      const parentIndex = Math.floor((currentIndex - 1) / 2);
+
+      if (this.compare(this.heap[parentIndex], this.heap[currentIndex]) <= 0) {
         break;
       }
 
-      [this.heap[parent], this.heap[index]] = [
-        this.heap[index],
-        this.heap[parent],
+      [this.heap[parentIndex], this.heap[currentIndex]] = [
+        this.heap[currentIndex],
+        this.heap[parentIndex],
       ];
 
-      index = parent;
+      currentIndex = parentIndex;
     }
   }
 
-  heapifyDown(index) {
-    const n = this.heap.length;
+  heapifyDown(rootIndex) {
+    const heapSize = this.heap.length;
+    let currentIndex = rootIndex;
 
     while (true) {
-      let smallest = index;
-      const left = index * 2 + 1;
-      const right = index * 2 + 2;
+      let highestPriorityIndex = currentIndex;
+      const leftChildIndex = currentIndex * 2 + 1;
+      const rightChildIndex = currentIndex * 2 + 2;
 
-      if (left < n && this.compare(this.heap[left], this.heap[smallest]) < 0) {
-        smallest = left;
+      if (
+        leftChildIndex < heapSize &&
+        this.compare(
+          this.heap[leftChildIndex],
+          this.heap[highestPriorityIndex],
+        ) < 0
+      ) {
+        highestPriorityIndex = leftChildIndex;
       }
 
       if (
-        right < n &&
-        this.compare(this.heap[right], this.heap[smallest]) < 0
+        rightChildIndex < heapSize &&
+        this.compare(
+          this.heap[rightChildIndex],
+          this.heap[highestPriorityIndex],
+        ) < 0
       ) {
-        smallest = right;
+        highestPriorityIndex = rightChildIndex;
       }
 
-      if (smallest === index) break;
+      if (highestPriorityIndex === currentIndex) break;
 
-      [this.heap[index], this.heap[smallest]] = [
-        this.heap[smallest],
-        this.heap[index],
+      [this.heap[currentIndex], this.heap[highestPriorityIndex]] = [
+        this.heap[highestPriorityIndex],
+        this.heap[currentIndex],
       ];
 
-      index = smallest;
+      currentIndex = highestPriorityIndex;
     }
   }
 }
@@ -1660,27 +1715,27 @@ class PriorityQueue {
 ### **Usage**
 
 ```javascript
-const queue = new PriorityQueue();
+const taskQueue = new PriorityQueue();
 
-queue.enqueue({
+taskQueue.enqueue({
   name: "Email",
   priority: 2,
   time: 1000,
 });
 
-queue.enqueue({
+taskQueue.enqueue({
   name: "Payment",
   priority: 1,
   time: 2000,
 });
 
-queue.enqueue({
+taskQueue.enqueue({
   name: "Notification",
   priority: 3,
   time: 1500,
 });
 
-console.log(queue.dequeue());
+console.log(taskQueue.dequeue());
 ```
 
 **Output:**
@@ -1745,32 +1800,35 @@ Do not rely only on event names and dates because different events can have iden
 ### **Solution**
 
 ```javascript
-function mergeCalendarEvents(existing, incoming) {
-  const eventMap = new Map();
+function mergeCalendarEvents(existingEvents, incomingEvents) {
+  const mergedEventsByKey = new Map();
 
-  for (const event of existing) {
-    const key = `${event.source}:${event.externalId}`;
-    eventMap.set(key, event);
+  for (const existingEvent of existingEvents) {
+    const eventKey = `${existingEvent.source}:${existingEvent.externalId}`;
+    mergedEventsByKey.set(eventKey, existingEvent);
   }
 
-  for (const event of incoming) {
-    const key = `${event.source}:${event.externalId}`;
+  for (const incomingEvent of incomingEvents) {
+    const eventKey = `${incomingEvent.source}:${incomingEvent.externalId}`;
 
-    const previous = eventMap.get(key);
+    const previousEvent = mergedEventsByKey.get(eventKey);
 
-    if (!previous || new Date(event.updatedAt) > new Date(previous.updatedAt)) {
-      eventMap.set(key, event);
+    if (
+      !previousEvent ||
+      new Date(incomingEvent.updatedAt) > new Date(previousEvent.updatedAt)
+    ) {
+      mergedEventsByKey.set(eventKey, incomingEvent);
     }
   }
 
-  return [...eventMap.values()];
+  return [...mergedEventsByKey.values()];
 }
 ```
 
 ### **Example**
 
 ```javascript
-const existing = [
+const existingEvents = [
   {
     source: "google",
     externalId: "101",
@@ -1779,7 +1837,7 @@ const existing = [
   },
 ];
 
-const incoming = [
+const incomingEvents = [
   {
     source: "google",
     externalId: "101",
@@ -1794,7 +1852,7 @@ const incoming = [
   },
 ];
 
-console.log(mergeCalendarEvents(existing, incoming));
+console.log(mergeCalendarEvents(existingEvents, incomingEvents));
 ```
 
 The updated Google event replaces the older version, and the Outlook event is added.
@@ -1954,20 +2012,22 @@ npm install @js-temporal/polyfill
 ```javascript
 import { Temporal } from "@js-temporal/polyfill";
 
-function generateMonthlyEvents(startDate, count) {
-  const start = Temporal.PlainDate.from(startDate);
+function generateMonthlyEvents(startDate, occurrenceCount) {
+  const initialDate = Temporal.PlainDate.from(startDate);
 
-  const events = [];
+  const generatedDates = [];
 
-  for (let i = 0; i < count; i++) {
-    const month = start.with({ day: 1 }).add({ months: i });
+  for (let monthOffset = 0; monthOffset < occurrenceCount; monthOffset++) {
+    const targetMonth = initialDate
+      .with({ day: 1 })
+      .add({ months: monthOffset });
 
-    const day = Math.min(start.day, month.daysInMonth);
+    const clampedDay = Math.min(initialDate.day, targetMonth.daysInMonth);
 
-    events.push(month.with({ day }).toString());
+    generatedDates.push(targetMonth.with({ day: clampedDay }).toString());
   }
 
-  return events;
+  return generatedDates;
 }
 
 console.log(generateMonthlyEvents("2027-01-31", 4));
@@ -1984,7 +2044,7 @@ console.log(generateMonthlyEvents("2027-01-31", 4));
 Notice this code:
 
 ```javascript
-const month = start.with({ day: 1 }).add({ months: i });
+const targetMonth = initialDate.with({ day: 1 }).add({ months: monthOffset });
 ```
 
 It always calculates the month from the original date's month.
@@ -1996,19 +2056,23 @@ If you repeatedly add one month to the previously adjusted date, January 31 coul
 **Policy A: Skip invalid months**
 
 ```javascript
-function monthlySkip(startDate, count) {
-  const start = Temporal.PlainDate.from(startDate);
-  const results = [];
+function generateMonthlyEventsSkippingInvalid(startDate, occurrenceCount) {
+  const initialDate = Temporal.PlainDate.from(startDate);
+  const generatedDates = [];
 
-  for (let i = 0; i < count; i++) {
-    const month = start.with({ day: 1 }).add({ months: i });
+  for (let monthOffset = 0; monthOffset < occurrenceCount; monthOffset++) {
+    const targetMonth = initialDate
+      .with({ day: 1 })
+      .add({ months: monthOffset });
 
-    if (start.day <= month.daysInMonth) {
-      results.push(month.with({ day: start.day }).toString());
+    if (initialDate.day <= targetMonth.daysInMonth) {
+      generatedDates.push(
+        targetMonth.with({ day: initialDate.day }).toString(),
+      );
     }
   }
 
-  return results;
+  return generatedDates;
 }
 ```
 
@@ -2236,8 +2300,8 @@ WHERE status = 'pending';
 ### **Step 2: Create a job**
 
 ```javascript
-async function scheduleEvent(db, event) {
-  const result = await db.query(
+async function scheduleEvent(databaseClient, event) {
+  const queryResult = await databaseClient.query(
     `INSERT INTO scheduled_jobs
       (id, event_type, payload, scheduled_at)
      VALUES ($1, $2, $3, $4)
@@ -2245,7 +2309,7 @@ async function scheduleEvent(db, event) {
     [event.id, event.type, JSON.stringify(event.payload), event.scheduledAt],
   );
 
-  return result.rows[0];
+  return queryResult.rows[0];
 }
 ```
 
@@ -2410,14 +2474,17 @@ Add random jitter to prevent many workers retrying simultaneously.
 
 ```javascript
 function calculateRetryDelay(
-  attempt,
-  { baseDelay = 1000, maxDelay = 60000 } = {},
+  attemptNumber,
+  { baseDelayMs = 1000, maxDelayMs = 60000 } = {},
 ) {
-  const exponential = Math.min(maxDelay, baseDelay * 2 ** attempt);
+  const exponentialDelayMs = Math.min(
+    maxDelayMs,
+    baseDelayMs * 2 ** attemptNumber,
+  );
 
-  const jitter = Math.random() * exponential * 0.2;
+  const jitterMs = Math.random() * exponentialDelayMs * 0.2;
 
-  return Math.floor(exponential + jitter);
+  return Math.floor(exponentialDelayMs + jitterMs);
 }
 ```
 
@@ -2434,23 +2501,23 @@ Example:
 ### **Retry implementation**
 
 ```javascript
-async function processWithRetry(job, handler, maxAttempts = 5) {
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+async function processWithRetry(job, jobHandler, maxAttempts = 5) {
+  for (let attemptNumber = 0; attemptNumber < maxAttempts; attemptNumber++) {
     try {
-      return await handler(job);
+      return await jobHandler(job);
     } catch (error) {
       const isRetryable =
         error.code === "NETWORK_ERROR" ||
         error.status === 429 ||
         error.status >= 500;
 
-      if (!isRetryable || attempt === maxAttempts - 1) {
+      if (!isRetryable || attemptNumber === maxAttempts - 1) {
         throw error;
       }
 
-      const delay = calculateRetryDelay(attempt);
+      const retryDelayMs = calculateRetryDelay(attemptNumber);
 
-      await new Promise((resolve) => setTimeout(resolve, delay));
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
     }
   }
 }
@@ -2581,10 +2648,16 @@ Worker B will skip the row claimed by Worker A.
 A Redis lock can coordinate access across servers.
 
 ```javascript
-async function acquireLock(redis, jobId, token) {
-  const result = await redis.set(`job-lock:${jobId}`, token, "NX", "PX", 30000);
+async function acquireLock(redisClient, jobId, lockToken) {
+  const lockStatus = await redisClient.set(
+    `job-lock:${jobId}`,
+    lockToken,
+    "NX",
+    "PX",
+    30000,
+  );
 
-  return result === "OK";
+  return lockStatus === "OK";
 }
 ```
 
@@ -2699,8 +2772,8 @@ The query returns zero rows.
 ### **Node.js implementation**
 
 ```javascript
-async function updateEvent(db, event) {
-  const result = await db.query(
+async function updateEvent(databaseClient, event) {
+  const queryResult = await databaseClient.query(
     `UPDATE events
      SET
        name = $1,
@@ -2712,11 +2785,11 @@ async function updateEvent(db, event) {
     [event.name, event.date, event.id, event.version],
   );
 
-  if (result.rowCount === 0) {
+  if (queryResult.rowCount === 0) {
     throw new Error("Conflict: Event was modified by another user");
   }
 
-  return result.rows[0];
+  return queryResult.rows[0];
 }
 ```
 

@@ -10,37 +10,37 @@ Input : s = "()(((((()"
 Output : 4
 */
 
-function balancedSubsequence(s) { 
- const stack = []; 
- let maxmimum = 0; 
+function findLongestBalancedSubsequenceLength(parenthesesString) { 
+ const openIndexStack = []; 
+ let maxBalancedLength = 0; 
  let currentIndex = -1; 
 
- for (const char of s) { 
+ for (const currentChar of parenthesesString) { 
   currentIndex++; 
 
-  char === '(' ? stack.push(currentIndex) : 
-   char === ')' && stack.length > 0 ? ( 
-    stack.pop(), 
-    maxmimum = Math.max(maxmimum, currentIndex - 
-     (stack.length > 0 
-      ? stack[stack.length - 1] : -1)) 
+  currentChar === '(' ? openIndexStack.push(currentIndex) : 
+   currentChar === ')' && openIndexStack.length > 0 ? ( 
+    openIndexStack.pop(), 
+    maxBalancedLength = Math.max(maxBalancedLength, currentIndex - 
+     (openIndexStack.length > 0 
+      ? openIndexStack[openIndexStack.length - 1] : -1)) 
    ) : null; 
  } 
 
- return maxmimum; 
+ return maxBalancedLength; 
 } 
 
-const input = "(()())"; 
-console.log(balancedSubsequence(input));
+const inputParentheses = "(()())"; 
+console.log(findLongestBalancedSubsequenceLength(inputParentheses));
 
 
 /****************************** */
-function balancedSubsequence(s, n) { 
+function findLongestBalancedSubsequenceLength(parenthesesString, stringLength) { 
  let invalidOpenBraces = 0; 
  let invalidCloseBraces = 0; 
 
- for (let i = 0; i < n; i++) { 
-  if (s[i] == '(') { 
+ for (let charIndex = 0; charIndex < stringLength; charIndex++) { 
+  if (parenthesesString[charIndex] == '(') { 
    invalidOpenBraces++; 
   } else { 
    if (invalidOpenBraces == 0) { 
@@ -50,10 +50,10 @@ function balancedSubsequence(s, n) {
    } 
   } 
  } 
- return n - (invalidOpenBraces + invalidCloseBraces); 
+ return stringLength - (invalidOpenBraces + invalidCloseBraces); 
 } 
 
-let s = "()(((((()"; 
-let n = s.length; 
-console.log(balancedSubsequence(s, n));
+let parenthesesInput = "()(((((()"; 
+let inputLength = parenthesesInput.length; 
+console.log(findLongestBalancedSubsequenceLength(parenthesesInput, inputLength));
 ```

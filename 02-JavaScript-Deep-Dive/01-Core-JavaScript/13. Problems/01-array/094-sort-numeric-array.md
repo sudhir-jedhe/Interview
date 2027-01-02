@@ -2,73 +2,73 @@
 
 ```js
 // Declare and initialize an Array
-let marks = [12, 25, 31, 23, 75, 81, 100];
+let studentMarks = [12, 25, 31, 23, 75, 81, 100];
 
 // Print Before sorting array
 console.log("Original Array");
-console.log(marks);
+console.log(studentMarks);
 
 // Sort elements using compare method
-marks.sort(function (a, b) {
-  return a - b;
+studentMarks.sort(function (firstMark, secondMark) {
+  return firstMark - secondMark;
 });
 
 console.log("After sorting in Ascending order");
 
 // Print sorted Numeric array
-console.log(marks);
+console.log(studentMarks);
 
 /********************************************** */
 
 // Declare and initialize an Array
-let marks = [12, 25, 31, 23, 75, 81, 100];
+let descendingMarks = [12, 25, 31, 23, 75, 81, 100];
 
 // Print Before sorting array
 console.log("Original Array");
-console.log(marks);
+console.log(descendingMarks);
 
 // Sort elements using compare method
-marks.sort(function (a, b) {
-  return b - a;
+descendingMarks.sort(function (firstMark, secondMark) {
+  return secondMark - firstMark;
 });
 
 console.log("After sorting in Ascending order");
 
 // Print sorted Numeric array
-console.log(marks);
+console.log(descendingMarks);
 
 /****************************** */
 
 // Sorting function
-function Numeric_sort(ar) {
-  let i = 0,
-    j;
-  while (i < ar.length) {
-    j = i + 1;
-    while (j < ar.length) {
-      if (ar[j] < ar[i]) {
-        let temp = ar[i];
-        ar[i] = ar[j];
-        ar[j] = temp;
+function sortNumbersAscending(numbers) {
+  let outerIndex = 0,
+    innerIndex;
+  while (outerIndex < numbers.length) {
+    innerIndex = outerIndex + 1;
+    while (innerIndex < numbers.length) {
+      if (numbers[innerIndex] < numbers[outerIndex]) {
+        let swappedValue = numbers[outerIndex];
+        numbers[outerIndex] = numbers[innerIndex];
+        numbers[innerIndex] = swappedValue;
       }
-      j++;
+      innerIndex++;
     }
-    i++;
+    outerIndex++;
   }
 }
 
 // Original Array
-let arr = [1, 15, 10, 45, 27, 100];
+let unsortedNumbers = [1, 15, 10, 45, 27, 100];
 
 // Print Before sorting array
 console.log("Original Array");
-console.log(arr);
+console.log(unsortedNumbers);
 
 // Function call
-Numeric_sort(arr);
+sortNumbersAscending(unsortedNumbers);
 
 console.log("Sorted Array");
 
 // Print sorted Numeric array
-console.log(arr);
+console.log(unsortedNumbers);
 ```

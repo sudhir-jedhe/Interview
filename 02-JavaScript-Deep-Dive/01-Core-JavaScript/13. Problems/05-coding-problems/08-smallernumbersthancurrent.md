@@ -3,33 +3,33 @@
 ```js
 import { smallerNumbersThanCurrent } from "./smallerNumbersThanCurrent.js";
 
-const nums = [8, 1, 2, 2, 3];
-console.log(smallerNumbersThanCurrent(nums)); // Output: [4, 0, 1, 1, 3]
+const numbers = [8, 1, 2, 2, 3];
+console.log(smallerNumbersThanCurrent(numbers)); // Output: [4, 0, 1, 1, 3]
 
-export function smallerNumbersThanCurrent(nums) {
-  const counts = [];
+export function smallerNumbersThanCurrent(numbers) {
+  const smallerCounts = [];
 
-  for (let i = 0; i < nums.length; i++) {
-    let count = 0;
-    for (let j = 0; j < nums.length; j++) {
-      if (nums[j] < nums[i]) {
-        count++;
+  for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+    let smallerCount = 0;
+    for (let compareIndex = 0; compareIndex < numbers.length; compareIndex++) {
+      if (numbers[compareIndex] < numbers[currentIndex]) {
+        smallerCount++;
       }
     }
-    counts.push(count);
+    smallerCounts.push(smallerCount);
   }
 
-  return counts;
+  return smallerCounts;
 }
 ```
 
-// creating a function that, given an array nums, determines how many numbers in
-// the array are smaller than each element. For each element nums[i], the
-// function must count the number of valid j's such that j != i and nums[j] <
-// nums[i]. The final output should be an array of the same length, containing
+// creating a function that, given an array numbers, determines how many numbers in
+// the array are smaller than each element. For each element numbers[currentIndex], the
+// function must count the number of valid compareIndex's such that compareIndex != currentIndex and numbers[compareIndex] <
+// numbers[currentIndex]. The final output should be an array of the same length, containing
 // the counts of smaller numbers for each element.
 
-Your solution works fine, but it has a time complexity of **O(n²)** because for each element `nums[i]`, you're iterating through the entire array to count how many numbers are smaller. This results in nested loops. While this is acceptable for small arrays, it can be inefficient for large arrays.
+Your solution works fine, but it has a time complexity of **O(n²)** because for each element `numbers[currentIndex]`, you're iterating through the entire array to count how many numbers are smaller. This results in nested loops. While this is acceptable for small arrays, it can be inefficient for large arrays.
 
 We can improve the performance to **O(n log n)** using sorting and a hashmap.
 
@@ -43,49 +43,49 @@ We can improve the performance to **O(n log n)** using sorting and a hashmap.
 
 ```javascript
 // smallerNumbersThanCurrent.js
-export function smallerNumbersThanCurrent(nums) {
+export function smallerNumbersThanCurrent(numbers) {
   // Create a sorted copy of the array and store the original indices
-  const sortedNums = [...nums];
-  sortedNums.sort((a, b) => a - b);
+  const sortedNumbers = [...numbers];
+  sortedNumbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
 
   // Create a hashmap to store the number of smaller numbers for each number
-  const smallerCount = {};
+  const smallerCountByNumber = {};
 
   // Loop through the sorted array and record the count of smaller numbers
-  for (let i = 0; i < sortedNums.length; i++) {
+  for (let sortedIndex = 0; sortedIndex < sortedNumbers.length; sortedIndex++) {
     // If the number hasn't been seen before, its "smaller count" is its index in the sorted array
-    if (smallerCount[sortedNums[i]] === undefined) {
-      smallerCount[sortedNums[i]] = i;
+    if (smallerCountByNumber[sortedNumbers[sortedIndex]] === undefined) {
+      smallerCountByNumber[sortedNumbers[sortedIndex]] = sortedIndex;
     }
   }
 
   // For each number in the original array, look up the smaller count from the hashmap
-  return nums.map((num) => smallerCount[num]);
+  return numbers.map((currentNumber) => smallerCountByNumber[currentNumber]);
 }
 
 // main.js
 import { smallerNumbersThanCurrent } from "./smallerNumbersThanCurrent.js";
 
-const nums = [8, 1, 2, 2, 3];
-console.log(smallerNumbersThanCurrent(nums)); // Output: [4, 0, 1, 1, 3]
+const numbers = [8, 1, 2, 2, 3];
+console.log(smallerNumbersThanCurrent(numbers)); // Output: [4, 0, 1, 1, 3]
 ```
 
 ### **Explanation:**
 
 1. **Sorting the array**:
-   - We start by creating a sorted copy of `nums` called `sortedNums`. This helps us determine how many elements are smaller than each element in the array.
+   - We start by creating a sorted copy of `numbers` called `sortedNumbers`. This helps us determine how many elements are smaller than each element in the array.
 
 2. **Storing counts in a hashmap**:
-   - As we loop through `sortedNums`, we keep track of the index of the first occurrence of each number. This index tells us how many numbers are smaller than that number (because in a sorted array, all smaller numbers will come before the current number).
-   - We store this count in the `smallerCount` object, where the key is the number and the value is its count of smaller numbers.
+   - As we loop through `sortedNumbers`, we keep track of the index of the first occurrence of each number. This index tells us how many numbers are smaller than that number (because in a sorted array, all smaller numbers will come before the current number).
+   - We store this count in the `smallerCountByNumber` object, where the key is the number and the value is its count of smaller numbers.
 
 3. **Generating the result**:
-   - Finally, we use `nums.map()` to generate the result array by looking up the smaller number count for each element in the original array using the `smallerCount` hashmap.
+   - Finally, we use `numbers.map()` to generate the result array by looking up the smaller number count for each element in the original array using the `smallerCountByNumber` hashmap.
 
 ### **Time Complexity**
 
 - Sorting the array takes **O(n log n)** time.
-- Building the `smallerCount` hashmap and generating the result both take **O(n)** time.
+- Building the `smallerCountByNumber` hashmap and generating the result both take **O(n)** time.
   So, the overall time complexity is **O(n log n)**.
 
 ### **Test Case**
@@ -93,7 +93,7 @@ console.log(smallerNumbersThanCurrent(nums)); // Output: [4, 0, 1, 1, 3]
 For the input:
 
 ```javascript
-const nums = [8, 1, 2, 2, 3];
+const numbers = [8, 1, 2, 2, 3];
 ```
 
 **Expected Output**:

@@ -2,15 +2,15 @@
 
 ## **1. Problem Statement**
 
-Given two arrays, `arr1` and `arr2`, return the elements of `arr1` that are not present in `arr2`.
+Given two arrays, `firstArray` and `secondArray`, return the elements of `firstArray` that are not present in `secondArray`.
 
 The original arrays should remain unchanged.
 
 ## **2. Input**
 
 ```javascript
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 ```
 
 ## **3. Output**
@@ -21,10 +21,10 @@ const arr2 = [2, 4];
 
 ## **4. Explanation**
 
-- `1` is not present in `arr2`, so keep it.
-- `2` is present in `arr2`, so remove it.
-- `3` is not present in `arr2`, so keep it.
-- `4` is present in `arr2`, so remove it.
+- `1` is not present in `secondArray`, so keep it.
+- `2` is present in `secondArray`, so remove it.
+- `3` is not present in `secondArray`, so keep it.
+- `4` is present in `secondArray`, so remove it.
 
 Result: `[1, 3]`.
 
@@ -33,25 +33,25 @@ Result: `[1, 3]`.
 Your first implementation:
 
 ```javascript
-function elementsNotPresent(arr1, arr2) {
-  return arr1.filter(function (value) {
-    return this.indexOf(value) < 0;
-  }, arr2);
+function getElementsNotPresent(firstArray, secondArray) {
+  return firstArray.filter(function (currentValue) {
+    return this.indexOf(currentValue) < 0;
+  }, secondArray);
 }
 
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 
-console.log(elementsNotPresent(arr1, arr2));
+console.log(getElementsNotPresent(firstArray, secondArray));
 // [1, 3]
 ```
 
 ### **Explanation**
 
 ```javascript
-arr1.filter(function (value) {
-  return this.indexOf(value) < 0;
-}, arr2);
+firstArray.filter(function (currentValue) {
+  return this.indexOf(currentValue) < 0;
+}, secondArray);
 ```
 
 The second argument of `filter()` is `thisArg`.
@@ -59,23 +59,23 @@ The second argument of `filter()` is `thisArg`.
 Here:
 
 ```javascript
-this === arr2;
+this === secondArray;
 ```
 
 Therefore:
 
 ```javascript
-this.indexOf(value);
+this.indexOf(currentValue);
 ```
 
-searches for the current `arr1` element inside `arr2`.
+searches for the current `firstArray` element inside `secondArray`.
 
-| Current value | `arr2.indexOf(value)` | Condition | Result |
-| ------------- | --------------------- | --------- | ------ |
-| 1             | -1                    | true      | Keep   |
-| 2             | 0                     | false     | Remove |
-| 3             | -1                    | true      | Keep   |
-| 4             | 1                     | false     | Remove |
+| Current value | `secondArray.indexOf(currentValue)` | Condition | Result |
+| ------------- | ----------------------------------- | --------- | ------ |
+| 1             | -1                                  | true      | Keep   |
+| 2             | 0                                   | false     | Remove |
+| 3             | -1                                  | true      | Keep   |
+| 4             | 1                                   | false     | Remove |
 
 **Complexity:**
 
@@ -87,23 +87,23 @@ searches for the current `arr1` element inside `arr2`.
 Your second implementation:
 
 ```javascript
-function elementsNotPresent(arr1, arr2) {
-  return arr1.filter((value) => !arr2.includes(value));
+function getElementsNotPresent(firstArray, secondArray) {
+  return firstArray.filter((currentValue) => !secondArray.includes(currentValue));
 }
 
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 
-console.log(elementsNotPresent(arr1, arr2));
+console.log(getElementsNotPresent(firstArray, secondArray));
 // [1, 3]
 ```
 
 ### **Explanation**
 
-1. `filter()` iterates through `arr1`.
-2. `includes()` checks whether each value exists in `arr2`.
+1. `filter()` iterates through `firstArray`.
+2. `includes()` checks whether each value exists in `secondArray`.
 3. `!` reverses the result.
-4. Only values not found in `arr2` are retained.
+4. Only values not found in `secondArray` are retained.
 
 **Complexity:**
 
@@ -127,55 +127,55 @@ I recommend `includes()` for the simple implementation.
 For larger arrays, use a Set to improve expected lookup performance.
 
 ```javascript
-function elementsNotPresent(arr1, arr2) {
-  const lookup = new Set(arr2);
+function getElementsNotPresent(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  return arr1.filter((value) => !lookup.has(value));
+  return firstArray.filter((currentValue) => !excludedValuesSet.has(currentValue));
 }
 
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 
-console.log(elementsNotPresent(arr1, arr2));
+console.log(getElementsNotPresent(firstArray, secondArray));
 // [1, 3]
 ```
 
 ### **Explanation**
 
-1. Convert `arr2` into a Set.
-2. Iterate through `arr1`.
+1. Convert `secondArray` into a Set.
+2. Iterate through `firstArray`.
 3. Check membership using `Set.has()`.
 4. Keep values that are not present.
 
 **Complexity:**
 
-| Operation   | Complexity                 |
-| ----------- | -------------------------- |
-| Create Set  | O(m) expected              |
-| Filter arr1 | O(n) expected              |
-| Total       | O(n + m) expected          |
-| Extra space | O(n + m), including result |
+| Operation          | Complexity                 |
+| ------------------ | -------------------------- |
+| Create Set         | O(m) expected              |
+| Filter firstArray  | O(n) expected              |
+| Total              | O(n + m) expected          |
+| Extra space        | O(n + m), including result |
 
 ## **8. Important Edge Cases**
 
 ### **Case 1: Empty second array**
 
 ```javascript
-elementsNotPresent([1, 2, 3], []);
+getElementsNotPresent([1, 2, 3], []);
 // [1, 2, 3]
 ```
 
 ### **Case 2: Empty first array**
 
 ```javascript
-elementsNotPresent([], [1, 2]);
+getElementsNotPresent([], [1, 2]);
 // []
 ```
 
 ### **Case 3: Duplicate values**
 
 ```javascript
-elementsNotPresent([1, 2, 2, 3], [2]);
+getElementsNotPresent([1, 2, 2, 3], [2]);
 // [1, 3]
 ```
 
@@ -184,7 +184,7 @@ All occurrences of `2` are removed.
 ### **Case 4:&#x20;**`NaN`
 
 ```javascript
-elementsNotPresent([1, NaN, 2], [NaN]);
+getElementsNotPresent([1, NaN, 2], [NaN]);
 // [1, 2]
 ```
 
@@ -193,21 +193,21 @@ The Set and `includes()` approaches handle this correctly. The `indexOf()` appro
 ### **Case 5: Objects**
 
 ```javascript
-const arr1 = [{ id: 1 }, { id: 2 }];
-const arr2 = [{ id: 1 }];
+const firstArray = [{ id: 1 }, { id: 2 }];
+const secondArray = [{ id: 1 }];
 
-console.log(elementsNotPresent(arr1, arr2));
+console.log(getElementsNotPresent(firstArray, secondArray));
 ```
 
-A normal Set compares objects by reference, so the `{ id: 1 }` object in `arr1` is not considered equal to the different `{ id: 1 }` object in `arr2`.
+A normal Set compares objects by reference, so the `{ id: 1 }` object in `firstArray` is not considered equal to the different `{ id: 1 }` object in `secondArray`.
 
 To compare by ID:
 
 ```javascript
-function elementsNotPresent(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function getElementsNotPresent(firstArray, secondArray) {
+  const excludedIds = new Set(secondArray.map((currentItem) => currentItem.id));
 
-  return arr1.filter((item) => !ids.has(item.id));
+  return firstArray.filter((currentItem) => !excludedIds.has(currentItem.id));
 }
 ```
 
@@ -240,8 +240,8 @@ function elementsNotPresent(arr1, arr2) {
 We will use these two arrays throughout:
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 2];
-const arr2 = [2, 4, 6];
+const firstArray = [1, 2, 3, 4, 5, 2];
+const secondArray = [2, 4, 6];
 ```
 
 Before implementing the solutions, understand these three operations:
@@ -254,16 +254,16 @@ Before implementing the solutions, understand these three operations:
 
 ## **1. Return elements present in both arrays (intersection)**
 
-**Problem statement:** Return elements from `arr1` that also exist in `arr2`.
+**Problem statement:** Return elements from `firstArray` that also exist in `secondArray`.
 
 ### **Approach A:&#x20;**`filter()`**&#x20;+&#x20;**`includes()`
 
 ```javascript
-function intersection(arr1, arr2) {
-  return arr1.filter((value) => arr2.includes(value));
+function getIntersection(firstArray, secondArray) {
+  return firstArray.filter((currentValue) => secondArray.includes(currentValue));
 }
 
-console.log(intersection([1, 2, 3, 4, 5], [2, 4, 6]));
+console.log(getIntersection([1, 2, 3, 4, 5], [2, 4, 6]));
 
 // [2, 4]
 ```
@@ -274,13 +274,13 @@ console.log(intersection([1, 2, 3, 4, 5], [2, 4, 6]));
 ### **Approach B:&#x20;**`filter()`**&#x20;+&#x20;**`Set`
 
 ```javascript
-function intersection(arr1, arr2) {
-  const lookup = new Set(arr2);
+function getIntersection(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
 
-  return arr1.filter((value) => lookup.has(value));
+  return firstArray.filter((currentValue) => secondArraySet.has(currentValue));
 }
 
-console.log(intersection([1, 2, 3, 4, 5], [2, 4, 6]));
+console.log(getIntersection([1, 2, 3, 4, 5], [2, 4, 6]));
 
 // [2, 4]
 ```
@@ -288,10 +288,10 @@ console.log(intersection([1, 2, 3, 4, 5], [2, 4, 6]));
 - Expected time: O(n + m).
 - Space: O(n + m), including the Set and result.
 
-**Important:** If `arr1` contains duplicates, this approach preserves them.
+**Important:** If `firstArray` contains duplicates, this approach preserves them.
 
 ```javascript
-intersection([1, 2, 2, 3], [2]);
+getIntersection([1, 2, 2, 3], [2]);
 // [2, 2]
 ```
 
@@ -302,8 +302,8 @@ intersection([1, 2, 2, 3], [2]);
 Input:
 
 ```javascript
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4, 5, 6];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4, 5, 6];
 ```
 
 Output:
@@ -315,28 +315,28 @@ Output:
 ### **Approach: Two Sets**
 
 ```javascript
-function symmetricDifference(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const set2 = new Set(arr2);
+function getSymmetricDifference(firstArray, secondArray) {
+  const firstSet = new Set(firstArray);
+  const secondSet = new Set(secondArray);
 
-  const result = [];
+  const symmetricDifferenceValues = [];
 
-  for (const value of set1) {
-    if (!set2.has(value)) {
-      result.push(value);
+  for (const currentValue of firstSet) {
+    if (!secondSet.has(currentValue)) {
+      symmetricDifferenceValues.push(currentValue);
     }
   }
 
-  for (const value of set2) {
-    if (!set1.has(value)) {
-      result.push(value);
+  for (const currentValue of secondSet) {
+    if (!firstSet.has(currentValue)) {
+      symmetricDifferenceValues.push(currentValue);
     }
   }
 
-  return result;
+  return symmetricDifferenceValues;
 }
 
-console.log(symmetricDifference([1, 2, 3, 4], [2, 4, 5, 6]));
+console.log(getSymmetricDifference([1, 2, 3, 4], [2, 4, 5, 6]));
 
 // [1, 3, 5, 6]
 ```
@@ -360,15 +360,17 @@ This implementation removes duplicates because Sets store unique values.
 Use `Set` to remove duplicate primitive values.
 
 ```javascript
-function uniqueDifference(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function getUniqueDifference(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  const result = arr1.filter((value) => !removeSet.has(value));
+  const filteredValues = firstArray.filter(
+    (currentValue) => !excludedValuesSet.has(currentValue),
+  );
 
-  return [...new Set(result)];
+  return [...new Set(filteredValues)];
 }
 
-console.log(uniqueDifference([1, 2, 2, 3, 3, 4], [2]));
+console.log(getUniqueDifference([1, 2, 2, 3, 3, 4], [2]));
 
 // [1, 3, 4]
 ```
@@ -376,26 +378,26 @@ console.log(uniqueDifference([1, 2, 2, 3, 3, 4], [2]));
 ### **Alternative: Use Set directly**
 
 ```javascript
-function uniqueDifference(arr1, arr2) {
-  const removeSet = new Set(arr2);
-  const result = new Set();
+function getUniqueDifference(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
+  const uniqueRemainingValues = new Set();
 
-  for (const value of arr1) {
-    if (!removeSet.has(value)) {
-      result.add(value);
+  for (const currentValue of firstArray) {
+    if (!excludedValuesSet.has(currentValue)) {
+      uniqueRemainingValues.add(currentValue);
     }
   }
 
-  return [...result];
+  return [...uniqueRemainingValues];
 }
 ```
 
 **Important:** Set removes duplicate primitive values, but objects are compared by reference.
 
 ```javascript
-const result = new Set([{ id: 1 }, { id: 1 }]);
+const objectSet = new Set([{ id: 1 }, { id: 1 }]);
 
-console.log(result.size); // 2
+console.log(objectSet.size); // 2
 ```
 
 These are two different object references.
@@ -407,13 +409,13 @@ When objects have different references but the same ID, compare their IDs instea
 **Input:**
 
 ```javascript
-const arr1 = [
+const firstArray = [
   { id: 1, name: "Alex" },
   { id: 2, name: "Sam" },
   { id: 3, name: "John" },
 ];
 
-const arr2 = [{ id: 2, name: "Sam" }];
+const secondArray = [{ id: 2, name: "Sam" }];
 ```
 
 **Output:**
@@ -428,35 +430,41 @@ const arr2 = [{ id: 2, name: "Sam" }];
 ### **Solution: Set of IDs**
 
 ```javascript
-function differenceById(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function getDifferenceById(firstArray, secondArray) {
+  const excludedIds = new Set(secondArray.map((currentItem) => currentItem.id));
 
-  return arr1.filter((item) => !ids.has(item.id));
+  return firstArray.filter((currentItem) => !excludedIds.has(currentItem.id));
 }
 
-console.log(differenceById(arr1, arr2));
+console.log(getDifferenceById(firstArray, secondArray));
 ```
 
 ### **Intersection by ID**
 
 ```javascript
-function intersectionById(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function getIntersectionById(firstArray, secondArray) {
+  const secondArrayIds = new Set(
+    secondArray.map((currentItem) => currentItem.id),
+  );
 
-  return arr1.filter((item) => ids.has(item.id));
+  return firstArray.filter((currentItem) => secondArrayIds.has(currentItem.id));
 }
 ```
 
 ### **Symmetric difference by ID**
 
 ```javascript
-function symmetricDifferenceById(arr1, arr2) {
-  const ids1 = new Set(arr1.map((item) => item.id));
-  const ids2 = new Set(arr2.map((item) => item.id));
+function getSymmetricDifferenceById(firstArray, secondArray) {
+  const firstArrayIds = new Set(
+    firstArray.map((currentItem) => currentItem.id),
+  );
+  const secondArrayIds = new Set(
+    secondArray.map((currentItem) => currentItem.id),
+  );
 
   return [
-    ...arr1.filter((item) => !ids2.has(item.id)),
-    ...arr2.filter((item) => !ids1.has(item.id)),
+    ...firstArray.filter((currentItem) => !secondArrayIds.has(currentItem.id)),
+    ...secondArray.filter((currentItem) => !firstArrayIds.has(currentItem.id)),
   ];
 }
 ```
@@ -470,36 +478,36 @@ Note that symmetric difference by ID treats objects with the same ID as equal, e
 The `filter()` approach naturally creates a new result array.
 
 ```javascript
-function difference(arr1, arr2) {
-  const lookup = new Set(arr2);
+function getArrayDifference(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  return arr1.filter((value) => !lookup.has(value));
+  return firstArray.filter((currentValue) => !excludedValuesSet.has(currentValue));
 }
 
-const arr1 = [1, 2, 3, 4];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4];
+const secondArray = [2, 4];
 
-const result = difference(arr1, arr2);
+const differenceValues = getArrayDifference(firstArray, secondArray);
 
-console.log(result); // [1, 3]
-console.log(arr1); // [1, 2, 3, 4]
-console.log(arr2); // [2, 4]
+console.log(differenceValues); // [1, 3]
+console.log(firstArray); // [1, 2, 3, 4]
+console.log(secondArray); // [2, 4]
 ```
 
 ### **Verify that the inputs are unchanged**
 
 ```javascript
-const arr1 = [1, 2, 3];
-const arr2 = [2];
+const firstArray = [1, 2, 3];
+const secondArray = [2];
 
-const copy1 = [...arr1];
-const copy2 = [...arr2];
+const firstArrayCopy = [...firstArray];
+const secondArrayCopy = [...secondArray];
 
-difference(arr1, arr2);
+getArrayDifference(firstArray, secondArray);
 
-console.log(JSON.stringify(arr1) === JSON.stringify(copy1)); // true
+console.log(JSON.stringify(firstArray) === JSON.stringify(firstArrayCopy)); // true
 
-console.log(JSON.stringify(arr2) === JSON.stringify(copy2)); // true
+console.log(JSON.stringify(secondArray) === JSON.stringify(secondArrayCopy)); // true
 ```
 
 For nested objects, spreading an array creates only a shallow copy. However, this implementation does not mutate the objects themselves.
@@ -511,40 +519,40 @@ For nested objects, spreading an array creates only a shallow copy. However, thi
 
 ## **6. Implement in-place using two pointers**
 
-**Problem statement:** Remove every value from `arr1` that exists in `arr2`, modifying `arr1` while preserving the order of retained values.
+**Problem statement:** Remove every value from `firstArray` that exists in `secondArray`, modifying `firstArray` while preserving the order of retained values.
 
 ### **Solution**
 
 ```javascript
-function differenceInPlace(arr1, arr2) {
-  const lookup = new Set(arr2);
+function removeElementsInPlace(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  let write = 0;
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr1.length; read++) {
-    if (!lookup.has(arr1[read])) {
-      arr1[write] = arr1[read];
-      write++;
+  for (let readIndex = 0; readIndex < firstArray.length; readIndex++) {
+    if (!excludedValuesSet.has(firstArray[readIndex])) {
+      firstArray[writeIndex] = firstArray[readIndex];
+      writeIndex++;
     }
   }
 
-  arr1.length = write;
+  firstArray.length = writeIndex;
 
-  return arr1;
+  return firstArray;
 }
 
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4, 5];
+const secondArray = [2, 4];
 
-console.log(differenceInPlace(arr1, arr2));
+console.log(removeElementsInPlace(firstArray, secondArray));
 // [1, 3, 5]
 ```
 
 ### **How the pointers work**
 
-- `read`: examines each original element.
-- `write`: tracks the next position for a retained element.
-- When a value should be kept, copy it to `arr1[write]`.
+- `readIndex`: examines each original element.
+- `writeIndex`: tracks the next position for a retained element.
+- When a value should be kept, copy it to `firstArray[writeIndex]`.
 - Finally, truncate the unused portion.
 
 Example:
@@ -576,13 +584,13 @@ This is an important interview distinction.
 Set difference removes every occurrence of a value if that value exists in the second array.
 
 ```javascript
-function setDifference(arr1, arr2) {
-  const lookup = new Set(arr2);
+function getSetDifference(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  return arr1.filter((value) => !lookup.has(value));
+  return firstArray.filter((currentValue) => !excludedValuesSet.has(currentValue));
 }
 
-console.log(setDifference([1, 2, 2, 2, 3], [2]));
+console.log(getSetDifference([1, 2, 2, 2, 3], [2]));
 
 // [1, 3]
 ```
@@ -594,29 +602,32 @@ All occurrences of `2` are removed.
 Multiset difference considers duplicate counts.
 
 ```javascript
-function multisetDifference(arr1, arr2) {
-  const counts = new Map();
+function getMultisetDifference(firstArray, secondArray) {
+  const excludedValueCounts = new Map();
 
-  for (const value of arr2) {
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+  for (const currentValue of secondArray) {
+    excludedValueCounts.set(
+      currentValue,
+      (excludedValueCounts.get(currentValue) ?? 0) + 1,
+    );
   }
 
-  const result = [];
+  const remainingValues = [];
 
-  for (const value of arr1) {
-    const count = counts.get(value) ?? 0;
+  for (const currentValue of firstArray) {
+    const remainingCount = excludedValueCounts.get(currentValue) ?? 0;
 
-    if (count > 0) {
-      counts.set(value, count - 1);
+    if (remainingCount > 0) {
+      excludedValueCounts.set(currentValue, remainingCount - 1);
     } else {
-      result.push(value);
+      remainingValues.push(currentValue);
     }
   }
 
-  return result;
+  return remainingValues;
 }
 
-console.log(multisetDifference([1, 2, 2, 2, 3], [2]));
+console.log(getMultisetDifference([1, 2, 2, 2, 3], [2]));
 
 // [1, 2, 2, 3]
 ```
@@ -643,10 +654,10 @@ Suppose an inventory contains five products with ID `101`, and a removal request
 A sparse array contains empty slots.
 
 ```javascript
-const arr = [1, , 3];
+const sparseArray = [1, , 3];
 
-console.log(arr.length); // 3
-console.log(1 in arr); // false
+console.log(sparseArray.length); // 3
+console.log(1 in sparseArray); // false
 ```
 
 An empty slot is not the same as an explicit `undefined`.
@@ -654,15 +665,15 @@ An empty slot is not the same as an explicit `undefined`.
 ### **Compare the methods**
 
 ```javascript
-const arr = [1, , 3];
+const sparseArray = [1, , 3];
 
-console.log(arr.filter(() => true));
+console.log(sparseArray.filter(() => true));
 // [1, 3]
 
-console.log(arr.includes(undefined));
+console.log(sparseArray.includes(undefined));
 // true
 
-console.log(arr.indexOf(undefined));
+console.log(sparseArray.indexOf(undefined));
 // -1
 ```
 
@@ -681,10 +692,12 @@ console.log(arr.indexOf(undefined));
 ### **Interview edge case**
 
 ```javascript
-const arr1 = [1, , 3];
-const arr2 = [undefined];
+const firstSparseArray = [1, , 3];
+const secondArray = [undefined];
 
-console.log(arr1.filter((value) => !arr2.includes(value)));
+console.log(
+  firstSparseArray.filter((currentValue) => !secondArray.includes(currentValue)),
+);
 
 // [1, 3]
 ```
@@ -707,16 +720,21 @@ To compare strings without considering case, normalize them first.
 ### **Approach A:&#x20;**`toLowerCase()`**&#x20;+ Set**
 
 ```javascript
-function differenceIgnoreCase(arr1, arr2) {
-  const lookup = new Set(arr2.map((value) => value.toLowerCase()));
+function getCaseInsensitiveDifference(sourceStrings, excludedStrings) {
+  const normalizedExcludedStrings = new Set(
+    excludedStrings.map((currentString) => currentString.toLowerCase()),
+  );
 
-  return arr1.filter((value) => !lookup.has(value.toLowerCase()));
+  return sourceStrings.filter(
+    (currentString) =>
+      !normalizedExcludedStrings.has(currentString.toLowerCase()),
+  );
 }
 
-const arr1 = ["Apple", "Banana", "Orange"];
-const arr2 = ["apple", "ORANGE"];
+const sourceStrings = ["Apple", "Banana", "Orange"];
+const excludedStrings = ["apple", "ORANGE"];
 
-console.log(differenceIgnoreCase(arr1, arr2));
+console.log(getCaseInsensitiveDifference(sourceStrings, excludedStrings));
 
 // ["Banana"]
 ```
@@ -726,13 +744,14 @@ This preserves the original casing of retained values.
 ### **Approach B:&#x20;**`localeCompare()`
 
 ```javascript
-function differenceIgnoreCase(arr1, arr2) {
-  return arr1.filter(
-    (value) =>
-      !arr2.some(
-        (other) =>
-          value.localeCompare(other, undefined, { sensitivity: "accent" }) ===
-          0,
+function getCaseInsensitiveDifference(sourceStrings, excludedStrings) {
+  return sourceStrings.filter(
+    (currentString) =>
+      !excludedStrings.some(
+        (excludedString) =>
+          currentString.localeCompare(excludedString, undefined, {
+            sensitivity: "accent",
+          }) === 0,
       ),
   );
 }
@@ -761,12 +780,12 @@ A generator produces values one at a time using `yield`.
 ### **Implementation**
 
 ```javascript
-function* differenceGenerator(arr1, arr2) {
-  const lookup = new Set(arr2);
+function* createDifferenceGenerator(firstArray, secondArray) {
+  const excludedValuesSet = new Set(secondArray);
 
-  for (const value of arr1) {
-    if (!lookup.has(value)) {
-      yield value;
+  for (const currentValue of firstArray) {
+    if (!excludedValuesSet.has(currentValue)) {
+      yield currentValue;
     }
   }
 }
@@ -775,22 +794,25 @@ function* differenceGenerator(arr1, arr2) {
 ### **Usage**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 6];
-const arr2 = [2, 4];
+const firstArray = [1, 2, 3, 4, 5, 6];
+const secondArray = [2, 4];
 
-const result = differenceGenerator(arr1, arr2);
+const differenceIterator = createDifferenceGenerator(firstArray, secondArray);
 
-console.log([...result]);
+console.log([...differenceIterator]);
 // [1, 3, 5, 6]
 ```
 
 ### **Process values one at a time**
 
 ```javascript
-const result = differenceGenerator([1, 2, 3, 4, 5, 6], [2, 4]);
+const differenceIterator = createDifferenceGenerator(
+  [1, 2, 3, 4, 5, 6],
+  [2, 4],
+);
 
-for (const value of result) {
-  console.log(value);
+for (const currentValue of differenceIterator) {
+  console.log(currentValue);
 }
 ```
 
@@ -806,12 +828,15 @@ Output:
 ### **Stop processing early**
 
 ```javascript
-const result = differenceGenerator([1, 2, 3, 4, 5, 6], [2, 4]);
+const differenceIterator = createDifferenceGenerator(
+  [1, 2, 3, 4, 5, 6],
+  [2, 4],
+);
 
-for (const value of result) {
-  console.log(value);
+for (const currentValue of differenceIterator) {
+  console.log(currentValue);
 
-  if (value === 3) {
+  if (currentValue === 3) {
     break;
   }
 }
@@ -831,12 +856,12 @@ The generator stops when the consumer stops requesting values.
 We can make the function work with arrays, Sets, and other iterables:
 
 ```javascript
-function* differenceGenerator(source, exclusions) {
-  const lookup = new Set(exclusions);
+function* createDifferenceGenerator(sourceIterable, excludedIterable) {
+  const excludedValuesSet = new Set(excludedIterable);
 
-  for (const value of source) {
-    if (!lookup.has(value)) {
-      yield value;
+  for (const currentValue of sourceIterable) {
+    if (!excludedValuesSet.has(currentValue)) {
+      yield currentValue;
     }
   }
 }
@@ -845,10 +870,10 @@ function* differenceGenerator(source, exclusions) {
 Example:
 
 ```javascript
-const source = new Set([1, 2, 3, 4, 5]);
-const exclusions = new Set([2, 4]);
+const sourceIterable = new Set([1, 2, 3, 4, 5]);
+const excludedIterable = new Set([2, 4]);
 
-console.log([...differenceGenerator(source, exclusions)]);
+console.log([...createDifferenceGenerator(sourceIterable, excludedIterable)]);
 
 // [1, 3, 5]
 ```
@@ -862,7 +887,7 @@ console.log([...differenceGenerator(source, exclusions)]);
 | Result array memory | O(1) additional   |
 | Output              | Lazy              |
 
-The generator avoids allocating a complete result array, but it still stores `arr2` in a Set.
+The generator avoids allocating a complete result array, but it still stores `secondArray` in a Set.
 
 **Important for extremely large datasets:** If both inputs cannot fit in memory, a generator alone is insufficient. You need a streaming or external-storage strategy, such as database indexing, partitioned processing, or external sorting. Exact membership requires access to an exact lookup structure.
 

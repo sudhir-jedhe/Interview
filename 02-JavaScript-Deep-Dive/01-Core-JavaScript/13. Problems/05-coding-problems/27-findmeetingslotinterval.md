@@ -27,27 +27,29 @@
 * @return {Interval[]}
  */
 function findMeetingSlots(schedules) {
-  let times = schedules.flat();
+  const busyIntervals = schedules.flat();
 
-  times.sort((a, b) => a[0] - b[0]);
+  busyIntervals.sort(
+    (firstInterval, secondInterval) => firstInterval[0] - secondInterval[0],
+  );
 
-  let result = [];
+  const availableSlots = [];
 
-  let prevEnd = 0;
-  times.forEach((t) => {
-    let [start, end] = t;
-    if (prevEnd < start) {
-      result.push([prevEnd, start]);
+  let previousEndTime = 0;
+  busyIntervals.forEach((currentInterval) => {
+    const [startTime, endTime] = currentInterval;
+    if (previousEndTime < startTime) {
+      availableSlots.push([previousEndTime, startTime]);
     }
 
-    prevEnd = Math.max(end, prevEnd);
+    previousEndTime = Math.max(endTime, previousEndTime);
   });
 
-  if (prevEnd !== 24) {
-    result.push([prevEnd, 24]);
+  if (previousEndTime !== 24) {
+    availableSlots.push([previousEndTime, 24]);
   }
 
-  return result;
+  return availableSlots;
 }
 
 /*********************************************** */
@@ -60,30 +62,35 @@ function findMeetingSlots(schedules) {
 * @return {Interval[]}
  */
 function findMeetingSlots(schedules) {
-  const busy = new Array(25).fill(0);
-  for (const schedule of schedules) {
-    for (const [start, end] of schedule) {
-      busy[start]++;
-      busy[end]--;
+  const busyDeltaByHour = new Array(25).fill(0);
+  for (const memberSchedule of schedules) {
+    for (const [startHour, endHour] of memberSchedule) {
+      busyDeltaByHour[startHour]++;
+      busyDeltaByHour[endHour]--;
     }
   }
 
-  const ans = [];
-  let prev = null;
-  let curBusy = 0;
-  for (let i = 0; i <= 24; i++) {
-    if (curBusy === 0 && busy[i]) {
-      if (prev !== null) {
-        ans.push([prev, i]);
-        prev = null;
+  const availableSlots = [];
+  let freeSlotStartHour = null;
+  let activeBusyCount = 0;
+  for (let currentHour = 0; currentHour <= 24; currentHour++) {
+    if (activeBusyCount === 0 && busyDeltaByHour[currentHour]) {
+      if (freeSlotStartHour !== null) {
+        availableSlots.push([freeSlotStartHour, currentHour]);
+        freeSlotStartHour = null;
       }
-    } else if (prev === null && curBusy + busy[i] === 0) {
-      prev = i;
+    } else if (
+      freeSlotStartHour === null &&
+      activeBusyCount + busyDeltaByHour[currentHour] === 0
+    ) {
+      freeSlotStartHour = currentHour;
     }
-    curBusy += busy[i];
+    activeBusyCount += busyDeltaByHour[currentHour];
   }
-  if (prev !== null && prev < 24) ans.push([prev, 24]);
-  return ans;
+  if (freeSlotStartHour !== null && freeSlotStartHour < 24) {
+    availableSlots.push([freeSlotStartHour, 24]);
+  }
+  return availableSlots;
 }
 
 /***************************************** */
@@ -97,39 +104,39 @@ function findMeetingSlots(schedules) {
  */
 function findMeetingSlots(schedules) {
   // Combine all blocked time intervals
-  let combinedSchedule = schedules.flat();
+  const combinedSchedule = schedules.flat();
 
   // Sort schedule by start times
-  combinedSchedule.sort((a, b) => {
-    return a[0] - b[0];
+  combinedSchedule.sort((firstInterval, secondInterval) => {
+    return firstInterval[0] - secondInterval[0];
   });
 
   console.log(combinedSchedule);
 
   // Push in gaps
-  let result = [];
-  let time = 0; // The beginning of the next "free time" block
+  const availableSlots = [];
+  let freeStartTime = 0; // The beginning of the next "free time" block
 
-  for (let event of combinedSchedule) {
-    let start = event[0];
-    let end = event[1];
+  for (const busyInterval of combinedSchedule) {
+    const startTime = busyInterval[0];
+    const endTime = busyInterval[1];
 
-    if (start > time) {
+    if (startTime > freeStartTime) {
       // Starting a new meeting, free time is over... :(
-      result.push([time, start]);
+      availableSlots.push([freeStartTime, startTime]);
     } // No need if meeting starts during our current one
 
-    if (end > time) {
-      time = end; // Free time now starts at the end of the meeting
+    if (endTime > freeStartTime) {
+      freeStartTime = endTime; // Free time now starts at the end of the meeting
     } // No need if our current meeting goes longer than this one's end
   }
 
-  if (time < 24) {
+  if (freeStartTime < 24) {
     // End at 24 hrs
-    result.push([time, 24]);
+    availableSlots.push([freeStartTime, 24]);
   }
 
-  return result;
+  return availableSlots;
 }
 
 **********************
@@ -188,26 +195,28 @@ This is the easiest approach to understand and explain in interviews.
 
 ```javascript
 function findMeetingSlots(schedules) {
-  const busy = schedules.flat();
+  const busyIntervals = schedules.flat();
 
-  busy.sort((a, b) => a[0] - b[0]);
+  busyIntervals.sort(
+    (firstInterval, secondInterval) => firstInterval[0] - secondInterval[0],
+  );
 
-  const result = [];
-  let prevEnd = 0;
+  const availableSlots = [];
+  let previousEndTime = 0;
 
-  for (const [start, end] of busy) {
-    if (start > prevEnd) {
-      result.push([prevEnd, start]);
+  for (const [startTime, endTime] of busyIntervals) {
+    if (startTime > previousEndTime) {
+      availableSlots.push([previousEndTime, startTime]);
     }
 
-    prevEnd = Math.max(prevEnd, end);
+    previousEndTime = Math.max(previousEndTime, endTime);
   }
 
-  if (prevEnd < 24) {
-    result.push([prevEnd, 24]);
+  if (previousEndTime < 24) {
+    availableSlots.push([previousEndTime, 24]);
   }
 
-  return result;
+  return availableSlots;
 }
 ```
 
@@ -266,7 +275,7 @@ Consider overlapping intervals:
 If you simply assign:
 
 ```javascript
-prevEnd = end;
+previousEndTime = endTime;
 ```
 
 The previous end could incorrectly move backwards from 15 to 12.
@@ -274,7 +283,7 @@ The previous end could incorrectly move backwards from 15 to 12.
 Instead:
 
 ```javascript
-prevEnd = Math.max(prevEnd, end);
+previousEndTime = Math.max(previousEndTime, endTime);
 ```
 
 This guarantees that we always track the end of the merged busy interval.
@@ -308,11 +317,11 @@ const schedules = [
 Difference array updates:
 
 ```javascript
-busy[8]++;  // First member starts being busy
-busy[10]--; // First member becomes free
+busyDeltaByHour[8]++;  // First member starts being busy
+busyDeltaByHour[10]--; // First member becomes free
 
-busy[9]++;  // Second member starts being busy
-busy[12]--; // Second member becomes free
+busyDeltaByHour[9]++;  // Second member starts being busy
+busyDeltaByHour[12]--; // Second member becomes free
 ```
 
 The prefix sum tells us how many people are busy at each point.
@@ -333,47 +342,50 @@ Correct output:
 
 ### **A simpler sweep-line implementation**
 
-I recommend using sorted events rather than the complicated `prev` conditions in your original second solution.
+I recommend using sorted events rather than the complicated `freeSlotStartHour` conditions in your original second solution.
 
 ```javascript
 function findMeetingSlots(schedules) {
-  const events = [];
+  const scheduleEvents = [];
 
-  for (const schedule of schedules) {
-    for (const [start, end] of schedule) {
-      events.push([start, 1]);
-      events.push([end, -1]);
+  for (const memberSchedule of schedules) {
+    for (const [startTime, endTime] of memberSchedule) {
+      scheduleEvents.push([startTime, 1]);
+      scheduleEvents.push([endTime, -1]);
     }
   }
 
-  events.sort((a, b) => a[0] - b[0]);
+  scheduleEvents.sort((firstEvent, secondEvent) => firstEvent[0] - secondEvent[0]);
 
-  const result = [];
+  const availableSlots = [];
   let busyCount = 0;
-  let prevTime = 0;
-  let i = 0;
+  let previousTime = 0;
+  let eventIndex = 0;
 
-  while (i < events.length) {
-    const time = events[i][0];
+  while (eventIndex < scheduleEvents.length) {
+    const currentTime = scheduleEvents[eventIndex][0];
 
-    if (busyCount === 0 && prevTime < time) {
-      result.push([prevTime, time]);
+    if (busyCount === 0 && previousTime < currentTime) {
+      availableSlots.push([previousTime, currentTime]);
     }
 
     // Process all events at the same time together.
-    while (i < events.length && events[i][0] === time) {
-      busyCount += events[i][1];
-      i++;
+    while (
+      eventIndex < scheduleEvents.length &&
+      scheduleEvents[eventIndex][0] === currentTime
+    ) {
+      busyCount += scheduleEvents[eventIndex][1];
+      eventIndex++;
     }
 
-    prevTime = time;
+    previousTime = currentTime;
   }
 
-  if (busyCount === 0 && prevTime < 24) {
-    result.push([prevTime, 24]);
+  if (busyCount === 0 && previousTime < 24) {
+    availableSlots.push([previousTime, 24]);
   }
 
-  return result;
+  return availableSlots;
 }
 ```
 
@@ -388,30 +400,32 @@ For a fixed 24-hour day, the difference-array approach can run in O(n + 24), whi
 
 Your third implementation is essentially the same as Approach 1.
 
-It is correct and arguably easier to read because `time` clearly represents the end of the merged busy period.
+It is correct and arguably easier to read because `freeStartTime` clearly represents the end of the merged busy period.
 
 ```javascript
 function findMeetingSlots(schedules) {
   const combinedSchedule = schedules.flat();
 
-  combinedSchedule.sort((a, b) => a[0] - b[0]);
+  combinedSchedule.sort(
+    (firstInterval, secondInterval) => firstInterval[0] - secondInterval[0],
+  );
 
-  const result = [];
-  let time = 0;
+  const availableSlots = [];
+  let freeStartTime = 0;
 
-  for (const [start, end] of combinedSchedule) {
-    if (start > time) {
-      result.push([time, start]);
+  for (const [startTime, endTime] of combinedSchedule) {
+    if (startTime > freeStartTime) {
+      availableSlots.push([freeStartTime, startTime]);
     }
 
-    time = Math.max(time, end);
+    freeStartTime = Math.max(freeStartTime, endTime);
   }
 
-  if (time < 24) {
-    result.push([time, 24]);
+  if (freeStartTime < 24) {
+    availableSlots.push([freeStartTime, 24]);
   }
 
-  return result;
+  return availableSlots;
 }
 ```
 
@@ -443,7 +457,7 @@ Hide answer
 
 Sorting by start time ensures we process intervals chronologically, so we can detect gaps and merge overlaps in a single pass.
 
-**2. Why do we use Math.max(prevEnd, end)?**
+**2. Why do we use Math.max(previousEndTime, endTime)?**
 
 Hide answer
 

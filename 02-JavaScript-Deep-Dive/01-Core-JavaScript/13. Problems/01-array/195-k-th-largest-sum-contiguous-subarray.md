@@ -2,142 +2,160 @@
 
 ```js
 /*
-Input: a[] = {20, -5, -1}, K = 3
+Input: numbers[] = {20, -5, -1}, K = 3
 Output: 14
 Explanation: All sum of contiguous subarrays are (20, 15, 14, -5, -6, -1)  so the 3rd largest sum is 14.
-Input: a[] = {10, -10, 20, -40}, k = 6
+Input: numbers[] = {10, -10, 20, -40}, k = 6
 Output: -10
 Explanation: The 6th largest sum among sum of all contiguous subarrays is -10.
 */
 
-// Javascript program to find the K-th largest sum 
-// of subarray 
+// Javascript program to find the K-th largest sum
+// of subarray
 
-// Function to calculate Kth largest element 
-// in contiguous subarray sum 
-function kthLargestSum(arr, N, K) 
-{ 
- let result=[]; 
+// Function to calculate Kth largest element
+// in contiguous subarray sum
+function findKthLargestSubarraySumBruteForce(
+  numbers,
+  arrayLength,
+  kthPosition
+) {
+  let subarraySums = [];
 
- // Generate all subarrays 
- for (let i = 0; i < N; i++) { 
-  let sum = 0; 
-  for (let j = i; j < N; j++) { 
-   sum += arr[j]; 
-   result.push(sum); 
-  } 
- } 
+  // Generate all subarrays
+  for (let startIndex = 0; startIndex < arrayLength; startIndex++) {
+    let currentSubarraySum = 0;
+    for (let endIndex = startIndex; endIndex < arrayLength; endIndex++) {
+      currentSubarraySum += numbers[endIndex];
+      subarraySums.push(currentSubarraySum);
+    }
+  }
 
- // Sort in decreasing order 
- result.sort(); 
- result.reverse(); 
+  // Sort in decreasing order
+  subarraySums.sort();
+  subarraySums.reverse();
 
- // return the Kth largest sum 
- return result[K - 1]; 
-} 
+  // return the Kth largest sum
+  return subarraySums[kthPosition - 1];
+}
 
-// Driver's code 
- let a = [20, -5, -1 ]; 
- let N = a.length; 
- let K = 3; 
+// Driver's code
+let firstSampleNumbers = [20, -5, -1];
+let firstSampleLength = firstSampleNumbers.length;
+let firstKthPosition = 3;
 
- // Function call 
- console.log(kthLargestSum(a, N, K));
-
+// Function call
+console.log(
+  findKthLargestSubarraySumBruteForce(
+    firstSampleNumbers,
+    firstSampleLength,
+    firstKthPosition
+  )
+);
 
 /********************************** */
-// Javascript program to find the k-th largest sum 
-// of subarray 
+// Javascript program to find the k-th largest sum
+// of subarray
 
-// Function to calculate kth largest element 
-// in contiguous subarray sum 
-function kthLargestSum(arr, n, k) { 
- // Array to store prefix sums 
- let sum = new Array(n + 1); 
- sum[0] = 0; 
- sum[1] = arr[0]; 
- for (let i = 2; i <= n; i++) 
-  sum[i] = sum[i - 1] + arr[i - 1]; 
+// Function to calculate kth largest element
+// in contiguous subarray sum
+function findKthLargestSubarraySumWithHeap(
+  numbers,
+  arrayLength,
+  kthPosition
+) {
+  // Array to store prefix sums
+  let prefixSums = new Array(arrayLength + 1);
+  prefixSums[0] = 0;
+  prefixSums[1] = numbers[0];
+  for (let index = 2; index <= arrayLength; index++)
+    prefixSums[index] = prefixSums[index - 1] + numbers[index - 1];
 
- // Priority_queue of min heap 
- let Q = []; 
+  // Priority_queue of min heap
+  let largestSumsHeap = [];
 
- // Loop to calculate the contiguous subarray 
- // sum position-wise 
- for (let i = 1; i <= n; i++) { 
+  // Loop to calculate the contiguous subarray
+  // sum position-wise
+  for (let startIndex = 1; startIndex <= arrayLength; startIndex++) {
+    // Loop to traverse all positions that
+    // form contiguous subarray
+    for (let endIndex = startIndex; endIndex <= arrayLength; endIndex++) {
+      // calculates the contiguous subarray
+      // sum from endIndex to startIndex index
+      let subarraySum = prefixSums[endIndex] - prefixSums[startIndex - 1];
 
-  // Loop to traverse all positions that 
-  // form contiguous subarray 
-  for (let j = i; j <= n; j++) { 
-   // calculates the contiguous subarray 
-   // sum from j to i index 
-   let x = sum[j] - sum[i - 1]; 
+      // If queue has less than kthPosition elements,
+      // then simply push it
+      if (largestSumsHeap.length < kthPosition)
+        largestSumsHeap.push(subarraySum);
+      else {
+        // If the min heap has equal to
+        // kthPosition elements then just check
+        // if the largest kth element is
+        // smaller than subarraySum then insert
+        // else its of no use
+        largestSumsHeap.sort();
+        if (largestSumsHeap[0] < subarraySum) {
+          largestSumsHeap.pop();
+          largestSumsHeap.push(subarraySum);
+        }
+      }
 
-   // If queue has less than k elements, 
-   // then simply push it 
-   if (Q.length < k) 
-    Q.push(x); 
+      largestSumsHeap.sort();
+    }
+  }
 
-   else { 
-    // If the min heap has equal to 
-    // k elements then just check 
-    // if the largest kth element is 
-    // smaller than x then insert 
-    // else its of no use 
-    Q.sort(); 
-    if (Q[0] < x) { 
-     Q.pop(); 
-     Q.push(x); 
-    } 
-   } 
+  // The top element will be then kth
+  // largest element
+  return largestSumsHeap[0];
+}
 
-   Q.sort(); 
-  } 
- } 
+// Driver program to test above function
+let secondSampleNumbers = [10, -10, 20, -40];
+let secondSampleLength = secondSampleNumbers.length;
+let secondKthPosition = 6;
 
- // The top element will be then kth 
- // largest element 
- return Q[0]; 
-} 
-
-// Driver program to test above function 
-let a = [10, -10, 20, -40]; 
-let n = a.length; 
-let k = 6; 
-
-// Calls the function to find out the 
-// k-th largest sum 
-console.log(kthLargestSum(a, n, k));
+// Calls the function to find out the
+// k-th largest sum
+console.log(
+  findKthLargestSubarraySumWithHeap(
+    secondSampleNumbers,
+    secondSampleLength,
+    secondKthPosition
+  )
+);
 
 /************************************* */
-function kthLargestSum(arr, k) { 
- let n = arr.length; 
+function findKthLargestSubarraySumSorted(numbers, kthPosition) {
+  let arrayLength = numbers.length;
 
- // Create a prefix sum array. 
- let prefixSum = new Array(n + 1).fill(0); 
- prefixSum[0] = 0; 
- for (let i = 1; i <= n; i++) { 
-  prefixSum[i] = prefixSum[i - 1] + arr[i - 1]; 
- } 
+  // Create a prefix sum array.
+  let prefixSums = new Array(arrayLength + 1).fill(0);
+  prefixSums[0] = 0;
+  for (let index = 1; index <= arrayLength; index++) {
+    prefixSums[index] = prefixSums[index - 1] + numbers[index - 1];
+  }
 
- // Create an array to store all possible subarray sums. 
- let subarraySums = []; 
- for (let i = 0; i <= n; i++) { 
-  for (let j = i + 1; j <= n; j++) { 
-   subarraySums.push(prefixSum[j] - prefixSum[i]); 
-  } 
- } 
+  // Create an array to store all possible subarray sums.
+  let allSubarraySums = [];
+  for (let startIndex = 0; startIndex <= arrayLength; startIndex++) {
+    for (let endIndex = startIndex + 1; endIndex <= arrayLength; endIndex++) {
+      allSubarraySums.push(prefixSums[endIndex] - prefixSums[startIndex]);
+    }
+  }
 
- // Sort the subarray sums in decreasing order. 
- subarraySums.sort((a, b) => b - a); 
+  // Sort the subarray sums in decreasing order.
+  allSubarraySums.sort((firstSum, secondSum) => secondSum - firstSum);
 
- // Return the K-th largest sum of contiguous subarray. 
- return subarraySums[k - 1]; 
-} 
+  // Return the K-th largest sum of contiguous subarray.
+  return allSubarraySums[kthPosition - 1];
+}
 
-// Driver Code 
-let arr = [10, -10, 20, -40]; 
-let k = 6; 
-console.log(kthLargestSum(arr, k));
+// Driver Code
+let thirdSampleNumbers = [10, -10, 20, -40];
+let thirdKthPosition = 6;
+console.log(
+  findKthLargestSubarraySumSorted(thirdSampleNumbers, thirdKthPosition)
+);
 .
 ```

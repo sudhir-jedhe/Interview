@@ -1,113 +1,113 @@
 # remove-objects-from-associative-array-in-javascript
 
 ```js
-function deleteObjects() {
+function removeEntryUsingDeleteBracket() {
  // Declaring an associative
  // array of objects
- let arr = new Object();
+ let associativeMap = new Object();
 
  // Adding objects in array
- arr['key'] = 'Value';
- arr['geeks'] = 'GeeksforGeeks';
- arr['name'] = 'Rajnish';
+ associativeMap['key'] = 'Value';
+ associativeMap['geeks'] = 'GeeksforGeeks';
+ associativeMap['name'] = 'Rajnish';
 
  // Checking object exist or not
- console.log(arr['name']);
+ console.log(associativeMap['name']);
 
  // Removing object from
  // associative array
- delete arr['name'];
+ delete associativeMap['name'];
 
  // It gives result as undefined
  // as object is deleted
- console.log(arr['name']);
+ console.log(associativeMap['name']);
 }
 
 // Calling function
-deleteObjects();
+removeEntryUsingDeleteBracket();
 
 /***************************************************** */
 
 
-function deleteObjects() {
+function removeEntryUsingDeleteDot() {
  // Declaring an associative
  // array of objects
- let arr = new Object();
+ let associativeMap = new Object();
 
  // Adding objects in array
- arr['key'] = 'Value';
- arr['geeks'] = 'GeeksforGeeks';
- arr['name'] = 'Rajnish';
+ associativeMap['key'] = 'Value';
+ associativeMap['geeks'] = 'GeeksforGeeks';
+ associativeMap['name'] = 'Rajnish';
 
  // Checking object exist or not
- console.log(arr['geeks']);
+ console.log(associativeMap['geeks']);
 
  // Removing object from
  // associative array
- delete arr.geeks;
+ delete associativeMap.geeks;
 
  // It gives result as undefined
  // as object is deleted
- console.log(arr['geeks']);
+ console.log(associativeMap['geeks']);
 }
 
 // Calling function
-deleteObjects();
+removeEntryUsingDeleteDot();
 
 /************************************ */
-function deleteObjects() {
+function removeEntryUsingObjectEntries() {
  // Declaring an associative
  // array of objects
- let arr = new Object();
+ let associativeMap = new Object();
 
  // Adding objects in array
- arr['key'] = 'Value';
- arr['geeks'] = 'GeeksforGeeks';
- arr['name'] = 'JavaScript';
+ associativeMap['key'] = 'Value';
+ associativeMap['geeks'] = 'GeeksforGeeks';
+ associativeMap['name'] = 'JavaScript';
 
  // Checking object exist or not
- console.log(arr['name']);
+ console.log(associativeMap['name']);
 
  // Removing object from
  // associative array
- const updatedArray = Object.fromEntries(
- Object.entries(arr).filter(([key]) => key !== 'name')
+ const filteredMap = Object.fromEntries(
+ Object.entries(associativeMap).filter(([entryKey]) => entryKey !== 'name')
  );
 
  // It gives result as undefined
  // as object is deleted
- return updatedArray;
+ return filteredMap;
 }
 
 // Calling function
-console.log(deleteObjects());
+console.log(removeEntryUsingObjectEntries());
 
 
 /****************************** */
-function deleteObjects() {
-    const _ = require("lodash"); 
+function removeEntryUsingLodashOmit() {
+    const lodash = require("lodash"); 
     
         // Declaring an associative
         // array of objects
-        let arr = new Object();
+        let associativeMap = new Object();
     
         // Adding objects in array
-        arr['key'] = 'Value';
-        arr['geeks'] = 'GeeksforGeeks';
-        arr['name'] = 'JavaScript';
+        associativeMap['key'] = 'Value';
+        associativeMap['geeks'] = 'GeeksforGeeks';
+        associativeMap['name'] = 'JavaScript';
     
         // Checking object exist or not
-        console.log(arr['key']);
+        console.log(associativeMap['key']);
     
         // Removing object from
         // associative array
-        const updatedArray = _.omit(arr, 'key');
+        const filteredMap = lodash.omit(associativeMap, 'key');
     
         // It gives result as undefined
         // as object is deleted
-        return updatedArray;
+        return filteredMap;
     }
     
     // Calling function
-    console.log(deleteObjects());
+    console.log(removeEntryUsingLodashOmit());
 ```

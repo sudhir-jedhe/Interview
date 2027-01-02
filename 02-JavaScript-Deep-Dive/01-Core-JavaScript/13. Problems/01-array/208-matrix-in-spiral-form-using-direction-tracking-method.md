@@ -15,13 +15,13 @@
 
 // Javascript implementation of the approach
 
-var R = 5;
-var C = 5;
+var rowCount = 5;
+var colCount = 5;
 
 // Function to set the new direction on turning
 // right from the current direction
-function turnright(c_direction) {
-  switch (c_direction) {
+function turnRight(currentDirection) {
+  switch (currentDirection) {
     case "east":
       return "south";
     case "west":
@@ -31,129 +31,131 @@ function turnright(c_direction) {
     case "south":
       return "west";
   }
-  // returnin null value to avoid the error
+  // returning empty value to avoid the error
   return "";
 }
 // Function to return the next possible cell
 // indexes with current direction
-function next(i, j, c_direction) {
-  switch (c_direction) {
+function getNextCell(rowIndex, colIndex, currentDirection) {
+  switch (currentDirection) {
     case "east":
-      j++;
+      colIndex++;
       break;
     case "west":
-      j--;
+      colIndex--;
       break;
     case "north":
-      i--;
+      rowIndex--;
       break;
     case "south":
-      i++;
+      rowIndex++;
       break;
   }
-  var arr = [i, j];
-  return arr;
+  var nextPosition = [rowIndex, colIndex];
+  return nextPosition;
 }
 // Function that returns true
-// if arr[i][j] is a valid index
-function isvalid(i, j) {
-  if (i < R && i >= 0 && j >= 0 && j < C) return true;
+// if matrix[rowIndex][colIndex] is a valid index
+function isValidCell(rowIndex, colIndex) {
+  if (rowIndex < rowCount && rowIndex >= 0 && colIndex >= 0 && colIndex < colCount)
+    return true;
   return false;
 }
-// Function that returns true if arr[i][j]
+// Function that returns true if matrix[rowIndex][colIndex]
 // has already been visited
-function alreadyVisited(i, j, mini, minj, maxi, maxj) {
+function isAlreadyVisited(rowIndex, colIndex, minRow, minCol, maxRow, maxCol) {
   // If inside the current bounds then
   // it has not been visited earlier
-  if (i >= mini && i <= maxi && j >= minj && j <= maxj) return false;
+  if (rowIndex >= minRow && rowIndex <= maxRow && colIndex >= minCol && colIndex <= maxCol)
+    return false;
   return true;
 }
 // Function to update the constraints of the matrix
-function ConstraintWalls(mini, minj, maxi, maxj, c_direction) {
+function updateWallConstraints(minRow, minCol, maxRow, maxCol, currentDirection) {
   // Update the constraints according
   // to the direction
-  switch (c_direction) {
+  switch (currentDirection) {
     case "east":
-      mini++;
+      minRow++;
       break;
     case "west":
-      maxi--;
+      maxRow--;
       break;
     case "north":
-      minj++;
+      minCol++;
       break;
     case "south":
-      maxj--;
+      maxCol--;
       break;
   }
-  var store = [mini, minj, maxi, maxj];
-  return store;
+  var updatedBounds = [minRow, minCol, maxRow, maxCol];
+  return updatedBounds;
 }
 
 // Function to print the given matrix in the spiral form
-function printspiral(arr) {
-  // To store the count of all the indexes
-  var count = 0;
+function printSpiral(matrix) {
+  // To store the count of all the visited cells
+  var visitedCount = 0;
 
   // Starting direction is East
-  var current_direction = "east";
+  var currentDirection = "east";
 
   // Boundary constraints in the matrix
-  var mini = 0,
-    minj = 0,
-    maxi = R - 1,
-    maxj = C - 1;
-  var i = 0,
-    j = 0;
+  var minRow = 0,
+    minCol = 0,
+    maxRow = rowCount - 1,
+    maxCol = colCount - 1;
+  var rowIndex = 0,
+    colIndex = 0;
   // string to store the answer
-  var ans = "";
+  var spiralOutput = "";
   // While there are elements remaining
-  while (count < R * C) {
+  while (visitedCount < rowCount * colCount) {
     // Print the current element
-    // and increment the count
-    ans += arr[i][j] + " ";
-    count += 1;
+    // and increment the visited count
+    spiralOutput += matrix[rowIndex][colIndex] + " ";
+    visitedCount += 1;
 
     // Next possible cell if direction remains the same
-    var p = next(i, j, current_direction);
+    var nextPosition = getNextCell(rowIndex, colIndex, currentDirection);
     // If current cell is already visited or is invalid
     if (
-      !isvalid(p[0], p[1]) ||
-      alreadyVisited(p[0], p[1], mini, minj, maxi, maxj)
+      !isValidCell(nextPosition[0], nextPosition[1]) ||
+      isAlreadyVisited(nextPosition[0], nextPosition[1], minRow, minCol, maxRow, maxCol)
     ) {
       // If not visited earlier then only change the constraint
-      if (!alreadyVisited(i, j, mini, minj, maxi, maxj)) {
-        var store = ConstraintWalls(mini, minj, maxi, maxj, current_direction);
-        mini = store[0];
-        minj = store[1];
-        maxi = store[2];
-        maxj = store[3];
+      if (!isAlreadyVisited(rowIndex, colIndex, minRow, minCol, maxRow, maxCol)) {
+        var updatedBounds = updateWallConstraints(minRow, minCol, maxRow, maxCol, currentDirection);
+        minRow = updatedBounds[0];
+        minCol = updatedBounds[1];
+        maxRow = updatedBounds[2];
+        maxCol = updatedBounds[3];
       }
 
       // Change the direction
-      current_direction = turnright(current_direction);
+      currentDirection = turnRight(currentDirection);
 
       // Next indexes with new direction
-      p = next(i, j, current_direction);
+      nextPosition = getNextCell(rowIndex, colIndex, currentDirection);
     }
 
     // Next row and next column
-    i = p[0];
-    j = p[1];
+    rowIndex = nextPosition[0];
+    colIndex = nextPosition[1];
   }
-  console.log(ans);
+  console.log(spiralOutput);
 }
 
 // Fill the matrix
-var counter = 1;
-var arr = new Array(R);
-for (var i = 0; i < R; i++) {
-  arr[i] = new Array(C);
-  for (var j = 0; j < C; j++) {
-    arr[i][j] = counter;
-    counter += 1;
+var cellValue = 1;
+var matrix = new Array(rowCount);
+for (var rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+  matrix[rowIndex] = new Array(colCount);
+  for (var colIndex = 0; colIndex < colCount; colIndex++) {
+    matrix[rowIndex][colIndex] = cellValue;
+    cellValue += 1;
   }
 }
 // Print the spiral form
-printspiral(arr);
+printSpiral(matrix);
 ```

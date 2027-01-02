@@ -6,28 +6,28 @@
 // Output: 11
 // Explanation: The missing number between 1 to 100 is 11
 
-function findMissingNumber(arr) {
-  const n = 100;
-  const sumOfFirstN = (n * (n + 1)) / 2;
+function findMissingNumber(numbers) {
+  const maxNumber = 100;
+  const expectedTotalSum = (maxNumber * (maxNumber + 1)) / 2;
 
-  const sumOfArray = arr.reduce((acc, num) => acc + num, 0);
-  const missingNumber = sumOfFirstN - sumOfArray;
+  const actualSum = numbers.reduce((runningSum, currentNumber) => runningSum + currentNumber, 0);
+  const missingNumber = expectedTotalSum - actualSum;
 
   return missingNumber;
 }
 
-const array = Array.from({ length: 99 }, (_, index) => index + 1);
-const missingNumber = findMissingNumber(array);
+const sequenceWithoutLast = Array.from({ length: 99 }, (_, index) => index + 1);
+const missingNumber = findMissingNumber(sequenceWithoutLast);
 console.log("Missing number is:", missingNumber);
 
 /************************************************ */
 
-function findMissingNumber(arr) {
-  const n = 100;
-  const allNumbers = new Set(Array.from({ length: n }, (_, i) => i + 1));
+function findMissingNumbers(numbers) {
+  const maxNumber = 100;
+  const allNumbers = new Set(Array.from({ length: maxNumber }, (_, index) => index + 1));
 
-  for (const num of arr) {
-    allNumbers.delete(num);
+  for (const currentNumber of numbers) {
+    allNumbers.delete(currentNumber);
   }
 
   // At this point, the 'allNumbers'
@@ -37,7 +37,7 @@ function findMissingNumber(arr) {
 }
 
 // Remove 66 value from this array
-const array = [
+const numbersWithMissing = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
   23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41,
   42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
@@ -45,24 +45,24 @@ const array = [
   81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
   100,
 ];
-const missingNumber = findMissingNumber(array);
-console.log("Missing number is:", missingNumber);
+const missingNumbers = findMissingNumbers(numbersWithMissing);
+console.log("Missing number is:", missingNumbers);
 
 /*********************************************** */
 
-function missingNumber(arr) {
-  const numberObj = {};
-  for (const num of arr) {
-    numberObj[num] = true;
+function findMissingNumberUsingLookup(numbers) {
+  const seenNumbers = {};
+  for (const currentNumber of numbers) {
+    seenNumbers[currentNumber] = true;
   }
-  for (let i = 1; i <= 100; i++) {
-    if (!numberObj[i]) {
-      return i;
+  for (let candidateNumber = 1; candidateNumber <= 100; candidateNumber++) {
+    if (!seenNumbers[candidateNumber]) {
+      return candidateNumber;
     }
   }
 }
 
-const integer = [1, 2, 3, 4 /* ... */, , 99, 100];
-const result = missingNumber(integer);
-console.log("Missing number:", result);
+const sampleNumbers = [1, 2, 3, 4 /* ... */, , 99, 100];
+const missingValue = findMissingNumberUsingLookup(sampleNumbers);
+console.log("Missing number:", missingValue);
 ```

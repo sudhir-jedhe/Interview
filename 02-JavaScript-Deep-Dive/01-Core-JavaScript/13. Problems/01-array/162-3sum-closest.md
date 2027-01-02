@@ -2,8 +2,8 @@
 
 ```js
 Input:
-arr = [1, -1, 2, -4]
-target = 1
+numbers = [1, -1, 2, -4]
+targetSum = 1
 
 Output:
 2
@@ -12,54 +12,70 @@ Closest sum to the target is 2. (1 + (-1) +2).
 Given an array of integers and a target, find a triplet in the array such that their sum is closest to the target. Return the closest sum.
 
 
-const threeSumClosest = (nums, target) => {
+const findClosestThreeSum = (numbers, targetSum) => {
     //sort the array
-    nums = nums.sort((a, b) => a - b);
+    numbers = numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
   
     //object to store the result,
     //will be passed as reference
-    const result = {
-        distance: Number.MAX_VALUE,
-        nearest: target
+    const closestResult = {
+        minDifference: Number.MAX_VALUE,
+        closestSum: targetSum
     };
     
     //helper function to find the closest sum to target
-    helper(nums, 0, 0, 3, 0, result, target);   
+    findClosestTripletSum(numbers, 0, 0, 3, 0, closestResult, targetSum);   
     
     //return the closest sum
-    return result.nearest;
+    return closestResult.closestSum;
 };
 
-const helper = (arr, startIndex, length, max, sum, result, target) => {
+const findClosestTripletSum = (
+    numbers,
+    startIndex,
+    selectedCount,
+    tripletSize,
+    currentSum,
+    closestResult,
+    targetSum
+) => {
     //base case
-    if(length > max){
+    if (selectedCount > tripletSize) {
         return;
     }
   
-    //if we have max(3) numbers combination 
-    if(length === max){
+    //if we have tripletSize(3) numbers combination 
+    if (selectedCount === tripletSize) {
         //difference between target and sum
-        let calc = Math.abs(sum - target);
+        let currentDifference = Math.abs(currentSum - targetSum);
         
         //closest sum
-        if(calc < result.distance){
-            result.nearest = sum;
-            result.distance = calc;
+        if (currentDifference < closestResult.minDifference) {
+            closestResult.closestSum = currentSum;
+            closestResult.minDifference = currentDifference;
         }
       
         return;
     }
     
-    //get sum of all max(3) combinations 
-    for(let i = startIndex; i < arr.length; i++){
-        helper(arr, i + 1, length + 1, max, sum + arr[i], result, target);
+    //get sum of all tripletSize(3) combinations 
+    for (let currentIndex = startIndex; currentIndex < numbers.length; currentIndex++) {
+        findClosestTripletSum(
+            numbers,
+            currentIndex + 1,
+            selectedCount + 1,
+            tripletSize,
+            currentSum + numbers[currentIndex],
+            closestResult,
+            targetSum
+        );
     }
 }
 
 Input:
-const arr = [-1,2,1,-4];
-const target = 1;
-console.log(threeSumClosest(arr, target));
+const inputNumbers = [-1, 2, 1, -4];
+const targetSum = 1;
+console.log(findClosestThreeSum(inputNumbers, targetSum));
 
 Output:
 2
@@ -67,32 +83,34 @@ Output:
 /********************************************* */
 
 
-const threeSumClosest = (nums, target) => {
+const findClosestThreeSumTwoPointers = (numbers, targetSum) => {
     //sort the array;
-    nums = nums.sort((a,b)=>a-b);
+    numbers = numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
     
     //to store closestSum
     let closestSum = Infinity;
   
     //iterate the array
-    for (let i = 0; i < nums.length; i ++) {
+    for (let firstIndex = 0; firstIndex < numbers.length; firstIndex++) {
         //tracker
-        let left = i + 1;
-        let right = nums.length -1;
+        let leftPointer = firstIndex + 1;
+        let rightPointer = numbers.length - 1;
       
         //iterate till we have all the combinations
-        while (left < right) {
+        while (leftPointer < rightPointer) {
             //sum of the triplets
-            let sum = nums[i] + nums[left] + nums[right];
+            let tripletSum = numbers[firstIndex] + numbers[leftPointer] + numbers[rightPointer];
             
             // calc closestSum
-            if (Math.abs(sum - target) < Math.abs(closestSum - target)) closestSum = sum;
+            if (Math.abs(tripletSum - targetSum) < Math.abs(closestSum - targetSum)) {
+                closestSum = tripletSum;
+            }
           
             //update the tracker
-            if (sum > target) {
-                right --
+            if (tripletSum > targetSum) {
+                rightPointer--;
             } else {
-                left ++
+                leftPointer++;
             }
         }
     }

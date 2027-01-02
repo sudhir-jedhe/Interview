@@ -1,10 +1,10 @@
 # check-whether-the-product-of-every-subsequence-is-a-perfect-square-or-not
 
 ```js
-// Input: arr[] = {1, 4, 100}
+// Input: numbers[] = {1, 4, 100}
 // Output: Yes
 // Explanation:
-// Following are the subsequences of the given array arr[]:
+// Following are the subsequences of the given array numbers[]:
 
 // {1}, the product is equal to 1, and is a perfect square.
 // {1, 4}, the product is equal to 4, and is a perfect square.
@@ -15,7 +15,7 @@
 // {100}, the product is equal to 100 and is a perfect square.
 // Therefore, print “Yes”.
 
-// Input: arr[] = {1, 3}
+// Input: numbers[] = {1, 3}
 // Output: No
 
 // Javascript program for the above approach
@@ -23,14 +23,14 @@
 // Function to check if the product of
 // every subsequence of the array is a
 // perfect square or not
-function perfectSquare(arr, N) {
+function areAllSubsequenceProductsSquares(numbers, arrayLength) {
   // Traverse the given array
-  for (let i = 0; i < N; i++) {
-    // If arr[i] is a perfect
+  for (let index = 0; index < arrayLength; index++) {
+    // If numbers[index] is a perfect
     // square or not
-    let p = Math.sqrt(arr[i]);
+    let squareRoot = Math.sqrt(numbers[index]);
 
-    if (p * p != arr[i]) {
+    if (squareRoot * squareRoot != numbers[index]) {
       return "No";
     }
   }
@@ -40,10 +40,10 @@ function perfectSquare(arr, N) {
 }
 
 // Driver Code
-let arr = [1, 4, 100];
-let N = arr.length;
+let inputNumbers = [1, 4, 100];
+let arrayLength = inputNumbers.length;
 
-document.write(perfectSquare(arr, N));
+document.write(areAllSubsequenceProductsSquares(inputNumbers, arrayLength));
 
 // This code is contributed by target_2
 ```

@@ -9,28 +9,28 @@ If the string is extremely long and you want to avoid iterating over the whole s
 - Finally, scan the fixed 26-element array to find the smallest index $> -1$.
 
 ```javascript
-function firstUniqCharSinglePass(s) {
+function findFirstUniqueCharSinglePass(inputString) {
   // Store indices: -1 = unseen, -2 = duplicate, >= 0 = first seen index
   const charIndices = new Array(26).fill(-1);
-  const codeA = "a".charCodeAt(0);
+  const lowercaseACode = "a".charCodeAt(0);
 
-  for (let i = 0; i < s.length; i++) {
-    const charCode = s.charCodeAt(i) - codeA;
-    if (charIndices[charCode] === -1) {
-      charIndices[charCode] = i; // First time seeing character
+  for (let charIndex = 0; charIndex < inputString.length; charIndex++) {
+    const alphabetOffset = inputString.charCodeAt(charIndex) - lowercaseACode;
+    if (charIndices[alphabetOffset] === -1) {
+      charIndices[alphabetOffset] = charIndex; // First time seeing character
     } else {
-      charIndices[charCode] = -2; // Duplicate found
+      charIndices[alphabetOffset] = -2; // Duplicate found
     }
   }
 
-  let minIndex = Infinity;
-  for (let i = 0; i < 26; i++) {
-    if (charIndices[i] >= 0) {
-      minIndex = Math.min(minIndex, charIndices[i]);
+  let earliestUniqueIndex = Infinity;
+  for (let alphabetIndex = 0; alphabetIndex < 26; alphabetIndex++) {
+    if (charIndices[alphabetIndex] >= 0) {
+      earliestUniqueIndex = Math.min(earliestUniqueIndex, charIndices[alphabetIndex]);
     }
   }
 
-  return minIndex === Infinity ? -1 : minIndex;
+  return earliestUniqueIndex === Infinity ? -1 : earliestUniqueIndex;
 }
 ```
 
@@ -48,11 +48,11 @@ To solve **Longest Substring with At Most K Distinct Characters** (LeetCode #340
 
 ### Key Intuition
 
-We expand a sliding window `[left...right]` across the string to incorporate characters one by one while keeping track of character counts:
+We expand a sliding window `[windowStart...windowEnd]` across the string to incorporate characters one by one while keeping track of character counts:
 
-1. **Expand**: Incrementally move `right` and add `s[right]` to a frequency map.
-2. **Contract**: If the number of unique characters in the map exceeds $k$, increment `left` to shrink the window until `freqMap.size <= k`. When a character's frequency drops to $0$, remove it from the map.
-3. **Track Max**: At each step, update `maxLength = max(maxLength, right - left + 1)`.
+1. **Expand**: Incrementally move `windowEnd` and add `inputString[windowEnd]` to a frequency map.
+2. **Contract**: If the number of unique characters in the map exceeds $k$, increment `windowStart` to shrink the window until `characterFrequency.size <= maxDistinctCount`. When a character's frequency drops to $0$, remove it from the map.
+3. **Track Max**: At each step, update `maxLength = max(maxLength, windowEnd - windowStart + 1)`.
 
 ---
 
@@ -60,34 +60,34 @@ We expand a sliding window `[left...right]` across the string to incorporate cha
 
 ```javascript
 /**
- * @param {string} s
- * @param {number} k
+ * @param {string} inputString
+ * @param {number} maxDistinctCount
  * @return {number}
  */
-function lengthOfLongestSubstringKDistinct(s, k) {
-  if (!s || k === 0) return 0;
+function lengthOfLongestSubstringKDistinct(inputString, maxDistinctCount) {
+  if (!inputString || maxDistinctCount === 0) return 0;
 
-  const freqMap = new Map();
+  const characterFrequency = new Map();
   let maxLength = 0;
-  let left = 0;
+  let windowStart = 0;
 
-  for (let right = 0; right < s.length; right++) {
-    const char = s[right];
-    freqMap.set(char, (freqMap.get(char) || 0) + 1);
+  for (let windowEnd = 0; windowEnd < inputString.length; windowEnd++) {
+    const currentChar = inputString[windowEnd];
+    characterFrequency.set(currentChar, (characterFrequency.get(currentChar) || 0) + 1);
 
-    // Shrink window until we have at most k distinct characters
-    while (freqMap.size > k) {
-      const leftChar = s[left];
-      freqMap.set(leftChar, freqMap.get(leftChar) - 1);
+    // Shrink window until we have at most maxDistinctCount distinct characters
+    while (characterFrequency.size > maxDistinctCount) {
+      const leftmostChar = inputString[windowStart];
+      characterFrequency.set(leftmostChar, characterFrequency.get(leftmostChar) - 1);
 
-      if (freqMap.get(leftChar) === 0) {
-        freqMap.delete(leftChar);
+      if (characterFrequency.get(leftmostChar) === 0) {
+        characterFrequency.delete(leftmostChar);
       }
-      left++;
+      windowStart++;
     }
 
     // Record maximum valid window size
-    maxLength = Math.max(maxLength, right - left + 1);
+    maxLength = Math.max(maxLength, windowEnd - windowStart + 1);
   }
 
   return maxLength;
@@ -104,21 +104,21 @@ console.log(lengthOfLongestSubstringKDistinct("aa", 1));
 
 ---
 
-### Step-by-Step Trace: `s = "eceba"`, `k = 2`
+### Step-by-Step Trace: `inputString = "eceba"`, `maxDistinctCount = 2`
 
-| `right` | Char  | `freqMap` State              | `freqMap.size`      | `left` | Window  | `maxLength` |
-| ------- | ----- | ---------------------------- | ------------------- | ------ | ------- | ----------- |
-| `0`     | `'e'` | `{ 'e': 1 }`                 | $1 \le 2$           | `0`    | `"e"`   | `1`         |
-| `1`     | `'c'` | `{ 'e': 1, 'c': 1 }`         | $2 \le 2$           | `0`    | `"ec"`  | `2`         |
-| `2`     | `'e'` | `{ 'e': 2, 'c': 1 }`         | $2 \le 2$           | `0`    | `"ece"` | **`3`**     |
-| `3`     | `'b'` | `{ 'e': 2, 'c': 1, 'b': 1 }` | $3 > 2$ _(Shrink!)_ | `2`    | `"eb"`  | `3`         |
-| `4`     | `'a'` | `{ 'e': 1, 'b': 1, 'a': 1 }` | $3 > 2$ _(Shrink!)_ | `3`    | `"ba"`  | `3`         |
+| `windowEnd` | Char  | `characterFrequency` State   | `characterFrequency.size` | `windowStart` | Window  | `maxLength` |
+| ----------- | ----- | ---------------------------- | ------------------------- | ------------- | ------- | ----------- |
+| `0`         | `'e'` | `{ 'e': 1 }`                 | $1 \le 2$                 | `0`           | `"e"`   | `1`         |
+| `1`         | `'c'` | `{ 'e': 1, 'c': 1 }`         | $2 \le 2$                 | `0`           | `"ec"`  | `2`         |
+| `2`         | `'e'` | `{ 'e': 2, 'c': 1 }`         | $2 \le 2$                 | `0`           | `"ece"` | **`3`**     |
+| `3`         | `'b'` | `{ 'e': 2, 'c': 1, 'b': 1 }` | $3 > 2$ _(Shrink!)_       | `2`           | `"eb"`  | `3`         |
+| `4`         | `'a'` | `{ 'e': 1, 'b': 1, 'a': 1 }` | $3 > 2$ _(Shrink!)_       | `3`           | `"ba"`  | `3`         |
 
 ---
 
 ### Complexity Analysis
 
-- **Time Complexity:** $\mathcal{O}(n)$ — Both `right` and `left` pointers move from left to right at most once, and Map operations take $\mathcal{O}(1)$ time.
+- **Time Complexity:** $\mathcal{O}(n)$ — Both `windowEnd` and `windowStart` pointers move from left to right at most once, and Map operations take $\mathcal{O}(1)$ time.
 - **Space Complexity:** $\mathcal{O}(k)$ — The frequency map stores at most $k + 1$ unique character entries at any point.
 
 How do you find the first non-repeating character in a continuous data stream using a Queue?
@@ -148,25 +148,25 @@ When a new character arrives:
 class FirstUniqueStream {
   constructor() {
     this.queue = []; // Queue storing candidate non-repeating characters
-    this.freqMap = new Array(26).fill(0); // Frequency count for 'a' - 'z'
+    this.charFrequency = new Array(26).fill(0); // Frequency count for 'a' - 'z'
   }
 
   /**
    * Process a new character arriving in the stream
-   * @param {string} char
+   * @param {string} character
    * @return {string} Current first non-repeating character, or '#' if none exists
    */
-  add(char) {
-    const code = char.charCodeAt(0) - 97; // Map 'a' -> 0, 'b' -> 1, etc.
+  add(character) {
+    const alphabetIndex = character.charCodeAt(0) - 97; // Map 'a' -> 0, 'b' -> 1, etc.
 
     // 1. Update frequency and push candidate to queue
-    this.freqMap[code]++;
-    this.queue.push(char);
+    this.charFrequency[alphabetIndex]++;
+    this.queue.push(character);
 
     // 2. Remove invalid (repeating) characters from the front of the queue
     while (this.queue.length > 0) {
-      const frontCode = this.queue[0].charCodeAt(0) - 97;
-      if (this.freqMap[frontCode] > 1) {
+      const frontAlphabetIndex = this.queue[0].charCodeAt(0) - 97;
+      if (this.charFrequency[frontAlphabetIndex] > 1) {
         this.queue.shift(); // Remove repeating character from front
       } else {
         break; // Valid non-repeating character found at the front!
@@ -181,16 +181,16 @@ class FirstUniqueStream {
 // -------------------------------------------------------------
 // Stream Simulation
 // -------------------------------------------------------------
-const stream = new FirstUniqueStream();
-const input = ["a", "a", "b", "c"];
-const result = [];
+const uniqueStream = new FirstUniqueStream();
+const streamCharacters = ["a", "a", "b", "c"];
+const firstUniqueResults = [];
 
-for (const ch of input) {
-  result.push(stream.add(ch));
+for (const currentChar of streamCharacters) {
+  firstUniqueResults.push(uniqueStream.add(currentChar));
 }
 
-console.log("Stream Input:", input.join(" -> "));
-console.log("First Unique:", result.join(" -> "));
+console.log("Stream Input:", streamCharacters.join(" -> "));
+console.log("First Unique:", firstUniqueResults.join(" -> "));
 // Output: a -> # -> b -> b
 ```
 
@@ -217,21 +217,21 @@ Let's trace the stream processing for input characters: `'a' -> 'a' -> 'b' -> 'c
 - **Space Complexity:** **$\mathcal{O}(\Sigma)$** where $\Sigma$ is the alphabet size (e.g., 26 for lowercase English letters). The queue never holds more elements than the total number of unique characters in the alphabet.
 
 ```js
-function leastFrequent(arr) {
-    if (arr.length === 0) return null;
+function findLeastFrequentItem(items) {
+    if (items.length === 0) return null;
 
-    const freqCounter = {};
-    for (const item of arr) {
-        freqCounter[item] = (freqCounter[item] || 0) + 1;
+    const itemFrequency = {};
+    for (const currentItem of items) {
+        itemFrequency[currentItem] = (itemFrequency[currentItem] || 0) + 1;
     }
 
     let minFrequency = Infinity;
     let leastFrequentItem = null;
 
-    for (const item in freqCounter) {
-        if (freqCounter[item] < minFrequency) {
-            minFrequency = freqCounter[item];
-            leastFrequentItem = item;
+    for (const candidateItem in itemFrequency) {
+        if (itemFrequency[candidateItem] < minFrequency) {
+            minFrequency = itemFrequency[candidateItem];
+            leastFrequentItem = candidateItem;
         }
     }
 
@@ -239,6 +239,6 @@ function leastFrequent(arr) {
 }
 
 // Example usage:
-console.log(leastFrequent([1, 3, 2, 1, 2, 2, 3, 1]));
+console.log(findLeastFrequentItem([1, 3, 2, 1, 2, 2, 3, 1]));
 
 ```

@@ -1,52 +1,55 @@
 # array-of-given-size
 
 ```js
-let arr = new Array(5);
-console.log(arr.length);
-console.log(arr);
+let emptySlotsArray = new Array(5);
+console.log(emptySlotsArray.length);
+console.log(emptySlotsArray);
 
 /************************************ */
-let arr = Array.apply(null, Array(5)).map(function () {});
+let undefinedValuesArray = Array.apply(null, Array(5)).map(function () {});
 
-console.log(arr.length);
-console.log(arr);
+console.log(undefinedValuesArray.length);
+console.log(undefinedValuesArray);
 
 /******************************************* */
 
-let arr = Array.apply(null, Array(5)).map(function (y, i) {
-  return i;
+let indexedArray = Array.apply(null, Array(5)).map(function (
+  unusedValue,
+  index
+) {
+  return index;
 });
 
-console.log(arr.length);
-console.log(arr);
+console.log(indexedArray.length);
+console.log(indexedArray);
 
 /*************************************** */
-let arr = Array.from(Array(5));
-console.log(arr.length);
-console.log(arr);
+let arrayFromEmpty = Array.from(Array(5));
+console.log(arrayFromEmpty.length);
+console.log(arrayFromEmpty);
 
 /******************************************************** */
-let arr = Array.from("GEEKSFORGEEKS");
-console.log(arr.length);
-console.log(arr);
+let characterArray = Array.from("GEEKSFORGEEKS");
+console.log(characterArray.length);
+console.log(characterArray);
 
 /************************************** */
-let arr = Array.from("G".repeat(5));
-console.log(arr.length);
-console.log(arr);
+let repeatedCharArray = Array.from("G".repeat(5));
+console.log(repeatedCharArray.length);
+console.log(repeatedCharArray);
 
 /************************************************* */
-let arr = Array.from({ length: 5 }, (x, i) => i);
-console.log(arr.length);
-console.log(arr);
+let sequenceArray = Array.from({ length: 5 }, (unusedValue, index) => index);
+console.log(sequenceArray.length);
+console.log(sequenceArray);
 
 /**************************************** */
-const size = 5;
-const array = [];
+const arraySize = 5;
+const undefinedItems = [];
 
-for (let i = 0; i < size; i++) {
-  array.push(undefined);
+for (let index = 0; index < arraySize; index++) {
+  undefinedItems.push(undefined);
 }
 
-console.log(array);
+console.log(undefinedItems);
 ```

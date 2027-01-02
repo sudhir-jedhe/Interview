@@ -3,38 +3,38 @@
 ```js
 /*
 
-Input: obj1: { name: "John", age: 23; degree: "CS" }
-       obj2: {age: 23, degree: "CS"}
+Input: firstObject: { name: "John", age: 23; degree: "CS" }
+       secondObject: {age: 23, degree: "CS"}
        
 Output: true
 
-Input: obj1: { name: "John", degree: "CS" }
-       obj2: {name: "Max", age: 23, degree: "CS"}
+Input: firstObject: { name: "John", degree: "CS" }
+       secondObject: {name: "Max", age: 23, degree: "CS"}
        
 Output: false
 */
 
 // Define the first object
-let obj1 = {
+let firstObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
 // Define the second object
-let obj2 = {
+let secondObject = {
   age: 23,
   degree: "CS",
 };
 
-// Define the function check
-function check(obj1, obj2) {
-  // Iterate the obj2 using for..in
-  for (key in obj2) {
+// Define the function containsEquivalentProperties
+function containsEquivalentProperties(firstObject, secondObject) {
+  // Iterate the secondObject using for..in
+  for (const propertyKey in secondObject) {
     // Check if both objects do
     // not have the equal values
     // of same key
-    if (obj1[key] !== obj2[key]) {
+    if (firstObject[propertyKey] !== secondObject[propertyKey]) {
       return false;
     }
   }
@@ -42,71 +42,75 @@ function check(obj1, obj2) {
 }
 
 // Call the function
-console.log(check(obj1, obj2));
+console.log(containsEquivalentProperties(firstObject, secondObject));
 
 /*************************** */
 
 // Define the first object
-let obj1 = {
+let firstObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
 // Define the Second object
-let obj2 = {
+let secondObject = {
   age: 23,
   degree: "CS",
 };
 
-// Define the function check
-function check(obj1, obj2) {
+// Define the function containsEquivalentProperties
+function containsEquivalentProperties(firstObject, secondObject) {
   return (
     Object
 
       // Get all the keys in array
-      .keys(obj2)
-      .every((val) => obj1.hasOwnProperty(val) && obj1[val] === obj2[val])
+      .keys(secondObject)
+      .every(
+        (propertyKey) =>
+          firstObject.hasOwnProperty(propertyKey) &&
+          firstObject[propertyKey] === secondObject[propertyKey]
+      )
   );
 }
 
 // Call the function
-console.log(check(obj1, obj2));
+console.log(containsEquivalentProperties(firstObject, secondObject));
 
 /******************************************** */
 
-function areObjectsEqual(obj1, obj2) {
-  const stringifiedObj1 = JSON.stringify(obj1);
-  const stringifiedObj2 = JSON.stringify(obj2);
-  return stringifiedObj1 === stringifiedObj2;
+function areObjectsEqual(firstObject, secondObject) {
+  const serializedFirstObject = JSON.stringify(firstObject);
+  const serializedSecondObject = JSON.stringify(secondObject);
+  return serializedFirstObject === serializedSecondObject;
 }
 
-let obj1 = {
+let firstObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-let obj2 = {
+let secondObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-console.log(areObjectsEqual(obj1, obj2));
+console.log(areObjectsEqual(firstObject, secondObject));
 
 /**************************************** */
 
-function areObjectsEqual(obj1, obj2) {
-  const keys1 = Object.keys(obj1);
-  const keys2 = Object.keys(obj2);
+function areObjectsEqual(firstObject, secondObject) {
+  const firstObjectKeys = Object.keys(firstObject);
+  const secondObjectKeys = Object.keys(secondObject);
 
-  if (keys1.length !== keys2.length) {
+  if (firstObjectKeys.length !== secondObjectKeys.length) {
     return false;
   }
 
-  for (const key of keys1) {
-    if (obj1[key] !== obj2[key]) {
+  for (const propertyKey of firstObjectKeys) {
+    if (firstObject[propertyKey] !== secondObject[propertyKey]) {
       return false;
     }
   }
@@ -114,31 +118,34 @@ function areObjectsEqual(obj1, obj2) {
   return true;
 }
 
-let obj1 = {
+let firstObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-let obj2 = {
+let secondObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-console.log(areObjectsEqual(obj1, obj2));
+console.log(areObjectsEqual(firstObject, secondObject));
 
 /********************************************** */
-function areObjectsEqual(obj1, obj2) {
-  const entries1 = Object.entries(obj1);
-  const entries2 = Object.entries(obj2);
+function areObjectsEqual(firstObject, secondObject) {
+  const firstObjectEntries = Object.entries(firstObject);
+  const secondObjectEntries = Object.entries(secondObject);
 
-  if (entries1.length !== entries2.length) {
+  if (firstObjectEntries.length !== secondObjectEntries.length) {
     return false;
   }
 
-  for (const [key, value] of entries1) {
-    if (!obj2.hasOwnProperty(key) || obj2[key] !== value) {
+  for (const [propertyKey, propertyValue] of firstObjectEntries) {
+    if (
+      !secondObject.hasOwnProperty(propertyKey) ||
+      secondObject[propertyKey] !== propertyValue
+    ) {
       return false;
     }
   }
@@ -146,17 +153,17 @@ function areObjectsEqual(obj1, obj2) {
   return true;
 }
 
-let obj1 = {
+let firstObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-let obj2 = {
+let secondObject = {
   name: "John",
   age: 23,
   degree: "CS",
 };
 
-console.log(areObjectsEqual(obj1, obj2));
+console.log(areObjectsEqual(firstObject, secondObject));
 ```

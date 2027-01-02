@@ -9,74 +9,77 @@ manner. In the problem, the task is to find out the count of how many times a gi
  */
 
 
- function countSeq(str, seq) { 
-    const memoTable = new Map(); 
-    function helperFunction(strIdx, seqIdx) { 
-        if (seqIdx === seq.length) return 1; 
-        if (strIdx === str.length) return 0; 
-        const key = strIdx + ',' + seqIdx; 
-        if (memoTable.has(key)) return memoTable.get(key); 
-        let count = 0; 
-        if (str[strIdx] === seq[seqIdx]) { 
-            count += helperFunction(strIdx + 1, seqIdx + 1); 
+ function countSubsequenceMemoized(sourceText, targetSubsequence) { 
+    const memoizedCounts = new Map(); 
+    function countOccurrencesFromIndices(sourceIndex, subsequenceIndex) { 
+        if (subsequenceIndex === targetSubsequence.length) return 1; 
+        if (sourceIndex === sourceText.length) return 0; 
+        const memoKey = sourceIndex + ',' + subsequenceIndex; 
+        if (memoizedCounts.has(memoKey)) return memoizedCounts.get(memoKey); 
+        let occurrenceCount = 0; 
+        if (sourceText[sourceIndex] === targetSubsequence[subsequenceIndex]) { 
+            occurrenceCount += countOccurrencesFromIndices(sourceIndex + 1, subsequenceIndex + 1); 
         } 
-        count += helperFunction(strIdx + 1, seqIdx); 
-        memoTable.set(key, count); 
-        return count; 
+        occurrenceCount += countOccurrencesFromIndices(sourceIndex + 1, subsequenceIndex); 
+        memoizedCounts.set(memoKey, occurrenceCount); 
+        return occurrenceCount; 
     } 
-    return helperFunction(0, 0); 
+    return countOccurrencesFromIndices(0, 0); 
 } 
   
-const str = "geeksforgeeks"; 
-const seq = "ge"; 
-console.log(countSeq(str, seq)); //6
+const sourceText = "geeksforgeeks"; 
+const targetSubsequence = "ge"; 
+console.log(countSubsequenceMemoized(sourceText, targetSubsequence)); //6
 
 /*********************************************** */
 
-function countSeq(str, seq) { 
-    const m = str.length; 
-    const n = seq.length; 
-    const dp = Array(m + 1).fill(0).map(() => Array(n + 1).fill(0)); 
-    for (let i = 0; i <= m; i++) { 
-        dp[i][0] = 1; 
+function countSubsequenceTabulated(sourceText, targetSubsequence) { 
+    const sourceLength = sourceText.length; 
+    const subsequenceLength = targetSubsequence.length; 
+    const occurrenceTable = Array(sourceLength + 1).fill(0).map(() => Array(subsequenceLength + 1).fill(0)); 
+    for (let sourcePrefixLength = 0; sourcePrefixLength <= sourceLength; sourcePrefixLength++) { 
+        occurrenceTable[sourcePrefixLength][0] = 1; 
     } 
-    for (let i = 1; i <= m; i++) { 
-        for (let j = 1; j <= n; j++) { 
-            if (str[i - 1] === seq[j - 1]) { 
-                dp[i][j] = dp[i - 1][j - 1] + dp[i - 1][j]; 
+    for (let sourcePrefixLength = 1; sourcePrefixLength <= sourceLength; sourcePrefixLength++) { 
+        for (let subsequencePrefixLength = 1; subsequencePrefixLength <= subsequenceLength; subsequencePrefixLength++) { 
+            if (sourceText[sourcePrefixLength - 1] === targetSubsequence[subsequencePrefixLength - 1]) { 
+                occurrenceTable[sourcePrefixLength][subsequencePrefixLength] =
+                    occurrenceTable[sourcePrefixLength - 1][subsequencePrefixLength - 1] +
+                    occurrenceTable[sourcePrefixLength - 1][subsequencePrefixLength]; 
             } else { 
-                dp[i][j] = dp[i - 1][j]; 
+                occurrenceTable[sourcePrefixLength][subsequencePrefixLength] =
+                    occurrenceTable[sourcePrefixLength - 1][subsequencePrefixLength]; 
             } 
         } 
     } 
   
-    return dp[m][n]; 
+    return occurrenceTable[sourceLength][subsequenceLength]; 
 } 
-const str = "geeksforgeeks"; 
-const pattern = "ge"; 
-console.log(countSeq(str, pattern));
+const inputText = "geeksforgeeks"; 
+const targetPattern = "ge"; 
+console.log(countSubsequenceTabulated(inputText, targetPattern));
 
 /*************************************************** */
-function fun(str, subSeq) { 
-    function countSeq(strIndex, subseqIndex) { 
-        if (subseqIndex === subSeq.length) { 
-            count++; 
+function countSubsequenceRecursive(sourceText, targetSubsequence) { 
+    function exploreOccurrences(sourceIndex, subsequenceIndex) { 
+        if (subsequenceIndex === targetSubsequence.length) { 
+            totalOccurrences++; 
             return; 
         } 
-        if (strIndex === str.length) { 
+        if (sourceIndex === sourceText.length) { 
             return; 
         } 
-        if (str[strIndex] === subSeq[subseqIndex]) { 
-            countSeq(strIndex + 1, subseqIndex + 1); 
+        if (sourceText[sourceIndex] === targetSubsequence[subsequenceIndex]) { 
+            exploreOccurrences(sourceIndex + 1, subsequenceIndex + 1); 
         } 
-        countSeq(strIndex + 1, subseqIndex); 
+        exploreOccurrences(sourceIndex + 1, subsequenceIndex); 
     } 
-    let count = 0; 
-    countSeq(0, 0); 
-    return count; 
+    let totalOccurrences = 0; 
+    exploreOccurrences(0, 0); 
+    return totalOccurrences; 
 } 
   
-const str = "geeksforgeeks"; 
-const pattern = "ge"; 
-console.log(fun(str, pattern));
+const sampleText = "geeksforgeeks"; 
+const samplePattern = "ge"; 
+console.log(countSubsequenceRecursive(sampleText, samplePattern));
 ```

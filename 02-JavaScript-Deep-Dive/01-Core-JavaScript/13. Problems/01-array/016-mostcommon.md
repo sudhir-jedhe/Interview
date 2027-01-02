@@ -23,25 +23,25 @@ const words = ["apple", "banana", "apple", "cherry", "banana", "apple"];
 Your implementation uses an object as a frequency counter.
 
 ```javascript
-export const mostCommon = (arr) => {
-  const map = {};
-  let maxCount = 0;
-  let mostCommon = null;
+export const mostCommon = (elements) => {
+  const frequencyMap = {};
+  let highestFrequency = 0;
+  let mostCommonElement = null;
 
-  for (const element of arr) {
-    if (map[element]) {
-      map[element]++;
+  for (const element of elements) {
+    if (frequencyMap[element]) {
+      frequencyMap[element]++;
     } else {
-      map[element] = 1;
+      frequencyMap[element] = 1;
     }
 
-    if (map[element] > maxCount) {
-      maxCount = map[element];
-      mostCommon = element;
+    if (frequencyMap[element] > highestFrequency) {
+      highestFrequency = frequencyMap[element];
+      mostCommonElement = element;
     }
   }
 
-  return mostCommon;
+  return mostCommonElement;
 };
 ```
 
@@ -53,14 +53,14 @@ For the input:
 ["apple", "banana", "apple", "cherry", "banana", "apple"];
 ```
 
-| Element | Frequency map                  | maxCount | mostCommon |
-| ------- | ------------------------------ | -------- | ---------- |
-| apple   | apple: 1                       | 1        | apple      |
-| banana  | apple: 1, banana: 1            | 1        | apple      |
-| apple   | apple: 2, banana: 1            | 2        | apple      |
-| cherry  | apple: 2, banana: 1, cherry: 1 | 2        | apple      |
-| banana  | apple: 2, banana: 2, cherry: 1 | 2        | apple      |
-| apple   | apple: 3, banana: 2, cherry: 1 | 3        | apple      |
+| Element | Frequency map                  | highestFrequency | mostCommonElement |
+| ------- | ------------------------------ | ---------------- | ----------------- |
+| apple   | apple: 1                       | 1                | apple             |
+| banana  | apple: 1, banana: 1            | 1                | apple             |
+| apple   | apple: 2, banana: 1            | 2                | apple             |
+| cherry  | apple: 2, banana: 1, cherry: 1 | 2                | apple             |
+| banana  | apple: 2, banana: 2, cherry: 1 | 2                | apple             |
+| apple   | apple: 3, banana: 2, cherry: 1 | 3                | apple             |
 
 **Final frequency**
 
@@ -87,12 +87,12 @@ Your code works for ordinary strings, but there are some edge cases.
 JavaScript object keys are converted to strings.
 
 ```javascript
-const map = {};
+const frequencyMap = {};
 
-map[1] = 1;
-map["1"] = 2;
+frequencyMap[1] = 1;
+frequencyMap["1"] = 2;
 
-console.log(map);
+console.log(frequencyMap);
 // { "1": 2 }
 ```
 
@@ -101,11 +101,11 @@ Numbers and strings can collide.
 ### **Issue 2: Special property names**
 
 ```javascript
-const map = {};
+const frequencyMap = {};
 
-map["constructor"];
-map["toString"];
-map["__proto__"];
+frequencyMap["constructor"];
+frequencyMap["toString"];
+frequencyMap["__proto__"];
 ```
 
 These names can interact with the object's prototype, causing incorrect frequency calculations.
@@ -124,24 +124,24 @@ Your implementation correctly returns `null` for an empty array.
 `Map` supports arbitrary keys, including objects, numbers, strings, and `undefined`.
 
 ```javascript
-export const mostCommon = (arr) => {
-  const frequency = new Map();
+export const mostCommon = (elements) => {
+  const elementFrequencies = new Map();
 
-  let maxCount = 0;
-  let result = null;
+  let highestFrequency = 0;
+  let mostCommonElement = null;
 
-  for (const element of arr) {
-    const count = (frequency.get(element) ?? 0) + 1;
+  for (const element of elements) {
+    const occurrenceCount = (elementFrequencies.get(element) ?? 0) + 1;
 
-    frequency.set(element, count);
+    elementFrequencies.set(element, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = element;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonElement = element;
     }
   }
 
-  return result;
+  return mostCommonElement;
 };
 
 const words = ["apple", "banana", "apple", "cherry", "banana", "apple"];
@@ -172,23 +172,23 @@ Here, `n` is the array length and `k` is the number of distinct elements.
 ### **Approach 1: Using&#x20;**`reduce()`
 
 ```javascript
-function mostCommon(arr) {
-  const frequency = arr.reduce((map, item) => {
-    map.set(item, (map.get(item) ?? 0) + 1);
-    return map;
+function mostCommon(elements) {
+  const elementFrequencies = elements.reduce((frequencyMap, element) => {
+    frequencyMap.set(element, (frequencyMap.get(element) ?? 0) + 1);
+    return frequencyMap;
   }, new Map());
 
-  let result = null;
-  let maxCount = 0;
+  let mostCommonElement = null;
+  let highestFrequency = 0;
 
-  for (const [item, count] of frequency) {
-    if (count > maxCount) {
-      maxCount = count;
-      result = item;
+  for (const [element, occurrenceCount] of elementFrequencies) {
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonElement = element;
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 ```
 
@@ -199,30 +199,33 @@ Space: O(k).
 ### **Approach 2: Sorting**
 
 ```javascript
-function mostCommon(arr) {
-  if (arr.length === 0) return null;
+function mostCommon(elements) {
+  if (elements.length === 0) return null;
 
-  const sorted = [...arr].sort();
+  const sortedElements = [...elements].sort();
 
-  let maxCount = 0;
-  let result = null;
+  let highestFrequency = 0;
+  let mostCommonElement = null;
 
-  let count = 1;
+  let currentRunCount = 1;
 
-  for (let i = 1; i <= sorted.length; i++) {
-    if (i < sorted.length && sorted[i] === sorted[i - 1]) {
-      count++;
+  for (let index = 1; index <= sortedElements.length; index++) {
+    if (
+      index < sortedElements.length &&
+      sortedElements[index] === sortedElements[index - 1]
+    ) {
+      currentRunCount++;
     } else {
-      if (count > maxCount) {
-        maxCount = count;
-        result = sorted[i - 1];
+      if (currentRunCount > highestFrequency) {
+        highestFrequency = currentRunCount;
+        mostCommonElement = sortedElements[index - 1];
       }
 
-      count = 1;
+      currentRunCount = 1;
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 ```
 
@@ -274,7 +277,7 @@ Return the `k` elements with the highest frequencies.
 **Input:**
 
 ```javascript
-const arr = [
+const words = [
   "apple",
   "banana",
   "apple",
@@ -285,7 +288,7 @@ const arr = [
   "banana",
 ];
 
-const k = 2;
+const topCount = 2;
 ```
 
 **Output:**
@@ -297,20 +300,20 @@ const k = 2;
 ### **Approach 1: Map + sorting (simple and readable)**
 
 ```javascript
-function topKFrequent(arr, k) {
-  const frequency = new Map();
+function topKFrequent(elements, topCount) {
+  const elementFrequencies = new Map();
 
-  for (const item of arr) {
-    frequency.set(item, (frequency.get(item) ?? 0) + 1);
+  for (const element of elements) {
+    elementFrequencies.set(element, (elementFrequencies.get(element) ?? 0) + 1);
   }
 
-  return [...frequency.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, k)
-    .map(([item]) => item);
+  return [...elementFrequencies.entries()]
+    .sort((firstEntry, secondEntry) => secondEntry[1] - firstEntry[1])
+    .slice(0, topCount)
+    .map(([element]) => element);
 }
 
-console.log(topKFrequent(arr, 2));
+console.log(topKFrequent(words, topCount));
 // ["apple", "banana"]
 ```
 
@@ -351,7 +354,7 @@ Return every element tied for the highest frequency.
 **Input:**
 
 ```javascript
-const arr = ["apple", "banana", "apple", "banana", "cherry"];
+const words = ["apple", "banana", "apple", "banana", "cherry"];
 ```
 
 **Output:**
@@ -363,20 +366,20 @@ const arr = ["apple", "banana", "apple", "banana", "cherry"];
 ### **Solution**
 
 ```javascript
-function allMostCommon(arr) {
-  const frequency = new Map();
-  let maxCount = 0;
+function allMostCommon(elements) {
+  const elementFrequencies = new Map();
+  let highestFrequency = 0;
 
-  for (const item of arr) {
-    const count = (frequency.get(item) ?? 0) + 1;
+  for (const element of elements) {
+    const occurrenceCount = (elementFrequencies.get(element) ?? 0) + 1;
 
-    frequency.set(item, count);
-    maxCount = Math.max(maxCount, count);
+    elementFrequencies.set(element, occurrenceCount);
+    highestFrequency = Math.max(highestFrequency, occurrenceCount);
   }
 
-  return [...frequency.entries()]
-    .filter(([item, count]) => count === maxCount)
-    .map(([item]) => item);
+  return [...elementFrequencies.entries()]
+    .filter(([, occurrenceCount]) => occurrenceCount === highestFrequency)
+    .map(([element]) => element);
 }
 
 console.log(allMostCommon(["apple", "banana", "apple", "banana", "cherry"]));
@@ -405,7 +408,7 @@ If multiple elements have the same frequency, sort those elements alphabetically
 **Input:**
 
 ```javascript
-const arr = ["banana", "apple", "cherry", "banana", "apple"];
+const words = ["banana", "apple", "cherry", "banana", "apple"];
 ```
 
 **Output:**
@@ -417,25 +420,25 @@ const arr = ["banana", "apple", "cherry", "banana", "apple"];
 ### **Solution**
 
 ```javascript
-function topKFrequentAlphabetically(arr, k) {
-  const frequency = new Map();
+function topKFrequentAlphabetically(elements, topCount) {
+  const elementFrequencies = new Map();
 
-  for (const item of arr) {
-    frequency.set(item, (frequency.get(item) ?? 0) + 1);
+  for (const element of elements) {
+    elementFrequencies.set(element, (elementFrequencies.get(element) ?? 0) + 1);
   }
 
-  return [...frequency.entries()]
-    .sort((a, b) => {
+  return [...elementFrequencies.entries()]
+    .sort((firstEntry, secondEntry) => {
       // Higher frequency first
-      if (b[1] !== a[1]) {
-        return b[1] - a[1];
+      if (secondEntry[1] !== firstEntry[1]) {
+        return secondEntry[1] - firstEntry[1];
       }
 
       // Alphabetical order for ties
-      return a[0].localeCompare(b[0]);
+      return firstEntry[0].localeCompare(secondEntry[0]);
     })
-    .slice(0, k)
-    .map(([item]) => item);
+    .slice(0, topCount)
+    .map(([element]) => element);
 }
 
 console.log(
@@ -457,7 +460,7 @@ console.log(
 `localeCompare()` follows locale-sensitive collation rules. For predictable alphabetical ordering across environments, specify a locale and options:
 
 ```javascript
-a[0].localeCompare(b[0], "en", {
+firstEntry[0].localeCompare(secondEntry[0], "en", {
   sensitivity: "base",
 });
 ```
@@ -473,7 +476,7 @@ Find the character that appears most frequently in a string.
 **Input:**
 
 ```javascript
-const str = "javascript";
+const inputText = "javascript";
 ```
 
 **Output:**
@@ -485,24 +488,24 @@ const str = "javascript";
 ### **Solution: Using Map**
 
 ```javascript
-function mostFrequentCharacter(str) {
-  const frequency = new Map();
+function mostFrequentCharacter(inputText) {
+  const characterFrequencies = new Map();
 
-  let maxCount = 0;
-  let result = null;
+  let highestFrequency = 0;
+  let mostCommonCharacter = null;
 
-  for (const char of str) {
-    const count = (frequency.get(char) ?? 0) + 1;
+  for (const character of inputText) {
+    const occurrenceCount = (characterFrequencies.get(character) ?? 0) + 1;
 
-    frequency.set(char, count);
+    characterFrequencies.set(character, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = char;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonCharacter = character;
     }
   }
 
-  return result;
+  return mostCommonCharacter;
 }
 
 console.log(mostFrequentCharacter("javascript"));
@@ -512,26 +515,26 @@ console.log(mostFrequentCharacter("javascript"));
 ### **Ignore spaces and case**
 
 ```javascript
-function mostFrequentCharacter(str) {
-  const frequency = new Map();
+function mostFrequentCharacter(inputText) {
+  const characterFrequencies = new Map();
 
-  let maxCount = 0;
-  let result = null;
+  let highestFrequency = 0;
+  let mostCommonCharacter = null;
 
-  for (const char of str.toLowerCase()) {
-    if (/\s/.test(char)) continue;
+  for (const character of inputText.toLowerCase()) {
+    if (/\s/.test(character)) continue;
 
-    const count = (frequency.get(char) ?? 0) + 1;
+    const occurrenceCount = (characterFrequencies.get(character) ?? 0) + 1;
 
-    frequency.set(char, count);
+    characterFrequencies.set(character, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = char;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonCharacter = character;
     }
   }
 
-  return result;
+  return mostCommonCharacter;
 }
 
 console.log(mostFrequentCharacter("Java Script"));
@@ -545,28 +548,28 @@ JavaScript strings are UTF-16. `for...of` iterates Unicode code points, not indi
 For user-perceived characters (grapheme clusters), use `Intl.Segmenter`:
 
 ```javascript
-function mostFrequentGrapheme(str) {
-  const segmenter = new Intl.Segmenter("en", {
+function mostFrequentGrapheme(inputText) {
+  const graphemeSegmenter = new Intl.Segmenter("en", {
     granularity: "grapheme",
   });
 
-  const frequency = new Map();
+  const graphemeFrequencies = new Map();
 
-  let result = null;
-  let maxCount = 0;
+  let mostCommonGrapheme = null;
+  let highestFrequency = 0;
 
-  for (const { segment } of segmenter.segment(str)) {
-    const count = (frequency.get(segment) ?? 0) + 1;
+  for (const { segment } of graphemeSegmenter.segment(inputText)) {
+    const occurrenceCount = (graphemeFrequencies.get(segment) ?? 0) + 1;
 
-    frequency.set(segment, count);
+    graphemeFrequencies.set(segment, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = segment;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonGrapheme = segment;
     }
   }
 
-  return result;
+  return mostCommonGrapheme;
 }
 ```
 
@@ -581,7 +584,7 @@ One alternative is sorting.
 **Input:**
 
 ```javascript
-const arr = [3, 1, 2, 3, 2, 3, 1];
+const numbers = [3, 1, 2, 3, 2, 3, 1];
 ```
 
 **Output:**
@@ -593,29 +596,34 @@ const arr = [3, 1, 2, 3, 2, 3, 1];
 ### **Solution**
 
 ```javascript
-function mostCommonWithoutMap(arr) {
-  if (arr.length === 0) return null;
+function mostCommonWithoutMap(numbers) {
+  if (numbers.length === 0) return null;
 
-  const sorted = [...arr].sort((a, b) => a - b);
+  const sortedNumbers = [...numbers].sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber,
+  );
 
-  let maxCount = 0;
-  let result = sorted[0];
-  let count = 1;
+  let highestFrequency = 0;
+  let mostCommonNumber = sortedNumbers[0];
+  let currentRunCount = 1;
 
-  for (let i = 1; i <= sorted.length; i++) {
-    if (i < sorted.length && sorted[i] === sorted[i - 1]) {
-      count++;
+  for (let index = 1; index <= sortedNumbers.length; index++) {
+    if (
+      index < sortedNumbers.length &&
+      sortedNumbers[index] === sortedNumbers[index - 1]
+    ) {
+      currentRunCount++;
     } else {
-      if (count > maxCount) {
-        maxCount = count;
-        result = sorted[i - 1];
+      if (currentRunCount > highestFrequency) {
+        highestFrequency = currentRunCount;
+        mostCommonNumber = sortedNumbers[index - 1];
       }
 
-      count = 1;
+      currentRunCount = 1;
     }
   }
 
-  return result;
+  return mostCommonNumber;
 }
 
 console.log(mostCommonWithoutMap([3, 1, 2, 3, 2, 3, 1]));
@@ -630,26 +638,26 @@ console.log(mostCommonWithoutMap([3, 1, 2, 3, 2, 3, 1]));
 ### **Approach 2: Nested loops**
 
 ```javascript
-function mostCommonWithoutMap(arr) {
-  let result = null;
-  let maxCount = 0;
+function mostCommonWithoutMap(elements) {
+  let mostCommonElement = null;
+  let highestFrequency = 0;
 
-  for (let i = 0; i < arr.length; i++) {
-    let count = 0;
+  for (let outerIndex = 0; outerIndex < elements.length; outerIndex++) {
+    let occurrenceCount = 0;
 
-    for (let j = 0; j < arr.length; j++) {
-      if (arr[i] === arr[j]) {
-        count++;
+    for (let innerIndex = 0; innerIndex < elements.length; innerIndex++) {
+      if (elements[outerIndex] === elements[innerIndex]) {
+        occurrenceCount++;
       }
     }
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = arr[i];
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonElement = elements[outerIndex];
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 ```
 
@@ -677,7 +685,7 @@ We can count consecutive occurrences instead of using a frequency Map.
 **Input:**
 
 ```javascript
-const arr = [1, 1, 1, 2, 2, 3, 4, 4];
+const sortedNumbers = [1, 1, 1, 2, 2, 3, 4, 4];
 ```
 
 **Output:**
@@ -689,27 +697,27 @@ const arr = [1, 1, 1, 2, 2, 3, 4, 4];
 ### **Solution: Single traversal**
 
 ```javascript
-function mostCommonSorted(arr) {
-  if (arr.length === 0) return null;
+function mostCommonSorted(sortedElements) {
+  if (sortedElements.length === 0) return null;
 
-  let maxCount = 1;
-  let currentCount = 1;
-  let result = arr[0];
+  let highestFrequency = 1;
+  let currentRunCount = 1;
+  let mostCommonElement = sortedElements[0];
 
-  for (let i = 1; i < arr.length; i++) {
-    if (arr[i] === arr[i - 1]) {
-      currentCount++;
+  for (let index = 1; index < sortedElements.length; index++) {
+    if (sortedElements[index] === sortedElements[index - 1]) {
+      currentRunCount++;
     } else {
-      currentCount = 1;
+      currentRunCount = 1;
     }
 
-    if (currentCount > maxCount) {
-      maxCount = currentCount;
-      result = arr[i];
+    if (currentRunCount > highestFrequency) {
+      highestFrequency = currentRunCount;
+      mostCommonElement = sortedElements[index];
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 
 console.log(mostCommonSorted([1, 1, 1, 2, 2, 3, 4, 4]));
@@ -767,29 +775,29 @@ const users = [
 ### **Solution**
 
 ```javascript
-function mostCommonById(arr) {
-  const frequency = new Map();
+function mostCommonById(records) {
+  const idFrequencies = new Map();
 
-  let maxCount = 0;
-  let resultId = null;
+  let highestFrequency = 0;
+  let mostCommonId = null;
 
-  for (const item of arr) {
-    const id = item.id;
-    const count = (frequency.get(id) ?? 0) + 1;
+  for (const record of records) {
+    const recordId = record.id;
+    const occurrenceCount = (idFrequencies.get(recordId) ?? 0) + 1;
 
-    frequency.set(id, count);
+    idFrequencies.set(recordId, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      resultId = id;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonId = recordId;
     }
   }
 
-  if (maxCount === 0) return null;
+  if (highestFrequency === 0) return null;
 
   return {
-    id: resultId,
-    count: maxCount,
+    id: mostCommonId,
+    count: highestFrequency,
   };
 }
 
@@ -800,20 +808,23 @@ console.log(mostCommonById(users));
 ### **Return all objects having the most common ID**
 
 ```javascript
-function allMostCommonById(arr) {
-  const frequency = new Map();
-  let maxCount = 0;
+function allMostCommonById(records) {
+  const idFrequencies = new Map();
+  let highestFrequency = 0;
 
-  for (const item of arr) {
-    const count = (frequency.get(item.id) ?? 0) + 1;
+  for (const record of records) {
+    const occurrenceCount = (idFrequencies.get(record.id) ?? 0) + 1;
 
-    frequency.set(item.id, count);
-    maxCount = Math.max(maxCount, count);
+    idFrequencies.set(record.id, occurrenceCount);
+    highestFrequency = Math.max(highestFrequency, occurrenceCount);
   }
 
-  return [...frequency.entries()]
-    .filter(([, count]) => count === maxCount)
-    .map(([id, count]) => ({ id, count }));
+  return [...idFrequencies.entries()]
+    .filter(([, occurrenceCount]) => occurrenceCount === highestFrequency)
+    .map(([recordId, occurrenceCount]) => ({
+      id: recordId,
+      count: occurrenceCount,
+    }));
 }
 ```
 
@@ -852,55 +863,55 @@ We want to maintain the most frequent element as each new item arrives.
 
 ```javascript
 function createMostCommonTracker() {
-  const frequency = new Map();
+  const elementFrequencies = new Map();
 
-  let maxCount = 0;
-  let mostCommon = null;
-  let totalCount = 0;
+  let highestFrequency = 0;
+  let mostCommonElement = null;
+  let totalElementCount = 0;
 
   return {
-    add(item) {
-      const count = (frequency.get(item) ?? 0) + 1;
+    add(element) {
+      const occurrenceCount = (elementFrequencies.get(element) ?? 0) + 1;
 
-      frequency.set(item, count);
-      totalCount++;
+      elementFrequencies.set(element, occurrenceCount);
+      totalElementCount++;
 
-      if (count > maxCount) {
-        maxCount = count;
-        mostCommon = item;
+      if (occurrenceCount > highestFrequency) {
+        highestFrequency = occurrenceCount;
+        mostCommonElement = element;
       }
 
       return {
-        item: mostCommon,
-        count: maxCount,
+        item: mostCommonElement,
+        count: highestFrequency,
       };
     },
 
     getMostCommon() {
       return {
-        item: mostCommon,
-        count: maxCount,
+        item: mostCommonElement,
+        count: highestFrequency,
       };
     },
 
     getTotalCount() {
-      return totalCount;
+      return totalElementCount;
     },
   };
 }
 
-const tracker = createMostCommonTracker();
+const mostCommonTracker = createMostCommonTracker();
 
-tracker.add("apple");
-tracker.add("banana");
-tracker.add("apple");
-tracker.add("cherry");
-tracker.add("banana");
+mostCommonTracker.add("apple");
+mostCommonTracker.add("banana");
+mostCommonTracker.add("apple");
+mostCommonTracker.add("cherry");
+mostCommonTracker.add("banana");
 
-console.log(tracker.add("apple"));
+console.log(mostCommonTracker.add("apple"));
 // { item: "apple", count: 3 }
 
-console.log(tracker.getMostCommon());
+console.log(mostCommonTracker.getMostCommon());
 // { item: "apple", count: 3 }
 ```
 
@@ -930,7 +941,7 @@ Count how many times each element appears in an array.
 **Input:**
 
 ```javascript
-const arr = ["apple", "banana", "apple", "cherry", "banana", "apple"];
+const words = ["apple", "banana", "apple", "cherry", "banana", "apple"];
 ```
 
 **Output:**
@@ -946,15 +957,15 @@ Map(3) {
 ### **Solution**
 
 ```javascript
-function frequencyCounter(arr) {
-  return arr.reduce((frequency, item) => {
-    frequency.set(item, (frequency.get(item) ?? 0) + 1);
+function frequencyCounter(elements) {
+  return elements.reduce((frequencyMap, element) => {
+    frequencyMap.set(element, (frequencyMap.get(element) ?? 0) + 1);
 
-    return frequency;
+    return frequencyMap;
   }, new Map());
 }
 
-const frequency = frequencyCounter([
+const wordFrequencies = frequencyCounter([
   "apple",
   "banana",
   "apple",
@@ -963,26 +974,26 @@ const frequency = frequencyCounter([
   "apple",
 ]);
 
-console.log(frequency);
+console.log(wordFrequencies);
 ```
 
 ### **Find the most common element using the result**
 
 ```javascript
-function mostCommon(arr) {
-  const frequency = frequencyCounter(arr);
+function mostCommon(elements) {
+  const elementFrequencies = frequencyCounter(elements);
 
-  let result = null;
-  let maxCount = 0;
+  let mostCommonElement = null;
+  let highestFrequency = 0;
 
-  for (const [item, count] of frequency) {
-    if (count > maxCount) {
-      maxCount = count;
-      result = item;
+  for (const [element, occurrenceCount] of elementFrequencies) {
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonElement = element;
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 ```
 
@@ -996,10 +1007,10 @@ function mostCommon(arr) {
 ### **Alternative: Using&#x20;**`reduce()`**&#x20;with a plain object**
 
 ```javascript
-function frequencyCounter(arr) {
-  return arr.reduce((frequency, item) => {
-    frequency[item] = (frequency[item] ?? 0) + 1;
-    return frequency;
+function frequencyCounter(elements) {
+  return elements.reduce((frequencyObject, element) => {
+    frequencyObject[element] = (frequencyObject[element] ?? 0) + 1;
+    return frequencyObject;
   }, Object.create(null));
 }
 ```
@@ -1013,24 +1024,24 @@ The best approach depends on where the data comes from, how many distinct values
 ### **Strategy 1: Use Map for in-memory counting**
 
 ```javascript
-function mostCommon(arr) {
-  const frequency = new Map();
+function mostCommon(elements) {
+  const elementFrequencies = new Map();
 
-  let result = null;
-  let maxCount = 0;
+  let mostCommonElement = null;
+  let highestFrequency = 0;
 
-  for (const item of arr) {
-    const count = (frequency.get(item) ?? 0) + 1;
+  for (const element of elements) {
+    const occurrenceCount = (elementFrequencies.get(element) ?? 0) + 1;
 
-    frequency.set(item, count);
+    elementFrequencies.set(element, occurrenceCount);
 
-    if (count > maxCount) {
-      maxCount = count;
-      result = item;
+    if (occurrenceCount > highestFrequency) {
+      highestFrequency = occurrenceCount;
+      mostCommonElement = element;
     }
   }
 
-  return result;
+  return mostCommonElement;
 }
 ```
 
@@ -1044,38 +1055,41 @@ Useful when data arrives from a file, API, or database in batches.
 
 ```javascript
 function createFrequencyCounter() {
-  const frequency = new Map();
+  const elementFrequencies = new Map();
 
-  function processChunk(chunk) {
-    for (const item of chunk) {
-      frequency.set(item, (frequency.get(item) ?? 0) + 1);
+  function processChunk(chunkElements) {
+    for (const element of chunkElements) {
+      elementFrequencies.set(
+        element,
+        (elementFrequencies.get(element) ?? 0) + 1,
+      );
     }
   }
 
   function getMostCommon() {
-    let result = null;
-    let maxCount = 0;
+    let mostCommonElement = null;
+    let highestFrequency = 0;
 
-    for (const [item, count] of frequency) {
-      if (count > maxCount) {
-        maxCount = count;
-        result = item;
+    for (const [element, occurrenceCount] of elementFrequencies) {
+      if (occurrenceCount > highestFrequency) {
+        highestFrequency = occurrenceCount;
+        mostCommonElement = element;
       }
     }
 
-    return { item: result, count: maxCount };
+    return { item: mostCommonElement, count: highestFrequency };
   }
 
   return { processChunk, getMostCommon };
 }
 
-const counter = createFrequencyCounter();
+const chunkedCounter = createFrequencyCounter();
 
-counter.processChunk(["apple", "banana"]);
-counter.processChunk(["apple", "cherry"]);
-counter.processChunk(["apple", "banana"]);
+chunkedCounter.processChunk(["apple", "banana"]);
+chunkedCounter.processChunk(["apple", "cherry"]);
+chunkedCounter.processChunk(["apple", "banana"]);
 
-console.log(counter.getMostCommon());
+console.log(chunkedCounter.getMostCommon());
 // { item: "apple", count: 3 }
 ```
 

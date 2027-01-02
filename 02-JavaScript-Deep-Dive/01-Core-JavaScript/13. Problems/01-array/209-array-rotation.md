@@ -10,148 +10,149 @@ Output: 3 4 5 6 7 1 2
 Input: arr[] = {3, 4, 5, 6, 7, 1, 2}, d=2
 Output: 5 6 7 1 2 3 4
 */
-function Rotate_and_Print(arr, d, n) {
-  //Initializing array temp with size n
-  var temp = new Array(n);
+function rotateAndPrint(numbers, shiftCount, arrayLength) {
+  // Initializing array rotatedNumbers with size arrayLength
+  var rotatedNumbers = new Array(arrayLength);
 
-  let k = 0;
+  let writeIndex = 0;
 
-  // Storing the n - d elements of
-  // array arr[] to the front of temp[]
-  for (let i = d; i < n; i++) {
-    temp[k] = arr[i];
-    k++;
+  // Storing the arrayLength - shiftCount elements of
+  // array numbers[] to the front of rotatedNumbers[]
+  for (let index = shiftCount; index < arrayLength; index++) {
+    rotatedNumbers[writeIndex] = numbers[index];
+    writeIndex++;
   }
 
-  // Storing the first d elements of array arr[]
-  // into temp
-  for (let i = 0; i < d; i++) {
-    temp[k] = arr[i];
-    k++;
+  // Storing the first shiftCount elements of array numbers[]
+  // into rotatedNumbers
+  for (let index = 0; index < shiftCount; index++) {
+    rotatedNumbers[writeIndex] = numbers[index];
+    writeIndex++;
   }
-  //Printing the temp array which stores the result
-  for (let i = 0; i < n; i++) {
-    console.log(temp[i] + " ");
+  // Printing the rotatedNumbers array which stores the result
+  for (let index = 0; index < arrayLength; index++) {
+    console.log(rotatedNumbers[index] + " ");
   }
 }
 
-let arr = [1, 2, 3, 4, 5, 6, 7];
-let n = arr.length;
-let d = 2; //number of times rotating the array
-Rotate_and_Print(arr, d, n);
+let firstNumbers = [1, 2, 3, 4, 5, 6, 7];
+let firstLength = firstNumbers.length;
+let firstShiftCount = 2; // number of times rotating the array
+rotateAndPrint(firstNumbers, firstShiftCount, firstLength);
 
 //contributed by keerthikarathan123
 
 /********************************************************* */
 
-function printArray(arr, n, d) {
-  let p = 1;
-  while (p <= d) {
-    let last = arr[0];
-    for (let i = 0; i < n - 1; i++) {
-      arr[i] = arr[i + 1];
+function rotateLeftByOneAndPrint(numbers, arrayLength, shiftCount) {
+  let stepCount = 1;
+  while (stepCount <= shiftCount) {
+    let firstElement = numbers[0];
+    for (let index = 0; index < arrayLength - 1; index++) {
+      numbers[index] = numbers[index + 1];
     }
-    arr[n - 1] = last;
-    p++;
+    numbers[arrayLength - 1] = firstElement;
+    stepCount++;
   }
 
-  for (let i = 0; i < n; i++) {
-    console.log(arr[i] + " ");
+  for (let index = 0; index < arrayLength; index++) {
+    console.log(numbers[index] + " ");
   }
 }
-let arr = [1, 2, 3, 4, 5, 6, 7];
-let n = arr.length;
-let d = 2; //number of times rotating the array
+let secondNumbers = [1, 2, 3, 4, 5, 6, 7];
+let secondLength = secondNumbers.length;
+let secondShiftCount = 2; // number of times rotating the array
 
 // Function calling
-printArray(arr, n, d);
+rotateLeftByOneAndPrint(secondNumbers, secondLength, secondShiftCount);
 
 //contributed by keerthikarathan123
 
 /*
-Instead of moving one by one, divide the array into different sets where the number of sets is equal to the GCD of N and d (say X. So the elements which are X distance apart are part of a set) and rotate the elements within sets by 1 position to the left. 
+Instead of moving one by one, divide the array into different sets where the number of sets is equal to the GCD of arrayLength and shiftCount (say setCount. So the elements which are setCount distance apart are part of a set) and rotate the elements within sets by 1 position to the left. 
 
 Calculate the GCD between the length and the distance to be moved.
 The elements are only shifted within the sets.
-We start with temp = arr[0] and keep moving arr[I+d] to arr[I] and finally store temp at the right place.
+We start with savedValue = numbers[0] and keep moving numbers[currentIndex + shiftCount] to numbers[currentIndex] and finally store savedValue at the right place.
 */
 
-// Let arr[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14} and d = 10
+// Let numbers[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14} and shiftCount = 10
 
 // First step:
 //        => First set is {0, 5, 10}.
-//        => Rotate this set by d position in cyclic order
-//        => arr[0] = arr[0+10]
-//        => arr[10] = arr[(10+10)%15]
-//        => arr[5] = arr[0]
+//        => Rotate this set by shiftCount position in cyclic order
+//        => numbers[0] = numbers[0+10]
+//        => numbers[10] = numbers[(10+10)%15]
+//        => numbers[5] = numbers[0]
 //        => This set becomes {10,0,5}
-//        => Array arr[] = {10, 1, 2, 3, 4, 0, 6, 7, 8, 9, 5, 11, 12, 13, 14}
+//        => Array numbers[] = {10, 1, 2, 3, 4, 0, 6, 7, 8, 9, 5, 11, 12, 13, 14}
 
 // Second step:
 //        => Second set is {1, 6, 11}.
-//        => Rotate this set by d position in cyclic order.
+//        => Rotate this set by shiftCount position in cyclic order.
 //        => This set becomes {11, 1, 6}
-//        => Array arr[] =  {10, 11, 2, 3, 4, 0, 1, 7, 8, 9, 5, 6, 12, 13, 14}
+//        => Array numbers[] =  {10, 11, 2, 3, 4, 0, 1, 7, 8, 9, 5, 6, 12, 13, 14}
 
 // Third step:
-//        => Second set is {2, 7, 12}.
-//        => Rotate this set by d position in cyclic order.
+//        => Third set is {2, 7, 12}.
+//        => Rotate this set by shiftCount position in cyclic order.
 //        => This set becomes {12, 2, 7}
-//        => Array arr[] =  {10, 11, 12, 3, 4, 0, 1, 2, 8, 9, 5, 6, 7, 13, 14}
+//        => Array numbers[] =  {10, 11, 12, 3, 4, 0, 1, 2, 8, 9, 5, 6, 7, 13, 14}
 
 // Fourth step:
-//        => Second set is {3, 8, 13}.
-//        => Rotate this set by d position in cyclic order.
+//        => Fourth set is {3, 8, 13}.
+//        => Rotate this set by shiftCount position in cyclic order.
 //        => This set becomes {13, 3, 8}
-//        => Array arr[] =  {10, 11, 12, 13, 4, 0, 1, 2, 3, 9, 5, 6, 7, 8, 14}
+//        => Array numbers[] =  {10, 11, 12, 13, 4, 0, 1, 2, 3, 9, 5, 6, 7, 8, 14}
 
 // Fifth step:
-//        => Second set is {4, 9, 14}.
-//        => Rotate this set by d position in cyclic order.
+//        => Fifth set is {4, 9, 14}.
+//        => Rotate this set by shiftCount position in cyclic order.
 //        => This set becomes {14, 4, 9}
-//        => Array arr[] =  {10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+//        => Array numbers[] =  {10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 
 // JavaScript program to rotate an array by
-// d elements
+// shiftCount elements
 
-/*Function to get gcd of a and b*/
-function gcd(a, b) {
-  if (b == 0) return a;
-  else return gcd(b, a % b);
+/* Function to get gcd of firstNumber and secondNumber */
+function calculateGcd(firstNumber, secondNumber) {
+  if (secondNumber == 0) return firstNumber;
+  else return calculateGcd(secondNumber, firstNumber % secondNumber);
 }
 
-/*Function to left rotate arr[] of size n by d*/
-function leftRotate(arr, d, n) {
-  /* To handle if d >= n */
-  d = d % n;
-  let g_c_d = gcd(d, n);
-  for (let i = 0; i < g_c_d; i++) {
-    /* move i-th values of blocks */
-    let temp = arr[i];
-    let j = i;
+/* Function to left rotate numbers[] of size arrayLength by shiftCount */
+function leftRotate(numbers, shiftCount, arrayLength) {
+  /* To handle if shiftCount >= arrayLength */
+  shiftCount = shiftCount % arrayLength;
+  let gcdValue = calculateGcd(shiftCount, arrayLength);
+  for (let setIndex = 0; setIndex < gcdValue; setIndex++) {
+    /* move setIndex-th values of blocks */
+    let savedValue = numbers[setIndex];
+    let currentIndex = setIndex;
 
     while (1) {
-      let k = j + d;
-      if (k >= n) k = k - n;
+      let nextIndex = currentIndex + shiftCount;
+      if (nextIndex >= arrayLength) nextIndex = nextIndex - arrayLength;
 
-      if (k == i) break;
+      if (nextIndex == setIndex) break;
 
-      arr[j] = arr[k];
-      j = k;
+      numbers[currentIndex] = numbers[nextIndex];
+      currentIndex = nextIndex;
     }
-    arr[j] = temp;
+    numbers[currentIndex] = savedValue;
   }
 }
 
 // Function to print an array
-function printArray(arr, size) {
-  for (let i = 0; i < size; i++) document.write(arr[i] + " ");
+function printArray(numbers, arraySize) {
+  for (let index = 0; index < arraySize; index++)
+    document.write(numbers[index] + " ");
 }
 
 /* Driver program to test above functions */
-let arr = [1, 2, 3, 4, 5, 6, 7];
-let n = arr.length;
+let thirdNumbers = [1, 2, 3, 4, 5, 6, 7];
+let thirdLength = thirdNumbers.length;
 // Function calling
-leftRotate(arr, 2, n);
-printArray(arr, n);
+leftRotate(thirdNumbers, 2, thirdLength);
+printArray(thirdNumbers, thirdLength);
 ```

@@ -19,68 +19,106 @@
 // subarrays of same specified length
 
 // Utility method to get sum of subarray
-// from index i to j
-function getSubarraySum(sum, i, j) {
-  if (i == 0) return sum[j];
-  else return sum[j] - sum[i - 1];
+// from index startIndex to endIndex
+function getSubarraySum(prefixSums, startIndex, endIndex) {
+  if (startIndex == 0) return prefixSums[endIndex];
+  else return prefixSums[endIndex] - prefixSums[startIndex - 1];
 }
 
 // Method prints two non-overlapping subarrays of
-// length K whose sum is maximum
-function maximumSumTwoNonOverlappingSubarray(arr, N, K) {
-  let sum = new Array(N);
+// length subarrayLength whose sum is maximum
+function printMaxSumTwoNonOverlappingSubarrays(
+  numbers,
+  arrayLength,
+  subarrayLength
+) {
+  let prefixSums = new Array(arrayLength);
 
   // filling prefix sum array
-  sum[0] = arr[0];
-  for (let i = 1; i < N; i++) sum[i] = sum[i - 1] + arr[i];
+  prefixSums[0] = numbers[0];
+  for (let currentIndex = 1; currentIndex < arrayLength; currentIndex++)
+    prefixSums[currentIndex] =
+      prefixSums[currentIndex - 1] + numbers[currentIndex];
 
-  // initializing subarrays from (N-2K) and (N-K) indices
-  let resIndex = [N - 2 * K, N - K];
+  // initializing subarrays from (arrayLength - 2 * subarrayLength) and (arrayLength - subarrayLength) indices
+  let bestPairStartIndices = [
+    arrayLength - 2 * subarrayLength,
+    arrayLength - subarrayLength,
+  ];
 
   // initializing result sum from above subarray sums
-  let maxSum2Subarray =
-    getSubarraySum(sum, N - 2 * K, N - K - 1) +
-    getSubarraySum(sum, N - K, N - 1);
+  let maximumCombinedSum =
+    getSubarraySum(
+      prefixSums,
+      arrayLength - 2 * subarrayLength,
+      arrayLength - subarrayLength - 1
+    ) +
+    getSubarraySum(prefixSums, arrayLength - subarrayLength, arrayLength - 1);
 
   // storing second subarray maximum and its starting index
-  let secondSubarrayMax = [N - K, getSubarraySum(sum, N - K, N - 1)];
+  let bestRightSubarray = [
+    arrayLength - subarrayLength,
+    getSubarraySum(prefixSums, arrayLength - subarrayLength, arrayLength - 1),
+  ];
 
-  // looping from N-2K-1 towards 0
-  for (let i = N - 2 * K - 1; i >= 0; i--) {
-    // get subarray sum from (current index + K)
-    let cur = getSubarraySum(sum, i + K, i + 2 * K - 1);
+  // looping from arrayLength - 2 * subarrayLength - 1 towards 0
+  for (
+    let currentIndex = arrayLength - 2 * subarrayLength - 1;
+    currentIndex >= 0;
+    currentIndex--
+  ) {
+    // get subarray sum from (currentIndex + subarrayLength)
+    let candidateSum = getSubarraySum(
+      prefixSums,
+      currentIndex + subarrayLength,
+      currentIndex + 2 * subarrayLength - 1
+    );
 
-    // if (current index + K) sum is more then update
-    // secondSubarrayMax
-    if (cur >= secondSubarrayMax[1]) secondSubarrayMax = [i + K, cur];
+    // if (currentIndex + subarrayLength) sum is more then update
+    // bestRightSubarray
+    if (candidateSum >= bestRightSubarray[1])
+      bestRightSubarray = [currentIndex + subarrayLength, candidateSum];
 
     // now getting complete sum (sum of both subarrays)
-    cur = getSubarraySum(sum, i, i + K - 1) + secondSubarrayMax[1];
+    candidateSum =
+      getSubarraySum(
+        prefixSums,
+        currentIndex,
+        currentIndex + subarrayLength - 1
+      ) + bestRightSubarray[1];
 
     // if it is more then update main result
-    if (cur >= maxSum2Subarray) {
-      maxSum2Subarray = cur;
-      resIndex = [i, secondSubarrayMax[0]];
+    if (candidateSum >= maximumCombinedSum) {
+      maximumCombinedSum = candidateSum;
+      bestPairStartIndices = [currentIndex, bestRightSubarray[0]];
     }
   }
 
   // printing actual subarrays
-  for (let i = resIndex[0]; i < resIndex[0] + K; i++)
-    document.write(arr[i] + " ");
+  for (
+    let elementIndex = bestPairStartIndices[0];
+    elementIndex < bestPairStartIndices[0] + subarrayLength;
+    elementIndex++
+  )
+    document.write(numbers[elementIndex] + " ");
   document.write("<br>");
 
-  for (let i = resIndex[1]; i < resIndex[1] + K; i++)
-    document.write(arr[i] + " ");
+  for (
+    let elementIndex = bestPairStartIndices[1];
+    elementIndex < bestPairStartIndices[1] + subarrayLength;
+    elementIndex++
+  )
+    document.write(numbers[elementIndex] + " ");
   document.write("<br>");
 }
 
 // Driver code to test above methods
 
-let arr = [2, 5, 1, 2, 7, 3, 0];
-let N = arr.length;
+let inputNumbers = [2, 5, 1, 2, 7, 3, 0];
+let arrayLength = inputNumbers.length;
 
-// K will be given such that (N >= 2K)
-let K = 2;
+// subarraySize will be given such that (arrayLength >= 2 * subarraySize)
+let subarraySize = 2;
 
-maximumSumTwoNonOverlappingSubarray(arr, N, K);
+printMaxSumTwoNonOverlappingSubarrays(inputNumbers, arrayLength, subarraySize);
 ```

@@ -1,7 +1,7 @@
 # check-if-two-strings-are-equal-with-backspace-characters
 
 ```js
-Given two strings S and N in a text editor, check if they are equal. Each string contains # which represents backspace characters.
+Given two strings firstString and secondString in a text editor, check if they are equal. Each string contains # which represents backspace characters.
 
 All the characters before backspace character will be deleted.
 
@@ -24,38 +24,38 @@ As there can be multiple backspaces and/or they can be present in any order. We 
 Function to remove the characters from the string.
 
 
-const getString = (S) => {
-    //Split the string into array of characters
-    let sArr = S.split('');
+const resolveBackspaces = (inputString) => {
+    // Split the string into an array of characters
+    let characters = inputString.split('');
 
-    let del = 0;
+    let pendingBackspaces = 0;
 
-    for(let i = sArr.length - 1; i >= 0; i--){
-        //If backspace increase the count and mark the current as empty
-        if(sArr[i] === '#'){
-          sArr[i] = '';
-          del++;
-        }else{
-          //Remove the characters by marking them empty
-          if(del){
-             sArr[i] = '';
-             del--;
+    for (let charIndex = characters.length - 1; charIndex >= 0; charIndex--) {
+        // If backspace increase the count and mark the current as empty
+        if (characters[charIndex] === '#') {
+          characters[charIndex] = '';
+          pendingBackspaces++;
+        } else {
+          // Remove the characters by marking them empty
+          if (pendingBackspaces) {
+             characters[charIndex] = '';
+             pendingBackspaces--;
           }
         }
     }
 
-    //Join to form the string again.
-    return sArr.join('');
+    // Join to form the string again.
+    return characters.join('');
 }
 
-const backspaceCompare = (S, N) => { 
-    return getString(S) === getString(N);
+const areStringsEqualAfterBackspace = (firstString, secondString) => { 
+    return resolveBackspaces(firstString) === resolveBackspaces(secondString);
 };
 
 Input:
-console.log(backspaceCompare('ab##', 'c#d#'));
-console.log(backspaceCompare('a##c', '#a#c'));
-console.log(backspaceCompare('a#c', 'b'));
+console.log(areStringsEqualAfterBackspace('ab##', 'c#d#'));
+console.log(areStringsEqualAfterBackspace('a##c', '#a#c'));
+console.log(areStringsEqualAfterBackspace('a#c', 'b'));
 
 Output:
 true

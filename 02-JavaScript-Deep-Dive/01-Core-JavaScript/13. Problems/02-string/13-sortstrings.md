@@ -5,14 +5,14 @@ sortStrings(["apple", "banana", "pear", "banana", "orange", "apple"]); // Output
 sortStrings(["Orange", "apple", "Banana", "pear"]); // Output: ['aegnor', 'aelpp', 'aaabnn', 'aepr']
 sortStrings(["orange", "apple", "123", "!banana", "pear"]); // Output: ['aegnor', 'aelpp', '123', 'aabnn!', 'aepr']
 
-export const sortStrings = (array) => {
-  const newArray = array.slice();
+export const sortStrings = (inputStrings) => {
+  const sortedStrings = inputStrings.slice();
 
-  newArray.forEach((string, index) => {
-    const sortedChars = string.split("").sort().join("");
-    newArray[index] = sortedChars;
+  sortedStrings.forEach((currentString, stringIndex) => {
+    const sortedCharacters = currentString.split("").sort().join("");
+    sortedStrings[stringIndex] = sortedCharacters;
   });
 
-  return newArray;
+  return sortedStrings;
 };
 ```

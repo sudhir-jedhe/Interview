@@ -14,31 +14,31 @@
 // of an array K number of times
 
 // Function to rightRotate array
-function RightRotate(a, n, k) {
+function printRightRotatedArray(numbers, arrayLength, rotationCount) {
   // If rotation is greater
   // than size of array
-  k = k % n;
+  rotationCount = rotationCount % arrayLength;
 
-  for (let i = 0; i < n; i++) {
-    if (i < k) {
+  for (let index = 0; index < arrayLength; index++) {
+    if (index < rotationCount) {
       // Printing rightmost
-      // kth elements
-      document.write(a[n + i - k] + " ");
+      // rotationCount elements
+      document.write(numbers[arrayLength + index - rotationCount] + " ");
     } else {
       // Prints array after
-      // 'k' elements
-      document.write(a[i - k] + " ");
+      // 'rotationCount' elements
+      document.write(numbers[index - rotationCount] + " ");
     }
   }
   document.write("<br>");
 }
 
 // Driver code
-let Array = [1, 2, 3, 4, 5];
-let N = Array.length;
-let K = 2;
+let inputNumbers = [1, 2, 3, 4, 5];
+let arrayLength = inputNumbers.length;
+let rotationCount = 2;
 
-RightRotate(Array, N, K);
+printRightRotatedArray(inputNumbers, arrayLength, rotationCount);
 
 // This code is contributed by gfgking.
 ```

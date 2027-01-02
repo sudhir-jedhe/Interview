@@ -44,22 +44,22 @@ Examples:
 Your first approach:
 
 ```javascript
-function perfectSquare(arr) {
-  arr.sort((a, b) => b - a);
+function findLargestPerfectSquare(numbers) {
+  numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
 
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] > 0 && Math.sqrt(arr[i]) % 1 === 0) {
-      return arr[i];
+  for (let index = 0; index < numbers.length; index++) {
+    if (numbers[index] > 0 && Math.sqrt(numbers[index]) % 1 === 0) {
+      return numbers[index];
     }
   }
 
   return -1;
 }
 
-console.log(perfectSquare([17, 20, 27, 2, 3, 10]));
+console.log(findLargestPerfectSquare([17, 20, 27, 2, 3, 10]));
 // -1
 
-console.log(perfectSquare([16, 20, 25, 2, 3, 10]));
+console.log(findLargestPerfectSquare([16, 20, 25, 2, 3, 10]));
 // 25
 ```
 
@@ -83,22 +83,22 @@ Because the array is sorted in descending order, the first perfect square is the
 Your second approach is better because it does not need sorting.
 
 ```javascript
-function perfectSquare(arr) {
-  let max = -1;
+function findLargestPerfectSquare(numbers) {
+  let largestSquare = -1;
 
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      max = Math.max(max, num);
+  for (const currentNumber of numbers) {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      largestSquare = Math.max(largestSquare, currentNumber);
     }
   }
 
-  return max;
+  return largestSquare;
 }
 
-console.log(perfectSquare([17, 20, 27, 2, 3, 10]));
+console.log(findLargestPerfectSquare([17, 20, 27, 2, 3, 10]));
 // -1
 
-console.log(perfectSquare([16, 20, 25, 2, 3, 10]));
+console.log(findLargestPerfectSquare([16, 20, 25, 2, 3, 10]));
 // 25
 ```
 
@@ -126,18 +126,18 @@ Recommended
 You can also check whether the square root equals its floor value.
 
 ```javascript
-function perfectSquare(arr) {
-  let max = -1;
+function findLargestPerfectSquare(numbers) {
+  let largestSquare = -1;
 
-  for (const num of arr) {
-    const sqrt = Math.sqrt(num);
+  for (const currentNumber of numbers) {
+    const squareRoot = Math.sqrt(currentNumber);
 
-    if (num > 0 && sqrt === Math.floor(sqrt)) {
-      max = Math.max(max, num);
+    if (currentNumber > 0 && squareRoot === Math.floor(squareRoot)) {
+      largestSquare = Math.max(largestSquare, currentNumber);
     }
   }
 
-  return max;
+  return largestSquare;
 }
 ```
 
@@ -148,45 +148,45 @@ function perfectSquare(arr) {
 For positive integer values, binary search can determine whether a number is a perfect square without relying on floating-point square-root calculations.
 
 ```javascript
-function isPerfectSquare(num) {
-  if (!Number.isSafeInteger(num) || num <= 0) {
+function isPerfectSquare(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber <= 0) {
     return false;
   }
 
-  let left = 1;
-  let right = Math.min(num, 94906265);
+  let leftBound = 1;
+  let rightBound = Math.min(candidateNumber, 94906265);
 
-  while (left <= right) {
-    const mid = Math.floor(left + (right - left) / 2);
-    const square = mid * mid;
+  while (leftBound <= rightBound) {
+    const midValue = Math.floor(leftBound + (rightBound - leftBound) / 2);
+    const squaredValue = midValue * midValue;
 
-    if (square === num) {
+    if (squaredValue === candidateNumber) {
       return true;
     }
 
-    if (square < num) {
-      left = mid + 1;
+    if (squaredValue < candidateNumber) {
+      leftBound = midValue + 1;
     } else {
-      right = mid - 1;
+      rightBound = midValue - 1;
     }
   }
 
   return false;
 }
 
-function perfectSquare(arr) {
-  let max = -1;
+function findLargestPerfectSquare(numbers) {
+  let largestSquare = -1;
 
-  for (const num of arr) {
-    if (isPerfectSquare(num)) {
-      max = Math.max(max, num);
+  for (const currentNumber of numbers) {
+    if (isPerfectSquare(currentNumber)) {
+      largestSquare = Math.max(largestSquare, currentNumber);
     }
   }
 
-  return max;
+  return largestSquare;
 }
 
-console.log(perfectSquare([16, 20, 25, 2, 3, 10]));
+console.log(findLargestPerfectSquare([16, 20, 25, 2, 3, 10]));
 // 25
 ```
 
@@ -259,12 +259,12 @@ First, let's understand your original implementation.
 ### **Approach 1: Sort + Math.sqrt()**
 
 ```javascript
-function perfectSquare(arr) {
-  arr.sort((a, b) => b - a);
+function findLargestPerfectSquare(numbers) {
+  numbers.sort((firstNumber, secondNumber) => secondNumber - firstNumber);
 
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      return num;
+  for (const currentNumber of numbers) {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      return currentNumber;
     }
   }
 
@@ -279,16 +279,16 @@ function perfectSquare(arr) {
 ### **Approach 2: Single loop (better)**
 
 ```javascript
-function perfectSquare(arr) {
-  let max = -1;
+function findLargestPerfectSquare(numbers) {
+  let largestSquare = -1;
 
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      max = Math.max(max, num);
+  for (const currentNumber of numbers) {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      largestSquare = Math.max(largestSquare, currentNumber);
     }
   }
 
-  return max;
+  return largestSquare;
 }
 ```
 
@@ -313,8 +313,11 @@ function perfectSquare(arr) {
 ### **Solution**
 
 ```javascript
-function findPerfectSquares(arr) {
-  return arr.filter((num) => num > 0 && Number.isInteger(Math.sqrt(num)));
+function findPerfectSquares(numbers) {
+  return numbers.filter(
+    (currentNumber) =>
+      currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber)),
+  );
 }
 
 console.log(findPerfectSquares([1, 4, 10, 16, 20, 25, 30, 36]));
@@ -324,7 +327,7 @@ console.log(findPerfectSquares([1, 4, 10, 16, 20, 25, 30, 36]));
 
 **Explanation:**
 
-- `Math.sqrt(num)` calculates the square root.
+- `Math.sqrt(currentNumber)` calculates the square root.
 - `Number.isInteger()` checks whether the square root is an integer.
 - `filter()` retains only perfect squares.
 
@@ -350,19 +353,23 @@ console.log(findPerfectSquares([1, 4, 10, 16, 20, 25, 30, 36]));
 ### **Solution**
 
 ```javascript
-function smallestPerfectSquare(arr) {
-  let min = Infinity;
+function findSmallestPerfectSquare(numbers) {
+  let smallestSquare = Infinity;
 
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num)) && num < min) {
-      min = num;
+  for (const currentNumber of numbers) {
+    if (
+      currentNumber > 0 &&
+      Number.isInteger(Math.sqrt(currentNumber)) &&
+      currentNumber < smallestSquare
+    ) {
+      smallestSquare = currentNumber;
     }
   }
 
-  return min === Infinity ? -1 : min;
+  return smallestSquare === Infinity ? -1 : smallestSquare;
 }
 
-console.log(smallestPerfectSquare([25, 16, 10, 4, 36, 9]));
+console.log(findSmallestPerfectSquare([25, 16, 10, 4, 36, 9]));
 
 // 4
 ```
@@ -389,16 +396,16 @@ console.log(smallestPerfectSquare([25, 16, 10, 4, 36, 9]));
 ### **Solution**
 
 ```javascript
-function countPerfectSquares(arr) {
-  let count = 0;
+function countPerfectSquares(numbers) {
+  let squareCount = 0;
 
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      count++;
+  for (const currentNumber of numbers) {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      squareCount++;
     }
   }
 
-  return count;
+  return squareCount;
 }
 
 console.log(countPerfectSquares([1, 4, 10, 16, 20, 25, 36]));
@@ -409,8 +416,9 @@ console.log(countPerfectSquares([1, 4, 10, 16, 20, 25, 36]));
 **Alternative using filter:**
 
 ```javascript
-const count = arr.filter(
-  (num) => num > 0 && Number.isInteger(Math.sqrt(num)),
+const squareCount = numbers.filter(
+  (currentNumber) =>
+    currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber)),
 ).length;
 ```
 
@@ -436,17 +444,17 @@ const count = arr.filter(
 ### **Solution**
 
 ```javascript
-function firstPerfectSquare(arr) {
-  for (const num of arr) {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      return num;
+function findFirstPerfectSquare(numbers) {
+  for (const currentNumber of numbers) {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      return currentNumber;
     }
   }
 
   return -1;
 }
 
-console.log(firstPerfectSquare([10, 25, 16, 4, 36]));
+console.log(findFirstPerfectSquare([10, 25, 16, 4, 36]));
 
 // 25
 ```
@@ -482,27 +490,30 @@ Here, the largest is `49` and the second-largest distinct perfect square is `36`
 ### **Solution: Single pass**
 
 ```javascript
-function secondLargestPerfectSquare(arr) {
-  let largest = -1;
-  let secondLargest = -1;
+function findSecondLargestPerfectSquare(numbers) {
+  let largestSquare = -1;
+  let secondLargestSquare = -1;
 
-  for (const num of arr) {
-    if (num <= 0 || !Number.isInteger(Math.sqrt(num))) {
+  for (const currentNumber of numbers) {
+    if (currentNumber <= 0 || !Number.isInteger(Math.sqrt(currentNumber))) {
       continue;
     }
 
-    if (num > largest) {
-      secondLargest = largest;
-      largest = num;
-    } else if (num < largest && num > secondLargest) {
-      secondLargest = num;
+    if (currentNumber > largestSquare) {
+      secondLargestSquare = largestSquare;
+      largestSquare = currentNumber;
+    } else if (
+      currentNumber < largestSquare &&
+      currentNumber > secondLargestSquare
+    ) {
+      secondLargestSquare = currentNumber;
     }
   }
 
-  return secondLargest;
+  return secondLargestSquare;
 }
 
-console.log(secondLargestPerfectSquare([16, 20, 25, 2, 3, 10, 36, 49]));
+console.log(findSecondLargestPerfectSquare([16, 20, 25, 2, 3, 10, 36, 49]));
 
 // 36
 ```
@@ -511,8 +522,8 @@ console.log(secondLargestPerfectSquare([16, 20, 25, 2, 3, 10, 36, 49]));
 
 We maintain two variables:
 
-- `largest`: Largest perfect square found.
-- `secondLargest`: Second-largest distinct perfect square.
+- `largestSquare`: Largest perfect square found.
+- `secondLargestSquare`: Second-largest distinct perfect square.
 
 **Complexity:**
 
@@ -522,7 +533,7 @@ We maintain two variables:
 **Edge case:**
 
 ```javascript
-secondLargestPerfectSquare([4, 4, 4]);
+findSecondLargestPerfectSquare([4, 4, 4]);
 // -1
 ```
 
@@ -547,28 +558,28 @@ true;
 ### **Solution**
 
 ```javascript
-function isPerfectSquare(num) {
-  if (!Number.isSafeInteger(num) || num < 0) {
+function isPerfectSquare(candidateNumber) {
+  if (!Number.isSafeInteger(candidateNumber) || candidateNumber < 0) {
     return false;
   }
 
-  if (num < 2) return true;
+  if (candidateNumber < 2) return true;
 
-  let left = 1;
-  let right = Math.floor(num / 2);
+  let leftBound = 1;
+  let rightBound = Math.floor(candidateNumber / 2);
 
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    const square = mid * mid;
+  while (leftBound <= rightBound) {
+    const midValue = Math.floor((leftBound + rightBound) / 2);
+    const squaredValue = midValue * midValue;
 
-    if (square === num) {
+    if (squaredValue === candidateNumber) {
       return true;
     }
 
-    if (square < num) {
-      left = mid + 1;
+    if (squaredValue < candidateNumber) {
+      leftBound = midValue + 1;
     } else {
-      right = mid - 1;
+      rightBound = midValue - 1;
     }
   }
 
@@ -585,17 +596,17 @@ console.log(isPerfectSquare(0)); // true
 For `25`:
 
 ```plaintext
-left = 1, right = 12
-mid = 6 → 36 > 25 → move left side
+leftBound = 1, rightBound = 12
+midValue = 6 → 36 > 25 → move left side
 
-left = 1, right = 5
-mid = 3 → 9 < 25 → move right side
+leftBound = 1, rightBound = 5
+midValue = 3 → 9 < 25 → move right side
 
-left = 4, right = 5
-mid = 4 → 16 < 25 → move right side
+leftBound = 4, rightBound = 5
+midValue = 4 → 16 < 25 → move right side
 
-left = 5, right = 5
-mid = 5 → 25 === 25
+leftBound = 5, rightBound = 5
+midValue = 5 → 25 === 25
 
 Result: true
 ```
@@ -612,8 +623,8 @@ Result: true
 **Input:**
 
 ```javascript
-L = 10;
-R = 50;
+rangeStart = 10;
+rangeEnd = 50;
 ```
 
 **Output:**
@@ -625,24 +636,28 @@ R = 50;
 ### **Solution: Generate squares**
 
 ```javascript
-function perfectSquaresInRange(L, R) {
-  const result = [];
+function findPerfectSquaresInRange(rangeStart, rangeEnd) {
+  const perfectSquares = [];
 
-  if (!Number.isSafeInteger(L) || !Number.isSafeInteger(R) || L > R) {
-    return result;
+  if (
+    !Number.isSafeInteger(rangeStart) ||
+    !Number.isSafeInteger(rangeEnd) ||
+    rangeStart > rangeEnd
+  ) {
+    return perfectSquares;
   }
 
-  const start = Math.max(1, Math.ceil(Math.sqrt(L)));
-  const end = Math.floor(Math.sqrt(R));
+  const startRoot = Math.max(1, Math.ceil(Math.sqrt(rangeStart)));
+  const endRoot = Math.floor(Math.sqrt(rangeEnd));
 
-  for (let i = start; i <= end; i++) {
-    result.push(i * i);
+  for (let currentRoot = startRoot; currentRoot <= endRoot; currentRoot++) {
+    perfectSquares.push(currentRoot * currentRoot);
   }
 
-  return result;
+  return perfectSquares;
 }
 
-console.log(perfectSquaresInRange(10, 50));
+console.log(findPerfectSquaresInRange(10, 50));
 
 // [16, 25, 36, 49]
 ```
@@ -652,8 +667,8 @@ console.log(perfectSquaresInRange(10, 50));
 Instead of checking every number in the range, calculate the square-root boundaries.
 
 ```plaintext
-L = 10
-R = 50
+rangeStart = 10
+rangeEnd = 50
 
 ceil(sqrt(10)) = 4
 floor(sqrt(50)) = 7
@@ -676,7 +691,7 @@ floor(sqrt(50)) = 7
 **Input:**
 
 ```javascript
-num = 30;
+targetNumber = 30;
 ```
 
 **Output:**
@@ -697,22 +712,24 @@ Because:
 ### **Solution**
 
 ```javascript
-function nearestPerfectSquare(num) {
-  if (!Number.isSafeInteger(num) || num < 0) {
+function findNearestPerfectSquare(targetNumber) {
+  if (!Number.isSafeInteger(targetNumber) || targetNumber < 0) {
     return -1;
   }
 
-  const root = Math.floor(Math.sqrt(num));
+  const floorRoot = Math.floor(Math.sqrt(targetNumber));
 
-  const lower = root * root;
-  const upper = (root + 1) * (root + 1);
+  const lowerSquare = floorRoot * floorRoot;
+  const upperSquare = (floorRoot + 1) * (floorRoot + 1);
 
-  return num - lower <= upper - num ? lower : upper;
+  return targetNumber - lowerSquare <= upperSquare - targetNumber
+    ? lowerSquare
+    : upperSquare;
 }
 
-console.log(nearestPerfectSquare(30)); // 25
-console.log(nearestPerfectSquare(35)); // 36
-console.log(nearestPerfectSquare(25)); // 25
+console.log(findNearestPerfectSquare(30)); // 25
+console.log(findNearestPerfectSquare(35)); // 36
+console.log(findNearestPerfectSquare(25)); // 25
 ```
 
 **Tie behavior:** If the distances are equal, this implementation returns the smaller square.
@@ -733,26 +750,26 @@ For very large values, use BigInt.
 We can use binary search with BigInt, without converting the number to Number.
 
 ```javascript
-function isPerfectSquareBigInt(num) {
-  if (num < 0n) return false;
+function isPerfectSquareBigInt(largeInteger) {
+  if (largeInteger < 0n) return false;
 
-  if (num < 2n) return true;
+  if (largeInteger < 2n) return true;
 
-  let left = 1n;
-  let right = num / 2n;
+  let leftBound = 1n;
+  let rightBound = largeInteger / 2n;
 
-  while (left <= right) {
-    const mid = (left + right) / 2n;
-    const square = mid * mid;
+  while (leftBound <= rightBound) {
+    const midValue = (leftBound + rightBound) / 2n;
+    const squaredValue = midValue * midValue;
 
-    if (square === num) {
+    if (squaredValue === largeInteger) {
       return true;
     }
 
-    if (square < num) {
-      left = mid + 1n;
+    if (squaredValue < largeInteger) {
+      leftBound = midValue + 1n;
     } else {
-      right = mid - 1n;
+      rightBound = midValue - 1n;
     }
   }
 
@@ -773,30 +790,30 @@ console.log(isPerfectSquareBigInt(9007199321849856n)); // true
 Binary search over the entire range can be improved by implementing an integer square root using Newton's method.
 
 ```javascript
-function integerSqrt(n) {
-  if (n < 0n) {
+function computeIntegerSqrt(value) {
+  if (value < 0n) {
     throw new RangeError("Negative number");
   }
 
-  if (n < 2n) return n;
+  if (value < 2n) return value;
 
-  let x = n;
-  let y = (x + 1n) / 2n;
+  let currentEstimate = value;
+  let nextEstimate = (currentEstimate + 1n) / 2n;
 
-  while (y < x) {
-    x = y;
-    y = (x + n / x) / 2n;
+  while (nextEstimate < currentEstimate) {
+    currentEstimate = nextEstimate;
+    nextEstimate = (currentEstimate + value / currentEstimate) / 2n;
   }
 
-  return x;
+  return currentEstimate;
 }
 
-function isPerfectSquareBigInt(num) {
-  if (num < 0n) return false;
+function isPerfectSquareBigInt(largeInteger) {
+  if (largeInteger < 0n) return false;
 
-  const root = integerSqrt(num);
+  const integerRoot = computeIntegerSqrt(largeInteger);
 
-  return root * root === num;
+  return integerRoot * integerRoot === largeInteger;
 }
 
 console.log(isPerfectSquareBigInt(100000000000000000000n)); // true
@@ -813,21 +830,21 @@ We can also use `reduce()`.
 ### **Solution**
 
 ```javascript
-function largestPerfectSquare(arr) {
-  return arr.reduce((max, num) => {
-    if (num > 0 && Number.isInteger(Math.sqrt(num))) {
-      return Math.max(max, num);
+function findLargestPerfectSquare(numbers) {
+  return numbers.reduce((largestSquare, currentNumber) => {
+    if (currentNumber > 0 && Number.isInteger(Math.sqrt(currentNumber))) {
+      return Math.max(largestSquare, currentNumber);
     }
 
-    return max;
+    return largestSquare;
   }, -1);
 }
 
-const numbers = [16, 20, 25, 2, 3, 10];
+const inputNumbers = [16, 20, 25, 2, 3, 10];
 
-console.log(largestPerfectSquare(numbers)); // 25
+console.log(findLargestPerfectSquare(inputNumbers)); // 25
 
-console.log(numbers);
+console.log(inputNumbers);
 // [16, 20, 25, 2, 3, 10]
 ```
 
@@ -869,4 +886,4 @@ console.log(numbers);
 | `[4, 4, 4]`    | Second-largest distinct square → `-1`     |
 | `[25, 16, 36]` | Largest → `36`                            |
 
-**Senior interview tip:** Always clarify whether zero is considered a perfect square. Mathematically, zero is a perfect square because \\(0 = 0^2\\). Your original implementation deliberately excludes zero with `num > 0`. Also clarify whether negative values are ignored and whether the result must be distinct.
+**Senior interview tip:** Always clarify whether zero is considered a perfect square. Mathematically, zero is a perfect square because \\(0 = 0^2\\). Your original implementation deliberately excludes zero with `currentNumber > 0`. Also clarify whether negative values are ignored and whether the result must be distinct.

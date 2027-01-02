@@ -20,24 +20,24 @@ Output:
 //1 step + 2 steps
 
 
-let climbStairs = (n, count = 0) => {
-    //if count is greater than stairs then return 0;
-    if(count > n){
+let countClimbingWays = (totalStairs, currentStep = 0) => {
+    //if currentStep is greater than totalStairs then return 0;
+    if(currentStep > totalStairs){
         return 0;
     }
     
-    //if it is equal to the stairs then return 1.
-    if(count === n){
+    //if it is equal to totalStairs then return 1.
+    if(currentStep === totalStairs){
         return 1;
     }   
     
     //cal the same function recursively with possible steps that can be taken.
-    return climbStairs(n, count + 1) + climbStairs(n, count + 2);
+    return countClimbingWays(totalStairs, currentStep + 1) + countClimbingWays(totalStairs, currentStep + 2);
  };
 
  Input:
-console.log(climbStairs(5));
-console.log(climbStairs(3));
+console.log(countClimbingWays(5));
+console.log(countClimbingWays(3));
 
 Output:
 8
@@ -45,25 +45,25 @@ Output:
 
 
 /************************* */
-let climbStairs = (n, count = 0, memo = []) => {
-    //if step is greater than stairs then return 0
-    if(count > n){
+let countClimbingWaysMemoized = (totalStairs, currentStep = 0, waysByStep = []) => {
+    //if currentStep is greater than totalStairs then return 0
+    if(currentStep > totalStairs){
         return 0;
     }
     
-    //if step is eqaul to the stairs then return 1
-    if(count === n){
+    //if currentStep is eqaul to totalStairs then return 1
+    if(currentStep === totalStairs){
         return 1;
     }
     
     //if the value is present for the given step then return it
-    if(memo[count] > 0){
-        return memo[count];
+    if(waysByStep[currentStep] > 0){
+        return waysByStep[currentStep];
     }
     
     //compute the value for the given step and save it
-    memo[count] = climbStairs(n, count + 1, memo) + climbStairs(n, count + 2, memo);
+    waysByStep[currentStep] = countClimbingWaysMemoized(totalStairs, currentStep + 1, waysByStep) + countClimbingWaysMemoized(totalStairs, currentStep + 2, waysByStep);
  
-    return memo[count];
+    return waysByStep[currentStep];
  };
 ```

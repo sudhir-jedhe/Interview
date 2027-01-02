@@ -83,27 +83,27 @@ Instead of calling the function recursively, we can repeatedly calculate the dig
 ### **JavaScript Implementation**
 
 ```javascript
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
 
-  while (n >= 10) {
-    let sum = 0;
+  while (currentNumber >= 10) {
+    let digitSum = 0;
 
-    while (n > 0) {
-      sum += n % 10;
-      n = Math.floor(n / 10);
+    while (currentNumber > 0) {
+      digitSum += currentNumber % 10;
+      currentNumber = Math.floor(currentNumber / 10);
     }
 
-    n = sum;
+    currentNumber = digitSum;
   }
 
-  return n;
+  return currentNumber;
 }
 
-console.log(digitalRoot(257520643)); // 7
-console.log(digitalRoot(5674)); // 4
-console.log(digitalRoot(493193)); // 2
-console.log(digitalRoot(34758)); // 9
+console.log(calculateDigitalRoot(257520643)); // 7
+console.log(calculateDigitalRoot(5674)); // 4
+console.log(calculateDigitalRoot(493193)); // 2
+console.log(calculateDigitalRoot(34758)); // 9
 ```
 
 ### **Explanation**
@@ -111,7 +111,7 @@ console.log(digitalRoot(34758)); // 9
 Consider:
 
 ```javascript
-digitalRoot(5674);
+calculateDigitalRoot(5674);
 ```
 
 First iteration:
@@ -126,7 +126,7 @@ First iteration:
 Now:
 
 ```plaintext
-n = 22
+currentNumber = 22
 ```
 
 Second iteration:
@@ -149,32 +149,32 @@ Let `d` be the number of digits.
 This is similar to your first implementation, but uses proper integer arithmetic.
 
 ```javascript
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  let remainingNumber = Math.abs(inputNumber);
 
-  if (n < 10) {
-    return n;
+  if (remainingNumber < 10) {
+    return remainingNumber;
   }
 
-  let sum = 0;
+  let digitSum = 0;
 
-  while (n > 0) {
-    sum += n % 10;
-    n = Math.floor(n / 10);
+  while (remainingNumber > 0) {
+    digitSum += remainingNumber % 10;
+    remainingNumber = Math.floor(remainingNumber / 10);
   }
 
-  return digitalRoot(sum);
+  return calculateDigitalRoot(digitSum);
 }
 
-console.log(digitalRoot(257520643)); // 7
-console.log(digitalRoot(5674)); // 4
-console.log(digitalRoot(493193)); // 2
+console.log(calculateDigitalRoot(257520643)); // 7
+console.log(calculateDigitalRoot(5674)); // 4
+console.log(calculateDigitalRoot(493193)); // 2
 ```
 
 **How recursion works:**
 
 ```plaintext
-digitalRoot(5674)
+calculateDigitalRoot(5674)
        |
        v
      22
@@ -199,18 +199,18 @@ The formula is:
 ### **JavaScript Implementation**
 
 ```javascript
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  const absoluteNumber = Math.abs(inputNumber);
 
-  if (n === 0) return 0;
+  if (absoluteNumber === 0) return 0;
 
-  return 1 + ((n - 1) % 9);
+  return 1 + ((absoluteNumber - 1) % 9);
 }
 
-console.log(digitalRoot(257520643)); // 7
-console.log(digitalRoot(5674)); // 4
-console.log(digitalRoot(493193)); // 2
-console.log(digitalRoot(34758)); // 9
+console.log(calculateDigitalRoot(257520643)); // 7
+console.log(calculateDigitalRoot(5674)); // 4
+console.log(calculateDigitalRoot(493193)); // 2
+console.log(calculateDigitalRoot(34758)); // 9
 ```
 
 Best approach for positive safe integers
@@ -252,19 +252,19 @@ So the digital root is `4`.
 Another simple approach is to convert the number into a string and add its digits.
 
 ```javascript
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
 
-  while (n >= 10) {
-    n = String(n)
+  while (currentNumber >= 10) {
+    currentNumber = String(currentNumber)
       .split("")
-      .reduce((sum, digit) => sum + Number(digit), 0);
+      .reduce((digitSum, currentDigit) => digitSum + Number(currentDigit), 0);
   }
 
-  return n;
+  return currentNumber;
 }
 
-console.log(digitalRoot(5674)); // 4
+console.log(calculateDigitalRoot(5674)); // 4
 ```
 
 This is readable but creates intermediate strings and arrays.
@@ -302,15 +302,15 @@ Here, `d` is the number of digits.
 If the input can exceed `Number.MAX_SAFE_INTEGER`, use BigInt:
 
 ```javascript
-function digitalRootBigInt(n) {
-  if (n < 0n) n = -n;
+function calculateDigitalRootBigInt(inputNumber) {
+  const absoluteNumber = inputNumber < 0n ? -inputNumber : inputNumber;
 
-  if (n === 0n) return 0n;
+  if (absoluteNumber === 0n) return 0n;
 
-  return 1n + ((n - 1n) % 9n);
+  return 1n + ((absoluteNumber - 1n) % 9n);
 }
 
-console.log(digitalRootBigInt(123456789123456789123456789n));
+console.log(calculateDigitalRootBigInt(123456789123456789123456789n));
 ```
 
 ## **8. Interview Follow-up Questions**
@@ -330,38 +330,38 @@ console.log(digitalRootBigInt(123456789123456789123456789n));
 
 ## **1. How would you calculate the sum of digits without converting the number into a string?**
 
-**Approach:** Use `% 10` to extract the last digit and `Math.floor(n / 10)` to remove it.
+**Approach:** Use `% 10` to extract the last digit and `Math.floor(remainingNumber / 10)` to remove it.
 
 ### **JavaScript**
 
 ```javascript
-function sumOfDigits(n) {
-  n = Math.abs(n);
+function calculateDigitSum(inputNumber) {
+  let remainingNumber = Math.abs(inputNumber);
 
-  let sum = 0;
+  let digitSum = 0;
 
-  while (n > 0) {
-    const digit = n % 10;
-    sum += digit;
-    n = Math.floor(n / 10);
+  while (remainingNumber > 0) {
+    const lastDigit = remainingNumber % 10;
+    digitSum += lastDigit;
+    remainingNumber = Math.floor(remainingNumber / 10);
   }
 
-  return sum;
+  return digitSum;
 }
 
-console.log(sumOfDigits(5674)); // 22
-console.log(sumOfDigits(123)); // 6
-console.log(sumOfDigits(0)); // 0
+console.log(calculateDigitSum(5674)); // 22
+console.log(calculateDigitSum(123)); // 6
+console.log(calculateDigitSum(0)); // 0
 ```
 
 **Dry run:&#x20;**`5674`
 
-| Iteration | Digit (`n % 10`) | Sum | Remaining n |
-| --------- | ---------------- | --- | ----------- |
-| 1         | 4                | 4   | 567         |
-| 2         | 7                | 11  | 56          |
-| 3         | 6                | 17  | 5           |
-| 4         | 5                | 22  | 0           |
+| Iteration | Digit (`remainingNumber % 10`) | Digit Sum | Remaining Number |
+| --------- | ------------------------------ | --------- | ---------------- |
+| 1         | 4                              | 4         | 567              |
+| 2         | 7                              | 11        | 56               |
+| 3         | 6                              | 17        | 5                |
+| 4         | 5                              | 22        | 0                |
 
 **Complexity:**
 
@@ -378,40 +378,43 @@ console.log(sumOfDigits(0)); // 0
 ### **JavaScript**
 
 ```javascript
-function sumOfDigits(n) {
-  if (n === 0) return 0;
+function calculateDigitSum(remainingNumber) {
+  if (remainingNumber === 0) return 0;
 
-  return (n % 10) + sumOfDigits(Math.floor(n / 10));
+  return (
+    (remainingNumber % 10) +
+    calculateDigitSum(Math.floor(remainingNumber / 10))
+  );
 }
 
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  const absoluteNumber = Math.abs(inputNumber);
 
-  if (n < 10) return n;
+  if (absoluteNumber < 10) return absoluteNumber;
 
-  return digitalRoot(sumOfDigits(n));
+  return calculateDigitalRoot(calculateDigitSum(absoluteNumber));
 }
 
-console.log(digitalRoot(5674)); // 4
-console.log(digitalRoot(493193)); // 2
+console.log(calculateDigitalRoot(5674)); // 4
+console.log(calculateDigitalRoot(493193)); // 2
 ```
 
 **Execution:**
 
 ```plaintext
-digitalRoot(5674)
+calculateDigitalRoot(5674)
       |
       v
-sumOfDigits(5674) = 22
+calculateDigitSum(5674) = 22
       |
       v
-digitalRoot(22)
+calculateDigitalRoot(22)
       |
       v
-sumOfDigits(22) = 4
+calculateDigitSum(22) = 4
       |
       v
-digitalRoot(4)
+calculateDigitalRoot(4)
       |
       v
       4
@@ -429,17 +432,17 @@ Note: JavaScript does not guarantee tail-call optimization in typical environmen
 **Approach:** Convert the number to its absolute value before calculating the digital root.
 
 ```javascript
-function digitalRoot(n) {
-  n = Math.abs(n);
+function calculateDigitalRoot(inputNumber) {
+  const absoluteNumber = Math.abs(inputNumber);
 
-  if (n === 0) return 0;
+  if (absoluteNumber === 0) return 0;
 
-  return 1 + ((n - 1) % 9);
+  return 1 + ((absoluteNumber - 1) % 9);
 }
 
-console.log(digitalRoot(-5674)); // 4
-console.log(digitalRoot(-999)); // 9
-console.log(digitalRoot(0)); // 0
+console.log(calculateDigitalRoot(-5674)); // 4
+console.log(calculateDigitalRoot(-999)); // 9
+console.log(calculateDigitalRoot(0)); // 0
 ```
 
 **Why&#x20;**`Math.abs()`**?**
@@ -493,9 +496,9 @@ The formula returns `9` rather than `0` when a positive number is divisible by 9
 For example:
 
 ```javascript
-digitalRoot(99); // 9
-digitalRoot(18); // 9
-digitalRoot(100); // 1
+calculateDigitalRoot(99); // 9
+calculateDigitalRoot(18); // 9
+calculateDigitalRoot(100); // 1
 ```
 
 ## **5. How would you calculate the digital root of a very large number using BigInt?**
@@ -507,15 +510,15 @@ Use `BigInt` to preserve integer precision.
 ### **JavaScript**
 
 ```javascript
-function digitalRootBigInt(n) {
-  if (n < 0n) n = -n;
+function calculateDigitalRootBigInt(inputNumber) {
+  const absoluteNumber = inputNumber < 0n ? -inputNumber : inputNumber;
 
-  if (n === 0n) return 0n;
+  if (absoluteNumber === 0n) return 0n;
 
-  return 1n + ((n - 1n) % 9n);
+  return 1n + ((absoluteNumber - 1n) % 9n);
 }
 
-console.log(digitalRootBigInt(123456789123456789123456789n)); // 9n
+console.log(calculateDigitalRootBigInt(123456789123456789123456789n)); // 9n
 ```
 
 **Important BigInt rules:**
@@ -547,24 +550,24 @@ Answer: `2`
 ### **JavaScript**
 
 ```javascript
-function countDigitalRootIterations(n) {
-  n = Math.abs(n);
+function countDigitalRootIterations(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
 
-  let count = 0;
+  let iterationCount = 0;
 
-  while (n >= 10) {
-    let sum = 0;
+  while (currentNumber >= 10) {
+    let digitSum = 0;
 
-    while (n > 0) {
-      sum += n % 10;
-      n = Math.floor(n / 10);
+    while (currentNumber > 0) {
+      digitSum += currentNumber % 10;
+      currentNumber = Math.floor(currentNumber / 10);
     }
 
-    n = sum;
-    count++;
+    currentNumber = digitSum;
+    iterationCount++;
   }
 
-  return count;
+  return iterationCount;
 }
 
 console.log(countDigitalRootIterations(5674)); // 2
@@ -582,32 +585,32 @@ console.log(countDigitalRootIterations(0)); // 0
 
 ## **7. How would you repeatedly sum digits until the result becomes a two-digit number?**
 
-Change the stopping condition from `n < 10` to `n < 100`.
+Change the stopping condition from `currentNumber < 10` to `currentNumber < 100`.
 
 ### **JavaScript**
 
 ```javascript
-function sumUntilTwoDigits(n) {
-  n = Math.abs(n);
+function sumDigitsUntilTwoDigits(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
 
-  while (n >= 100) {
-    let sum = 0;
+  while (currentNumber >= 100) {
+    let digitSum = 0;
 
-    while (n > 0) {
-      sum += n % 10;
-      n = Math.floor(n / 10);
+    while (currentNumber > 0) {
+      digitSum += currentNumber % 10;
+      currentNumber = Math.floor(currentNumber / 10);
     }
 
-    n = sum;
+    currentNumber = digitSum;
   }
 
-  return n;
+  return currentNumber;
 }
 
-console.log(sumUntilTwoDigits(5674)); // 13
-console.log(sumUntilTwoDigits(493193)); // 11
-console.log(sumUntilTwoDigits(99)); // 99
-console.log(sumUntilTwoDigits(9)); // 9
+console.log(sumDigitsUntilTwoDigits(5674)); // 13
+console.log(sumDigitsUntilTwoDigits(493193)); // 11
+console.log(sumDigitsUntilTwoDigits(99)); // 99
+console.log(sumDigitsUntilTwoDigits(9)); // 9
 ```
 
 **Dry run:&#x20;**`5674`
@@ -658,21 +661,21 @@ Digital root = 9
 ### **JavaScript using BigInt**
 
 ```javascript
-function binaryDigitalRoot(binary) {
-  if (!/^[01]+$/.test(binary)) {
+function calculateBinaryDigitalRoot(binaryString) {
+  if (!/^[01]+$/.test(binaryString)) {
     throw new Error("Invalid binary number");
   }
 
-  const decimal = BigInt("0b" + binary);
+  const decimalValue = BigInt("0b" + binaryString);
 
-  if (decimal === 0n) return 0n;
+  if (decimalValue === 0n) return 0n;
 
-  return 1n + ((decimal - 1n) % 9n);
+  return 1n + ((decimalValue - 1n) % 9n);
 }
 
-console.log(binaryDigitalRoot("101101")); // 9n
-console.log(binaryDigitalRoot("1010")); // 2n
-console.log(binaryDigitalRoot("0")); // 0n
+console.log(calculateBinaryDigitalRoot("101101")); // 9n
+console.log(calculateBinaryDigitalRoot("1010")); // 2n
+console.log(calculateBinaryDigitalRoot("0")); // 0n
 ```
 
 **Complexity:** O(b) for parsing a binary string of length `b`, plus BigInt arithmetic.
@@ -696,39 +699,39 @@ This is the same mathematical principle as modulo 9, but uses `base - 1`.
 ### **JavaScript using BigInt**
 
 ```javascript
-function digitalRootInBase(value, base) {
+function calculateDigitalRootInBase(numberString, base) {
   if (![2, 8, 16].includes(base)) {
     throw new Error("Supported bases: 2, 8, 16");
   }
 
-  const patterns = {
+  const basePatterns = {
     2: /^[01]+$/,
     8: /^[0-7]+$/,
     16: /^[0-9a-f]+$/i,
   };
 
-  if (!patterns[base].test(value)) {
+  if (!basePatterns[base].test(numberString)) {
     throw new Error("Invalid number for the given base");
   }
 
-  const prefixes = {
+  const basePrefixes = {
     2: "0b",
     8: "0o",
     16: "0x",
   };
 
-  const n = BigInt(prefixes[base] + value);
+  const decimalValue = BigInt(basePrefixes[base] + numberString);
 
-  if (n === 0n) return 0n;
+  if (decimalValue === 0n) return 0n;
 
-  const divisor = BigInt(base - 1);
+  const moduloDivisor = BigInt(base - 1);
 
-  return 1n + ((n - 1n) % divisor);
+  return 1n + ((decimalValue - 1n) % moduloDivisor);
 }
 
-console.log(digitalRootInBase("1011", 2)); // 1n
-console.log(digitalRootInBase("17", 8)); // 1n
-console.log(digitalRootInBase("1F", 16)); // 1n
+console.log(calculateDigitalRootInBase("1011", 2)); // 1n
+console.log(calculateDigitalRootInBase("17", 8)); // 1n
+console.log(calculateDigitalRootInBase("1F", 16)); // 1n
 ```
 
 **Complexity:** O(d) for parsing a string containing `d` digits, plus BigInt arithmetic.
@@ -813,54 +816,56 @@ Multiplicative persistence = 3
 ### **JavaScript implementation**
 
 ```javascript
-function digitSum(n) {
-  let sum = 0;
+function calculateDigitSum(inputNumber) {
+  let remainingNumber = inputNumber;
+  let digitSum = 0;
 
-  while (n > 0) {
-    sum += n % 10;
-    n = Math.floor(n / 10);
+  while (remainingNumber > 0) {
+    digitSum += remainingNumber % 10;
+    remainingNumber = Math.floor(remainingNumber / 10);
   }
 
-  return sum;
+  return digitSum;
 }
 
-function digitProduct(n) {
-  let product = 1;
+function calculateDigitProduct(inputNumber) {
+  let remainingNumber = inputNumber;
+  let digitProduct = 1;
 
-  while (n > 0) {
-    product *= n % 10;
-    n = Math.floor(n / 10);
+  while (remainingNumber > 0) {
+    digitProduct *= remainingNumber % 10;
+    remainingNumber = Math.floor(remainingNumber / 10);
   }
 
-  return product;
+  return digitProduct;
 }
 
-function additivePersistence(n) {
-  n = Math.abs(n);
-  let count = 0;
+function calculateAdditivePersistence(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
+  let operationCount = 0;
 
-  while (n >= 10) {
-    n = digitSum(n);
-    count++;
+  while (currentNumber >= 10) {
+    currentNumber = calculateDigitSum(currentNumber);
+    operationCount++;
   }
 
-  return count;
+  return operationCount;
 }
 
-function multiplicativePersistence(n) {
-  n = Math.abs(n);
-  let count = 0;
+function calculateMultiplicativePersistence(inputNumber) {
+  let currentNumber = Math.abs(inputNumber);
+  let operationCount = 0;
 
-  while (n >= 10) {
-    n = digitProduct(n);
-    count++;
+  while (currentNumber >= 10) {
+    currentNumber = calculateDigitProduct(currentNumber);
+    operationCount++;
   }
 
-  return count;
+  return operationCount;
 }
 
-console.log(additivePersistence(39)); // 2
-console.log(multiplicativePersistence(39)); // 3
+console.log(calculateAdditivePersistence(39)); // 2
+console.log(calculateMultiplicativePersistence(39)); // 3
 ```
 
 **Complexity:** Both persistence functions take O(d) time for ordinary integer inputs, where `d` is the initial number of digits, and O(1) auxiliary space.
@@ -869,13 +874,13 @@ console.log(multiplicativePersistence(39)); // 3
 
 | Question | Key concept                                         |
 | -------- | --------------------------------------------------- |
-| 1        | `% 10` and `Math.floor(n / 10)`                     |
+| 1        | `% 10` and `Math.floor(remainingNumber / 10)`       |
 | 2        | Recursive digit sum                                 |
 | 3        | `Math.abs()`                                        |
 | 4        | Modulo 9 property                                   |
 | 5        | BigInt                                              |
 | 6        | Additive persistence                                |
-| 7        | Change stopping condition to `n < 100`              |
+| 7        | Change stopping condition to `currentNumber < 100`  |
 | 8        | Binary-to-decimal conversion                        |
 | 9        | Base-\\(b\\) modulo \\(b-1\\)                       |
 | 10       | Digital root vs additive/multiplicative persistence |

@@ -13,15 +13,22 @@
 function reverseAlphabetFromPosition(inputString, startPosition) {
   let reverseAlphabet = "zyxwvutsrqponmlkjihgfedcba";
   let inputStringLength = inputString.length;
-  let newString = "";
+  let mirroredText = "";
 
-  for (let i = 0; i < startPosition; i++) newString += inputString[i];
+  for (let charIndex = 0; charIndex < startPosition; charIndex++)
+    mirroredText += inputString[charIndex];
 
-  for (let i = startPosition; i < inputStringLength; i++)
-    newString +=
-      reverseAlphabet[inputString[i].charCodeAt() - "a".charCodeAt()];
+  for (
+    let charIndex = startPosition;
+    charIndex < inputStringLength;
+    charIndex++
+  )
+    mirroredText +=
+      reverseAlphabet[
+        inputString[charIndex].charCodeAt() - "a".charCodeAt()
+      ];
 
-  return newString;
+  return mirroredText;
 }
 
 let givenString = "geeksforgeeks";
@@ -32,11 +39,13 @@ console.log(reverseAlphabetFromPosition(givenString, startingPosition - 1));
 let givenString = "geeksforgeeks";
 let startingPosition = 5;
 let mirroredString = "";
-for (let i = 0; i < givenString.length; i++) {
-  if (i >= startingPosition - 1) {
-    mirroredString += String.fromCharCode(219 - givenString.charCodeAt(i));
+for (let charIndex = 0; charIndex < givenString.length; charIndex++) {
+  if (charIndex >= startingPosition - 1) {
+    mirroredString += String.fromCharCode(
+      219 - givenString.charCodeAt(charIndex)
+    );
   } else {
-    mirroredString += givenString[i];
+    mirroredString += givenString[charIndex];
   }
 }
 console.log(mirroredString);
@@ -74,11 +83,11 @@ const mirrorMap = {
 };
 
 let mirroredString = "";
-for (let char of givenString) {
+for (let currentChar of givenString) {
   startingPosition--;
   if (startingPosition > 0) {
-    mirroredString += char;
-  } else mirroredString += mirrorMap[char] || char;
+    mirroredString += currentChar;
+  } else mirroredString += mirrorMap[currentChar] || currentChar;
 }
 console.log(mirroredString);
 ```

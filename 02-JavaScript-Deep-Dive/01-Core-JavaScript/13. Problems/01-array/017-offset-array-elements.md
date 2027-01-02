@@ -10,7 +10,7 @@ Given an array and an offset, rotate the array by moving elements from the begin
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const elements = [1, 2, 3, 4, 5];
 const offset = 2;
 ```
 
@@ -25,7 +25,7 @@ const offset = 2;
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const elements = [1, 2, 3, 4, 5];
 const offset = -2;
 ```
 
@@ -38,7 +38,10 @@ const offset = -2;
 ## **2. Explanation of your code**
 
 ```javascript
-const offset = (arr, offset) => [...arr.slice(offset), ...arr.slice(0, offset)];
+const offsetArrayElements = (elements, offset) => [
+  ...elements.slice(offset),
+  ...elements.slice(0, offset),
+];
 ```
 
 There are three important operations:
@@ -50,38 +53,38 @@ There are three important operations:
 ### **Step-by-step execution**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const elements = [1, 2, 3, 4, 5];
 const offset = 2;
 ```
 
 **First operation:**
 
 ```javascript
-arr.slice(2);
+elements.slice(2);
 // [3, 4, 5]
 ```
 
 **Second operation:**
 
 ```javascript
-arr.slice(0, 2);
+elements.slice(0, 2);
 // [1, 2]
 ```
 
 **Combine:**
 
 ```javascript
-[...arr.slice(2), ...arr.slice(0, 2)];
+[...elements.slice(2), ...elements.slice(0, 2)];
 // [3, 4, 5, 1, 2]
 ```
 
 ### **Negative offset execution**
 
 ```javascript
-arr.slice(-2);
+elements.slice(-2);
 // [4, 5]
 
-arr.slice(0, -2);
+elements.slice(0, -2);
 // [1, 2, 3]
 ```
 
@@ -134,7 +137,7 @@ Your implementation works for the provided examples, but it needs normalization 
 For example:
 
 ```javascript
-offset([1, 2, 3, 4, 5], 7);
+offsetArrayElements([1, 2, 3, 4, 5], 7);
 // [3, 4, 5, 1, 2]
 ```
 
@@ -147,33 +150,36 @@ We should normalize the offset using modulo.
 ### **Implementation**
 
 ```javascript
-function offset(arr, offset) {
-  const length = arr.length;
+function offsetArrayElements(elements, offset) {
+  const arrayLength = elements.length;
 
-  if (length === 0) return [];
+  if (arrayLength === 0) return [];
 
-  const normalizedOffset = ((offset % length) + length) % length;
+  const normalizedOffset = ((offset % arrayLength) + arrayLength) % arrayLength;
 
-  return [...arr.slice(normalizedOffset), ...arr.slice(0, normalizedOffset)];
+  return [
+    ...elements.slice(normalizedOffset),
+    ...elements.slice(0, normalizedOffset),
+  ];
 }
 
-console.log(offset([1, 2, 3, 4, 5], 2));
+console.log(offsetArrayElements([1, 2, 3, 4, 5], 2));
 // [3, 4, 5, 1, 2]
 
-console.log(offset([1, 2, 3, 4, 5], -2));
+console.log(offsetArrayElements([1, 2, 3, 4, 5], -2));
 // [4, 5, 1, 2, 3]
 
-console.log(offset([1, 2, 3, 4, 5], 7));
+console.log(offsetArrayElements([1, 2, 3, 4, 5], 7));
 // [3, 4, 5, 1, 2]
 
-console.log(offset([1, 2, 3, 4, 5], -7));
+console.log(offsetArrayElements([1, 2, 3, 4, 5], -7));
 // [4, 5, 1, 2, 3]
 ```
 
 ### **Understanding modulo normalization**
 
 ```javascript
-const normalizedOffset = ((offset % length) + length) % length;
+const normalizedOffset = ((offset % arrayLength) + arrayLength) % arrayLength;
 ```
 
 For an array of length 5:
@@ -187,7 +193,7 @@ For an array of length 5:
 | -5     | 0                 |
 | -7     | 3                 |
 
-This ensures the offset always falls within the range `0` to `length - 1`.
+This ensures the offset always falls within the range `0` to `arrayLength - 1`.
 
 **Complexity:**
 
@@ -202,18 +208,20 @@ For production use, also validate that the offset is a finite integer if decimal
 ### **Approach 1: Using&#x20;**`splice()`
 
 ```javascript
-function offset(arr, offset) {
-  const result = [...arr];
+function offsetArrayElements(elements, offset) {
+  const rotatedElements = [...elements];
 
-  if (result.length === 0) return result;
+  if (rotatedElements.length === 0) return rotatedElements;
 
-  const k = ((offset % result.length) + result.length) % result.length;
+  const normalizedOffset =
+    ((offset % rotatedElements.length) + rotatedElements.length) %
+    rotatedElements.length;
 
-  const removed = result.splice(0, k);
+  const removedElements = rotatedElements.splice(0, normalizedOffset);
 
-  result.push(...removed);
+  rotatedElements.push(...removedElements);
 
-  return result;
+  return rotatedElements;
 }
 ```
 
@@ -226,19 +234,19 @@ function offset(arr, offset) {
 ### **Approach 2: Using a loop**
 
 ```javascript
-function offset(arr, offset) {
-  const n = arr.length;
+function offsetArrayElements(elements, offset) {
+  const arrayLength = elements.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  const k = ((offset % n) + n) % n;
-  const result = [];
+  const normalizedOffset = ((offset % arrayLength) + arrayLength) % arrayLength;
+  const rotatedElements = [];
 
-  for (let i = 0; i < n; i++) {
-    result.push(arr[(i + k) % n]);
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedElements.push(elements[(index + normalizedOffset) % arrayLength]);
   }
 
-  return result;
+  return rotatedElements;
 }
 ```
 
@@ -247,8 +255,8 @@ This solution calculates the source index for every output position.
 For example:
 
 ```javascript
-arr = [1, 2, 3, 4, 5];
-k = 2;
+elements = [1, 2, 3, 4, 5];
+normalizedOffset = 2;
 ```
 
 | Output index | Source index    | Value |
@@ -268,32 +276,35 @@ Space: O(n).
 This approach rotates the original array without creating another array.
 
 ```javascript
-function reverse(arr, left, right) {
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+function reverseRange(elements, leftIndex, rightIndex) {
+  while (leftIndex < rightIndex) {
+    [elements[leftIndex], elements[rightIndex]] = [
+      elements[rightIndex],
+      elements[leftIndex],
+    ];
 
-    left++;
-    right--;
+    leftIndex++;
+    rightIndex--;
   }
 }
 
-function offsetInPlace(arr, offset) {
-  const n = arr.length;
+function offsetArrayElementsInPlace(elements, offset) {
+  const arrayLength = elements.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return elements;
 
-  const k = ((offset % n) + n) % n;
+  const normalizedOffset = ((offset % arrayLength) + arrayLength) % arrayLength;
 
-  reverse(arr, 0, k - 1);
-  reverse(arr, k, n - 1);
-  reverse(arr, 0, n - 1);
+  reverseRange(elements, 0, normalizedOffset - 1);
+  reverseRange(elements, normalizedOffset, arrayLength - 1);
+  reverseRange(elements, 0, arrayLength - 1);
 
-  return arr;
+  return elements;
 }
 
-const arr = [1, 2, 3, 4, 5];
+const elements = [1, 2, 3, 4, 5];
 
-console.log(offsetInPlace(arr, 2));
+console.log(offsetArrayElementsInPlace(elements, 2));
 // [3, 4, 5, 1, 2]
 ```
 
@@ -305,7 +316,7 @@ Initial array:
 [1, 2, 3, 4, 5];
 ```
 
-Step 1: Reverse first `k` elements.
+Step 1: Reverse first `normalizedOffset` elements.
 
 ```javascript
 [2, 1, 3, 4, 5];
@@ -360,7 +371,7 @@ Array rotation means moving elements circularly without losing any elements.
 For example:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 ```
 
 Left rotation by 2:
@@ -379,13 +390,13 @@ Right rotation by 2:
 
 ### **Problem Statement**
 
-Move the first `k` elements to the end of the array.
+Move the first `shiftCount` elements to the end of the array.
 
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5];
+const shiftCount = 2;
 ```
 
 **Output:**
@@ -397,14 +408,18 @@ const k = 2;
 ### **Approach 1: Using&#x20;**`slice()`
 
 ```javascript
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateLeft(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  return [...arr.slice(k), ...arr.slice(0, k)];
+  return [
+    ...numbers.slice(normalizedShift),
+    ...numbers.slice(0, normalizedShift),
+  ];
 }
 
 console.log(rotateLeft([1, 2, 3, 4, 5], 2));
@@ -414,20 +429,21 @@ console.log(rotateLeft([1, 2, 3, 4, 5], 2));
 ### **Approach 2: Using a loop**
 
 ```javascript
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateLeft(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = [];
+  const rotatedNumbers = [];
 
-  for (let i = 0; i < n; i++) {
-    result.push(arr[(i + k) % n]);
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedNumbers.push(numbers[(index + normalizedShift) % arrayLength]);
   }
 
-  return result;
+  return rotatedNumbers;
 }
 ```
 
@@ -447,19 +463,19 @@ For an array of length 5:
 | 7   | 2            |
 | -2  | 3            |
 
-Modulo ensures rotation works even when `k` is larger than the array length.
+Modulo ensures rotation works even when `shiftCount` is larger than the array length.
 
 ## **2. How would you rotate an array to the right by K positions?**
 
 ### **Problem Statement**
 
-Move the last `k` elements to the beginning.
+Move the last `shiftCount` elements to the beginning.
 
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5];
+const shiftCount = 2;
 ```
 
 **Output:**
@@ -471,14 +487,18 @@ const k = 2;
 ### **Approach 1: Using&#x20;**`slice()`
 
 ```javascript
-function rotateRight(arr, k) {
-  const n = arr.length;
+function rotateRight(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  return [...arr.slice(n - k), ...arr.slice(0, n - k)];
+  return [
+    ...numbers.slice(arrayLength - normalizedShift),
+    ...numbers.slice(0, arrayLength - normalizedShift),
+  ];
 }
 
 console.log(rotateRight([1, 2, 3, 4, 5], 2));
@@ -488,20 +508,23 @@ console.log(rotateRight([1, 2, 3, 4, 5], 2));
 ### **Approach 2: Using a loop**
 
 ```javascript
-function rotateRight(arr, k) {
-  const n = arr.length;
+function rotateRight(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = [];
+  const rotatedNumbers = [];
 
-  for (let i = 0; i < n; i++) {
-    result.push(arr[(i - k + n) % n]);
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedNumbers.push(
+      numbers[(index - normalizedShift + arrayLength) % arrayLength],
+    );
   }
 
-  return result;
+  return rotatedNumbers;
 }
 ```
 
@@ -512,7 +535,7 @@ function rotateRight(arr, k) {
 
 **Important relationship:**
 
-Right rotation by `k` is equivalent to left rotation by `n - k` (after normalizing `k`).
+Right rotation by `shiftCount` is equivalent to left rotation by `arrayLength - normalizedShift` (after normalizing `shiftCount`).
 
 ## **3. How would you rotate an array without using&#x20;**`slice()`**&#x20;or&#x20;**`splice()`**?**
 
@@ -523,20 +546,21 @@ Rotate an array using loops and a new result array.
 **Solution:**
 
 ```javascript
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateLeft(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = new Array(n);
+  const rotatedNumbers = new Array(arrayLength);
 
-  for (let i = 0; i < n; i++) {
-    result[i] = arr[(i + k) % n];
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedNumbers[index] = numbers[(index + normalizedShift) % arrayLength];
   }
 
-  return result;
+  return rotatedNumbers;
 }
 
 console.log(rotateLeft([1, 2, 3, 4, 5], 2));
@@ -545,7 +569,7 @@ console.log(rotateLeft([1, 2, 3, 4, 5], 2));
 
 ### **How does it work?**
 
-For `k = 2`:
+For `normalizedShift = 2`:
 
 | Destination index | Source index    | Value |
 | ----------------- | --------------- | ----- |
@@ -573,34 +597,38 @@ The recommended approach is the **reversal algorithm**.
 ### **Left rotation by K**
 
 ```javascript
-function reverse(arr, left, right) {
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+function reverseRange(numbers, leftIndex, rightIndex) {
+  while (leftIndex < rightIndex) {
+    [numbers[leftIndex], numbers[rightIndex]] = [
+      numbers[rightIndex],
+      numbers[leftIndex],
+    ];
 
-    left++;
-    right--;
+    leftIndex++;
+    rightIndex--;
   }
 }
 
-function rotateLeftInPlace(arr, k) {
-  const n = arr.length;
+function rotateLeftInPlace(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  reverse(arr, 0, k - 1);
-  reverse(arr, k, n - 1);
-  reverse(arr, 0, n - 1);
+  reverseRange(numbers, 0, normalizedShift - 1);
+  reverseRange(numbers, normalizedShift, arrayLength - 1);
+  reverseRange(numbers, 0, arrayLength - 1);
 
-  return arr;
+  return numbers;
 }
 
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-rotateLeftInPlace(arr, 2);
+rotateLeftInPlace(numbers, 2);
 
-console.log(arr);
+console.log(numbers);
 // [3, 4, 5, 1, 2]
 ```
 
@@ -683,25 +711,26 @@ Initial array:
 ### **Right rotation using reversal**
 
 ```javascript
-function rotateRightInPlace(arr, k) {
-  const n = arr.length;
+function rotateRightInPlace(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  reverse(arr, 0, n - 1);
-  reverse(arr, 0, k - 1);
-  reverse(arr, k, n - 1);
+  reverseRange(numbers, 0, arrayLength - 1);
+  reverseRange(numbers, 0, normalizedShift - 1);
+  reverseRange(numbers, normalizedShift, arrayLength - 1);
 
-  return arr;
+  return numbers;
 }
 
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-rotateRightInPlace(arr, 2);
+rotateRightInPlace(numbers, 2);
 
-console.log(arr);
+console.log(numbers);
 // [4, 5, 1, 2, 3]
 ```
 
@@ -723,13 +752,13 @@ This is useful when discussing array rotation at a deeper algorithmic level.
 
 ### **Problem Statement**
 
-Rotate a singly linked list to the right by `k` positions.
+Rotate a singly linked list to the right by `shiftCount` positions.
 
 **Input:**
 
 ```plaintext
 1 → 2 → 3 → 4 → 5
-k = 2
+shiftCount = 2
 ```
 
 **Output:**
@@ -741,41 +770,41 @@ k = 2
 ### **Solution**
 
 ```javascript
-function rotateRight(head, k) {
-  if (!head || !head.next || k === 0) {
-    return head;
+function rotateLinkedListRight(headNode, shiftCount) {
+  if (!headNode || !headNode.next || shiftCount === 0) {
+    return headNode;
   }
 
-  let length = 1;
-  let tail = head;
+  let listLength = 1;
+  let tailNode = headNode;
 
   // Find length and tail
-  while (tail.next) {
-    tail = tail.next;
-    length++;
+  while (tailNode.next) {
+    tailNode = tailNode.next;
+    listLength++;
   }
 
-  k = k % length;
+  const normalizedShift = shiftCount % listLength;
 
-  if (k === 0) return head;
+  if (normalizedShift === 0) return headNode;
 
   // Connect tail to head
-  tail.next = head;
+  tailNode.next = headNode;
 
   // Find new tail
-  let steps = length - k - 1;
-  let newTail = head;
+  let stepsToNewTail = listLength - normalizedShift - 1;
+  let newTailNode = headNode;
 
-  while (steps > 0) {
-    newTail = newTail.next;
-    steps--;
+  while (stepsToNewTail > 0) {
+    newTailNode = newTailNode.next;
+    stepsToNewTail--;
   }
 
   // Find new head and break the cycle
-  const newHead = newTail.next;
-  newTail.next = null;
+  const newHeadNode = newTailNode.next;
+  newTailNode.next = null;
 
-  return newHead;
+  return newHeadNode;
 }
 ```
 
@@ -815,8 +844,8 @@ Duplicates do not require any special algorithm. Rotation changes positions, not
 **Input:**
 
 ```javascript
-const arr = [1, 2, 2, 3, 3, 3];
-const k = 2;
+const numbers = [1, 2, 2, 3, 3, 3];
+const shiftCount = 2;
 ```
 
 **Output for left rotation:**
@@ -828,20 +857,21 @@ const k = 2;
 ### **Solution**
 
 ```javascript
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateLeft(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = [];
+  const rotatedNumbers = [];
 
-  for (let i = 0; i < n; i++) {
-    result.push(arr[(i + k) % n]);
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedNumbers.push(numbers[(index + normalizedShift) % arrayLength]);
   }
 
-  return result;
+  return rotatedNumbers;
 }
 ```
 
@@ -870,9 +900,9 @@ A sparse array contains empty slots rather than values at every index.
 **Input:**
 
 ```javascript
-const arr = [1, , 3, 4];
+const sparseNumbers = [1, , 3, 4];
 
-console.log(1 in arr); // false
+console.log(1 in sparseNumbers); // false
 ```
 
 A normal loop that reads every position and assigns its value can convert holes into explicit `undefined`.
@@ -880,44 +910,45 @@ A normal loop that reads every position and assigns its value can convert holes 
 ### **Solution: Preserve property presence**
 
 ```javascript
-function rotateLeftSparse(arr, k) {
-  const n = arr.length;
+function rotateLeftSparse(sparseArray, shiftCount) {
+  const arrayLength = sparseArray.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = new Array(n);
+  const rotatedArray = new Array(arrayLength);
 
-  for (let i = 0; i < n; i++) {
-    const sourceIndex = (i + k) % n;
+  for (let index = 0; index < arrayLength; index++) {
+    const sourceIndex = (index + normalizedShift) % arrayLength;
 
-    if (sourceIndex in arr) {
-      result[i] = arr[sourceIndex];
+    if (sourceIndex in sparseArray) {
+      rotatedArray[index] = sparseArray[sourceIndex];
     }
   }
 
-  return result;
+  return rotatedArray;
 }
 
-const arr = [1, , 3, 4];
+const sparseNumbers = [1, , 3, 4];
 
-const result = rotateLeftSparse(arr, 2);
+const rotatedNumbers = rotateLeftSparse(sparseNumbers, 2);
 
-console.log(result);
+console.log(rotatedNumbers);
 // [3, 4, 1, <empty>]
 
-console.log(3 in result);
+console.log(3 in rotatedNumbers);
 // false
 ```
 
 ### **Why use&#x20;**`in`**?**
 
 ```javascript
-const arr = [, undefined];
+const sparseExample = [, undefined];
 
-console.log(0 in arr); // false
-console.log(1 in arr); // true
+console.log(0 in sparseExample); // false
+console.log(1 in sparseExample); // true
 ```
 
 - A hole has no property at that index.
@@ -926,7 +957,7 @@ console.log(1 in arr); // true
 The `in` operator also detects inherited indexed properties. If you want to preserve only own array slots, use:
 
 ```javascript
-Object.hasOwn(arr, sourceIndex);
+Object.hasOwn(sparseArray, sourceIndex);
 ```
 
 **Complexity:**
@@ -945,7 +976,7 @@ The right solution depends on whether you can mutate the original array and whet
 Use the reversal algorithm.
 
 ```javascript
-rotateLeftInPlace(arr, k);
+rotateLeftInPlace(numbers, shiftCount);
 ```
 
 - O(n) time.
@@ -957,20 +988,21 @@ rotateLeftInPlace(arr, k);
 Use direct index mapping or slice and spread.
 
 ```javascript
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateLeft(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const result = new Array(n);
+  const rotatedNumbers = new Array(arrayLength);
 
-  for (let i = 0; i < n; i++) {
-    result[i] = arr[(i + k) % n];
+  for (let index = 0; index < arrayLength; index++) {
+    rotatedNumbers[index] = numbers[(index + normalizedShift) % arrayLength];
   }
 
-  return result;
+  return rotatedNumbers;
 }
 ```
 
@@ -998,22 +1030,25 @@ For example, a circular buffer stores elements in a fixed-size buffer and change
 For example:
 
 ```javascript
-function createRotatedView(arr) {
-  let offset = 0;
+function createRotatedView(elements) {
+  let currentOffset = 0;
 
   return {
-    rotateRight(k) {
-      if (arr.length === 0) return;
+    rotateRight(shiftCount) {
+      if (elements.length === 0) return;
 
-      offset = (offset + (k % arr.length)) % arr.length;
+      currentOffset =
+        (currentOffset + (shiftCount % elements.length)) % elements.length;
     },
 
     get(index) {
-      if (!Number.isInteger(index) || index < 0 || index >= arr.length) {
+      if (!Number.isInteger(index) || index < 0 || index >= elements.length) {
         return undefined;
       }
 
-      return arr[(index - offset + arr.length) % arr.length];
+      return elements[
+        (index - currentOffset + elements.length) % elements.length
+      ];
     },
   };
 }
@@ -1050,13 +1085,16 @@ const matrix = [
 ### **Approach 1: Transpose + reverse rows**
 
 ```javascript
-function rotateMatrix(matrix) {
-  const n = matrix.length;
+function rotateMatrixClockwise(matrix) {
+  const matrixSize = matrix.length;
 
   // Transpose matrix
-  for (let i = 0; i < n; i++) {
-    for (let j = i + 1; j < n; j++) {
-      [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]];
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    for (let colIndex = rowIndex + 1; colIndex < matrixSize; colIndex++) {
+      [matrix[rowIndex][colIndex], matrix[colIndex][rowIndex]] = [
+        matrix[colIndex][rowIndex],
+        matrix[rowIndex][colIndex],
+      ];
     }
   }
 
@@ -1074,7 +1112,7 @@ const matrix = [
   [7, 8, 9],
 ];
 
-console.log(rotateMatrix(matrix));
+console.log(rotateMatrixClockwise(matrix));
 ```
 
 ### **Step 1: Transpose**
@@ -1148,19 +1186,23 @@ Clockwise 90-degree rotation.
 ### **Approach 2: Create a new matrix**
 
 ```javascript
-function rotateMatrix(matrix) {
-  const rows = matrix.length;
-  const cols = matrix[0].length;
+function rotateMatrixClockwiseCopy(matrix) {
+  const rowCount = matrix.length;
+  const colCount = matrix[0].length;
 
-  const result = Array.from({ length: cols }, () => new Array(rows));
+  const rotatedMatrix = Array.from(
+    { length: colCount },
+    () => new Array(rowCount),
+  );
 
-  for (let i = 0; i < rows; i++) {
-    for (let j = 0; j < cols; j++) {
-      result[j][rows - 1 - i] = matrix[i][j];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let colIndex = 0; colIndex < colCount; colIndex++) {
+      rotatedMatrix[colIndex][rowCount - 1 - rowIndex] =
+        matrix[rowIndex][colIndex];
     }
   }
 
-  return result;
+  return rotatedMatrix;
 }
 ```
 
@@ -1193,18 +1235,21 @@ Alternatively, reverse each row first and then transpose.
 ### **Array reversal**
 
 ```javascript
-function reverseArray(arr) {
-  let left = 0;
-  let right = arr.length - 1;
+function reverseArray(elements) {
+  let leftIndex = 0;
+  let rightIndex = elements.length - 1;
 
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+  while (leftIndex < rightIndex) {
+    [elements[leftIndex], elements[rightIndex]] = [
+      elements[rightIndex],
+      elements[leftIndex],
+    ];
 
-    left++;
-    right--;
+    leftIndex++;
+    rightIndex--;
   }
 
-  return arr;
+  return elements;
 }
 
 console.log(reverseArray([1, 2, 3, 4, 5]));
@@ -1256,7 +1301,7 @@ We'll use the following conventions:
 
 - **Left rotation by K:** Move the first `K` elements to the end.
 - **Right rotation by K:** Move the last `K` elements to the beginning.
-- Normalize rotations with `k = ((k % n) + n) % n` to handle negative and oversized values.
+- Normalize rotations with `normalizedShift = ((shiftCount % arrayLength) + arrayLength) % arrayLength` to handle negative and oversized values.
 
 ## **1. Rotate an array using the GCD cycle method**
 
@@ -1267,8 +1312,8 @@ Rotate an array to the left by `K` positions using O(1) auxiliary space.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5, 6];
+const shiftCount = 2;
 ```
 
 **Output:**
@@ -1280,45 +1325,46 @@ const k = 2;
 ### **Solution**
 
 ```javascript
-function gcd(a, b) {
-  while (b !== 0) {
-    [a, b] = [b, a % b];
+function computeGcd(firstNumber, secondNumber) {
+  while (secondNumber !== 0) {
+    [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
   }
 
-  return a;
+  return firstNumber;
 }
 
-function rotateLeftGCD(arr, k) {
-  const n = arr.length;
+function rotateLeftByGcdCycles(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const cycles = gcd(n, k);
+  const cycleCount = computeGcd(arrayLength, normalizedShift);
 
-  for (let start = 0; start < cycles; start++) {
-    let current = start;
-    const temp = arr[start];
+  for (let startIndex = 0; startIndex < cycleCount; startIndex++) {
+    let currentIndex = startIndex;
+    const startValue = numbers[startIndex];
 
     while (true) {
-      let next = (current + k) % n;
+      let nextIndex = (currentIndex + normalizedShift) % arrayLength;
 
-      if (next === start) break;
+      if (nextIndex === startIndex) break;
 
-      arr[current] = arr[next];
-      current = next;
+      numbers[currentIndex] = numbers[nextIndex];
+      currentIndex = nextIndex;
     }
 
-    arr[current] = temp;
+    numbers[currentIndex] = startValue;
   }
 
-  return arr;
+  return numbers;
 }
 
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-console.log(rotateLeftGCD(arr, 2));
+console.log(rotateLeftByGcdCycles(numbers, 2));
 // [3, 4, 5, 6, 1, 2]
 ```
 
@@ -1327,8 +1373,8 @@ console.log(rotateLeftGCD(arr, 2));
 For:
 
 ```javascript
-arr = [1, 2, 3, 4, 5, 6];
-k = 2;
+numbers = [1, 2, 3, 4, 5, 6];
+normalizedShift = 2;
 ```
 
 The destination/source relationship forms cycles.
@@ -1392,8 +1438,8 @@ Given two arrays, determine the minimum number of left rotations needed to trans
 **Input:**
 
 ```javascript
-const a = [1, 2, 3, 4, 5];
-const b = [3, 4, 5, 1, 2];
+const firstArray = [1, 2, 3, 4, 5];
+const secondArray = [3, 4, 5, 1, 2];
 ```
 
 **Output:**
@@ -1405,30 +1451,37 @@ const b = [3, 4, 5, 1, 2];
 ### **Solution**
 
 ```javascript
-function minimumRotations(a, b) {
-  const n = a.length;
+function findMinimumRotations(firstArray, secondArray) {
+  const arrayLength = firstArray.length;
 
-  if (n !== b.length) return -1;
+  if (arrayLength !== secondArray.length) return -1;
 
-  if (n === 0) return 0;
+  if (arrayLength === 0) return 0;
 
-  for (let k = 0; k < n; k++) {
-    let matches = true;
+  for (
+    let rotationOffset = 0;
+    rotationOffset < arrayLength;
+    rotationOffset++
+  ) {
+    let allElementsMatch = true;
 
-    for (let i = 0; i < n; i++) {
-      if (a[(i + k) % n] !== b[i]) {
-        matches = false;
+    for (let index = 0; index < arrayLength; index++) {
+      if (
+        firstArray[(index + rotationOffset) % arrayLength] !==
+        secondArray[index]
+      ) {
+        allElementsMatch = false;
         break;
       }
     }
 
-    if (matches) return k;
+    if (allElementsMatch) return rotationOffset;
   }
 
   return -1;
 }
 
-console.log(minimumRotations([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));
+console.log(findMinimumRotations([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));
 // 2
 ```
 
@@ -1439,28 +1492,31 @@ console.log(minimumRotations([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));
 
 ### **Optimized approach: String matching with KMP**
 
-For primitive string or number sequences, search for `b` inside the doubled sequence of `a`.
+For primitive string or number sequences, search for `secondArray` inside the doubled sequence of `firstArray`.
 
 ```javascript
-function minimumRotations(a, b) {
-  const n = a.length;
+function findMinimumRotations(firstArray, secondArray) {
+  const arrayLength = firstArray.length;
 
-  if (n !== b.length) return -1;
-  if (n === 0) return 0;
+  if (arrayLength !== secondArray.length) return -1;
+  if (arrayLength === 0) return 0;
 
-  const doubled = [...a, ...a];
+  const doubledFirstArray = [...firstArray, ...firstArray];
 
-  for (let start = 0; start < n; start++) {
-    let matches = true;
+  for (let startIndex = 0; startIndex < arrayLength; startIndex++) {
+    let allElementsMatch = true;
 
-    for (let j = 0; j < n; j++) {
-      if (doubled[start + j] !== b[j]) {
-        matches = false;
+    for (let elementIndex = 0; elementIndex < arrayLength; elementIndex++) {
+      if (
+        doubledFirstArray[startIndex + elementIndex] !==
+        secondArray[elementIndex]
+      ) {
+        allElementsMatch = false;
         break;
       }
     }
 
-    if (matches) return start;
+    if (allElementsMatch) return startIndex;
   }
 
   return -1;
@@ -1480,8 +1536,8 @@ A sorted array has been rotated. Find the index of a target element in O(log n) 
 **Input:**
 
 ```javascript
-const arr = [4, 5, 6, 7, 0, 1, 2];
-const target = 0;
+const sortedRotatedNumbers = [4, 5, 6, 7, 0, 1, 2];
+const targetValue = 0;
 ```
 
 **Output:**
@@ -1493,30 +1549,36 @@ const target = 0;
 ### **Solution: Binary search**
 
 ```javascript
-function searchRotated(arr, target) {
-  let left = 0;
-  let right = arr.length - 1;
+function searchRotatedSortedArray(sortedRotatedNumbers, targetValue) {
+  let leftIndex = 0;
+  let rightIndex = sortedRotatedNumbers.length - 1;
 
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
+  while (leftIndex <= rightIndex) {
+    const middleIndex = Math.floor((leftIndex + rightIndex) / 2);
 
-    if (arr[mid] === target) {
-      return mid;
+    if (sortedRotatedNumbers[middleIndex] === targetValue) {
+      return middleIndex;
     }
 
     // Left half is sorted
-    if (arr[left] <= arr[mid]) {
-      if (target >= arr[left] && target < arr[mid]) {
-        right = mid - 1;
+    if (sortedRotatedNumbers[leftIndex] <= sortedRotatedNumbers[middleIndex]) {
+      if (
+        targetValue >= sortedRotatedNumbers[leftIndex] &&
+        targetValue < sortedRotatedNumbers[middleIndex]
+      ) {
+        rightIndex = middleIndex - 1;
       } else {
-        left = mid + 1;
+        leftIndex = middleIndex + 1;
       }
     } else {
       // Right half is sorted
-      if (target > arr[mid] && target <= arr[right]) {
-        left = mid + 1;
+      if (
+        targetValue > sortedRotatedNumbers[middleIndex] &&
+        targetValue <= sortedRotatedNumbers[rightIndex]
+      ) {
+        leftIndex = middleIndex + 1;
       } else {
-        right = mid - 1;
+        rightIndex = middleIndex - 1;
       }
     }
   }
@@ -1524,7 +1586,7 @@ function searchRotated(arr, target) {
   return -1;
 }
 
-console.log(searchRotated([4, 5, 6, 7, 0, 1, 2], 0));
+console.log(searchRotatedSortedArray([4, 5, 6, 7, 0, 1, 2], 0));
 // 4
 ```
 
@@ -1551,11 +1613,11 @@ For example:
 [2, 2, 2, 3, 4, 2];
 ```
 
-When `arr[left] === arr[mid] === arr[right]`, shrink the search boundaries:
+When `sortedRotatedNumbers[leftIndex] === sortedRotatedNumbers[middleIndex] === sortedRotatedNumbers[rightIndex]`, shrink the search boundaries:
 
 ```javascript
-left++;
-right--;
+leftIndex++;
+rightIndex--;
 ```
 
 This duplicate-aware version can degrade to O(n) in the worst case.
@@ -1569,7 +1631,7 @@ Given a sorted array that has been rotated, find how many positions it was rotat
 **Input:**
 
 ```javascript
-const arr = [4, 5, 6, 7, 0, 1, 2];
+const sortedRotatedNumbers = [4, 5, 6, 7, 0, 1, 2];
 ```
 
 **Output:**
@@ -1583,40 +1645,43 @@ The smallest element is `0`, located at index `4`. Therefore, the array was rota
 ### **Solution: Binary search**
 
 ```javascript
-function rotationCount(arr) {
-  const n = arr.length;
+function findRotationCount(sortedRotatedNumbers) {
+  const arrayLength = sortedRotatedNumbers.length;
 
-  if (n === 0) return 0;
+  if (arrayLength === 0) return 0;
 
-  let left = 0;
-  let right = n - 1;
+  let leftIndex = 0;
+  let rightIndex = arrayLength - 1;
 
-  while (left <= right) {
+  while (leftIndex <= rightIndex) {
     // Array is already sorted
-    if (arr[left] <= arr[right]) {
-      return left;
+    if (sortedRotatedNumbers[leftIndex] <= sortedRotatedNumbers[rightIndex]) {
+      return leftIndex;
     }
 
-    const mid = Math.floor((left + right) / 2);
-    const next = (mid + 1) % n;
-    const prev = (mid - 1 + n) % n;
+    const middleIndex = Math.floor((leftIndex + rightIndex) / 2);
+    const nextIndex = (middleIndex + 1) % arrayLength;
+    const previousIndex = (middleIndex - 1 + arrayLength) % arrayLength;
 
     // Minimum element found
-    if (arr[mid] <= arr[next] && arr[mid] <= arr[prev]) {
-      return mid;
+    if (
+      sortedRotatedNumbers[middleIndex] <= sortedRotatedNumbers[nextIndex] &&
+      sortedRotatedNumbers[middleIndex] <= sortedRotatedNumbers[previousIndex]
+    ) {
+      return middleIndex;
     }
 
-    if (arr[mid] <= arr[right]) {
-      right = mid - 1;
+    if (sortedRotatedNumbers[middleIndex] <= sortedRotatedNumbers[rightIndex]) {
+      rightIndex = middleIndex - 1;
     } else {
-      left = mid + 1;
+      leftIndex = middleIndex + 1;
     }
   }
 
   return 0;
 }
 
-console.log(rotationCount([4, 5, 6, 7, 0, 1, 2]));
+console.log(findRotationCount([4, 5, 6, 7, 0, 1, 2]));
 // 4
 ```
 
@@ -1633,17 +1698,17 @@ console.log(rotationCount([4, 5, 6, 7, 0, 1, 2]));
 
 A deque (double-ended queue) supports insertion and removal from both ends.
 
-For right rotation by `k`:
+For right rotation by `shiftCount`:
 
 1. Remove the last element.
 2. Insert it at the beginning.
-3. Repeat `k` times.
+3. Repeat `shiftCount` times.
 
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5];
+const shiftCount = 2;
 ```
 
 **Output:**
@@ -1655,23 +1720,24 @@ const k = 2;
 ### **Solution: Using a simple JavaScript array**
 
 ```javascript
-function rotateRightDeque(arr, k) {
-  const deque = [...arr];
-  const n = deque.length;
+function rotateRightWithDeque(numbers, shiftCount) {
+  const dequeItems = [...numbers];
+  const arrayLength = dequeItems.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  for (let i = 0; i < k; i++) {
-    const last = deque.pop();
-    deque.unshift(last);
+  for (let stepIndex = 0; stepIndex < normalizedShift; stepIndex++) {
+    const lastElement = dequeItems.pop();
+    dequeItems.unshift(lastElement);
   }
 
-  return deque;
+  return dequeItems;
 }
 
-console.log(rotateRightDeque([1, 2, 3, 4, 5], 2));
+console.log(rotateRightWithDeque([1, 2, 3, 4, 5], 2));
 // [4, 5, 1, 2, 3]
 ```
 
@@ -1708,9 +1774,9 @@ class Deque {
   pushBack(value) {
     if (this.isFull()) return false;
 
-    const index = (this.front + this.size) % this.capacity;
+    const backIndex = (this.front + this.size) % this.capacity;
 
-    this.items[index] = value;
+    this.items[backIndex] = value;
     this.size++;
 
     return true;
@@ -1730,10 +1796,10 @@ class Deque {
   popBack() {
     if (this.isEmpty()) return undefined;
 
-    const index = (this.front + this.size - 1) % this.capacity;
-    const value = this.items[index];
+    const backIndex = (this.front + this.size - 1) % this.capacity;
+    const value = this.items[backIndex];
 
-    this.items[index] = undefined;
+    this.items[backIndex] = undefined;
     this.size--;
 
     return value;
@@ -1754,7 +1820,8 @@ class Deque {
   toArray() {
     return Array.from(
       { length: this.size },
-      (_, i) => this.items[(this.front + i) % this.capacity],
+      (_unusedItem, offsetIndex) =>
+        this.items[(this.front + offsetIndex) % this.capacity],
     );
   }
 }
@@ -1763,27 +1830,28 @@ class Deque {
 Now rotation can use O(1) deque operations:
 
 ```javascript
-function rotateRightDeque(arr, k) {
-  const n = arr.length;
+function rotateRightWithDeque(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return [];
+  if (arrayLength === 0) return [];
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  const deque = new Deque(n);
+  const deque = new Deque(arrayLength);
 
-  for (const value of arr) {
-    deque.pushBack(value);
+  for (const element of numbers) {
+    deque.pushBack(element);
   }
 
-  for (let i = 0; i < k; i++) {
+  for (let stepIndex = 0; stepIndex < normalizedShift; stepIndex++) {
     deque.pushFront(deque.popBack());
   }
 
   return deque.toArray();
 }
 
-console.log(rotateRightDeque([1, 2, 3, 4, 5], 2));
+console.log(rotateRightWithDeque([1, 2, 3, 4, 5], 2));
 // [4, 5, 1, 2, 3]
 ```
 
@@ -1823,22 +1891,25 @@ const matrix = [
 ### **Solution: Swap opposite elements**
 
 ```javascript
-function rotate180(matrix) {
-  const n = matrix.length;
-  const total = n * n;
+function rotateMatrix180(matrix) {
+  const matrixSize = matrix.length;
+  const totalCells = matrixSize * matrixSize;
 
-  for (let i = 0; i < Math.floor(total / 2); i++) {
-    const row1 = Math.floor(i / n);
-    const col1 = i % n;
+  for (let cellIndex = 0; cellIndex < Math.floor(totalCells / 2); cellIndex++) {
+    const firstRowIndex = Math.floor(cellIndex / matrixSize);
+    const firstColIndex = cellIndex % matrixSize;
 
-    const opposite = total - 1 - i;
+    const oppositeCellIndex = totalCells - 1 - cellIndex;
 
-    const row2 = Math.floor(opposite / n);
-    const col2 = opposite % n;
+    const secondRowIndex = Math.floor(oppositeCellIndex / matrixSize);
+    const secondColIndex = oppositeCellIndex % matrixSize;
 
-    [matrix[row1][col1], matrix[row2][col2]] = [
-      matrix[row2][col2],
-      matrix[row1][col1],
+    [
+      matrix[firstRowIndex][firstColIndex],
+      matrix[secondRowIndex][secondColIndex],
+    ] = [
+      matrix[secondRowIndex][secondColIndex],
+      matrix[firstRowIndex][firstColIndex],
     ];
   }
 
@@ -1851,7 +1922,7 @@ const matrix = [
   [7, 8, 9],
 ];
 
-console.log(rotate180(matrix));
+console.log(rotateMatrix180(matrix));
 ```
 
 ### **How does it work?**
@@ -1906,29 +1977,32 @@ const matrix = [
 ### **Solution: Transpose + reverse each column**
 
 ```javascript
-function rotate90Anticlockwise(matrix) {
-  const n = matrix.length;
+function rotateMatrix90Anticlockwise(matrix) {
+  const matrixSize = matrix.length;
 
   // Step 1: Transpose
-  for (let i = 0; i < n; i++) {
-    for (let j = i + 1; j < n; j++) {
-      [matrix[i][j], matrix[j][i]] = [matrix[j][i], matrix[i][j]];
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    for (let colIndex = rowIndex + 1; colIndex < matrixSize; colIndex++) {
+      [matrix[rowIndex][colIndex], matrix[colIndex][rowIndex]] = [
+        matrix[colIndex][rowIndex],
+        matrix[rowIndex][colIndex],
+      ];
     }
   }
 
   // Step 2: Reverse each column
-  for (let col = 0; col < n; col++) {
-    let top = 0;
-    let bottom = n - 1;
+  for (let colIndex = 0; colIndex < matrixSize; colIndex++) {
+    let topRowIndex = 0;
+    let bottomRowIndex = matrixSize - 1;
 
-    while (top < bottom) {
-      [matrix[top][col], matrix[bottom][col]] = [
-        matrix[bottom][col],
-        matrix[top][col],
+    while (topRowIndex < bottomRowIndex) {
+      [matrix[topRowIndex][colIndex], matrix[bottomRowIndex][colIndex]] = [
+        matrix[bottomRowIndex][colIndex],
+        matrix[topRowIndex][colIndex],
       ];
 
-      top++;
-      bottom--;
+      topRowIndex++;
+      bottomRowIndex--;
     }
   }
 
@@ -1941,7 +2015,7 @@ const matrix = [
   [7, 8, 9],
 ];
 
-console.log(rotate90Anticlockwise(matrix));
+console.log(rotateMatrix90Anticlockwise(matrix));
 ```
 
 ### **Step-by-step explanation**
@@ -2081,7 +2155,8 @@ class CircularQueue {
   getValues() {
     return Array.from(
       { length: this.size },
-      (_, i) => this.queue[(this.front + i) % this.capacity],
+      (_unusedItem, offsetIndex) =>
+        this.queue[(this.front + offsetIndex) % this.capacity],
     );
   }
 }
@@ -2182,7 +2257,7 @@ class CircularBuffer {
   }
 
   write(value) {
-    const index = (this.head + this.size) % this.capacity;
+    const writeIndex = (this.head + this.size) % this.capacity;
 
     if (this.size === this.capacity) {
       // Overwrite oldest element
@@ -2194,7 +2269,7 @@ class CircularBuffer {
       return { overwritten: true };
     }
 
-    this.buffer[index] = value;
+    this.buffer[writeIndex] = value;
     this.size++;
 
     return { overwritten: false };
@@ -2232,7 +2307,8 @@ class CircularBuffer {
   toArray() {
     return Array.from(
       { length: this.size },
-      (_, i) => this.buffer[(this.head + i) % this.capacity],
+      (_unusedItem, offsetIndex) =>
+        this.buffer[(this.head + offsetIndex) % this.capacity],
     );
   }
 
@@ -2334,8 +2410,8 @@ All three algorithms can rotate an array in place using O(1) auxiliary space.
 Consider:
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5, 6];
+const shiftCount = 2;
 ```
 
 Expected left rotation:
@@ -2353,27 +2429,31 @@ Reverse three sections:
 3. Entire array.
 
 ```javascript
-function rotateLeftReversal(arr, k) {
-  const n = arr.length;
+function rotateLeftByReversal(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  function reverse(left, right) {
-    while (left < right) {
-      [arr[left], arr[right]] = [arr[right], arr[left]];
+  function reverseSegment(leftIndex, rightIndex) {
+    while (leftIndex < rightIndex) {
+      [numbers[leftIndex], numbers[rightIndex]] = [
+        numbers[rightIndex],
+        numbers[leftIndex],
+      ];
 
-      left++;
-      right--;
+      leftIndex++;
+      rightIndex--;
     }
   }
 
-  reverse(0, k - 1);
-  reverse(k, n - 1);
-  reverse(0, n - 1);
+  reverseSegment(0, normalizedShift - 1);
+  reverseSegment(normalizedShift, arrayLength - 1);
+  reverseSegment(0, arrayLength - 1);
 
-  return arr;
+  return numbers;
 }
 ```
 
@@ -2387,40 +2467,41 @@ function rotateLeftReversal(arr, k) {
 The juggling algorithm divides the array into `gcd(n, k)` independent cycles.
 
 ```javascript
-function rotateLeftJuggling(arr, k) {
-  const n = arr.length;
+function rotateLeftByJuggling(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  function gcd(a, b) {
-    while (b !== 0) {
-      [a, b] = [b, a % b];
+  function computeGcd(firstNumber, secondNumber) {
+    while (secondNumber !== 0) {
+      [firstNumber, secondNumber] = [secondNumber, firstNumber % secondNumber];
     }
 
-    return a;
+    return firstNumber;
   }
 
-  const cycles = gcd(n, k);
+  const cycleCount = computeGcd(arrayLength, normalizedShift);
 
-  for (let start = 0; start < cycles; start++) {
-    let current = start;
-    const temp = arr[start];
+  for (let startIndex = 0; startIndex < cycleCount; startIndex++) {
+    let currentIndex = startIndex;
+    const startValue = numbers[startIndex];
 
     while (true) {
-      const next = (current + k) % n;
+      const nextIndex = (currentIndex + normalizedShift) % arrayLength;
 
-      if (next === start) break;
+      if (nextIndex === startIndex) break;
 
-      arr[current] = arr[next];
-      current = next;
+      numbers[currentIndex] = numbers[nextIndex];
+      currentIndex = nextIndex;
     }
 
-    arr[current] = temp;
+    numbers[currentIndex] = startValue;
   }
 
-  return arr;
+  return numbers;
 }
 ```
 
@@ -2438,35 +2519,37 @@ For left rotation:
 \\[ destination(i)=(i-k+n)\bmod n \\]
 
 ```javascript
-function rotateLeftCyclic(arr, k) {
-  const n = arr.length;
+function rotateLeftByCyclicReplacement(numbers, shiftCount) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  const normalizedShift =
+    ((shiftCount % arrayLength) + arrayLength) % arrayLength;
 
-  let moved = 0;
+  let movedCount = 0;
 
-  for (let start = 0; moved < n; start++) {
-    let current = start;
-    let carried = arr[current];
+  for (let startIndex = 0; movedCount < arrayLength; startIndex++) {
+    let currentIndex = startIndex;
+    let carriedValue = numbers[currentIndex];
 
     do {
-      const next = (current - k + n) % n;
+      const nextIndex =
+        (currentIndex - normalizedShift + arrayLength) % arrayLength;
 
-      [arr[next], carried] = [carried, arr[next]];
+      [numbers[nextIndex], carriedValue] = [carriedValue, numbers[nextIndex]];
 
-      current = next;
-      moved++;
-    } while (current !== start);
+      currentIndex = nextIndex;
+      movedCount++;
+    } while (currentIndex !== startIndex);
   }
 
-  return arr;
+  return numbers;
 }
 
-const arr = [1, 2, 3, 4, 5, 6];
+const numbers = [1, 2, 3, 4, 5, 6];
 
-console.log(rotateLeftCyclic(arr, 2));
+console.log(rotateLeftByCyclicReplacement(numbers, 2));
 // [3, 4, 5, 6, 1, 2]
 ```
 

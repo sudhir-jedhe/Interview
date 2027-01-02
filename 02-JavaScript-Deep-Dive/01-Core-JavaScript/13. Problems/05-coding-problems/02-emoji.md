@@ -55,12 +55,12 @@ Although it appears as one family emoji, it contains multiple code points joined
 Use `Intl.Segmenter` with `granularity: "grapheme"`.
 
 ```javascript
-function getCharacterCount(str) {
+function getCharacterCount(inputText) {
   const segmenter = new Intl.Segmenter("en", {
     granularity: "grapheme",
   });
 
-  return [...segmenter.segment(str)].length;
+  return [...segmenter.segment(inputText)].length;
 }
 
 console.log(getCharacterCount("👍")); // 1
@@ -75,7 +75,7 @@ console.log(getCharacterCount("Hello")); // 5
 | ---------------- | ------------------- | ------ | ------ |
 | `.length`        | UTF-16 code units   | 2      | 4      |
 | `Array.from()`   | Unicode code points | 1      | 2      |
-| `[...str]`       | Unicode code points | 1      | 2      |
+| `[...inputText]` | Unicode code points | 1      | 2      |
 | `Intl.Segmenter` | Grapheme clusters   | 1      | 1      |
 
 ## **5. Interview takeaway**

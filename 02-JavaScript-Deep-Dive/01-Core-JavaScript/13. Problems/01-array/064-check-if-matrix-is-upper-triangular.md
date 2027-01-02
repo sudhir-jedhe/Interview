@@ -17,27 +17,28 @@ Input : mat[4][4] = {{5, 6, 3, 6},
 Output : Matrix is not in Upper Triangular form.
 */
 
-// Java script Program to check upper
+// JavaScript Program to check upper
 // triangular matrix.
-let N = 4;
+let matrixSize = 4;
 
 // Function to check matrix is in
 // upper triangular form or not.
-function isUpperTriangularMatrix(mat) {
-  for (let i = 1; i < N; i++)
-    for (let j = 0; j < i; j++) if (mat[i][j] != 0) return false;
+function isUpperTriangularMatrix(matrix) {
+  for (let rowIndex = 1; rowIndex < matrixSize; rowIndex++)
+    for (let colIndex = 0; colIndex < rowIndex; colIndex++)
+      if (matrix[rowIndex][colIndex] != 0) return false;
   return true;
 }
 
 // driver function
 
-let mat = [
+let matrix = [
   [1, 3, 5, 3],
   [0, 4, 6, 2],
   [0, 0, 2, 5],
   [0, 0, 0, 6],
 ];
 
-if (isUpperTriangularMatrix(mat)) document.write("Yes");
+if (isUpperTriangularMatrix(matrix)) document.write("Yes");
 else document.write("No");
 ```

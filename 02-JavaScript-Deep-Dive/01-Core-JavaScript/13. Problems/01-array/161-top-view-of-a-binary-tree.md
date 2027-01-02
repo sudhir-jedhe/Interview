@@ -25,54 +25,77 @@ Traverse the tree by performing pre-order traversal and check if the current lev
 Do the same by recurring the left subtree by decreasing the distance by 1 and increasing the level by 1 and for right subtree increase the distance by 1 as well as the level by 1.
 
 
-const printTopView = (root, dist, level, map) => {
-    //base case
-    if(root === null){
-      return;
-    }
-    
-    //if horizontal distance is not already cached or
-    //current level < maximum level for same horizontal distance 
-    if (!map[dist] || level < map[dist].level) {
-      // update value and level for current distance
-      map[dist] = {val: root.val, level: level};
-    }
-  
-    // decrease horizontal distance and increase level by 1
-    // for left subtree
-    printTopView(root.left, dist - 1, level + 1, map);
-  
-    // increase both level and horizontal distance by 1
-    // for right subtree
-    printTopView(root.right, dist + 1, level + 1, map);
+const collectTopViewNodes = (
+  currentNode,
+  horizontalDistance,
+  depthLevel,
+  topViewByDistance
+) => {
+  //base case
+  if (currentNode === null) {
+    return;
   }
+
+  //if horizontal distance is not already cached or
+  //current level < maximum level for same horizontal distance
+  if (
+    !topViewByDistance[horizontalDistance] ||
+    depthLevel < topViewByDistance[horizontalDistance].depthLevel
+  ) {
+    // update value and level for current distance
+    topViewByDistance[horizontalDistance] = {
+      value: currentNode.value,
+      depthLevel: depthLevel,
+    };
+  }
+
+  // decrease horizontal distance and increase level by 1
+  // for left subtree
+  collectTopViewNodes(
+    currentNode.left,
+    horizontalDistance - 1,
+    depthLevel + 1,
+    topViewByDistance
+  );
+
+  // increase both level and horizontal distance by 1
+  // for right subtree
+  collectTopViewNodes(
+    currentNode.right,
+    horizontalDistance + 1,
+    depthLevel + 1,
+    topViewByDistance
+  );
+};
 
 
   Input:
-function Node(val){
-  this.val = val;
+function TreeNode(nodeValue) {
+  this.value = nodeValue;
   this.left = null;
   this.right = null;
 }
 
-const tree = new Node(5);  
-tree.left = new Node(2);  
-tree.right = new Node(12);  
-tree.left.left = new Node(1);  
-tree.left.right = new Node(3);  
-tree.right.left = new Node(9);  
-tree.right.right = new Node(21);
+const binaryTreeRoot = new TreeNode(5);
+binaryTreeRoot.left = new TreeNode(2);
+binaryTreeRoot.right = new TreeNode(12);
+binaryTreeRoot.left.left = new TreeNode(1);
+binaryTreeRoot.left.right = new TreeNode(3);
+binaryTreeRoot.right.left = new TreeNode(9);
+binaryTreeRoot.right.right = new TreeNode(21);
 
 //Use object as hashmap
-const map = {};
+const topViewByDistance = {};
 
 //Get the top view nodes
-printTopView(tree, 0, 0, map);
+collectTopViewNodes(binaryTreeRoot, 0, 0, topViewByDistance);
 
 //Sort the keys in hashmap in ascending order and print them
-Object.keys(map).sort((a, b) => a - b).forEach(e => {
-  console.log(map[e].val);
-});
+Object.keys(topViewByDistance)
+  .sort((firstDistance, secondDistance) => firstDistance - secondDistance)
+  .forEach((distanceKey) => {
+    console.log(topViewByDistance[distanceKey].value);
+  });
 
 Output:
 1

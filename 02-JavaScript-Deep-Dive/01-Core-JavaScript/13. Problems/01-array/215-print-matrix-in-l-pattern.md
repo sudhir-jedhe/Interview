@@ -58,28 +58,30 @@ Fourth
 
 
 
-let printMatrixInLShape = (arr, m = arr.length, n = arr[0].length) => {  
-    //Initialize the current row and column to zero
-    let row = 0;
-    let col = 0;
-  
-    //Loop until m and n are greater than 0
-    while(row < m && col < n){
-    
-    //print the cols
-    for(let a = row; a < m; a++){
-      console.log(arr[a][col]);
+let printMatrixInLShape = (
+  matrix,
+  remainingRows = matrix.length,
+  remainingCols = matrix[0].length
+) => {
+  // Initialize the current row and column to zero
+  let startRow = 0;
+  let startCol = 0;
+
+  // Loop while remaining rows and columns exist
+  while (startRow < remainingRows && startCol < remainingCols) {
+    // print the cols
+    for (let rowIndex = startRow; rowIndex < remainingRows; rowIndex++) {
+      console.log(matrix[rowIndex][startCol]);
     }
-    col++;  //increment the col
-    
-    //print the rows
-    for(let a = col; a < n; a++){
-       console.log(arr[m-1][a]);
+    startCol++; // increment the col
+
+    // print the rows
+    for (let colIndex = startCol; colIndex < remainingCols; colIndex++) {
+      console.log(matrix[remainingRows - 1][colIndex]);
     }
-    m--;    //reduce the row
-       
-   }
-  }         
+    remainingRows--; // reduce the row
+  }
+};         
 
 
   Input:

@@ -1,42 +1,42 @@
 # removeChars
 
 ```js
-removeChars('ab') // 'a'
-removeChars('abc') // ''
-removeChars('cabbaabcca') // 'caa'
+removeCharacters('ab') // 'a'
+removeCharacters('abc') // ''
+removeCharacters('cabbaabcca') // 'caa'
 
-function removeChars(input) {
-    const stack = []
+function removeCharacters(inputText) {
+    const characterStack = []
   
-    for (let i = 0; i < input.length; i++) {
-      const character = input[i]
-      if (stack.length && character === 'c' && stack[stack.length - 1] === 'a') {
-        stack.pop()
-      } else if (character !== 'b') {
-        stack.push(character)
+    for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+      const currentChar = inputText[charIndex]
+      if (characterStack.length && currentChar === 'c' && characterStack[characterStack.length - 1] === 'a') {
+        characterStack.pop()
+      } else if (currentChar !== 'b') {
+        characterStack.push(currentChar)
       }
     }
   
-    return stack.join('')
+    return characterStack.join('')
   }
 
 
-  function removeChars(input) {
-    const result = input.replace(/b|ac/gi, '');
-    return input === result ? result : removeChars(result);
+  function removeCharacters(inputText) {
+    const filteredText = inputText.replace(/b|ac/gi, '');
+    return inputText === filteredText ? filteredText : removeCharacters(filteredText);
   }
 
 
-  function removeChars(input) {
-    input = input.replace(/b|ac/g, '')
-    if (!/ac/.test(input)) return input
-    return removeChars(input)
+  function removeCharacters(inputText) {
+    inputText = inputText.replace(/b|ac/g, '')
+    if (!/ac/.test(inputText)) return inputText
+    return removeCharacters(inputText)
   }
 
   
 
   /**
- * @param {string} input
+ * @param {string} inputText
  * @returns string
  */
 // chars stack | current char
@@ -52,41 +52,41 @@ function removeChars(input) {
 // 'a' 'c' === ac
 // 'c[a]' | 'a'
 // 'a', 'a' !== ac
-function removeChars(input) {
-    const chars = input.split('');
+function removeCharacters(inputText) {
+    const characters = inputText.split('');
     // O(n)
-    const removedB = chars.reduce((acc, char) => {
-      if (char !== 'b') {
-        return acc.concat(char);
+    const withoutB = characters.reduce((remainingChars, currentChar) => {
+      if (currentChar !== 'b') {
+        return remainingChars.concat(currentChar);
       }
-      return acc;
+      return remainingChars;
     }, []);
     // O(n)
-    const removedAC = removedB.reduce((acc, char) => {
-      const last = acc.pop();
-      if (!last) {
-        return acc.concat(char);
+    const withoutAc = withoutB.reduce((remainingChars, currentChar) => {
+      const previousChar = remainingChars.pop();
+      if (!previousChar) {
+        return remainingChars.concat(currentChar);
       }
-      if (last + char === 'ac') {
-        return acc;
+      if (previousChar + currentChar === 'ac') {
+        return remainingChars;
       }
-      return acc.concat(last, char);
+      return remainingChars.concat(previousChar, currentChar);
     }, []);
-    return removedAC.join('');
+    return withoutAc.join('');
   }
 
   
 
   /**
- * @param {string} input
+ * @param {string} inputText
  * @returns string
  */
-function removeChars(input) {
-    const str = input.replace(/b|ac/g, '')
-    if (str.includes('ac')) {
-      return removeChars(str)
+function removeCharacters(inputText) {
+    const cleanedText = inputText.replace(/b|ac/g, '')
+    if (cleanedText.includes('ac')) {
+      return removeCharacters(cleanedText)
     } else {
-      return str
+      return cleanedText
     }
   }
 ```

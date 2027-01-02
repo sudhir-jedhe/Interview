@@ -27,56 +27,56 @@ Invert(left-subtree)
 Invert(right-subtree)
 
 //swap nodes
-const swap = (node) => {
-    const { left, right} = node;
-    node.left = right;
-    node.right = left;
+const swapChildNodes = (treeNode) => {
+    const { left, right } = treeNode;
+    treeNode.left = right;
+    treeNode.right = left;
   }
   
-  const invertBinaryTree = (root) => {
+  const invertBinaryTree = (rootNode) => {
     //Base case
-    if(root === null){
+    if(rootNode === null){
       return;
     } 
     
     //Swap the left subtree with right subtree
-    swap(root);
+    swapChildNodes(rootNode);
     
     //Invert left subtree
-    invertBinaryTree(root.left);
+    invertBinaryTree(rootNode.left);
     
     //Invert right subtree
-    invertBinaryTree(root.right)
+    invertBinaryTree(rootNode.right)
   }
 
 
   Input:
-const preorder = (tree) => {
-  if(tree === null){
+const printPreorderTraversal = (treeNode) => {
+  if(treeNode === null){
     return;
   }
   
-  console.log(tree.val);
-  preorder(tree.left);
-  preorder(tree.right);
+  console.log(treeNode.value);
+  printPreorderTraversal(treeNode.left);
+  printPreorderTraversal(treeNode.right);
 }
 
-function Node(val) {
-  this.val = val;
+function TreeNode(nodeValue) {
+  this.value = nodeValue;
   this.left = null;
   this.right = null;
 }
 
-const tree = new Node(4);  
-tree.left = new Node(2);  
-tree.right = new Node(7);  
-tree.left.left = new Node(1);  
-tree.left.right = new Node(3);  
-tree.right.left = new Node(6);  
-tree.right.right = new Node(9);  
+const recursiveSampleTree = new TreeNode(4);  
+recursiveSampleTree.left = new TreeNode(2);  
+recursiveSampleTree.right = new TreeNode(7);  
+recursiveSampleTree.left.left = new TreeNode(1);  
+recursiveSampleTree.left.right = new TreeNode(3);  
+recursiveSampleTree.right.left = new TreeNode(6);  
+recursiveSampleTree.right.right = new TreeNode(9);  
 
-invertBinaryTree(tree);
-preorder(tree);
+invertBinaryTree(recursiveSampleTree);
+printPreorderTraversal(recursiveSampleTree);
 
 Output:
 4 7 9 6 2 3 1
@@ -90,64 +90,48 @@ Output:
 
 
 /************************************ */
-const invertTreeUsingQueue = (root) => {
+const invertBinaryTreeWithQueue = (rootNode) => {
     //Base case
-    if(root === null){
+    if(rootNode === null){
       return;
     }
     
     //Create a queue and add the root at the top
-    const q = [];
-    q.unshift(root);
+    const nodeQueue = [];
+    nodeQueue.unshift(rootNode);
     
     //iterate till queue has any node
-    while(q.length){
+    while(nodeQueue.length){
       //get top node
-      const curr = q.pop();
+      const currentNode = nodeQueue.pop();
       
       //Swap left child with right child of the node
-      swap(curr);
+      swapChildNodes(currentNode);
        
       //Push left child to the queue
-      if(curr.left !== null){
-        q.unshift(curr.left);
+      if(currentNode.left !== null){
+        nodeQueue.unshift(currentNode.left);
       }
       
       //Push right child to the queue
-      if(curr.right !== null){
-        q.unshift(curr.right);
+      if(currentNode.right !== null){
+        nodeQueue.unshift(currentNode.right);
       }
     }
   }
 
 
   Input:
-const preorder = (tree) => {
-  if(tree === null){
-    return;
-  }
-  
-  console.log(tree.val);
-  preorder(tree.left);
-  preorder(tree.right);
-}
+const queueSampleTree = new TreeNode(4);  
+queueSampleTree.left = new TreeNode(2);  
+queueSampleTree.right = new TreeNode(7);  
+queueSampleTree.left.left = new TreeNode(1);  
+queueSampleTree.left.right = new TreeNode(3);  
+queueSampleTree.right.left = new TreeNode(6);  
+queueSampleTree.right.right = new TreeNode(9);  
 
-function Node(val) {
-  this.val = val;
-  this.left = null;
-  this.right = null;
-}
-
-const tree = new Node(4);  
-tree.left = new Node(2);  
-tree.right = new Node(7);  
-tree.left.left = new Node(1);  
-tree.left.right = new Node(3);  
-tree.right.left = new Node(6);  
-tree.right.right = new Node(9);  
-
-invertBinaryTree(tree);
-preorder(tree);
+invertBinaryTreeWithQueue(queueSampleTree);
+printPreorderTraversal(queueSampleTree);
 
 Output:
 4 7 9 6 2 3 1
@@ -160,63 +144,47 @@ Output:
 
 
 /************************************** */
-const invertTreeUsingStack = (root) => {
+const invertBinaryTreeWithStack = (rootNode) => {
     //Base case
-    if(root === null){
+    if(rootNode === null){
       return;
     }
     
     //Create a stack and add the root node at the top
-    const s = [];
-    s.unshift(root);
+    const nodeStack = [];
+    nodeStack.unshift(rootNode);
     
     //iterate till stack has any node
-    while(s.length){
+    while(nodeStack.length){
       //get top node from stack
-      const curr = s.shift();
+      const currentNode = nodeStack.shift();
       
       //Swap left child with right child of the node
-      swap(curr);
+      swapChildNodes(currentNode);
        
       //Push left child to the stack
-      if(curr.left !== null){
-        s.unshift(curr.left);
+      if(currentNode.left !== null){
+        nodeStack.unshift(currentNode.left);
       }
       
       //Push right child to the stack
-      if(curr.right !== null){
-        s.unshift(curr.right);
+      if(currentNode.right !== null){
+        nodeStack.unshift(currentNode.right);
       }
     }
   }
 
   Input:
-const preorder = (tree) => {
-  if(tree === null){
-    return;
-  }
-  
-  console.log(tree.val);
-  preorder(tree.left);
-  preorder(tree.right);
-}
+const stackSampleTree = new TreeNode(4);  
+stackSampleTree.left = new TreeNode(2);  
+stackSampleTree.right = new TreeNode(7);  
+stackSampleTree.left.left = new TreeNode(1);  
+stackSampleTree.left.right = new TreeNode(3);  
+stackSampleTree.right.left = new TreeNode(6);  
+stackSampleTree.right.right = new TreeNode(9);  
 
-function Node(val) {
-  this.val = val;
-  this.left = null;
-  this.right = null;
-}
-
-const tree = new Node(4);  
-tree.left = new Node(2);  
-tree.right = new Node(7);  
-tree.left.left = new Node(1);  
-tree.left.right = new Node(3);  
-tree.right.left = new Node(6);  
-tree.right.right = new Node(9);  
-
-invertBinaryTree(tree);
-preorder(tree);
+invertBinaryTreeWithStack(stackSampleTree);
+printPreorderTraversal(stackSampleTree);
 
 Output:
 4 7 9 6 2 3 1

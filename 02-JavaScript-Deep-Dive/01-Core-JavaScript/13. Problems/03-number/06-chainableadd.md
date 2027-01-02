@@ -8,17 +8,17 @@
  * Read FAQs section on the left for more information on how to use the editor
 **/
 // DO NOT CHANGE FUNCTION NAME
-function add(n) {
-    let total = n;
+function add(initialValue) {
+    let runningTotal = initialValue;
     return {
-      add: function (value) {
-        total += value;
+      add: function (nextValue) {
+        runningTotal += nextValue;
         return this;
       },
       sum: function () {
-        if (!total) return 0;
-        if (typeof total !== "number") throw new TypeError;
-        return total;
+        if (!runningTotal) return 0;
+        if (typeof runningTotal !== "number") throw new TypeError;
+        return runningTotal;
       },
     };
   }

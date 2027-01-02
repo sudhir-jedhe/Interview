@@ -20,16 +20,16 @@ its element is minimum. Print the total sum of array B[]
 
 // Returns minimum possible sum in
 // array B[]
-function minSum(A, n) {
-  let min_val = Math.min(...A);
-  return min_val * (n - 1);
+function calculateMinimumPairSum(numbers, arrayLength) {
+  let minimumValue = Math.min(...numbers);
+  return minimumValue * (arrayLength - 1);
 }
 
 // driver function
 
-let A = [3, 6, 2, 8, 7, 5];
-let n = A.length;
-document.write(minSum(A, n));
+let numbers = [3, 6, 2, 8, 7, 5];
+let arrayLength = numbers.length;
+document.write(calculateMinimumPairSum(numbers, arrayLength));
 
 // This code is contributed by Mayank Tyagi
 ```

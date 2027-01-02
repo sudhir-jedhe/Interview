@@ -7,107 +7,107 @@ Output: CABAC
 
 */
 
-function findShortestCommonSupersequence(str1, str2) {
+function findShortestCommonSupersequence(firstString, secondString) {
   // If either of the strings is empty,
   // return the other string as the result.
-  if (str1.length === 0) {
-    return str2;
+  if (firstString.length === 0) {
+    return secondString;
   }
-  if (str2.length === 0) {
-    return str1;
+  if (secondString.length === 0) {
+    return firstString;
   }
 
   // Check if the last characters of
   // both strings are the same.
-  if (str1[str1.length - 1] === str2[str2.length - 1]) {
+  if (firstString[firstString.length - 1] === secondString[secondString.length - 1]) {
     // If they are, recursively find the SCS
     // without the last characters and
     // append the common character.
     return (
-      findShortestCommonSupersequence(str1.slice(0, -1), str2.slice(0, -1)) +
-      str1[str1.length - 1]
+      findShortestCommonSupersequence(firstString.slice(0, -1), secondString.slice(0, -1)) +
+      firstString[firstString.length - 1]
     );
   }
 
   // If the last characters are different,
   // explore both possibilities and choose
   // the shorter one.
-  const result1 = findShortestCommonSupersequence(str1.slice(0, -1), str2);
-  const result2 = findShortestCommonSupersequence(str1, str2.slice(0, -1));
+  const excludeFirstLastResult = findShortestCommonSupersequence(firstString.slice(0, -1), secondString);
+  const excludeSecondLastResult = findShortestCommonSupersequence(firstString, secondString.slice(0, -1));
 
   // Return the result with the shorter length.
-  return result1.length < result2.length
-    ? result1 + str1[str1.length - 1]
-    : result2 + str2[str2.length - 1];
+  return excludeFirstLastResult.length < excludeSecondLastResult.length
+    ? excludeFirstLastResult + firstString[firstString.length - 1]
+    : excludeSecondLastResult + secondString[secondString.length - 1];
 }
 
 // Example usage:
-const str1 = "ABAC";
-const str2 = "CAB";
-const shortestCommonSupersequence = findShortestCommonSupersequence(str1, str2);
+const firstSampleString = "ABAC";
+const secondSampleString = "CAB";
+const shortestCommonSupersequence = findShortestCommonSupersequence(firstSampleString, secondSampleString);
 console.log(shortestCommonSupersequence);
 
 /********************************************* */
-function findShortestSuperSequence(str1, str2) {
+function findShortestSuperSequence(firstString, secondString) {
   // Determine the lengths of the input strings
-  let m = str1.length;
-  let n = str2.length;
+  let firstLength = firstString.length;
+  let secondLength = secondString.length;
 
   // Create a dynamic programming table
   // to store subproblem results
-  let dpTable = new Array(m + 1).fill(null).map(() => new Array(n + 1).fill(0));
+  let lcsTable = new Array(firstLength + 1).fill(null).map(() => new Array(secondLength + 1).fill(0));
 
   // Fill in the DP table to
   // calculate the length of LCS
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      if (str1[i - 1] === str2[j - 1]) {
-        dpTable[i][j] = 1 + dpTable[i - 1][j - 1];
+  for (let firstIndex = 1; firstIndex <= firstLength; firstIndex++) {
+    for (let secondIndex = 1; secondIndex <= secondLength; secondIndex++) {
+      if (firstString[firstIndex - 1] === secondString[secondIndex - 1]) {
+        lcsTable[firstIndex][secondIndex] = 1 + lcsTable[firstIndex - 1][secondIndex - 1];
       } else {
-        dpTable[i][j] = Math.max(dpTable[i][j - 1], dpTable[i - 1][j]);
+        lcsTable[firstIndex][secondIndex] = Math.max(lcsTable[firstIndex][secondIndex - 1], lcsTable[firstIndex - 1][secondIndex]);
       }
     }
   }
 
   // Initialize pointers and an empty
   // string for the supersequence
-  let i = m;
-  let j = n;
+  let firstIndex = firstLength;
+  let secondIndex = secondLength;
   let supersequence = "";
 
   // Reconstruct the supersequence
-  while (i > 0 && j > 0) {
-    if (str1[i - 1] === str2[j - 1]) {
-      supersequence = str1[i - 1] + supersequence;
-      i--;
-      j--;
+  while (firstIndex > 0 && secondIndex > 0) {
+    if (firstString[firstIndex - 1] === secondString[secondIndex - 1]) {
+      supersequence = firstString[firstIndex - 1] + supersequence;
+      firstIndex--;
+      secondIndex--;
     } else {
-      if (dpTable[i - 1][j] > dpTable[i][j - 1]) {
-        supersequence = str1[i - 1] + supersequence;
-        i--;
+      if (lcsTable[firstIndex - 1][secondIndex] > lcsTable[firstIndex][secondIndex - 1]) {
+        supersequence = firstString[firstIndex - 1] + supersequence;
+        firstIndex--;
       } else {
-        supersequence = str2[j - 1] + supersequence;
-        j--;
+        supersequence = secondString[secondIndex - 1] + supersequence;
+        secondIndex--;
       }
     }
   }
 
   // Add any remaining characters from both strings
-  while (i > 0) {
-    supersequence = str1[i - 1] + supersequence;
-    i--;
+  while (firstIndex > 0) {
+    supersequence = firstString[firstIndex - 1] + supersequence;
+    firstIndex--;
   }
-  while (j > 0) {
-    supersequence = str2[j - 1] + supersequence;
-    j--;
+  while (secondIndex > 0) {
+    supersequence = secondString[secondIndex - 1] + supersequence;
+    secondIndex--;
   }
 
   return supersequence;
 }
 
 // Example usage:
-let str1 = "abac";
-let str2 = "cab";
-let shortestSuperSequence = findShortestSuperSequence(str1, str2);
+let firstInputString = "abac";
+let secondInputString = "cab";
+let shortestSuperSequence = findShortestSuperSequence(firstInputString, secondInputString);
 console.log(shortestSuperSequence);
 ```

@@ -2,22 +2,25 @@
 
 ```js
 function customEveryFunction(arrayElements, conditionFunction) {
-  for (let i = 0; i < arrayElements.length; i++) {
-    if (!conditionFunction(arrayElements[i])) {
+  for (let elementIndex = 0; elementIndex < arrayElements.length; elementIndex++) {
+    if (!conditionFunction(arrayElements[elementIndex])) {
       return false;
     }
   }
   return true;
 }
 let numbersInput = [2, 4, 6, 8, 10];
-let allEvenResult = customEveryFunction(numbersInput, (num) => num % 2 === 0);
+let allEvenResult = customEveryFunction(
+  numbersInput,
+  (currentNumber) => currentNumber % 2 === 0
+);
 console.log(allEvenResult);
 
-let geekInput = ["geeksforgeeks", "forgeeks", "geek"];
-let allStartingWithAResult = customEveryFunction(geekInput, (word) =>
+let wordsInput = ["geeksforgeeks", "forgeeks", "geek"];
+let allWordsStartWithG = customEveryFunction(wordsInput, (word) =>
   word.startsWith("g")
 );
-console.log(allStartingWithAResult);
+console.log(allWordsStartWithG);
 // true
 // false
 
@@ -33,8 +36,8 @@ let allPassingOutput = customEveryUsingFilter(
 );
 console.log(allPassingOutput);
 
-let AgeInput = [25, 30, 42, 16];
-let allowVoting = customEveryUsingFilter(AgeInput, (age) => age >= 18);
+let ageInput = [25, 30, 42, 16];
+let allowVoting = customEveryUsingFilter(ageInput, (age) => age >= 18);
 console.log(allowVoting);
 // false
 // false

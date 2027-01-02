@@ -9,80 +9,80 @@ max: 88
 min: 1
 
 
-function stackWithMax(){
-    let items = [];
-    let length = 0;
+function StackWithMaxAndMin(){
+    let stackEntries = [];
+    let stackSize = 0;
   
-    this.push = (item) => {
+    this.push = (pushedValue) => {
       //Check if stack is empty
       //Then add the current value at all place
-      if(length === 0){
-        items[length++] = {value: item, max: item, min: item};
+      if(stackSize === 0){
+        stackEntries[stackSize++] = {value: pushedValue, max: pushedValue, min: pushedValue};
       }else{
         //Else get the top data from stack
-        const data = this.peek();
-        let {max, min} = data;
+        const topEntry = this.peek();
+        let {max: currentMax, min: currentMin} = topEntry;
         
         //If it is greater than previous then update the max
-        max = max < item ? item : max;
+        currentMax = currentMax < pushedValue ? pushedValue : currentMax;
         
         //If it is lesser than previous then update the min
-        min = min > item ? item : min;
+        currentMin = currentMin > pushedValue ? pushedValue : currentMin;
         
         //Add the new data
-        items[length++] = {value: item, max, min};
+        stackEntries[stackSize++] = {value: pushedValue, max: currentMax, min: currentMin};
       }
     }
     
     //Remove the item from the stack
     this.pop = () => {
-      return items[--length];
+      return stackEntries[--stackSize];
     }
     
     //Get the top data
     this.peek = () => {
-      return items[length - 1];
+      return stackEntries[stackSize - 1];
     }
     
     //Get the max value
     this.max = () => {
-      return items[length - 1].max;
+      return stackEntries[stackSize - 1].max;
     }
     
     //Get the min value
     this.min = () => {
-      return items[length - 1].min;
+      return stackEntries[stackSize - 1].min;
     }
     
     //Get the size
     this.size = () => {
-      return length;
+      return stackSize;
     }
     
     //Check if its empty
     this.isEmpty = () => {
-      return length === 0;
+      return stackSize === 0;
     }
     
     //Clear the stack
     this.clear = () => {
-      length = 0;
-      items = [];
+      stackSize = 0;
+      stackEntries = [];
     }
 }
 
 
 Input:
-let SM = new stackWithMax();
-SM.push(4);
-SM.push(7);
-SM.push(11);
-SM.push(23);
-SM.push(77);
-SM.push(3);
-SM.push(1);
-SM.pop();
-console.log(`max: ${SM.max()}`, `min: ${SM.min()}`);
+let minMaxStack = new StackWithMaxAndMin();
+minMaxStack.push(4);
+minMaxStack.push(7);
+minMaxStack.push(11);
+minMaxStack.push(23);
+minMaxStack.push(77);
+minMaxStack.push(3);
+minMaxStack.push(1);
+minMaxStack.pop();
+console.log(`max: ${minMaxStack.max()}`, `min: ${minMaxStack.min()}`);
 
 Output:
 "max: 77" "min: 3"

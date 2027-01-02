@@ -2,31 +2,31 @@
 
 ```js
 class OrderedStream {
-  constructor(n) {
-    this.stream = new Array(n + 1).fill(null); // Initialize the stream array
-    this.ptr = 1; // Pointer to the current position in the stream
+  constructor(capacity) {
+    this.stream = new Array(capacity + 1).fill(null); // Initialize the stream array
+    this.currentPointer = 1; // Pointer to the current position in the stream
   }
 
   insert(idKey, value) {
     this.stream[idKey] = value; // Insert the value at the specified index
 
-    const result = [];
+    const consecutiveChunk = [];
     // Check if the next position in the stream is filled
-    while (this.stream[this.ptr]) {
-      result.push(this.stream[this.ptr]); // Add the value to the result
-      this.ptr++; // Move the pointer to the next position
+    while (this.stream[this.currentPointer]) {
+      consecutiveChunk.push(this.stream[this.currentPointer]); // Add the value to the chunk
+      this.currentPointer++; // Move the pointer to the next position
     }
 
-    return result;
+    return consecutiveChunk;
   }
 }
 
-const os = new OrderedStream(5); // Create an OrderedStream with capacity 5
-console.log(os.insert(3, "ccccc")); // Output: []
-console.log(os.insert(1, "aaaaa")); // Output: ["aaaaa"]
-console.log(os.insert(2, "bbbbb")); // Output: ["bbbbb", "ccccc"]
-console.log(os.insert(5, "eeeee")); // Output: []
-console.log(os.insert(4, "ddddd")); // Output: ["ddddd", "eeeee"]
+const orderedStream = new OrderedStream(5); // Create an OrderedStream with capacity 5
+console.log(orderedStream.insert(3, "ccccc")); // Output: []
+console.log(orderedStream.insert(1, "aaaaa")); // Output: ["aaaaa"]
+console.log(orderedStream.insert(2, "bbbbb")); // Output: ["bbbbb", "ccccc"]
+console.log(orderedStream.insert(5, "eeeee")); // Output: []
+console.log(orderedStream.insert(4, "ddddd")); // Output: ["ddddd", "eeeee"]
 ```
 
 The code you provided is an implementation of an `OrderedStream` class that maintains the order of inserted values in a stream. Let's walk through the behavior of this class and the methods you implemented.
@@ -37,23 +37,23 @@ The `OrderedStream` class is designed to insert values at specific positions (de
 
 ### Constructor
 
-- `constructor(n)`: This initializes the stream with a length of `n + 1` (to accommodate 1-based indexing). The `ptr` is set to 1, which will keep track of the next position to check in the stream.
+- `constructor(capacity)`: This initializes the stream with a length of `capacity + 1` (to accommodate 1-based indexing). The `currentPointer` is set to 1, which will keep track of the next position to check in the stream.
 
 ### Method: `insert(idKey, value)`
 
 - This method inserts a `value` at the position `idKey` in the stream array.
-- After inserting the value, it checks whether the current position (pointed to by `ptr`) has a valid value.
-- If the value at the current position exists, it adds that value to the result and moves the pointer (`ptr`) to the next position.
+- After inserting the value, it checks whether the current position (pointed to by `currentPointer`) has a valid value.
+- If the value at the current position exists, it adds that value to `consecutiveChunk` and moves the pointer (`currentPointer`) to the next position.
 
 ### The Flow
 
 1. **First Insert (idKey = 3, value = "ccccc")**:
-   - The value is inserted at index 3, but no earlier values are inserted yet. The pointer (`ptr`) is still at position 1, but the array doesn't have any values at that point.
-   - **Output**: `[]` (nothing returned, because no value is present at `ptr`).
+   - The value is inserted at index 3, but no earlier values are inserted yet. The pointer (`currentPointer`) is still at position 1, but the array doesn't have any values at that point.
+   - **Output**: `[]` (nothing returned, because no value is present at `currentPointer`).
 
 2. **Second Insert (idKey = 1, value = "aaaaa")**:
    - Now, value `"aaaaa"` is inserted at position 1.
-   - The pointer (`ptr`) is at 1, and the value at position 1 is `"aaaaa"`. This matches the pointer, so it is returned.
+   - The pointer (`currentPointer`) is at 1, and the value at position 1 is `"aaaaa"`. This matches the pointer, so it is returned.
    - **Output**: `["aaaaa"]`.
 
 3. **Third Insert (idKey = 2, value = "bbbbb")**:
@@ -75,18 +75,18 @@ The `OrderedStream` class is designed to insert values at specific positions (de
 ### Complete Execution
 
 ```javascript
-const os = new OrderedStream(5); // Create an OrderedStream with capacity 5
+const orderedStream = new OrderedStream(5); // Create an OrderedStream with capacity 5
 
-console.log(os.insert(3, "ccccc")); // Output: []
-console.log(os.insert(1, "aaaaa")); // Output: ["aaaaa"]
-console.log(os.insert(2, "bbbbb")); // Output: ["bbbbb", "ccccc"]
-console.log(os.insert(5, "eeeee")); // Output: []
-console.log(os.insert(4, "ddddd")); // Output: ["ddddd", "eeeee"]
+console.log(orderedStream.insert(3, "ccccc")); // Output: []
+console.log(orderedStream.insert(1, "aaaaa")); // Output: ["aaaaa"]
+console.log(orderedStream.insert(2, "bbbbb")); // Output: ["bbbbb", "ccccc"]
+console.log(orderedStream.insert(5, "eeeee")); // Output: []
+console.log(orderedStream.insert(4, "ddddd")); // Output: ["ddddd", "eeeee"]
 ```
 
 ### Final Explanation
 
-1. The `OrderedStream` works based on a pointer (`ptr`), which always points to the next smallest `idKey` that should have a value. The stream is built incrementally.
+1. The `OrderedStream` works based on a pointer (`currentPointer`), which always points to the next smallest `idKey` that should have a value. The stream is built incrementally.
 2. When a value is inserted, if the stream from the pointer onward is filled with consecutive values, it returns all of them.
 3. This behavior ensures that only consecutive values (starting from the lowest `idKey`) are returned.
 
@@ -102,7 +102,7 @@ It requires designing a data structure that receives `(idKey, value)` pairs arri
 
 Implement the `OrderedStream` class:
 
-1. **`OrderedStream(int n)`**: Constructs the stream to hold $n$ values.
+1. **`OrderedStream(int capacity)`**: Constructs the stream to hold $n$ values.
 2. **`insert(int idKey, String value)`**: Stores the `(idKey, value)` pair in the stream and returns a list of values representing the largest consecutive chunk of inserted values starting from the current pointer.
 
 ---
@@ -110,17 +110,17 @@ Implement the `OrderedStream` class:
 ### Algorithm & Strategy
 
 1. **Internal Storage**: Maintain an array `stream` of size $n + 1$ (using 1-based indexing for convenience) to store incoming strings.
-2. **Pointer**: Use a pointer `ptr` initialized to `1`, which tracks the next expected ID in sequence.
+2. **Pointer**: Use a pointer `currentPointer` initialized to `1`, which tracks the next expected ID in sequence.
 3. **On `insert(idKey, value)**`:
 
 - Store `value` at `stream[idKey]`.
-- If `idKey === ptr`, loop starting from `ptr` and collect all consecutive stored values until hitting an empty/unfilled index.
-- Advance `ptr` as you collect values and return the collected chunk.
+- If `idKey === currentPointer`, loop starting from `currentPointer` and collect all consecutive stored values until hitting an empty/unfilled index.
+- Advance `currentPointer` as you collect values and return the collected chunk.
 
 #### Complexity
 
 - **Time Complexity**:
-- `insert()`: **Amortized $O(1)$**. Over $n$ insertions, `ptr` visits each array index at most once, making overall total processing time $O(n)$ across all operations.
+- `insert()`: **Amortized $O(1)$**. Over $n$ insertions, `currentPointer` visits each array index at most once, making overall total processing time $O(n)$ across all operations.
 
 - **Space Complexity**: **$O(n)$** to store the array.
 
@@ -131,11 +131,11 @@ Implement the `OrderedStream` class:
 ```javascript
 class OrderedStream {
   /**
-   * @param {number} n
+   * @param {number} capacity
    */
-  constructor(n) {
-    this.stream = new Array(n + 1); // 1-indexed storage
-    this.ptr = 1; // Pointer tracking the next expected ID
+  constructor(capacity) {
+    this.stream = new Array(capacity + 1); // 1-indexed storage
+    this.currentPointer = 1; // Pointer tracking the next expected ID
   }
 
   /**
@@ -147,29 +147,29 @@ class OrderedStream {
     // 1. Store the incoming value
     this.stream[idKey] = value;
 
-    const chunk = [];
+    const consecutiveChunk = [];
 
-    // 2. Collect consecutive values starting from ptr
+    // 2. Collect consecutive values starting from currentPointer
     while (
-      this.ptr < this.stream.length &&
-      this.stream[this.ptr] !== undefined
+      this.currentPointer < this.stream.length &&
+      this.stream[this.currentPointer] !== undefined
     ) {
-      chunk.push(this.stream[this.ptr]);
-      this.ptr++;
+      consecutiveChunk.push(this.stream[this.currentPointer]);
+      this.currentPointer++;
     }
 
-    return chunk;
+    return consecutiveChunk;
   }
 }
 
 // --- Example Walkthrough ---
-const os = new OrderedStream(5);
+const orderedStream = new OrderedStream(5);
 
-console.log(os.insert(3, "ccccc")); // [] (Waiting for ID 1)
-console.log(os.insert(1, "aaaaa")); // ["aaaaa"] (ptr moves to 2)
-console.log(os.insert(2, "bbbbb")); // ["bbbbb", "ccccc"] (ptr moves to 4)
-console.log(os.insert(5, "eeeee")); // [] (Waiting for ID 4)
-console.log(os.insert(4, "ddddd")); // ["ddddd", "eeeee"] (ptr moves to 6)
+console.log(orderedStream.insert(3, "ccccc")); // [] (Waiting for ID 1)
+console.log(orderedStream.insert(1, "aaaaa")); // ["aaaaa"] (currentPointer moves to 2)
+console.log(orderedStream.insert(2, "bbbbb")); // ["bbbbb", "ccccc"] (currentPointer moves to 4)
+console.log(orderedStream.insert(5, "eeeee")); // [] (Waiting for ID 4)
+console.log(orderedStream.insert(4, "ddddd")); // ["ddddd", "eeeee"] (currentPointer moves to 6)
 ```
 
 ---

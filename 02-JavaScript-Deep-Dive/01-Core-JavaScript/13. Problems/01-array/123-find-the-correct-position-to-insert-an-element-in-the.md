@@ -12,41 +12,41 @@ Output: 2; //5 is present at index 2 in [1, 3, 5, 6]
 4; //7 can be inserted after 6 at position 4
 0; //0 can be inserted before 1 at position 0
 
-let searchInsert = (nums, target) => {
-  //keep track of the element
-  let found = 0;
-  let isFound = false;
+let findInsertPositionLinear = (sortedNumbers, targetValue) => {
+  // Keep track of the element position
+  let insertIndex = 0;
+  let positionFound = false;
 
-  //check if element is already present
-  for (let i = 0; i < nums.length; i++) {
-    //if element is found then return its position
-    if (target === nums[i]) {
-      found = i;
-      isFound = true;
+  // Check if element is already present
+  for (let index = 0; index < sortedNumbers.length; index++) {
+    // If element is found then return its position
+    if (targetValue === sortedNumbers[index]) {
+      insertIndex = index;
+      positionFound = true;
       break;
     }
   }
 
-  //if an element is not found then find the position where it can be inserted
-  if (!isFound) {
-    for (let i = 0; i < nums.length; i++) {
-      //if the target element is less than the element in the array then add it before
-      if (target < nums[i]) {
-        found = i;
-        isFound = true;
+  // If an element is not found then find the position where it can be inserted
+  if (!positionFound) {
+    for (let index = 0; index < sortedNumbers.length; index++) {
+      // If the target element is less than the element in the array then add it before
+      if (targetValue < sortedNumbers[index]) {
+        insertIndex = index;
+        positionFound = true;
         break;
       }
     }
   }
 
-  //if position is found then return it else return the position after the last element in the array
-  return isFound ? found : nums.length;
+  // If position is found then return it else return the position after the last element in the array
+  return positionFound ? insertIndex : sortedNumbers.length;
 };
 
-Input: console.log(searchInsert([1, 3, 5, 6], 5));
-console.log(searchInsert([1, 3, 5, 6], 2));
-console.log(searchInsert([1, 3, 5, 6], 7));
-console.log(searchInsert([1, 3, 5, 6], 0));
+Input: console.log(findInsertPositionLinear([1, 3, 5, 6], 5));
+console.log(findInsertPositionLinear([1, 3, 5, 6], 2));
+console.log(findInsertPositionLinear([1, 3, 5, 6], 7));
+console.log(findInsertPositionLinear([1, 3, 5, 6], 0));
 
 Output: 2;
 1;
@@ -55,17 +55,17 @@ Output: 2;
 
 
 
-var searchInsert = function (nums, target) {
-  let left = 0;
-  let right = nums.length;
-  while (left < right) {
-      const mid = (left + right) >> 1;
-      if (nums[mid] >= target) {
-          right = mid;
+var findInsertPositionBinary = function (sortedNumbers, targetValue) {
+  let leftPointer = 0;
+  let rightPointer = sortedNumbers.length;
+  while (leftPointer < rightPointer) {
+      const middleIndex = (leftPointer + rightPointer) >> 1;
+      if (sortedNumbers[middleIndex] >= targetValue) {
+          rightPointer = middleIndex;
       } else {
-          left = mid + 1;
+          leftPointer = middleIndex + 1;
       }
   }
-  return left;
+  return leftPointer;
 };
 ```

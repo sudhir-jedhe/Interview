@@ -14,105 +14,111 @@
 // Javascript implementation of above approach
 
 // Function to find the required subsequence
-function findSubSeq(arr, n) {
+function printLargestDivisibleSubset(numbers, arrayLength) {
   // Sort the array
-  arr.sort();
+  numbers.sort();
 
   // Keep a count of the length of the
   // subsequence and the previous element
-  var count = new Array(n);
-  var prev = new Array(n);
+  var subsetLengths = new Array(arrayLength);
+  var previousIndices = new Array(arrayLength);
 
   // Set the initial values
-  count.fill(1);
-  prev.fill(-1);
+  subsetLengths.fill(1);
+  previousIndices.fill(-1);
 
   // Maximum length of the subsequence and
   // the last element
-  var max = 0;
-  var maxprev = -1;
+  var maxSubsetLength = 0;
+  var lastSubsetIndex = -1;
 
   // Run a loop for every element
-  for (var i = 0; i < n; i++) {
+  for (var currentIndex = 0; currentIndex < arrayLength; currentIndex++) {
     // Check for all the divisors
-    for (var j = i - 1; j >= 0; j--) {
+    for (var divisorIndex = currentIndex - 1; divisorIndex >= 0; divisorIndex--) {
       // If the element is a divisor and the length
       // of subsequence will increase by adding
-      // j as previous element of i
-      if (arr[i] % arr[j] == 0 && count[j] + 1 > count[i]) {
+      // divisorIndex as previous element of currentIndex
+      if (
+        numbers[currentIndex] % numbers[divisorIndex] == 0 &&
+        subsetLengths[divisorIndex] + 1 > subsetLengths[currentIndex]
+      ) {
         // Increase the count
-        count[i] = count[j] + 1;
-        prev[i] = j;
+        subsetLengths[currentIndex] = subsetLengths[divisorIndex] + 1;
+        previousIndices[currentIndex] = divisorIndex;
       }
     }
 
     // Update the max count
-    if (max < count[i]) {
-      max = count[i];
-      maxprev = i;
+    if (maxSubsetLength < subsetLengths[currentIndex]) {
+      maxSubsetLength = subsetLengths[currentIndex];
+      lastSubsetIndex = currentIndex;
     }
   }
 
   // Get the last index of the subsequence
-  var i = maxprev;
-  while (i >= 0) {
+  var traceIndex = lastSubsetIndex;
+  while (traceIndex >= 0) {
     // Print the element
-    if (arr[i] != -1) document.write(arr[i] + " ");
+    if (numbers[traceIndex] != -1) document.write(numbers[traceIndex] + " ");
 
     // Move the index to the previous element
-    i = prev[i];
+    traceIndex = previousIndices[traceIndex];
   }
 }
 
-var arr = [1, 2, 3, 4, 5];
-var n = arr.length;
-findSubSeq(arr, n);
+var sampleNumbers = [1, 2, 3, 4, 5];
+var sampleLength = sampleNumbers.length;
+printLargestDivisibleSubset(sampleNumbers, sampleLength);
 
 /******************************************** */
-function findSubSeq(arr) {
-  const n = arr.length;
+function findLargestDivisibleSubset(numbers) {
+  const arrayLength = numbers.length;
 
   // Sort the array
-  arr.sort((a, b) => a - b);
+  numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber);
 
   // Keep a count of the length of the subsequence and the previous element
-  const count = new Array(n).fill(1);
-  const prev = new Array(n).fill(-1);
+  const subsetLengths = new Array(arrayLength).fill(1);
+  const previousIndices = new Array(arrayLength).fill(-1);
 
   // Maximum length of the subsequence and the last element
-  let max = 0;
-  let maxprev = -1;
+  let maxSubsetLength = 0;
+  let lastSubsetIndex = -1;
 
   // Run a loop for every element
-  for (let i = 0; i < n; i++) {
+  for (let currentIndex = 0; currentIndex < arrayLength; currentIndex++) {
     // Check for all the divisors
-    for (let j = i - 1; j >= 0; j--) {
+    for (let divisorIndex = currentIndex - 1; divisorIndex >= 0; divisorIndex--) {
       // If the element is a divisor and the length of subsequence will increase
-      // by adding j as the previous element of i
-      if (arr[i] % arr[j] === 0 && count[j] + 1 > count[i]) {
+      // by adding divisorIndex as the previous element of currentIndex
+      if (
+        numbers[currentIndex] % numbers[divisorIndex] === 0 &&
+        subsetLengths[divisorIndex] + 1 > subsetLengths[currentIndex]
+      ) {
         // Increase the count
-        count[i] = count[j] + 1;
-        prev[i] = j;
+        subsetLengths[currentIndex] = subsetLengths[divisorIndex] + 1;
+        previousIndices[currentIndex] = divisorIndex;
       }
     }
 
     // Update the max count
-    if (max < count[i]) {
-      max = count[i];
-      maxprev = i;
+    if (maxSubsetLength < subsetLengths[currentIndex]) {
+      maxSubsetLength = subsetLengths[currentIndex];
+      lastSubsetIndex = currentIndex;
     }
   }
 
   // Print the largest divisor subset in order
-  let result = [];
-  let i = maxprev;
-  while (i >= 0) {
-    result.push(arr[i]);
-    i = prev[i];
+  let largestSubset = [];
+  let traceIndex = lastSubsetIndex;
+  while (traceIndex >= 0) {
+    largestSubset.push(numbers[traceIndex]);
+    traceIndex = previousIndices[traceIndex];
   }
-  console.log(result.join(" "));
+  console.log(largestSubset.join(" "));
 }
 
-const arr = [1, 2, 3, 4, 5];
-findSubSeq(arr);
+const inputNumbers = [1, 2, 3, 4, 5];
+findLargestDivisibleSubset(inputNumbers);
 ```

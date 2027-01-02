@@ -3,16 +3,16 @@
 ### Method 2: Using Array Methods (`map` & `join`)
 
 ```javascript
-let str1 = 'xyz';
-let str2 = 123;
+let firstInput = 'xyz';
+let secondInput = 123;
 
-const s2 = String(str2);
+const secondString = String(secondInput);
 
-const result = Array.from(str1)
-  .map((char, i) => char + (s2[i] ?? ''))
+const interleavedString = Array.from(firstInput)
+  .map((currentChar, charIndex) => currentChar + (secondString[charIndex] ?? ''))
   .join('');
 
-console.log(result); // "x1y2z3"
+console.log(interleavedString); // "x1y2z3"
 
 ```
 

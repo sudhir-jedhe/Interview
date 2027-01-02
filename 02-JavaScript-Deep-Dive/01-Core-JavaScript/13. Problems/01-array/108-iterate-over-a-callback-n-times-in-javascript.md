@@ -2,69 +2,74 @@
 
 ```js
 // callback function that print pattern
-function factor(n) {
+function printDecreasingPattern(currentLimit) {
   // base case for recursion
-  if (n <= 1) {
-    console.log("0" + n);
+  if (currentLimit <= 1) {
+    console.log("0" + currentLimit);
     return;
   }
   // string to store patterns
-  let str = "";
+  let patternLine = "";
   // loop for generate pattern
-  for (let i = 1; i <= n; i++) {
-    str += `0${i} `;
+  for (let stepIndex = 1; stepIndex <= currentLimit; stepIndex++) {
+    patternLine += `0${stepIndex} `;
   }
   // printing patterns
-  console.log(str);
+  console.log(patternLine);
 
   // recursion call with decrement by 1
-  return factor(n - 1);
+  return printDecreasingPattern(currentLimit - 1);
 }
 
 // function to run callback function
-function test(n, callback) {
-  if (n == 0) {
-    console.log("please provide value n greater than 0");
+function executeCallbackWithCount(iterationCount, callback) {
+  if (iterationCount == 0) {
+    console.log("please provide value iterationCount greater than 0");
     return;
   }
 
-  let k = n;
+  let remainingCount = iterationCount;
   //calling callback function
-  callback(k);
+  callback(remainingCount);
 }
 
 // initialising test number
-let t_number = 4;
+let targetCount = 4;
 // calling main function to call callback function
-test(t_number, factor);
+executeCallbackWithCount(targetCount, printDecreasingPattern);
 
 /************************************** */
 
 // call back function that return factorial
-function factor(number) {
-  let j = 1;
+function printFactorial(targetNumber) {
+  let factorialValue = 1;
   // loop that generate factorial of number
-  for (let i = 1; i <= number; i++) {
-    j *= i;
+  for (let multiplier = 1; multiplier <= targetNumber; multiplier++) {
+    factorialValue *= multiplier;
   }
   // printing value of factorial
-  console.log(`factorial of ${number} is `);
-  console.log(j);
+  console.log(`factorial of ${targetNumber} is `);
+  console.log(factorialValue);
 }
 
 // function that iterate over callback function
-function test(n, callback) {
-  if (n <= 0) {
+function iterateCallbackNTimes(iterationCount, callback) {
+  if (iterationCount <= 0) {
     console.log("invalid number");
     return;
   }
-  let k = n;
+  let totalIterations = iterationCount;
   // iterating over callback function with for loop
-  for (let i = k; i >= 1; i--) callback(i);
+  for (
+    let currentIteration = totalIterations;
+    currentIteration >= 1;
+    currentIteration--
+  )
+    callback(currentIteration);
 }
 
 // initialising test variable
-let t_umber = 5;
+let inputNumber = 5;
 // main function calling
-test(t_umber, factor);
+iterateCallbackNTimes(inputNumber, printFactorial);
 ```

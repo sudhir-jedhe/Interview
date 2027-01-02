@@ -5,13 +5,13 @@
 // star square pattern
 // in console
 
-function printSquare(size) {
-  for (let i = 1; i <= size; i++) {
-    let line = "";
-    for (let j = 1; j <= size; j++) {
-      line += "* ";
+function printSquarePattern(patternSize) {
+  for (let rowIndex = 1; rowIndex <= patternSize; rowIndex++) {
+    let rowLine = "";
+    for (let colIndex = 1; colIndex <= patternSize; colIndex++) {
+      rowLine += "* ";
     }
-    console.log(line);
+    console.log(rowLine);
   }
 }
 
@@ -19,70 +19,70 @@ function printSquare(size) {
 let patternSize = 5;
 
 // Calling function for pattern printing
-printSquare(patternSize);
+printSquarePattern(patternSize);
 
 /************************** */
 // Creating variable
-let line = "";
+let starRow = "";
 // Function for printing square star pattern
-function square(n) {
+function printSquareFromRow(sideLength) {
   // First loop for row
-  for (let i = 1; i <= n; i++) {
-    line += "* ";
+  for (let colIndex = 1; colIndex <= sideLength; colIndex++) {
+    starRow += "* ";
   }
   // Second loop for column
-  for (let j = 1; j <= n; j++) {
-    console.log(line);
+  for (let rowIndex = 1; rowIndex <= sideLength; rowIndex++) {
+    console.log(starRow);
   }
 }
 
-let size = 5;
+let squareSideLength = 5;
 // Calling function for printing pattern
-square(size);
+printSquareFromRow(squareSideLength);
 
 /******************************************* */
 
 // Function for printing square pattern
-function printSquare(n) {
-  const row = "* ".repeat(n);
+function printRepeatedRowSquare(sideLength) {
+  const repeatedRow = "* ".repeat(sideLength);
   // For loop
-  for (let i = 0; i < size; i++) {
-    console.log(row);
+  for (let rowIndex = 0; rowIndex < sideLength; rowIndex++) {
+    console.log(repeatedRow);
   }
 }
-let size = 5;
-// Calling function printSquare
-printSquare(size);
+let repeatedSquareSize = 5;
+// Calling function printRepeatedRowSquare
+printRepeatedRowSquare(repeatedSquareSize);
 
 /******************************* */
 // Javascript program for
 // printing square of stars
 // in console
 
-function printSquare(n) {
-  const rowArray = Array(n).fill("*");
-  for (let i = 0; i < size; i++) {
-    console.log(rowArray.join(" "));
+function printJoinedArraySquare(sideLength) {
+  const starCells = Array(sideLength).fill("*");
+  for (let rowIndex = 0; rowIndex < sideLength; rowIndex++) {
+    console.log(starCells.join(" "));
   }
 }
 
-// Calling fucntion
-let size = 5;
-printSquare(size);
+// Calling function
+let arraySquareSize = 5;
+printJoinedArraySquare(arraySquareSize);
 
 /*************************** */
 // Javascript program for
 // printing square of stars
 // in console
 
-let size = 3;
-const rowOfSquare = "* ".repeat(size);
+let templateSquareSize = 3;
+const rowOfSquare = "* ".repeat(templateSquareSize);
 
 // Using template literal
 // \n is used for next line
 
-const square = `${rowOfSquare}\n`.repeat(size);
+const squarePatternOutput = `${rowOfSquare}\n`.repeat(templateSquareSize);
 
 // Printing square
-console.log(square);
+console.log(squarePatternOutput);
 ```

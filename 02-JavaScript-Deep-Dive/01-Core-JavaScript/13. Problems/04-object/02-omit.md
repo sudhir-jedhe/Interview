@@ -1,25 +1,25 @@
 # omit
 
 ```js
-function omit(object, paths) {
-  const newObject = {};
+function omit(sourceObject, keysToOmit) {
+  const filteredObject = {};
 
-  for (const key in object) {
-    if (!paths.includes(key)) {
-      newObject[key] = object[key];
+  for (const propertyKey in sourceObject) {
+    if (!keysToOmit.includes(propertyKey)) {
+      filteredObject[propertyKey] = sourceObject[propertyKey];
     }
   }
 
-  return newObject;
+  return filteredObject;
 }
 
-const object = {
+const crewMember = {
   name: "Will Riker",
   rank: "Commander",
   age: 29,
 };
 
-const newObject = omit(object, ["rank", "age"]);
+const filteredCrewMember = omit(crewMember, ["rank", "age"]);
 
-console.log(newObject); // { name: 'Will Riker' }
+console.log(filteredCrewMember); // { name: 'Will Riker' }
 ```

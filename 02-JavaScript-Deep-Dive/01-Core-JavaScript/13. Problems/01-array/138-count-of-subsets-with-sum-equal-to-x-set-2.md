@@ -12,73 +12,99 @@
 
 // Function to find the count of subsets
 // having the given sum
-function subsetSum(arr, n, sum) {
+function countSubsetsWithSum(numbers, arrayLength, targetSum) {
   // Initializing the dp-table
-  let dp = new Array(sum + 1).fill(0);
+  let subsetCountBySum = new Array(targetSum + 1).fill(0);
 
   // Case for sum of elements in empty set
-  dp[0] = 1;
+  subsetCountBySum[0] = 1;
 
   // Loop to iterate over array elements
-  for (let i = 0; i < n; i++) {
-    for (let j = sum; j >= 0; j--) {
-      // If j-arr[i] is a valid index
-      if (j - arr[i] >= 0) {
-        dp[j] = dp[j - arr[i]] + dp[j];
+  for (let elementIndex = 0; elementIndex < arrayLength; elementIndex++) {
+    for (let currentSum = targetSum; currentSum >= 0; currentSum--) {
+      // If currentSum - numbers[elementIndex] is a valid index
+      if (currentSum - numbers[elementIndex] >= 0) {
+        subsetCountBySum[currentSum] =
+          subsetCountBySum[currentSum - numbers[elementIndex]] +
+          subsetCountBySum[currentSum];
       }
     }
   }
 
   // Return answer
-  return dp[sum];
+  return subsetCountBySum[targetSum];
 }
 
 // Driven Code
-let arr = [1, 1, 1, 1];
-let N = arr.length;
-let sum = 1;
+let numbers = [1, 1, 1, 1];
+let arrayLength = numbers.length;
+let targetSum = 1;
 
-document.write(subsetSum(arr, N, sum));
+document.write(countSubsetsWithSum(numbers, arrayLength, targetSum));
 
 // This code is contributed by gfgking.
 
 /********************************************** */
-// Recursive function to count subsets with a sum equal to X
-const countSubsets = (arr, X, dp, i, sum) => {
+// Recursive function to count subsets with a sum equal to targetSum
+const countSubsetsRecursive = (
+  numbers,
+  targetSum,
+  memoTable,
+  currentIndex,
+  currentSum
+) => {
   // Base case: if we have reached the end of the array
-  if (i < 0) {
-    return sum === X ? 1 : 0;
+  if (currentIndex < 0) {
+    return currentSum === targetSum ? 1 : 0;
   }
 
   // If the subproblem has already been solved, return the solution
-  if (dp[i][sum] !== -1) {
-    return dp[i][sum];
+  if (memoTable[currentIndex][currentSum] !== -1) {
+    return memoTable[currentIndex][currentSum];
   }
 
   // If we don't include the current element in the subset
-  let ans = countSubsets(arr, X, dp, i - 1, sum);
+  let subsetCount = countSubsetsRecursive(
+    numbers,
+    targetSum,
+    memoTable,
+    currentIndex - 1,
+    currentSum
+  );
 
   // If we include the current element in the subset
-  if (sum + arr[i] <= X) {
-    ans += countSubsets(arr, X, dp, i - 1, sum + arr[i]);
+  if (currentSum + numbers[currentIndex] <= targetSum) {
+    subsetCount += countSubsetsRecursive(
+      numbers,
+      targetSum,
+      memoTable,
+      currentIndex - 1,
+      currentSum + numbers[currentIndex]
+    );
   }
 
   // Memoize the solution to the subproblem
-  dp[i][sum] = ans;
+  memoTable[currentIndex][currentSum] = subsetCount;
 
   // Return the solution to the current subproblem
-  return ans;
+  return subsetCount;
 };
 
 // Driver code
-const arr = [1, 1, 1, 1];
-const X = 1;
+const numbers = [1, 1, 1, 1];
+const targetSum = 1;
 
-const dp = new Array(arr.length + 1)
+const memoTable = new Array(numbers.length + 1)
   .fill()
-  .map(() => new Array(X + 1).fill(-1));
+  .map(() => new Array(targetSum + 1).fill(-1));
 
-const ans = countSubsets(arr, X, dp, arr.length - 1, 0);
+const totalSubsets = countSubsetsRecursive(
+  numbers,
+  targetSum,
+  memoTable,
+  numbers.length - 1,
+  0
+);
 
-console.log(ans);
+console.log(totalSubsets);
 ```

@@ -22,65 +22,65 @@
 // the above approach
 
 // Function to reverse the sorted array
-function reverse(arr) {
+function reverseArray(numbers) {
   // Length of the array
-  let n = arr.length;
+  let arrayLength = numbers.length;
 
   // Swapping the first half elements with last half
   // elements
-  for (let i = 0; i < n / 2; i++) {
+  for (let index = 0; index < arrayLength / 2; index++) {
     // Storing the first half elements temporarily
-    let temp = arr[i];
+    let swappedValue = numbers[index];
 
     // Assigning the first half to the last half
-    arr[i] = arr[n - i - 1];
+    numbers[index] = numbers[arrayLength - index - 1];
 
     // Assigning the last half to the first half
-    arr[n - i - 1] = temp;
+    numbers[arrayLength - index - 1] = swappedValue;
   }
 }
 
 // Function to find the maximum number
 // of subsets possible such that
 // product of their minimums and the
-// size of subsets are at least K
-function maximumSubset(arr, N, K) {
+// size of subsets are at least minProductThreshold
+function findMaxSubsets(numbers, arrayLength, minProductThreshold) {
   // Sort the array in
   // descending order
-  arr.sort();
-  arr.reverse();
+  numbers.sort();
+  numbers.reverse();
   // Stores the size of
   // the current subset
-  let len = 0;
+  let currentSubsetSize = 0;
 
   // Stores the count of subsets
-  let ans = 0;
+  let subsetCount = 0;
 
-  // Traverse the array arr[]
-  for (let i = 0; i < N; i++) {
+  // Traverse the array numbers[]
+  for (let index = 0; index < arrayLength; index++) {
     // Increment length of the
     // subsets by 1
-    len++;
+    currentSubsetSize++;
 
-    // If arr[i] * len >= K
-    if (arr[i] * len >= K) {
-      // Increment ans by one
-      ans++;
+    // If numbers[index] * currentSubsetSize >= minProductThreshold
+    if (numbers[index] * currentSubsetSize >= minProductThreshold) {
+      // Increment subsetCount by one
+      subsetCount++;
 
-      // Update len
-      len = 0;
+      // Update currentSubsetSize
+      currentSubsetSize = 0;
     }
   }
 
   // Return the maximum possible
   // subsets formed
-  return ans;
+  return subsetCount;
 }
 
 // Driver code
 
-let arr = [7, 11, 2, 9, 5];
-let K = 10;
-let N = arr.length;
-document.write(maximumSubset(arr, N, K));
+let numbers = [7, 11, 2, 9, 5];
+let minProductThreshold = 10;
+let arrayLength = numbers.length;
+document.write(findMaxSubsets(numbers, arrayLength, minProductThreshold));
 ```

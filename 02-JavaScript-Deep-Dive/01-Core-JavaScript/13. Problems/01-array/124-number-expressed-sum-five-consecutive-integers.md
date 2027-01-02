@@ -15,27 +15,46 @@
 // function to check if a number can be
 // expressed as sum of five consecutive
 // integers.
-function checksum(n) {
-  // if n is 0
-  if (n == 0) {
+function findFiveConsecutiveSum(targetNumber) {
+  // if targetNumber is 0
+  if (targetNumber == 0) {
     document.write("-2 -1 0 1 2");
     return;
   }
 
-  var inc;
+  var stepDirection;
 
-  // if n is positive, increment loop by 1.
-  if (n > 0) inc = 1;
-  // if n is negative, decrement loop by 1.
-  else inc = -1;
+  // if targetNumber is positive, increment loop by 1.
+  if (targetNumber > 0) stepDirection = 1;
+  // if targetNumber is negative, decrement loop by 1.
+  else stepDirection = -1;
 
-  // Running loop from 0 to n - 4
-  for (i = 0; i <= n - 4; i += inc) {
+  // Running loop from 0 to targetNumber - 4
+  for (
+    var startingInteger = 0;
+    startingInteger <= targetNumber - 4;
+    startingInteger += stepDirection
+  ) {
     // check if sum of five consecutive
-    // integer is equal to n.
-    if (i + i + 1 + i + 2 + i + 3 + i + 4 == n) {
+    // integers is equal to targetNumber.
+    if (
+      startingInteger +
+        (startingInteger + 1) +
+        (startingInteger + 2) +
+        (startingInteger + 3) +
+        (startingInteger + 4) ==
+      targetNumber
+    ) {
       document.write(
-        i + " " + (i + 1) + " " + (i + 2) + " " + (i + 3) + " " + (i + 4)
+        startingInteger +
+          " " +
+          (startingInteger + 1) +
+          " " +
+          (startingInteger + 2) +
+          " " +
+          (startingInteger + 3) +
+          " " +
+          (startingInteger + 4)
       );
       return;
     }
@@ -46,8 +65,8 @@ function checksum(n) {
 
 // Driver Program
 
-var n = 15;
-checksum(n);
+var targetNumber = 15;
+findFiveConsecutiveSum(targetNumber);
 
 // This code contributed by gauravrajput1
 
@@ -60,20 +79,20 @@ checksum(n);
 // function to check if a number can
 // be expressed as sum of five
 // consecutive integers.
-function checksum(n) {
-  // if n is multiple of 5
-  if (n % 5 == 0)
+function findFiveConsecutiveSum(targetNumber) {
+  // if targetNumber is multiple of 5
+  if (targetNumber % 5 == 0)
     document.write(
-      n / 5 -
+      targetNumber / 5 -
         2 +
         " " +
-        (n / 5 - 1) +
+        (targetNumber / 5 - 1) +
         " " +
-        n / 5 +
+        targetNumber / 5 +
         " " +
-        (n / 5 + 1) +
+        (targetNumber / 5 + 1) +
         " " +
-        (n / 5 + 2)
+        (targetNumber / 5 + 2)
     );
   // else print "-1".
   else document.write("-1");
@@ -81,8 +100,8 @@ function checksum(n) {
 
 // Driver Program
 
-var n = 15;
-checksum(n);
+var targetNumber = 15;
+findFiveConsecutiveSum(targetNumber);
 
 // This code is contributed by todaysgaurav
 ```

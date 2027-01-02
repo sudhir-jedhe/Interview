@@ -3,17 +3,21 @@
 ### Method 3: Using `reduce` (One-liner)
 
 ```javascript
-let str1 = 'xyz';
-let str2 = 123;
+let firstInput = 'xyz';
+let secondInput = 123;
 
-const result = [...str1].reduce((acc, char, i) => acc + char + (String(str2)[i] || ''), '');
+const interleavedString = [...firstInput].reduce(
+  (accumulatedString, currentChar, charIndex) =>
+    accumulatedString + currentChar + (String(secondInput)[charIndex] || ''),
+  ''
+);
 
-console.log(result); // "x1y2z3"
+console.log(interleavedString); // "x1y2z3"
 
 ```
 
 ---
 
-### Why `String(str2)` is necessary
+### Why `String(secondInput)` is necessary
 
-Because `str2` is a number (`123`), it doesn't have an index lookup (e.g., `str2[0]` evaluates to `undefined`). Converting it to a string via `String(str2)` or `str2.toString()` allows iterating over each digit character-by-character.
+Because `secondInput` is a number (`123`), it doesn't have an index lookup (e.g., `secondInput[0]` evaluates to `undefined`). Converting it to a string via `String(secondInput)` or `secondInput.toString()` allows iterating over each digit character-by-character.

@@ -22,48 +22,48 @@
 
 // Javascript implementation of the approach
 
-var ans = 0;
+var totalSubsetSum = 0;
 
-var c = [];
+var currentSubset = [];
 
 // Function to sum of all subsets of a
 // given array
-function subsetSum(i, curr) {
+function sumSubsetsOfSubset(elementIndex, runningSum) {
   // Base case
-  if (i == c.length) {
-    ans += curr;
+  if (elementIndex == currentSubset.length) {
+    totalSubsetSum += runningSum;
     return;
   }
 
-  // Recursively calling subsetSum
-  subsetSum(i + 1, curr + c[i]);
-  subsetSum(i + 1, curr);
+  // Recursively calling sumSubsetsOfSubset
+  sumSubsetsOfSubset(elementIndex + 1, runningSum + currentSubset[elementIndex]);
+  sumSubsetsOfSubset(elementIndex + 1, runningSum);
 }
 
 // Function to generate the subsets
-function subsetGen(arr, i, n, ans) {
+function generateSubsets(numbers, currentIndex, arrayLength, initialSum) {
   // Base-case
-  if (i == n) {
+  if (currentIndex == arrayLength) {
     // Finding the sum of all the subsets
     // of the generated subset
-    subsetSum(0, ans, 0);
+    sumSubsetsOfSubset(0, initialSum, 0);
     return;
   }
 
   // Recursively accepting and rejecting
   // the current number
-  subsetGen(arr, i + 1, n, ans);
-  c.push(arr[i]);
-  subsetGen(arr, i + 1, n, ans);
-  c.pop();
+  generateSubsets(numbers, currentIndex + 1, arrayLength, initialSum);
+  currentSubset.push(numbers[currentIndex]);
+  generateSubsets(numbers, currentIndex + 1, arrayLength, initialSum);
+  currentSubset.pop();
 }
 
 // Driver code
-var arr = [1, 1];
-var n = arr.length;
-// To store the final ans
-var ans = 0;
-var c = [];
-subsetGen(arr, 0, n, ans);
-document.write(ans);
+var numbers = [1, 1];
+var arrayLength = numbers.length;
+// To store the final totalSubsetSum
+var totalSubsetSum = 0;
+var currentSubset = [];
+generateSubsets(numbers, 0, arrayLength, totalSubsetSum);
+document.write(totalSubsetSum);
 ```

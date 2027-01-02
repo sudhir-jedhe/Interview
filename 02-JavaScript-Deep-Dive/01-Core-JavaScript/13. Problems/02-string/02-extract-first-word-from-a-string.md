@@ -1,32 +1,32 @@
 # extract-first-word-from-a-string
 
 ```js
-let str = "Geeks For Geeks"; 
-let res = str.split(' ')[0]; 
-console.log(res); 
+let sentence = "Geeks For Geeks"; 
+let firstWord = sentence.split(' ')[0]; 
+console.log(firstWord); 
 
 /*********************** */
 
-let str = "Geeks For Geeks"; 
-let index = str.indexOf(' '); 
-let res = 
- str.substring(0, index !== -1 ? 
-  index : str.length); 
-console.log(res); 
+let sentence = "Geeks For Geeks"; 
+let firstSpaceIndex = sentence.indexOf(' '); 
+let firstWord = 
+ sentence.substring(0, firstSpaceIndex !== -1 ? 
+  firstSpaceIndex : sentence.length); 
+console.log(firstWord); 
 
 
 /********************** */
-let str = "Geeks For Geeks"; 
-let match = str.match(/^\S+/); 
-let res = match ? match[0] : ''; 
-console.log(res); 
+let sentence = "Geeks For Geeks"; 
+let firstWordMatch = sentence.match(/^\S+/); 
+let firstWord = firstWordMatch ? firstWordMatch[0] : ''; 
+console.log(firstWord); 
 
 
 /**************** */
-let str = "Geeks For Geeks"; 
-let index = str.indexOf(' '); 
-let res = 
- index !== -1 ? 
-  str.slice(0, index) : str; 
-console.log(res); 
+let sentence = "Geeks For Geeks"; 
+let firstSpaceIndex = sentence.indexOf(' '); 
+let firstWord = 
+ firstSpaceIndex !== -1 ? 
+  sentence.slice(0, firstSpaceIndex) : sentence; 
+console.log(firstWord); 
 ```

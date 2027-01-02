@@ -78,27 +78,27 @@ Choose whichever requires fewer flips.
 ### **JavaScript implementation**
 
 ```javascript
-function minFlips(str) {
-  let zeros = 0;
-  let ones = 0;
+function getMinimumFlips(binaryString) {
+  let zeroCount = 0;
+  let oneCount = 0;
 
-  for (const char of str) {
-    if (char === "0") {
-      zeros++;
-    } else if (char === "1") {
-      ones++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "0") {
+      zeroCount++;
+    } else if (currentChar === "1") {
+      oneCount++;
     } else {
       throw new Error("Input must contain only 0 and 1");
     }
   }
 
-  return Math.min(zeros, ones);
+  return Math.min(zeroCount, oneCount);
 }
 
-console.log(minFlips("00011110001110")); // 7
-console.log(minFlips("010101100011")); // 6
-console.log(minFlips("000000")); // 0
-console.log(minFlips("111111")); // 0
+console.log(getMinimumFlips("00011110001110")); // 7
+console.log(getMinimumFlips("010101100011")); // 6
+console.log(getMinimumFlips("000000")); // 0
+console.log(getMinimumFlips("111111")); // 0
 ```
 
 ### **Dry run**
@@ -133,8 +133,8 @@ Minimum = `6`.
 Your first approach:
 
 ```javascript
-const regex = /([01])\1*/g;
-const result = inputStr.match(regex) || [];
+const consecutiveGroupPattern = /([01])\1*/g;
+const matchedGroups = binaryString.match(consecutiveGroupPattern) || [];
 ```
 
 This regex groups consecutive identical characters.
@@ -142,16 +142,16 @@ This regex groups consecutive identical characters.
 For example:
 
 ```javascript
-const str = "00011110001110";
+const binaryString = "00011110001110";
 
-console.log(str.match(/([01])\1*/g));
+console.log(binaryString.match(/([01])\1*/g));
 // ["000", "1111", "000", "111", "0"]
 ```
 
 Your calculation:
 
 ```javascript
-flips += match.length - 1;
+flipCount += matchedGroup.length - 1;
 ```
 
 does not calculate the minimum flips to make all characters identical.
@@ -180,18 +180,18 @@ You can still use regex to count the number of zeros and ones, but a simple loop
 Your second implementation:
 
 ```javascript
-const inputStr = "010101100011";
-let result = 0;
+const binaryString = "010101100011";
+let flipCount = 0;
 
-for (let i in inputStr) {
-  if (i % 2 === 0 && inputStr[i] !== "0") {
-    result++;
-  } else if (i % 2 === 1 && inputStr[i] !== "1") {
-    result++;
+for (let charIndex in binaryString) {
+  if (charIndex % 2 === 0 && binaryString[charIndex] !== "0") {
+    flipCount++;
+  } else if (charIndex % 2 === 1 && binaryString[charIndex] !== "1") {
+    flipCount++;
   }
 }
 
-console.log(result); // 4
+console.log(flipCount); // 4
 ```
 
 This solves a different problem:
@@ -213,19 +213,19 @@ It compares the input against both possible patterns.
 ### **Correct implementation for alternating strings**
 
 ```javascript
-function minFlipsToAlternating(str) {
+function getMinimumFlipsToAlternating(binaryString) {
   let flipsStartingWithZero = 0;
   let flipsStartingWithOne = 0;
 
-  for (let i = 0; i < str.length; i++) {
-    const expectedZero = i % 2 === 0 ? "0" : "1";
-    const expectedOne = i % 2 === 0 ? "1" : "0";
+  for (let charIndex = 0; charIndex < binaryString.length; charIndex++) {
+    const expectedCharStartingWithZero = charIndex % 2 === 0 ? "0" : "1";
+    const expectedCharStartingWithOne = charIndex % 2 === 0 ? "1" : "0";
 
-    if (str[i] !== expectedZero) {
+    if (binaryString[charIndex] !== expectedCharStartingWithZero) {
       flipsStartingWithZero++;
     }
 
-    if (str[i] !== expectedOne) {
+    if (binaryString[charIndex] !== expectedCharStartingWithOne) {
       flipsStartingWithOne++;
     }
   }
@@ -233,7 +233,7 @@ function minFlipsToAlternating(str) {
   return Math.min(flipsStartingWithZero, flipsStartingWithOne);
 }
 
-console.log(minFlipsToAlternating("010101100011")); // 4
+console.log(getMinimumFlipsToAlternating("010101100011")); // 4
 ```
 
 **Complexity:** O(n) time and O(1) auxiliary space.
@@ -278,20 +278,20 @@ Every `1` requires exactly one flip.
 ### **JavaScript**
 
 ```javascript
-function minFlipsToZero(str) {
-  let flips = 0;
+function getMinimumFlipsToZero(binaryString) {
+  let flipCount = 0;
 
-  for (const char of str) {
-    if (char === "1") {
-      flips++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "1") {
+      flipCount++;
     }
   }
 
-  return flips;
+  return flipCount;
 }
 
-console.log(minFlipsToZero("010101100011")); // 6
-console.log(minFlipsToZero("000111")); // 3
+console.log(getMinimumFlipsToZero("010101100011")); // 6
+console.log(getMinimumFlipsToZero("000111")); // 3
 ```
 
 **Complexity:**
@@ -306,20 +306,20 @@ No need to count zeros because they already have the required value.
 Count the number of zeros.
 
 ```javascript
-function minFlipsToOne(str) {
-  let flips = 0;
+function getMinimumFlipsToOne(binaryString) {
+  let flipCount = 0;
 
-  for (const char of str) {
-    if (char === "0") {
-      flips++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "0") {
+      flipCount++;
     }
   }
 
-  return flips;
+  return flipCount;
 }
 
-console.log(minFlipsToOne("010101100011")); // 6
-console.log(minFlipsToOne("000111")); // 3
+console.log(getMinimumFlipsToOne("010101100011")); // 6
+console.log(getMinimumFlipsToOne("000111")); // 3
 ```
 
 **Complexity:**
@@ -330,17 +330,17 @@ console.log(minFlipsToOne("000111")); // 3
 To make all characters identical, compare both possibilities:
 
 ```javascript
-function minFlips(str) {
-  let zeros = 0;
-  let ones = 0;
+function getMinimumFlips(binaryString) {
+  let zeroCount = 0;
+  let oneCount = 0;
 
-  for (const char of str) {
-    if (char === "0") zeros++;
-    else if (char === "1") ones++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "0") zeroCount++;
+    else if (currentChar === "1") oneCount++;
     else throw new Error("Invalid binary string");
   }
 
-  return Math.min(zeros, ones);
+  return Math.min(zeroCount, oneCount);
 }
 ```
 
@@ -351,29 +351,29 @@ Instead of returning only the count, collect the indexes of characters that diff
 ### **JavaScript**
 
 ```javascript
-function getFlipIndexes(str) {
-  let zeros = 0;
-  let ones = 0;
+function getFlipIndexes(binaryString) {
+  let zeroCount = 0;
+  let oneCount = 0;
 
-  for (const char of str) {
-    if (char === "0") zeros++;
-    else if (char === "1") ones++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "0") zeroCount++;
+    else if (currentChar === "1") oneCount++;
     else throw new Error("Invalid binary string");
   }
 
-  const target = zeros <= ones ? "0" : "1";
-  const indexes = [];
+  const targetChar = zeroCount <= oneCount ? "0" : "1";
+  const flipIndexes = [];
 
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] !== target) {
-      indexes.push(i);
+  for (let charIndex = 0; charIndex < binaryString.length; charIndex++) {
+    if (binaryString[charIndex] !== targetChar) {
+      flipIndexes.push(charIndex);
     }
   }
 
   return {
-    target,
-    indexes,
-    flips: indexes.length,
+    target: targetChar,
+    indexes: flipIndexes,
+    flips: flipIndexes.length,
   };
 }
 
@@ -402,29 +402,32 @@ The function chooses `0` in a tie.
 Use `reduce()` to count zeros and ones in a single traversal.
 
 ```javascript
-function minFlips(str) {
-  const counts = [...str].reduce(
-    (acc, char) => {
-      if (char === "0") acc.zeros++;
-      else if (char === "1") acc.ones++;
+function getMinimumFlips(binaryString) {
+  const bitCounts = [...binaryString].reduce(
+    (accumulator, currentChar) => {
+      if (currentChar === "0") accumulator.zeroCount++;
+      else if (currentChar === "1") accumulator.oneCount++;
       else throw new Error("Invalid binary string");
 
-      return acc;
+      return accumulator;
     },
-    { zeros: 0, ones: 0 },
+    { zeroCount: 0, oneCount: 0 },
   );
 
-  return Math.min(counts.zeros, counts.ones);
+  return Math.min(bitCounts.zeroCount, bitCounts.oneCount);
 }
 
-console.log(minFlips("010101100011")); // 6
+console.log(getMinimumFlips("010101100011")); // 6
 ```
 
 Alternative using a single numeric accumulator:
 
 ```javascript
-function minFlipsToZero(str) {
-  return [...str].reduce((count, char) => count + (char === "1" ? 1 : 0), 0);
+function getMinimumFlipsToZero(binaryString) {
+  return [...binaryString].reduce(
+    (flipCount, currentChar) => flipCount + (currentChar === "1" ? 1 : 0),
+    0,
+  );
 }
 ```
 
@@ -440,20 +443,20 @@ For large strings, prefer `for...of` because it avoids creating an intermediate 
 Use two counters and traverse the original string directly.
 
 ```javascript
-function minFlips(str) {
-  let zeros = 0;
-  let ones = 0;
+function getMinimumFlips(binaryString) {
+  let zeroCount = 0;
+  let oneCount = 0;
 
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] === "0") zeros++;
-    else if (str[i] === "1") ones++;
+  for (let charIndex = 0; charIndex < binaryString.length; charIndex++) {
+    if (binaryString[charIndex] === "0") zeroCount++;
+    else if (binaryString[charIndex] === "1") oneCount++;
     else throw new Error("Invalid binary string");
   }
 
-  return Math.min(zeros, ones);
+  return Math.min(zeroCount, oneCount);
 }
 
-console.log(minFlips("010101100011")); // 6
+console.log(getMinimumFlips("010101100011")); // 6
 ```
 
 **Complexity:**
@@ -480,22 +483,25 @@ Here, flipping the single substring containing all three `1`s makes the entire s
 ### **JavaScript**
 
 ```javascript
-function canMakeAllSameWithOneFlip(str) {
-  if (!/^[01]*$/.test(str)) {
+function canMakeAllSameWithOneFlip(binaryString) {
+  if (!/^[01]*$/.test(binaryString)) {
     throw new Error("Invalid binary string");
   }
 
-  if (str.length === 0) return true;
+  if (binaryString.length === 0) return true;
 
-  let runs = 0;
+  let oneGroupCount = 0;
 
-  for (let i = 0; i < str.length; i++) {
-    if (str[i] === "1" && (i === 0 || str[i - 1] === "0")) {
-      runs++;
+  for (let charIndex = 0; charIndex < binaryString.length; charIndex++) {
+    if (
+      binaryString[charIndex] === "1" &&
+      (charIndex === 0 || binaryString[charIndex - 1] === "0")
+    ) {
+      oneGroupCount++;
     }
   }
 
-  return runs <= 1;
+  return oneGroupCount <= 1;
 }
 
 console.log(canMakeAllSameWithOneFlip("000111000")); // true
@@ -534,24 +540,28 @@ Calculate the flips required for both patterns and return the minimum.
 ### **JavaScript**
 
 ```javascript
-function minFlipsToAlternating(str) {
-  let flips01 = 0;
-  let flips10 = 0;
+function getMinimumFlipsToAlternating(binaryString) {
+  let flipsForZeroStartPattern = 0;
+  let flipsForOneStartPattern = 0;
 
-  for (let i = 0; i < str.length; i++) {
-    const expected01 = i % 2 === 0 ? "0" : "1";
-    const expected10 = i % 2 === 0 ? "1" : "0";
+  for (let charIndex = 0; charIndex < binaryString.length; charIndex++) {
+    const expectedCharForZeroStart = charIndex % 2 === 0 ? "0" : "1";
+    const expectedCharForOneStart = charIndex % 2 === 0 ? "1" : "0";
 
-    if (str[i] !== expected01) flips01++;
-    if (str[i] !== expected10) flips10++;
+    if (binaryString[charIndex] !== expectedCharForZeroStart) {
+      flipsForZeroStartPattern++;
+    }
+    if (binaryString[charIndex] !== expectedCharForOneStart) {
+      flipsForOneStartPattern++;
+    }
   }
 
-  return Math.min(flips01, flips10);
+  return Math.min(flipsForZeroStartPattern, flipsForOneStartPattern);
 }
 
-console.log(minFlipsToAlternating("010101100011")); // 4
-console.log(minFlipsToAlternating("1111")); // 2
-console.log(minFlipsToAlternating("0000")); // 2
+console.log(getMinimumFlipsToAlternating("010101100011")); // 4
+console.log(getMinimumFlipsToAlternating("1111")); // 2
+console.log(getMinimumFlipsToAlternating("0000")); // 2
 ```
 
 ### **Dry run**
@@ -606,25 +616,25 @@ Formula:
 ### **JavaScript using Map**
 
 ```javascript
-function minFlipsToSameCharacter(str) {
-  const frequency = new Map();
-  let maxFrequency = 0;
+function getMinimumFlipsToSameCharacter(inputText) {
+  const characterFrequency = new Map();
+  let highestFrequency = 0;
 
-  for (const char of str) {
-    const count = (frequency.get(char) || 0) + 1;
+  for (const currentChar of inputText) {
+    const updatedCount = (characterFrequency.get(currentChar) || 0) + 1;
 
-    frequency.set(char, count);
+    characterFrequency.set(currentChar, updatedCount);
 
-    maxFrequency = Math.max(maxFrequency, count);
+    highestFrequency = Math.max(highestFrequency, updatedCount);
   }
 
-  return str.length - maxFrequency;
+  return inputText.length - highestFrequency;
 }
 
-console.log(minFlipsToSameCharacter("aaabbbcc")); // 5
-console.log(minFlipsToSameCharacter("aabbcc")); // 4
-console.log(minFlipsToSameCharacter("aaaa")); // 0
-console.log(minFlipsToSameCharacter("abc")); // 2
+console.log(getMinimumFlipsToSameCharacter("aaabbbcc")); // 5
+console.log(getMinimumFlipsToSameCharacter("aabbcc")); // 4
+console.log(getMinimumFlipsToSameCharacter("aaaa")); // 0
+console.log(getMinimumFlipsToSameCharacter("abc")); // 2
 ```
 
 ### **Dry run**
@@ -670,40 +680,40 @@ Instead, process incoming chunks and maintain counters.
 
 ```javascript
 function createFlipCounter() {
-  let zeros = 0;
-  let ones = 0;
+  let zeroCount = 0;
+  let oneCount = 0;
 
   return {
-    process(chunk) {
-      for (const char of chunk) {
-        if (char === "0") {
-          zeros++;
-        } else if (char === "1") {
-          ones++;
+    process(textChunk) {
+      for (const currentChar of textChunk) {
+        if (currentChar === "0") {
+          zeroCount++;
+        } else if (currentChar === "1") {
+          oneCount++;
         } else {
           throw new Error("Invalid binary input");
         }
       }
     },
 
-    result() {
+    getSummary() {
       return {
-        minFlips: Math.min(zeros, ones),
-        target: zeros <= ones ? "0" : "1",
-        zeros,
-        ones,
+        minFlips: Math.min(zeroCount, oneCount),
+        target: zeroCount <= oneCount ? "0" : "1",
+        zeros: zeroCount,
+        ones: oneCount,
       };
     },
   };
 }
 
-const counter = createFlipCounter();
+const flipCounter = createFlipCounter();
 
-counter.process("0101");
-counter.process("0110");
-counter.process("0011");
+flipCounter.process("0101");
+flipCounter.process("0110");
+flipCounter.process("0011");
 
-console.log(counter.result());
+console.log(flipCounter.getSummary());
 ```
 
 Output:
@@ -743,33 +753,33 @@ Now, count both characters and calculate the total cost of each target.
 ### **JavaScript**
 
 ```javascript
-function minFlipCost(str, cost01, cost10) {
-  let zeros = 0;
-  let ones = 0;
+function getMinimumFlipCost(binaryString, zeroToOneCost, oneToZeroCost) {
+  let zeroCount = 0;
+  let oneCount = 0;
 
-  for (const char of str) {
-    if (char === "0") zeros++;
-    else if (char === "1") ones++;
+  for (const currentChar of binaryString) {
+    if (currentChar === "0") zeroCount++;
+    else if (currentChar === "1") oneCount++;
     else throw new Error("Invalid binary string");
   }
 
-  const makeAllZero = ones * cost10;
-  const makeAllOne = zeros * cost01;
+  const costToMakeAllZero = oneCount * oneToZeroCost;
+  const costToMakeAllOne = zeroCount * zeroToOneCost;
 
-  if (makeAllZero <= makeAllOne) {
+  if (costToMakeAllZero <= costToMakeAllOne) {
     return {
       target: "0",
-      cost: makeAllZero,
+      cost: costToMakeAllZero,
     };
   }
 
   return {
     target: "1",
-    cost: makeAllOne,
+    cost: costToMakeAllOne,
   };
 }
 
-console.log(minFlipCost("010101", 2, 5));
+console.log(getMinimumFlipCost("010101", 2, 5));
 ```
 
 Output:

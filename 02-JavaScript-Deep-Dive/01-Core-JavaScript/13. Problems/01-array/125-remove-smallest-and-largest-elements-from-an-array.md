@@ -24,10 +24,10 @@ let smallestElement = Math.min(...inputArray);
 let largestElement = Math.max(...inputArray); 
 let newArray = []; 
   
-for (let i = 0; i < inputArray.length; i++) { 
-    if (inputArray[i] !== smallestElement && 
-        inputArray[i] !== largestElement) { 
-        newArray.push(inputArray[i]); 
+for (let index = 0; index < inputArray.length; index++) { 
+    if (inputArray[index] !== smallestElement && 
+        inputArray[index] !== largestElement) { 
+        newArray.push(inputArray[index]); 
     } 
 } 
   
@@ -39,25 +39,25 @@ let inputArray = [10, 5, 4, 6, 8, 1, 3, 9, 2];
 let smallestElement = Infinity; 
 let largestElement = -Infinity; 
   
-for (let item of inputArray) { 
-    if (item < smallestElement) smallestElement = item; 
-    if (item > largestElement) largestElement = item; 
+for (let currentNumber of inputArray) { 
+    if (currentNumber < smallestElement) smallestElement = currentNumber; 
+    if (currentNumber > largestElement) largestElement = currentNumber; 
 } 
   
 let newArray = 
     inputArray.filter( 
-        num => num !== smallestElement && num !== largestElement); 
+        currentNumber => currentNumber !== smallestElement && currentNumber !== largestElement); 
   
 console.log(newArray);
 
 /************************** */
-function remove(arr) { 
-    arr.sort((a, b) => a - b); 
-    arr = arr.slice(1, arr.length - 1); 
-    return arr; 
+function removeMinAndMax(numbers) { 
+    numbers.sort((firstNumber, secondNumber) => firstNumber - secondNumber); 
+    numbers = numbers.slice(1, numbers.length - 1); 
+    return numbers; 
 } 
   
-const newArray = [10, 5, 4, 6, 8, 1, 3, 9, 2]; 
-const result = remove(newArray); 
-console.log(result);
+const sampleNumbers = [10, 5, 4, 6, 8, 1, 3, 9, 2]; 
+const trimmedNumbers = removeMinAndMax(sampleNumbers); 
+console.log(trimmedNumbers);
 ```

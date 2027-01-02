@@ -4,19 +4,19 @@ The `ParkingSystem` class design you've provided works well and meets the requir
 
 #### **Attributes:**
 
-- `count`: This is an array of three elements where:
-  - `count[0]` stores the number of available big parking spaces.
-  - `count[1]` stores the number of available medium parking spaces.
-  - `count[2]` stores the number of available small parking spaces.
+- `availableSpaces`: This is an array of three elements where:
+  - `availableSpaces[0]` stores the number of available big parking spaces.
+  - `availableSpaces[1]` stores the number of available medium parking spaces.
+  - `availableSpaces[2]` stores the number of available small parking spaces.
   
 #### **Methods:**
 
-- **`constructor(big: number, medium: number, small: number)`**:
-  - Initializes the `count` array with the respective values for big, medium, and small parking slots.
+- **`constructor(bigSpaces: number, mediumSpaces: number, smallSpaces: number)`**:
+  - Initializes the `availableSpaces` array with the respective values for big, medium, and small parking slots.
   
 - **`addCar(carType: number): boolean`**:
   - Checks if a parking slot of the specified `carType` is available.
-  - If the slot is available (i.e., `count[carType - 1] > 0`), it decrements the corresponding parking slot counter and returns `true`.
+  - If the slot is available (i.e., `availableSpaces[carType - 1] > 0`), it decrements the corresponding parking slot counter and returns `true`.
   - If no slot is available, it returns `false`.
 
 ### **Usage Example and Execution:**
@@ -33,7 +33,7 @@ Let's break down the input-output example to confirm how the solution works:
 #### **Execution:**
 
 1. **Create a new `ParkingSystem` object:**
-   - `var obj = new ParkingSystem(1, 1, 0)`
+   - `const parkingSystem = new ParkingSystem(1, 1, 0)`
    - This initializes the parking system with:
      - 1 big parking space
      - 1 medium parking space
@@ -41,24 +41,24 @@ Let's break down the input-output example to confirm how the solution works:
 
 2. **First `addCar(1)` call:**
    - This tries to add a big car (type 1).
-   - The system checks `count[0]`, which is `1` (indicating one big space available).
+   - The system checks `availableSpaces[0]`, which is `1` (indicating one big space available).
    - The car is parked successfully, and the count for big spaces is reduced to `0`.
    - Returns `true`.
 
 3. **Second `addCar(2)` call:**
    - This tries to add a medium car (type 2).
-   - The system checks `count[1]`, which is `1` (indicating one medium space available).
+   - The system checks `availableSpaces[1]`, which is `1` (indicating one medium space available).
    - The car is parked successfully, and the count for medium spaces is reduced to `0`.
    - Returns `true`.
 
 4. **Third `addCar(3)` call:**
    - This tries to add a small car (type 3).
-   - The system checks `count[2]`, which is `0` (indicating no small spaces available).
+   - The system checks `availableSpaces[2]`, which is `0` (indicating no small spaces available).
    - Since no small space is available, it returns `false`.
 
 5. **Fourth `addCar(1)` call:**
    - This tries to add another big car (type 1).
-   - The system checks `count[0]`, which is `0` (indicating no big spaces available).
+   - The system checks `availableSpaces[0]`, which is `0` (indicating no big spaces available).
    - Since no big space is available, it returns `false`.
 
 #### **Output:**
@@ -73,25 +73,25 @@ The implementation correctly follows the design pattern and provides the expecte
 
 ```typescript
 class ParkingSystem {
-    private count: [number, number, number];
+    private availableSpaces: [number, number, number];
 
-    constructor(big: number, medium: number, small: number) {
-        this.count = [big, medium, small];
+    constructor(bigSpaces: number, mediumSpaces: number, smallSpaces: number) {
+        this.availableSpaces = [bigSpaces, mediumSpaces, smallSpaces];
     }
 
     addCar(carType: number): boolean {
-        if (this.count[carType - 1] === 0) {
+        if (this.availableSpaces[carType - 1] === 0) {
             return false; // No space available for the car type
         }
-        this.count[carType - 1]--; // Decrease the available slot for the respective car type
+        this.availableSpaces[carType - 1]--; // Decrease the available slot for the respective car type
         return true;
     }
 }
 
 /**
  * Your ParkingSystem object will be instantiated and called as such:
- * var obj = new ParkingSystem(big, medium, small)
- * var param_1 = obj.addCar(carType)
+ * const parkingSystem = new ParkingSystem(bigSpaces, mediumSpaces, smallSpaces);
+ * const isParked = parkingSystem.addCar(carType);
  */
 ```
 
@@ -120,18 +120,18 @@ Here is a senior-interview-oriented review with a few improvements.
 ## **1. JavaScript implementation**
 
 ```javascript
-var ParkingSystem = function (big, medium, small) {
-  this.count = [big, medium, small];
+const ParkingSystem = function (bigSpaces, mediumSpaces, smallSpaces) {
+  this.availableSpaces = [bigSpaces, mediumSpaces, smallSpaces];
 };
 
 ParkingSystem.prototype.addCar = function (carType) {
-  const index = carType - 1;
+  const slotIndex = carType - 1;
 
-  if (this.count[index] <= 0) {
+  if (this.availableSpaces[slotIndex] <= 0) {
     return false;
   }
 
-  this.count[index]--;
+  this.availableSpaces[slotIndex]--;
 
   return true;
 };
@@ -141,20 +141,20 @@ ParkingSystem.prototype.addCar = function (carType) {
 
 ```typescript
 class ParkingSystem {
-  private count: [number, number, number];
+  private availableSpaces: [number, number, number];
 
-  constructor(big: number, medium: number, small: number) {
-    this.count = [big, medium, small];
+  constructor(bigSpaces: number, mediumSpaces: number, smallSpaces: number) {
+    this.availableSpaces = [bigSpaces, mediumSpaces, smallSpaces];
   }
 
   addCar(carType: number): boolean {
-    const index = carType - 1;
+    const slotIndex = carType - 1;
 
-    if (this.count[index] <= 0) {
+    if (this.availableSpaces[slotIndex] <= 0) {
       return false;
     }
 
-    this.count[index]--;
+    this.availableSpaces[slotIndex]--;
 
     return true;
   }
@@ -168,12 +168,12 @@ class ParkingSystem {
 Input:
 
 ```javascript
-const parking = new ParkingSystem(1, 1, 0);
+const parkingSystem = new ParkingSystem(1, 1, 0);
 
-console.log(parking.addCar(1));
-console.log(parking.addCar(2));
-console.log(parking.addCar(3));
-console.log(parking.addCar(1));
+console.log(parkingSystem.addCar(1));
+console.log(parkingSystem.addCar(2));
+console.log(parkingSystem.addCar(3));
+console.log(parkingSystem.addCar(1));
 ```
 
 Execution:
@@ -207,22 +207,22 @@ This approach is useful when parking systems have dynamically configurable vehic
 
 ```javascript
 class ParkingSystem {
-  constructor(big, medium, small) {
-    this.spaces = new Map([
-      [1, big],
-      [2, medium],
-      [3, small]
+  constructor(bigSpaces, mediumSpaces, smallSpaces) {
+    this.spacesByCarType = new Map([
+      [1, bigSpaces],
+      [2, mediumSpaces],
+      [3, smallSpaces]
     ]);
   }
 
   addCar(carType) {
-    const available = this.spaces.get(carType);
+    const remainingSpaces = this.spacesByCarType.get(carType);
 
-    if (available === undefined || available <= 0) {
+    if (remainingSpaces === undefined || remainingSpaces <= 0) {
       return false;
     }
 
-    this.spaces.set(carType, available - 1);
+    this.spacesByCarType.set(carType, remainingSpaces - 1);
 
     return true;
   }

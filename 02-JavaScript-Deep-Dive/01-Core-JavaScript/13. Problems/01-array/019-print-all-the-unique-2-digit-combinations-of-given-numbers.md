@@ -51,17 +51,21 @@ Given an array of numbers:
 ## **2. Explanation of your code**
 
 ```javascript
-function combinations(arr) {
+function printUniqueCombinations(numbers) {
   // Remove duplicate numbers
-  let set = new Set(arr);
+  let uniqueNumberSet = new Set(numbers);
 
   // Convert Set back to array
-  arr = [...set];
+  numbers = [...uniqueNumberSet];
 
   // Generate combinations
-  for (let i = 0; i < arr.length - 1; i++) {
-    for (let j = i + 1; j < arr.length; j++) {
-      console.log(arr[i], arr[j]);
+  for (let firstIndex = 0; firstIndex < numbers.length - 1; firstIndex++) {
+    for (
+      let secondIndex = firstIndex + 1;
+      secondIndex < numbers.length;
+      secondIndex++
+    ) {
+      console.log(numbers[firstIndex], numbers[secondIndex]);
     }
   }
 }
@@ -70,8 +74,8 @@ function combinations(arr) {
 ### **Step 1: Remove duplicates**
 
 ```javascript
-let set = new Set(arr);
-arr = [...set];
+let uniqueNumberSet = new Set(numbers);
+numbers = [...uniqueNumberSet];
 ```
 
 Example:
@@ -91,7 +95,7 @@ After using `Set`:
 ### **Step 2: Outer loop**
 
 ```javascript
-for (let i = 0; i < arr.length - 1; i++)
+for (let firstIndex = 0; firstIndex < numbers.length - 1; firstIndex++)
 ```
 
 Selects the first number of the pair.
@@ -99,12 +103,12 @@ Selects the first number of the pair.
 ### **Step 3: Inner loop**
 
 ```javascript
-for (let j = i + 1; j < arr.length; j++)
+for (let secondIndex = firstIndex + 1; secondIndex < numbers.length; secondIndex++)
 ```
 
 Selects the second number.
 
-Starting at `i + 1` ensures:
+Starting at `firstIndex + 1` ensures:
 
 - A number is never paired with itself.
 - Previously generated pairs are not repeated in reverse order.
@@ -112,16 +116,16 @@ Starting at `i + 1` ensures:
 ### **Step 4: Print the combination**
 
 ```javascript
-console.log(arr[i], arr[j]);
+console.log(numbers[firstIndex], numbers[secondIndex]);
 ```
 
 For `[1, 2, 3]`:
 
-| i   | j   | Combination |
-| --- | --- | ----------- |
-| 0   | 1   | 1, 2        |
-| 0   | 2   | 1, 3        |
-| 1   | 2   | 2, 3        |
+| firstIndex | secondIndex | Combination |
+| ---------- | ----------- | ----------- |
+| 0          | 1           | 1, 2        |
+| 0          | 2           | 1, 3        |
+| 1          | 2           | 2, 3        |
 
 Draw 1 of 2Available1235Group4
 
@@ -148,20 +152,31 @@ For 5 numbers:
 Returning results makes the function reusable and easier to test.
 
 ```javascript
-function combinations(arr) {
-  const unique = [...new Set(arr)];
-  const result = [];
+function getUniquePairs(numbers) {
+  const uniqueNumbers = [...new Set(numbers)];
+  const combinations = [];
 
-  for (let i = 0; i < unique.length - 1; i++) {
-    for (let j = i + 1; j < unique.length; j++) {
-      result.push([unique[i], unique[j]]);
+  for (
+    let firstIndex = 0;
+    firstIndex < uniqueNumbers.length - 1;
+    firstIndex++
+  ) {
+    for (
+      let secondIndex = firstIndex + 1;
+      secondIndex < uniqueNumbers.length;
+      secondIndex++
+    ) {
+      combinations.push([
+        uniqueNumbers[firstIndex],
+        uniqueNumbers[secondIndex],
+      ]);
     }
   }
 
-  return result;
+  return combinations;
 }
 
-console.log(combinations([1, 2, 3]));
+console.log(getUniquePairs([1, 2, 3]));
 ```
 
 Output:
@@ -179,17 +194,30 @@ Output:
 Your original implementation preserves insertion order. If the requirement is to always print pairs in ascending numerical order, sort the unique numbers first.
 
 ```javascript
-function combinations(arr) {
-  const unique = [...new Set(arr)].sort((a, b) => a - b);
+function printSortedUniquePairs(numbers) {
+  const sortedUniqueNumbers = [...new Set(numbers)].sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber
+  );
 
-  for (let i = 0; i < unique.length - 1; i++) {
-    for (let j = i + 1; j < unique.length; j++) {
-      console.log(unique[i], unique[j]);
+  for (
+    let firstIndex = 0;
+    firstIndex < sortedUniqueNumbers.length - 1;
+    firstIndex++
+  ) {
+    for (
+      let secondIndex = firstIndex + 1;
+      secondIndex < sortedUniqueNumbers.length;
+      secondIndex++
+    ) {
+      console.log(
+        sortedUniqueNumbers[firstIndex],
+        sortedUniqueNumbers[secondIndex]
+      );
     }
   }
 }
 
-combinations([3, 1, 2, 1]);
+printSortedUniquePairs([3, 1, 2, 1]);
 ```
 
 Output:
@@ -207,31 +235,35 @@ Use this approach when pair ordering must be canonical.
 Recursion is useful when you want to generalize the problem to combinations of K elements.
 
 ```javascript
-function combinations(arr, k = 2) {
-  const unique = [...new Set(arr)];
-  const result = [];
+function generateCombinations(numbers, combinationSize = 2) {
+  const uniqueNumbers = [...new Set(numbers)];
+  const combinations = [];
 
-  function backtrack(start, current) {
-    if (current.length === k) {
-      result.push([...current]);
+  function backtrack(startIndex, currentCombination) {
+    if (currentCombination.length === combinationSize) {
+      combinations.push([...currentCombination]);
       return;
     }
 
-    for (let i = start; i < unique.length; i++) {
-      current.push(unique[i]);
+    for (
+      let currentIndex = startIndex;
+      currentIndex < uniqueNumbers.length;
+      currentIndex++
+    ) {
+      currentCombination.push(uniqueNumbers[currentIndex]);
 
-      backtrack(i + 1, current);
+      backtrack(currentIndex + 1, currentCombination);
 
-      current.pop();
+      currentCombination.pop();
     }
   }
 
   backtrack(0, []);
 
-  return result;
+  return combinations;
 }
 
-console.log(combinations([1, 2, 3, 4], 2));
+console.log(generateCombinations([1, 2, 3, 4], 2));
 ```
 
 Output:
@@ -250,10 +282,10 @@ Output:
 The important part is:
 
 ```javascript
-backtrack(i + 1, current);
+backtrack(currentIndex + 1, currentCombination);
 ```
 
-Starting from `i + 1` prevents reusing earlier elements.
+Starting from `currentIndex + 1` prevents reusing earlier elements.
 
 ## **6. Complexity Analysis**
 
@@ -324,7 +356,7 @@ Given an array, generate every unique combination containing exactly three disti
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 ```
 
 **Output:**
@@ -347,22 +379,38 @@ const arr = [1, 2, 3, 4, 5];
 ### **Solution: Three nested loops**
 
 ```javascript
-function combinationsOfThree(arr) {
-  const unique = [...new Set(arr)];
-  const result = [];
+function getCombinationsOfThree(numbers) {
+  const uniqueNumbers = [...new Set(numbers)];
+  const combinations = [];
 
-  for (let i = 0; i < unique.length - 2; i++) {
-    for (let j = i + 1; j < unique.length - 1; j++) {
-      for (let k = j + 1; k < unique.length; k++) {
-        result.push([unique[i], unique[j], unique[k]]);
+  for (
+    let firstIndex = 0;
+    firstIndex < uniqueNumbers.length - 2;
+    firstIndex++
+  ) {
+    for (
+      let secondIndex = firstIndex + 1;
+      secondIndex < uniqueNumbers.length - 1;
+      secondIndex++
+    ) {
+      for (
+        let thirdIndex = secondIndex + 1;
+        thirdIndex < uniqueNumbers.length;
+        thirdIndex++
+      ) {
+        combinations.push([
+          uniqueNumbers[firstIndex],
+          uniqueNumbers[secondIndex],
+          uniqueNumbers[thirdIndex],
+        ]);
       }
     }
   }
 
-  return result;
+  return combinations;
 }
 
-console.log(combinationsOfThree([1, 2, 3, 4, 5]));
+console.log(getCombinationsOfThree([1, 2, 3, 4, 5]));
 ```
 
 ### **Explanation**
@@ -370,7 +418,7 @@ console.log(combinationsOfThree([1, 2, 3, 4, 5]));
 The loops use increasing indexes:
 
 ```javascript
-i < j < k;
+firstIndex < secondIndex < thirdIndex;
 ```
 
 This guarantees:
@@ -403,13 +451,13 @@ More precisely, the number of combinations is \\(\binom{u}{3}\\), where `u` is t
 
 ### **Problem Statement**
 
-Generate all combinations containing exactly `k` elements.
+Generate all combinations containing exactly `combinationSize` elements.
 
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4];
-const k = 2;
+const numbers = [1, 2, 3, 4];
+const combinationSize = 2;
 ```
 
 **Output:**
@@ -428,38 +476,46 @@ const k = 2;
 ### **Solution: Backtracking**
 
 ```javascript
-function combinations(arr, k) {
-  const unique = [...new Set(arr)];
-  const result = [];
-  const current = [];
+function getCombinationsOfSize(numbers, combinationSize) {
+  const uniqueNumbers = [...new Set(numbers)];
+  const combinations = [];
+  const currentCombination = [];
 
-  function backtrack(start) {
-    if (current.length === k) {
-      result.push([...current]);
+  function backtrack(startIndex) {
+    if (currentCombination.length === combinationSize) {
+      combinations.push([...currentCombination]);
       return;
     }
 
-    for (let i = start; i < unique.length; i++) {
-      current.push(unique[i]);
+    for (
+      let currentIndex = startIndex;
+      currentIndex < uniqueNumbers.length;
+      currentIndex++
+    ) {
+      currentCombination.push(uniqueNumbers[currentIndex]);
 
-      backtrack(i + 1);
+      backtrack(currentIndex + 1);
 
-      current.pop();
+      currentCombination.pop();
     }
   }
 
-  if (!Number.isInteger(k) || k < 0 || k > unique.length) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > uniqueNumbers.length
+  ) {
     return [];
   }
 
-  if (k === 0) return [[]];
+  if (combinationSize === 0) return [[]];
 
   backtrack(0);
 
-  return result;
+  return combinations;
 }
 
-console.log(combinations([1, 2, 3, 4], 2));
+console.log(getCombinationsOfSize([1, 2, 3, 4], 2));
 ```
 
 ### **How backtracking works**
@@ -467,8 +523,8 @@ console.log(combinations([1, 2, 3, 4], 2));
 Suppose:
 
 ```javascript
-arr = [1, 2, 3];
-k = 2;
+numbers = [1, 2, 3];
+combinationSize = 2;
 ```
 
 **Combination decision tree**
@@ -494,9 +550,9 @@ Each pair is generated once.
 The important operations are:
 
 ```javascript
-current.push(unique[i]);
-backtrack(i + 1);
-current.pop();
+currentCombination.push(uniqueNumbers[currentIndex]);
+backtrack(currentIndex + 1);
+currentCombination.pop();
 ```
 
 - `push()` selects an element.
@@ -532,7 +588,7 @@ Unlike combinations, order matters.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 ```
 
 **Output:**
@@ -551,36 +607,36 @@ const arr = [1, 2, 3];
 ### **Solution: Backtracking with used array**
 
 ```javascript
-function permutations(arr) {
-  const result = [];
-  const current = [];
-  const used = new Array(arr.length).fill(false);
+function generatePermutations(numbers) {
+  const permutations = [];
+  const currentPermutation = [];
+  const usedIndices = new Array(numbers.length).fill(false);
 
   function backtrack() {
-    if (current.length === arr.length) {
-      result.push([...current]);
+    if (currentPermutation.length === numbers.length) {
+      permutations.push([...currentPermutation]);
       return;
     }
 
-    for (let i = 0; i < arr.length; i++) {
-      if (used[i]) continue;
+    for (let currentIndex = 0; currentIndex < numbers.length; currentIndex++) {
+      if (usedIndices[currentIndex]) continue;
 
-      used[i] = true;
-      current.push(arr[i]);
+      usedIndices[currentIndex] = true;
+      currentPermutation.push(numbers[currentIndex]);
 
       backtrack();
 
-      current.pop();
-      used[i] = false;
+      currentPermutation.pop();
+      usedIndices[currentIndex] = false;
     }
   }
 
   backtrack();
 
-  return result;
+  return permutations;
 }
 
-console.log(permutations([1, 2, 3]));
+console.log(generatePermutations([1, 2, 3]));
 ```
 
 ### **Explanation**
@@ -610,32 +666,42 @@ Give feedback
 
 - Time: O(n × n!).
 - Output space: O(n × n!).
-- Auxiliary space: O(n) for recursion and `used`.
+- Auxiliary space: O(n) for recursion and `usedIndices`.
 
 ### **Alternative: In-place swapping**
 
 ```javascript
-function permutations(arr) {
-  const result = [];
+function generatePermutations(numbers) {
+  const permutations = [];
 
-  function backtrack(start) {
-    if (start === arr.length) {
-      result.push([...arr]);
+  function backtrack(startIndex) {
+    if (startIndex === numbers.length) {
+      permutations.push([...numbers]);
       return;
     }
 
-    for (let i = start; i < arr.length; i++) {
-      [arr[start], arr[i]] = [arr[i], arr[start]];
+    for (
+      let currentIndex = startIndex;
+      currentIndex < numbers.length;
+      currentIndex++
+    ) {
+      [numbers[startIndex], numbers[currentIndex]] = [
+        numbers[currentIndex],
+        numbers[startIndex],
+      ];
 
-      backtrack(start + 1);
+      backtrack(startIndex + 1);
 
-      [arr[start], arr[i]] = [arr[i], arr[start]];
+      [numbers[startIndex], numbers[currentIndex]] = [
+        numbers[currentIndex],
+        numbers[startIndex],
+      ];
     }
   }
 
   backtrack(0);
 
-  return result;
+  return permutations;
 }
 ```
 
@@ -650,8 +716,8 @@ Find all unique pairs whose sum equals the target.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6, 2];
-const target = 7;
+const numbers = [1, 2, 3, 4, 5, 6, 2];
+const targetSum = 7;
 ```
 
 **Output:**
@@ -669,39 +735,39 @@ Here, we want unique value pairs, not every pair of indexes.
 ### **Solution: Set**
 
 ```javascript
-function findPairs(arr, target) {
-  const seen = new Set();
-  const pairs = [];
-  const added = new Set();
+function findTargetSumPairs(numbers, targetSum) {
+  const seenNumbers = new Set();
+  const matchingPairs = [];
+  const recordedPairKeys = new Set();
 
-  for (const num of arr) {
-    const complement = target - num;
+  for (const currentNumber of numbers) {
+    const complement = targetSum - currentNumber;
 
-    if (seen.has(complement)) {
-      const a = Math.min(num, complement);
-      const b = Math.max(num, complement);
-      const key = `${a},${b}`;
+    if (seenNumbers.has(complement)) {
+      const smallerValue = Math.min(currentNumber, complement);
+      const largerValue = Math.max(currentNumber, complement);
+      const pairKey = `${smallerValue},${largerValue}`;
 
-      if (!added.has(key)) {
-        pairs.push([a, b]);
-        added.add(key);
+      if (!recordedPairKeys.has(pairKey)) {
+        matchingPairs.push([smallerValue, largerValue]);
+        recordedPairKeys.add(pairKey);
       }
     }
 
-    seen.add(num);
+    seenNumbers.add(currentNumber);
   }
 
-  return pairs;
+  return matchingPairs;
 }
 
-console.log(findPairs([1, 2, 3, 4, 5, 6, 2], 7));
+console.log(findTargetSumPairs([1, 2, 3, 4, 5, 6, 2], 7));
 ```
 
 ### **Explanation**
 
 For every number:
 
-1. Calculate its complement: `target - num`.
+1. Calculate its complement: `targetSum - currentNumber`.
 2. Check whether the complement has already appeared.
 3. If it has, a valid pair exists.
 4. Store the pair only once.
@@ -714,28 +780,34 @@ For every number:
 ### **Alternative: Sorting + two pointers**
 
 ```javascript
-function findPairs(arr, target) {
-  const nums = [...new Set(arr)].sort((a, b) => a - b);
+function findTargetSumPairs(numbers, targetSum) {
+  const sortedUniqueNumbers = [...new Set(numbers)].sort(
+    (firstNumber, secondNumber) => firstNumber - secondNumber
+  );
 
-  const result = [];
-  let left = 0;
-  let right = nums.length - 1;
+  const matchingPairs = [];
+  let leftPointer = 0;
+  let rightPointer = sortedUniqueNumbers.length - 1;
 
-  while (left < right) {
-    const sum = nums[left] + nums[right];
+  while (leftPointer < rightPointer) {
+    const pairSum =
+      sortedUniqueNumbers[leftPointer] + sortedUniqueNumbers[rightPointer];
 
-    if (sum === target) {
-      result.push([nums[left], nums[right]]);
-      left++;
-      right--;
-    } else if (sum < target) {
-      left++;
+    if (pairSum === targetSum) {
+      matchingPairs.push([
+        sortedUniqueNumbers[leftPointer],
+        sortedUniqueNumbers[rightPointer],
+      ]);
+      leftPointer++;
+      rightPointer--;
+    } else if (pairSum < targetSum) {
+      leftPointer++;
     } else {
-      right--;
+      rightPointer--;
     }
   }
 
-  return result;
+  return matchingPairs;
 }
 ```
 
@@ -753,8 +825,8 @@ Find all unique pairs where the larger number minus the smaller number equals th
 **Input:**
 
 ```javascript
-const arr = [1, 3, 4, 6, 8, 9];
-const target = 3;
+const numbers = [1, 3, 4, 6, 8, 9];
+const targetDifference = 3;
 ```
 
 **Output:**
@@ -770,22 +842,22 @@ const target = 3;
 ### **Solution: Set**
 
 ```javascript
-function findDifferencePairs(arr, target) {
-  if (target < 0) return [];
+function findTargetDifferencePairs(numbers, targetDifference) {
+  if (targetDifference < 0) return [];
 
-  const values = new Set(arr);
-  const result = [];
+  const uniqueValues = new Set(numbers);
+  const matchingPairs = [];
 
-  for (const num of values) {
-    if (values.has(num + target)) {
-      result.push([num, num + target]);
+  for (const currentNumber of uniqueValues) {
+    if (uniqueValues.has(currentNumber + targetDifference)) {
+      matchingPairs.push([currentNumber, currentNumber + targetDifference]);
     }
   }
 
-  return result;
+  return matchingPairs;
 }
 
-console.log(findDifferencePairs([1, 3, 4, 6, 8, 9], 3));
+console.log(findTargetDifferencePairs([1, 3, 4, 6, 8, 9], 3));
 ```
 
 ### **Explanation**
@@ -798,7 +870,7 @@ Rearranging:
 
 \\[ larger=smaller+target \\]
 
-For every number, check whether `num + target` exists in the Set.
+For every number, check whether `currentNumber + targetDifference` exists in the Set.
 
 **Complexity:**
 
@@ -807,10 +879,10 @@ For every number, check whether `num + target` exists in the Set.
 
 **Important edge case:**
 
-When `target === 0`, each distinct number forms a pair with itself:
+When `targetDifference === 0`, each distinct number forms a pair with itself:
 
 ```javascript
-findDifferencePairs([1, 1, 2, 3], 0);
+findTargetDifferencePairs([1, 1, 2, 3], 0);
 ```
 
 Output:
@@ -836,8 +908,8 @@ We can use recursion and backtracking.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4];
-const k = 2;
+const numbers = [1, 2, 3, 4];
+const combinationSize = 2;
 ```
 
 **Output:**
@@ -856,41 +928,52 @@ const k = 2;
 ### **Solution: Recursive backtracking**
 
 ```javascript
-function combinations(arr, k) {
-  const result = [];
-  const current = [];
+function generateCombinationsWithoutNestedLoops(numbers, combinationSize) {
+  const combinations = [];
+  const currentCombination = [];
 
-  function generate(start) {
-    if (current.length === k) {
-      result.push([...current]);
+  function generateFromIndex(startIndex) {
+    if (currentCombination.length === combinationSize) {
+      combinations.push([...currentCombination]);
       return;
     }
 
-    if (arr.length - start < k - current.length) {
+    if (
+      numbers.length - startIndex <
+      combinationSize - currentCombination.length
+    ) {
       return;
     }
 
-    for (let i = start; i < arr.length; i++) {
-      current.push(arr[i]);
+    for (
+      let currentIndex = startIndex;
+      currentIndex < numbers.length;
+      currentIndex++
+    ) {
+      currentCombination.push(numbers[currentIndex]);
 
-      generate(i + 1);
+      generateFromIndex(currentIndex + 1);
 
-      current.pop();
+      currentCombination.pop();
     }
   }
 
-  if (!Number.isInteger(k) || k < 0 || k > arr.length) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > numbers.length
+  ) {
     return [];
   }
 
-  if (k === 0) return [[]];
+  if (combinationSize === 0) return [[]];
 
-  generate(0);
+  generateFromIndex(0);
 
-  return result;
+  return combinations;
 }
 
-console.log(combinations([1, 2, 3, 4], 2));
+console.log(generateCombinationsWithoutNestedLoops([1, 2, 3, 4], 2));
 ```
 
 This uses one loop inside a recursive function, rather than writing a separate nested loop for each combination size.
@@ -900,40 +983,47 @@ This uses one loop inside a recursive function, rather than writing a separate n
 Yes. Use a choose-or-skip recursive strategy:
 
 ```javascript
-function combinations(arr, k) {
-  const result = [];
-  const current = [];
+function generateCombinationsChooseOrSkip(numbers, combinationSize) {
+  const combinations = [];
+  const currentCombination = [];
 
-  function generate(index) {
-    if (current.length === k) {
-      result.push([...current]);
+  function generateAtIndex(currentIndex) {
+    if (currentCombination.length === combinationSize) {
+      combinations.push([...currentCombination]);
       return;
     }
 
-    if (index === arr.length) return;
+    if (currentIndex === numbers.length) return;
 
-    if (current.length + arr.length - index < k) {
+    if (
+      currentCombination.length + numbers.length - currentIndex <
+      combinationSize
+    ) {
       return;
     }
 
     // Choose current element
-    current.push(arr[index]);
-    generate(index + 1);
+    currentCombination.push(numbers[currentIndex]);
+    generateAtIndex(currentIndex + 1);
 
     // Skip current element
-    current.pop();
-    generate(index + 1);
+    currentCombination.pop();
+    generateAtIndex(currentIndex + 1);
   }
 
-  if (!Number.isInteger(k) || k < 0 || k > arr.length) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > numbers.length
+  ) {
     return [];
   }
 
-  if (k === 0) return [[]];
+  if (combinationSize === 0) return [[]];
 
-  generate(0);
+  generateAtIndex(0);
 
-  return result;
+  return combinations;
 }
 ```
 
@@ -961,45 +1051,53 @@ This is useful when:
 ### **Solution: Generator function**
 
 ```javascript
-function* combinations(arr, k) {
-  const current = [];
+function* generateCombinationsLazily(numbers, combinationSize) {
+  const currentCombination = [];
 
-  function* generate(start) {
-    if (current.length === k) {
-      yield [...current];
+  function* generateFromIndex(startIndex) {
+    if (currentCombination.length === combinationSize) {
+      yield [...currentCombination];
       return;
     }
 
-    for (let i = start; i < arr.length; i++) {
-      current.push(arr[i]);
+    for (
+      let currentIndex = startIndex;
+      currentIndex < numbers.length;
+      currentIndex++
+    ) {
+      currentCombination.push(numbers[currentIndex]);
 
-      yield* generate(i + 1);
+      yield* generateFromIndex(currentIndex + 1);
 
-      current.pop();
+      currentCombination.pop();
     }
   }
 
-  if (!Number.isInteger(k) || k < 0 || k > arr.length) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > numbers.length
+  ) {
     return;
   }
 
-  if (k === 0) {
+  if (combinationSize === 0) {
     yield [];
     return;
   }
 
-  yield* generate(0);
+  yield* generateFromIndex(0);
 }
 ```
 
 ### **Usage**
 
 ```javascript
-const generator = combinations([1, 2, 3, 4], 2);
+const combinationGenerator = generateCombinationsLazily([1, 2, 3, 4], 2);
 
-console.log(generator.next());
-console.log(generator.next());
-console.log(generator.next());
+console.log(combinationGenerator.next());
+console.log(combinationGenerator.next());
+console.log(combinationGenerator.next());
 ```
 
 Output:
@@ -1013,7 +1111,7 @@ Output:
 To process all combinations:
 
 ```javascript
-for (const combination of combinations([1, 2, 3, 4], 2)) {
+for (const combination of generateCombinationsLazily([1, 2, 3, 4], 2)) {
   console.log(combination);
 }
 ```
@@ -1021,12 +1119,12 @@ for (const combination of combinations([1, 2, 3, 4], 2)) {
 To stop after the first two:
 
 ```javascript
-let count = 0;
+let yieldedCount = 0;
 
-for (const combination of combinations([1, 2, 3, 4], 2)) {
+for (const combination of generateCombinationsLazily([1, 2, 3, 4], 2)) {
   console.log(combination);
 
-  if (++count === 2) break;
+  if (++yieldedCount === 2) break;
 }
 ```
 
@@ -1055,8 +1153,8 @@ This is different from simply removing duplicates with `Set`.
 **Input:**
 
 ```javascript
-const arr = [1, 1, 2, 2, 3];
-const k = 2;
+const numbers = [1, 1, 2, 2, 3];
+const combinationSize = 2;
 ```
 
 **Output:**
@@ -1080,55 +1178,65 @@ Notice:
 ### **Solution: Frequency map + backtracking**
 
 ```javascript
-function combinationsWithDuplicates(arr, k) {
-  const frequency = new Map();
+function generateCombinationsWithDuplicates(numbers, combinationSize) {
+  const valueFrequencies = new Map();
 
-  for (const num of arr) {
-    frequency.set(num, (frequency.get(num) ?? 0) + 1);
+  for (const currentNumber of numbers) {
+    valueFrequencies.set(
+      currentNumber,
+      (valueFrequencies.get(currentNumber) ?? 0) + 1
+    );
   }
 
-  const unique = [...frequency.keys()];
-  const result = [];
-  const current = [];
+  const uniqueValues = [...valueFrequencies.keys()];
+  const combinations = [];
+  const currentCombination = [];
 
-  function backtrack(index) {
-    if (current.length === k) {
-      result.push([...current]);
+  function backtrack(valueIndex) {
+    if (currentCombination.length === combinationSize) {
+      combinations.push([...currentCombination]);
       return;
     }
 
-    if (index === unique.length) return;
+    if (valueIndex === uniqueValues.length) return;
 
-    const value = unique[index];
-    const count = frequency.get(value);
+    const currentValue = uniqueValues[valueIndex];
+    const availableCount = valueFrequencies.get(currentValue);
 
-    const maxTake = Math.min(count, k - current.length);
+    const maxTakeCount = Math.min(
+      availableCount,
+      combinationSize - currentCombination.length
+    );
 
-    for (let take = 0; take <= maxTake; take++) {
-      for (let j = 0; j < take; j++) {
-        current.push(value);
+    for (let takeCount = 0; takeCount <= maxTakeCount; takeCount++) {
+      for (let repeatIndex = 0; repeatIndex < takeCount; repeatIndex++) {
+        currentCombination.push(currentValue);
       }
 
-      backtrack(index + 1);
+      backtrack(valueIndex + 1);
 
-      for (let j = 0; j < take; j++) {
-        current.pop();
+      for (let repeatIndex = 0; repeatIndex < takeCount; repeatIndex++) {
+        currentCombination.pop();
       }
     }
   }
 
-  if (!Number.isInteger(k) || k < 0 || k > arr.length) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > numbers.length
+  ) {
     return [];
   }
 
-  if (k === 0) return [[]];
+  if (combinationSize === 0) return [[]];
 
   backtrack(0);
 
-  return result;
+  return combinations;
 }
 
-console.log(combinationsWithDuplicates([1, 1, 2, 2, 3], 2));
+console.log(generateCombinationsWithDuplicates([1, 1, 2, 2, 3], 2));
 ```
 
 ### **Explanation**
@@ -1153,7 +1261,7 @@ For example:
 | 2     | 2                     | 0, 1, 2          |
 | 3     | 1                     | 0, 1             |
 
-The algorithm explores these counts while ensuring exactly `k` elements are selected.
+The algorithm explores these counts while ensuring exactly `combinationSize` elements are selected.
 
 **Complexity:**
 
@@ -1164,7 +1272,7 @@ The algorithm explores these counts while ensuring exactly `k` elements are sele
 
 **Important distinction:**
 
-- `new Set(arr)` discards duplicate occurrences.
+- `new Set(numbers)` discards duplicate occurrences.
 - Frequency counting preserves how many times each value can be selected.
 
 ## **9. Find the total number of combinations without generating them**
@@ -1180,8 +1288,8 @@ The mathematical formula is:
 **Input:**
 
 ```javascript
-const n = 5;
-const k = 2;
+const totalElements = 5;
+const selectionCount = 2;
 ```
 
 **Output:**
@@ -1197,26 +1305,36 @@ Instead of calculating factorials separately, use:
 \\[ C(n,k)=\prod\_{i=1}^{k}\frac{n-k+i}{i} \\]
 
 ```javascript
-function countCombinations(n, k) {
+function countCombinations(totalElements, selectionCount) {
   if (
-    !Number.isSafeInteger(n) ||
-    !Number.isSafeInteger(k) ||
-    n < 0 ||
-    k < 0 ||
-    k > n
+    !Number.isSafeInteger(totalElements) ||
+    !Number.isSafeInteger(selectionCount) ||
+    totalElements < 0 ||
+    selectionCount < 0 ||
+    selectionCount > totalElements
   ) {
     return 0n;
   }
 
-  k = Math.min(k, n - k);
+  const effectiveSelectionCount = Math.min(
+    selectionCount,
+    totalElements - selectionCount
+  );
 
-  let result = 1n;
+  let combinationCount = 1n;
 
-  for (let i = 1; i <= k; i++) {
-    result = (result * BigInt(n - k + i)) / BigInt(i);
+  for (
+    let stepIndex = 1;
+    stepIndex <= effectiveSelectionCount;
+    stepIndex++
+  ) {
+    combinationCount =
+      (combinationCount *
+        BigInt(totalElements - effectiveSelectionCount + stepIndex)) /
+      BigInt(stepIndex);
   }
 
-  return result;
+  return combinationCount;
 }
 
 console.log(countCombinations(5, 2));
@@ -1249,8 +1367,8 @@ If the array contains duplicate values and you want unique value combinations, t
 For example:
 
 ```javascript
-arr = [1, 1, 2, 2, 3];
-k = 2;
+numbers = [1, 1, 2, 2, 3];
+combinationSize = 2;
 ```
 
 There are 10 index-based combinations, but only 5 unique value combinations:
@@ -1281,38 +1399,46 @@ We need to:
 ### **Solution: Lazy generator with pruning**
 
 ```javascript
-function* largeCombinations(arr, k) {
-  if (!Number.isInteger(k) || k < 0 || k > arr.length) {
+function* generateLargeArrayCombinations(numbers, combinationSize) {
+  if (
+    !Number.isInteger(combinationSize) ||
+    combinationSize < 0 ||
+    combinationSize > numbers.length
+  ) {
     return;
   }
 
-  const current = [];
+  const currentCombination = [];
 
-  function* backtrack(start) {
-    if (current.length === k) {
-      yield [...current];
+  function* backtrack(startIndex) {
+    if (currentCombination.length === combinationSize) {
+      yield [...currentCombination];
       return;
     }
 
-    const remaining = k - current.length;
+    const remainingNeeded = combinationSize - currentCombination.length;
 
     // Stop if not enough elements remain
-    if (arr.length - start < remaining) {
+    if (numbers.length - startIndex < remainingNeeded) {
       return;
     }
 
-    const lastStart = arr.length - remaining;
+    const lastValidStartIndex = numbers.length - remainingNeeded;
 
-    for (let i = start; i <= lastStart; i++) {
-      current.push(arr[i]);
+    for (
+      let currentIndex = startIndex;
+      currentIndex <= lastValidStartIndex;
+      currentIndex++
+    ) {
+      currentCombination.push(numbers[currentIndex]);
 
-      yield* backtrack(i + 1);
+      yield* backtrack(currentIndex + 1);
 
-      current.pop();
+      currentCombination.pop();
     }
   }
 
-  if (k === 0) {
+  if (combinationSize === 0) {
     yield [];
     return;
   }
@@ -1324,16 +1450,19 @@ function* largeCombinations(arr, k) {
 ### **Usage: Process one combination at a time**
 
 ```javascript
-const arr = Array.from({ length: 100000 }, (_, i) => i + 1);
+const largeNumberList = Array.from(
+  { length: 100000 },
+  (unusedValue, elementIndex) => elementIndex + 1
+);
 
-let count = 0;
+let yieldedCount = 0;
 
-for (const combination of largeCombinations(arr, 2)) {
+for (const combination of generateLargeArrayCombinations(largeNumberList, 2)) {
   console.log(combination);
 
-  count++;
+  yieldedCount++;
 
-  if (count === 5) {
+  if (yieldedCount === 5) {
     break;
   }
 }
@@ -1354,7 +1483,7 @@ The generator uses three important techniques:
 **1. Lazy generation**
 
 ```javascript
-yield [...current];
+yield [...currentCombination];
 ```
 
 Returns one combination at a time instead of storing every combination.
@@ -1362,7 +1491,7 @@ Returns one combination at a time instead of storing every combination.
 **2. Early termination**
 
 ```javascript
-if (count === 5) break;
+if (yieldedCount === 5) break;
 ```
 
 Stops generating more combinations when the consumer has enough results.
@@ -1370,7 +1499,7 @@ Stops generating more combinations when the consumer has enough results.
 **3. Pruning**
 
 ```javascript
-if (arr.length - start < remaining) {
+if (numbers.length - startIndex < remainingNeeded) {
   return;
 }
 ```

@@ -31,46 +31,51 @@
 // Buy 3rd item, it will cost A3 = 1 and next 3 items will be available for free, which are A4, A5, A6. All the items has collected at least once in total cost at 1+1 = 2. Which is minimum possible.
 
 // Java code to implement the approach
-class GFG {
+class MinimumItemCostCalculator {
  // Function to Minimum cost to buy all
  // items at least once
- static int minimumCost(int[] A, int N) {
+ static int calculateMinimumCost(int[] itemCosts, int itemCount) {
 
   // DP array initialized with infinity
-  int[] dp = new int[N + 1];
-  for (int i = 0; i <= N; i++) {
-   dp[i] = Integer.MAX_VALUE;
+  int[] minCostUpToIndex = new int[itemCount + 1];
+  for (int itemIndex = 0; itemIndex <= itemCount; itemIndex++) {
+   minCostUpToIndex[itemIndex] = Integer.MAX_VALUE;
   }
 
   // Base case
-  dp[0] = A[0];
+  minCostUpToIndex[0] = itemCosts[0];
 
-  // Calculating answer for i'th item
-  for (int i = 1; i < N; i++) {
+  // Calculating answer for currentItemIndex'th item
+  for (int currentItemIndex = 1; currentItemIndex < itemCount; currentItemIndex++) {
 
-   // Iterate if buying j'th item at cost
-   // A[j] helps to buy i'th item for free
-   for (int j = i; i <= (2 * (j + 1)) - 1; j--) {
-    dp[i] = Math.min(
-      dp[i],
-      (j - 1 >= 0 ? dp[j - 1] : 0) + A[j]);
+   // Iterate if buying purchasedItemIndex'th item at cost
+   // itemCosts[purchasedItemIndex] helps to buy currentItemIndex'th item for free
+   for (
+    int purchasedItemIndex = currentItemIndex;
+    currentItemIndex <= (2 * (purchasedItemIndex + 1)) - 1;
+    purchasedItemIndex--
+   ) {
+    minCostUpToIndex[currentItemIndex] = Math.min(
+      minCostUpToIndex[currentItemIndex],
+      (purchasedItemIndex - 1 >= 0 ? minCostUpToIndex[purchasedItemIndex - 1] : 0) +
+        itemCosts[purchasedItemIndex]);
    }
   }
 
   // Returning answer minimum cost
   // to buy all items at least once
-  return dp[N - 1];
+  return minCostUpToIndex[itemCount - 1];
  }
 
  // Driver Code
  public static void main(String[] args) {
 
   // Input
-  int N1 = 6;
-  int[] A1 = { 1, 10, 1, 10, 10, 10 };
+  int totalItems = 6;
+  int[] sampleItemCosts = { 1, 10, 1, 10, 10, 10 };
 
   // Function Call
-  System.out.println(minimumCost(A1, N1));
+  System.out.println(calculateMinimumCost(sampleItemCosts, totalItems));
  }
 }
 ```

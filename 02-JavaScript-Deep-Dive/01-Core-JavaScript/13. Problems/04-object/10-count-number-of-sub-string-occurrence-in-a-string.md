@@ -16,59 +16,59 @@ Output:
 
 
 //For case sensitive
-var str = "Checking in regular expressions.";
-var count = (str.match(/in/g) || []).length;  // /g checks whole string till end
-console.log(count);
+var caseSensitiveText = "Checking in regular expressions.";
+var caseSensitiveMatchCount = (caseSensitiveText.match(/in/g) || []).length;  // /g checks whole string till end
+console.log(caseSensitiveMatchCount);
 
 //For case - insensitive 
-var str = "Checking IN regular expressions In case - iNsensitive.";
-var count = (str.match(/in/gi) || []).length; // /gi check whole string and ignores case sensitivity
-console.log(count);
+var caseInsensitiveText = "Checking IN regular expressions In case - iNsensitive.";
+var caseInsensitiveMatchCount = (caseInsensitiveText.match(/in/gi) || []).length; // /gi check whole string and ignores case sensitivity
+console.log(caseInsensitiveMatchCount);
 
 
 
 
-function countSubStrings(string, subString) {
+function countSubStrings(sourceText, targetSubstring) {
     //if string and sub-string is undefined then append it with blank strings as we are going to use string method.
-    string += "";  
-    subString += "";
+    sourceText += "";  
+    targetSubstring += "";
 
-    if (subString.length <= 0) return (string.length + 1);
+    if (targetSubstring.length <= 0) return (sourceText.length + 1);
 
-    var count = 0, pos = 0, step = subString.length;
+    var occurrenceCount = 0, searchIndex = 0, advanceStep = targetSubstring.length;
 
     while (true){
-        pos = string.indexOf(subString, pos);
-        if (pos >= 0) {
-            ++count;
-            pos += step;
+        searchIndex = sourceText.indexOf(targetSubstring, searchIndex);
+        if (searchIndex >= 0) {
+            ++occurrenceCount;
+            searchIndex += advanceStep;
         } else{ 
            break;
         }
     }
-    return count;
+    return occurrenceCount;
 }
 
 
 
-function countSubStrings(string, subString) {
+function countSubStrings(sourceText, targetSubstring) {
     //if string and sub-string is undefined then append it with blank strings as we are going to use string method.
-    string += "";  
-    subString += "";
+    sourceText += "";  
+    targetSubstring += "";
 
-    if (subString.length <= 0) return (string.length + 1);
+    if (targetSubstring.length <= 0) return (sourceText.length + 1);
 
-    var count = 0, pos = 0, step = 1;
+    var occurrenceCount = 0, searchIndex = 0, advanceStep = 1;
 
     while (true){
-        pos = string.indexOf(subString, pos);
-        if (pos >= 0) {
-            ++count;
-            pos += step;
+        searchIndex = sourceText.indexOf(targetSubstring, searchIndex);
+        if (searchIndex >= 0) {
+            ++occurrenceCount;
+            searchIndex += advanceStep;
         } else{ 
            break;
         }
     }
-    return count;
+    return occurrenceCount;
 }
 ```

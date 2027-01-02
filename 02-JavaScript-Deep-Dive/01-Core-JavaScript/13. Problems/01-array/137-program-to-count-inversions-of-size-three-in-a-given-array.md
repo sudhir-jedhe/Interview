@@ -15,25 +15,25 @@ The two inversions are {9, 6, 4} and {9, 6, 5}
 // A simple Javascript implementation to count inversion of size 3
 
 // returns count of inversion of size 3
-function getInvCount(arr, n) {
-  let invcount = 0; // initialize result
+function countThreeElementInversions(numbers, arrayLength) {
+  let inversionCount = 0; // initialize result
 
-  for (let i = 0; i < n - 2; i++) {
-    for (let j = i + 1; j < n - 1; j++) {
-      if (arr[i] > arr[j]) {
-        for (let k = j + 1; k < n; k++) {
-          if (arr[j] > arr[k]) invcount++;
+  for (let firstIndex = 0; firstIndex < arrayLength - 2; firstIndex++) {
+    for (let secondIndex = firstIndex + 1; secondIndex < arrayLength - 1; secondIndex++) {
+      if (numbers[firstIndex] > numbers[secondIndex]) {
+        for (let thirdIndex = secondIndex + 1; thirdIndex < arrayLength; thirdIndex++) {
+          if (numbers[secondIndex] > numbers[thirdIndex]) inversionCount++;
         }
       }
     }
   }
-  return invcount;
+  return inversionCount;
 }
 
 // driver program to test above function
-let arr = [8, 4, 2, 1];
-let n = arr.length;
-document.write("Inversion count : " + getInvCount(arr, n));
+let sampleNumbers = [8, 4, 2, 1];
+let sampleLength = sampleNumbers.length;
+document.write("Inversion count : " + countThreeElementInversions(sampleNumbers, sampleLength));
 
 // This code is contributed by rag2127
 
@@ -42,29 +42,33 @@ document.write("Inversion count : " + getInvCount(arr, n));
 // A O(n^2) Javascript program to count inversions of size 3
 
 // returns count of inversion of size 3
-function getInvCount(arr, n) {
-  let invcount = 0; // initialize result
+function countThreeElementInversions(numbers, arrayLength) {
+  let inversionCount = 0; // initialize result
 
-  for (let i = 0; i < n - 1; i++) {
-    // count all smaller elements on right of arr[i]
-    let small = 0;
-    for (let j = i + 1; j < n; j++) if (arr[i] > arr[j]) small++;
+  for (let middleIndex = 0; middleIndex < arrayLength - 1; middleIndex++) {
+    // count all smaller elements on right of numbers[middleIndex]
+    let smallerRightCount = 0;
+    for (let rightIndex = middleIndex + 1; rightIndex < arrayLength; rightIndex++) {
+      if (numbers[middleIndex] > numbers[rightIndex]) smallerRightCount++;
+    }
 
-    // count all greater elements on left of arr[i]
-    let great = 0;
-    for (let j = i - 1; j >= 0; j--) if (arr[i] < arr[j]) great++;
+    // count all greater elements on left of numbers[middleIndex]
+    let greaterLeftCount = 0;
+    for (let leftIndex = middleIndex - 1; leftIndex >= 0; leftIndex--) {
+      if (numbers[middleIndex] < numbers[leftIndex]) greaterLeftCount++;
+    }
 
     // update inversion count by adding all inversions
-    // that have arr[i] as middle of three elements
-    invcount += great * small;
+    // that have numbers[middleIndex] as middle of three elements
+    inversionCount += greaterLeftCount * smallerRightCount;
   }
-  return invcount;
+  return inversionCount;
 }
 
 // driver program to test above function
-let arr = [8, 4, 2, 1];
-let n = arr.length;
-document.write("Inversion count : " + getInvCount(arr, n));
+let sampleNumbers = [8, 4, 2, 1];
+let sampleLength = sampleNumbers.length;
+document.write("Inversion count : " + countThreeElementInversions(sampleNumbers, sampleLength));
 
 // This code is contributed by avanitrachhadiya2155
 ```

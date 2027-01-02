@@ -8,16 +8,16 @@ Sure! Here’s the complete code for your problem, including edge case tests and
 
 ```javascript
 export function incrementInteger(digits) {
-  const n = digits.length;
+  const digitCount = digits.length;
   let carry = 1;
 
-  for (let i = n - 1; i >= 0; i--) {
+  for (let digitIndex = digitCount - 1; digitIndex >= 0; digitIndex--) {
     if (carry === 0) {
       break; // No need to continue if there's no carry left
     }
-    const sum = digits[i] + carry;
-    digits[i] = sum % 10; // Update the current digit
-    carry = Math.floor(sum / 10); // Update the carry
+    const digitSum = digits[digitIndex] + carry;
+    digits[digitIndex] = digitSum % 10; // Update the current digit
+    carry = Math.floor(digitSum / 10); // Update the carry
   }
 
   if (carry > 0) {
@@ -44,9 +44,9 @@ const testCases = [
 ];
 
 testCases.forEach(({ input, expected }) => {
-  const result = incrementInteger(input);
+  const incrementedDigits = incrementInteger(input);
   console.log(
-    `Input: [${input}], Expected: [${expected}], Result: [${result}]`,
+    `Input: [${input}], Expected: [${expected}], Result: [${incrementedDigits}]`,
   );
 });
 ```

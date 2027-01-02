@@ -91,40 +91,40 @@ function isPatternMatch(pattern, word) {
  
  // Iterate through each character 
  // in the pattern and word 
- for (let i = 0; i < pattern.length; i++) { 
-  const charInPattern = pattern[i]; 
-  const charInWord = word[i]; 
+ for (let charIndex = 0; charIndex < pattern.length; charIndex++) { 
+  const patternCharacter = pattern[charIndex]; 
+  const wordCharacter = word[charIndex]; 
   
   // Check if the character in the pattern 
   // is already mapped to a character in the word 
-  if (patternToWordMap.has(charInPattern) 
-   && patternToWordMap.get(charInPattern) 
-   !== charInWord) { 
+  if (patternToWordMap.has(patternCharacter) 
+   && patternToWordMap.get(patternCharacter) 
+   !== wordCharacter) { 
    return false; // Pattern doesn't match the word 
   } 
   
   // Check if the character in the word is 
   // already mapped to a character in the pattern 
-  if (wordToPatternMap.has(charInWord) 
-   && wordToPatternMap.get(charInWord) 
-   !== charInPattern) { 
+  if (wordToPatternMap.has(wordCharacter) 
+   && wordToPatternMap.get(wordCharacter) 
+   !== patternCharacter) { 
    return false; // Pattern doesn't match the word 
   } 
   
   // Create mappings for the 
   // character in the pattern and word 
   patternToWordMap 
-   .set(charInPattern, charInWord); 
+   .set(patternCharacter, wordCharacter); 
   wordToPatternMap 
-   .set(charInWord, charInPattern); 
+   .set(wordCharacter, patternCharacter); 
  } 
  return true; // Pattern matches the word 
 } 
 
 // Function to find and print words 
 // in the dictionary that match the given pattern 
-function findMatchingWords(dictionary, pattern) { 
- let result = ""; 
+function findMatchingWordsFromDictionary(dictionary, pattern) { 
+ let matchingWordsOutput = ""; 
  
  // Iterate through each word in the dictionary 
  for (let word of dictionary) { 
@@ -132,16 +132,16 @@ function findMatchingWords(dictionary, pattern) {
   // Check if the word matches the pattern 
   if (isPatternMatch(pattern, word)) { 
   
-  // Add matching words to the result 
-   result += word + " "; 
+  // Add matching words to the output 
+   matchingWordsOutput += word + " "; 
   } 
  } 
- if (result === "") { 
+ if (matchingWordsOutput === "") { 
   console.log("No matches found."); 
  } else { 
  
  // Print the matching words 
-  console.log(result); 
+  console.log(matchingWordsOutput); 
  } 
 } 
 
@@ -152,5 +152,5 @@ wordDictionary.add("bbb");
 wordDictionary.add("ccc"); 
 wordDictionary.add("xyr"); 
 let inputPattern = "nnn"; 
-findMatchingWords(wordDictionary, inputPattern)
+findMatchingWordsFromDictionary(wordDictionary, inputPattern)
 ```

@@ -15,33 +15,33 @@ Explanation : If string is empty, we return ‘a’. If string contains all char
 Otherwise we find first character from end which is not z and increment it.
 */
 
-function nextWord(s) { 
+function findLexicographicallyNextWord(characterList) { 
   
     // If string is empty. 
-    if (s == "") 
+    if (characterList == "") 
         return "a"; 
   
     // Find first character from right 
     // which is not z. 
   
-    let i = s.length - 1; 
-    while (s[i] == 'z' && i >= 0) 
-        i--; 
+    let charIndex = characterList.length - 1; 
+    while (characterList[charIndex] == 'z' && charIndex >= 0) 
+        charIndex--; 
   
     // If all characters are 'z', append 
     // an 'a' at the end. 
-    if (i == -1) 
-        s = s + 'a'; 
+    if (charIndex == -1) 
+        characterList = characterList + 'a'; 
   
     // If there are some non-z characters 
     else
-        s[i] = String.fromCharCode(s[i] 
+        characterList[charIndex] = String.fromCharCode(characterList[charIndex] 
             .charCodeAt(0) + 1); 
   
-    return s.join(''); 
+    return characterList.join(''); 
 } 
   
 // Driver code 
-let str = "abcd".split(''); 
-console.log(nextWord(str));
+let inputCharacters = "abcd".split(''); 
+console.log(findLexicographicallyNextWord(inputCharacters));
 ```

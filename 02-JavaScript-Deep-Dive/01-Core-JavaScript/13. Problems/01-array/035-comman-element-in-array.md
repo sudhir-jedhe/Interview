@@ -9,9 +9,9 @@ Given two arrays, find all elements that are present in both arrays.
 ## **2. Input**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 77, 876, 453];
+const firstArray = [1, 2, 3, 4, 5, 77, 876, 453];
 
-const arr2 = [1, 2, 45, 4, 231, 453];
+const secondArray = [1, 2, 45, 4, 231, 453];
 ```
 
 ## **3. Output**
@@ -25,16 +25,16 @@ const arr2 = [1, 2, 45, 4, 231, 453];
 ### **Approach 1: forEach() + includes()**
 
 ```javascript
-function commonElements(arr1, arr2) {
-  const result = [];
+function findCommonElements(firstArray, secondArray) {
+  const commonItems = [];
 
-  arr1.forEach((val) => {
-    if (arr2.includes(val)) {
-      result.push(val);
+  firstArray.forEach((currentElement) => {
+    if (secondArray.includes(currentElement)) {
+      commonItems.push(currentElement);
     }
   });
 
-  return result;
+  return commonItems;
 }
 ```
 
@@ -45,8 +45,10 @@ function commonElements(arr1, arr2) {
 ### **Approach 2: filter() + includes()**
 
 ```javascript
-function commonElements(arr1, arr2) {
-  return arr1.filter((val) => arr2.includes(val));
+function findCommonElements(firstArray, secondArray) {
+  return firstArray.filter((currentElement) =>
+    secondArray.includes(currentElement),
+  );
 }
 ```
 
@@ -59,10 +61,10 @@ This is shorter and more readable.
 
 Here, `n` and `m` are the lengths of the two arrays.
 
-One important difference: both approaches preserve duplicates from `arr1`.
+One important difference: both approaches preserve duplicates from `firstArray`.
 
 ```javascript
-commonElements([1, 1, 2, 3], [1, 2]);
+findCommonElements([1, 1, 2, 3], [1, 2]);
 // [1, 1, 2]
 ```
 
@@ -71,14 +73,19 @@ commonElements([1, 1, 2, 3], [1, 2]);
 For larger arrays, use a Set to improve lookup performance.
 
 ```javascript
-function commonElements(arr1, arr2) {
-  const set = new Set(arr2);
+function findCommonElements(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
 
-  return arr1.filter((val) => set.has(val));
+  return firstArray.filter((currentElement) =>
+    secondArraySet.has(currentElement),
+  );
 }
 
 console.log(
-  commonElements([1, 2, 3, 4, 5, 77, 876, 453], [1, 2, 45, 4, 231, 453]),
+  findCommonElements(
+    [1, 2, 3, 4, 5, 77, 876, 453],
+    [1, 2, 45, 4, 231, 453],
+  ),
 );
 
 // [1, 2, 4, 453]
@@ -96,13 +103,19 @@ Set uses SameValueZero equality, so it can also match `NaN`.
 If duplicates should appear only once in the result:
 
 ```javascript
-function commonElements(arr1, arr2) {
-  const set = new Set(arr2);
+function findUniqueCommonElements(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
 
-  return [...new Set(arr1.filter((val) => set.has(val)))];
+  return [
+    ...new Set(
+      firstArray.filter((currentElement) =>
+        secondArraySet.has(currentElement),
+      ),
+    ),
+  ];
 }
 
-console.log(commonElements([1, 1, 2, 3, 3], [1, 2, 2, 3]));
+console.log(findUniqueCommonElements([1, 1, 2, 3, 3], [1, 2, 2, 3]));
 
 // [1, 2, 3]
 ```
@@ -112,28 +125,33 @@ console.log(commonElements([1, 1, 2, 3, 3], [1, 2, 2, 3]));
 If you want to consider how many times each element occurs in both arrays, use a frequency Map.
 
 ```javascript
-function commonElementsWithFrequency(arr1, arr2) {
-  const frequency = new Map();
+function findCommonElementsWithFrequency(firstArray, secondArray) {
+  const elementFrequencyMap = new Map();
 
-  for (const num of arr1) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of firstArray) {
+    elementFrequencyMap.set(
+      currentNumber,
+      (elementFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
-  const result = [];
+  const commonItems = [];
 
-  for (const num of arr2) {
-    const count = frequency.get(num) || 0;
+  for (const currentNumber of secondArray) {
+    const remainingCount = elementFrequencyMap.get(currentNumber) || 0;
 
-    if (count > 0) {
-      result.push(num);
-      frequency.set(num, count - 1);
+    if (remainingCount > 0) {
+      commonItems.push(currentNumber);
+      elementFrequencyMap.set(currentNumber, remainingCount - 1);
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonElementsWithFrequency([1, 1, 2, 3], [1, 1, 1, 2, 4]));
+console.log(
+  findCommonElementsWithFrequency([1, 1, 2, 3], [1, 1, 1, 2, 4]),
+);
 
 // [1, 1, 2]
 ```
@@ -158,7 +176,7 @@ Here are 10 important variations:
 **Senior interview tip:** Understand the difference between set intersection and multiset intersection:
 
 - Set intersection: each common value appears once.
-- Multiset intersection: each common value appears `min(countInA, countInB)` times.
+- Multiset intersection: each common value appears `min(countInFirstArray, countInSecondArray)` times.
 
 `Set` is generally the best choice for unique common elements, while `Map` is useful when duplicate frequencies matter.
 
@@ -167,8 +185,8 @@ Here are 10 important variations:
 We will use these two arrays for the first examples:
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 2, 453];
-const arr2 = [1, 2, 45, 4, 231, 453, 2];
+const firstArray = [1, 2, 3, 4, 5, 2, 453];
+const secondArray = [1, 2, 45, 4, 231, 453, 2];
 ```
 
 Expected common elements:
@@ -184,26 +202,26 @@ Expected common elements:
 Use nested loops to compare every element.
 
 ```javascript
-function commonElements(arr1, arr2) {
-  const result = [];
+function findCommonElements(firstArray, secondArray) {
+  const commonItems = [];
 
-  for (const a of arr1) {
-    for (const b of arr2) {
-      if (a === b) {
-        result.push(a);
+  for (const firstItem of firstArray) {
+    for (const secondItem of secondArray) {
+      if (firstItem === secondItem) {
+        commonItems.push(firstItem);
         break;
       }
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonElements(arr1, arr2));
+console.log(findCommonElements(firstArray, secondArray));
 // [1, 2, 4, 2, 453]
 ```
 
-The `break` prevents adding the same `arr1` occurrence more than once, even if the value appears multiple times in `arr2`.
+The `break` prevents adding the same `firstArray` occurrence more than once, even if the value appears multiple times in `secondArray`.
 
 **Complexity:**
 
@@ -215,24 +233,24 @@ The `break` prevents adding the same `arr1` occurrence more than once, even if t
 Use an object as a lookup table.
 
 ```javascript
-function commonElements(arr1, arr2) {
-  const lookup = Object.create(null);
-  const result = [];
+function findCommonElements(firstArray, secondArray) {
+  const secondArrayLookup = Object.create(null);
+  const commonItems = [];
 
-  for (const num of arr2) {
-    lookup[num] = true;
+  for (const currentNumber of secondArray) {
+    secondArrayLookup[currentNumber] = true;
   }
 
-  for (const num of arr1) {
-    if (lookup[num]) {
-      result.push(num);
+  for (const currentNumber of firstArray) {
+    if (secondArrayLookup[currentNumber]) {
+      commonItems.push(currentNumber);
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonElements(arr1, arr2));
+console.log(findCommonElements(firstArray, secondArray));
 // [1, 2, 4, 2, 453]
 ```
 
@@ -250,22 +268,27 @@ console.log(commonElements(arr1, arr2));
 Use a Set to track which common values have already been added.
 
 ```javascript
-function uniqueCommonElements(arr1, arr2) {
-  const lookup = new Set(arr2);
-  const added = new Set();
-  const result = [];
+function findUniqueCommonElements(firstArray, secondArray) {
+  const secondArraySet = new Set(secondArray);
+  const seenCommonItems = new Set();
+  const uniqueCommonItems = [];
 
-  for (const num of arr1) {
-    if (lookup.has(num) && !added.has(num)) {
-      result.push(num);
-      added.add(num);
+  for (const currentNumber of firstArray) {
+    if (
+      secondArraySet.has(currentNumber) &&
+      !seenCommonItems.has(currentNumber)
+    ) {
+      uniqueCommonItems.push(currentNumber);
+      seenCommonItems.add(currentNumber);
     }
   }
 
-  return result;
+  return uniqueCommonItems;
 }
 
-console.log(uniqueCommonElements([1, 2, 2, 3, 4, 4], [2, 3, 3, 4, 5]));
+console.log(
+  findUniqueCommonElements([1, 2, 2, 3, 4, 4], [2, 3, 3, 4, 5]),
+);
 
 // [2, 3, 4]
 ```
@@ -280,24 +303,30 @@ console.log(uniqueCommonElements([1, 2, 2, 3, 4, 4], [2, 3, 3, 4, 5]));
 Use two Sets to check membership in the other arrays.
 
 ```javascript
-function commonInThreeArrays(arr1, arr2, arr3) {
-  const set2 = new Set(arr2);
-  const set3 = new Set(arr3);
+function findCommonInThreeArrays(firstArray, secondArray, thirdArray) {
+  const secondArraySet = new Set(secondArray);
+  const thirdArraySet = new Set(thirdArray);
 
-  const result = [];
-  const added = new Set();
+  const commonItems = [];
+  const seenCommonItems = new Set();
 
-  for (const num of arr1) {
-    if (set2.has(num) && set3.has(num) && !added.has(num)) {
-      result.push(num);
-      added.add(num);
+  for (const currentNumber of firstArray) {
+    if (
+      secondArraySet.has(currentNumber) &&
+      thirdArraySet.has(currentNumber) &&
+      !seenCommonItems.has(currentNumber)
+    ) {
+      commonItems.push(currentNumber);
+      seenCommonItems.add(currentNumber);
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonInThreeArrays([1, 2, 3, 4, 5], [2, 3, 4, 6], [2, 4, 7, 8]));
+console.log(
+  findCommonInThreeArrays([1, 2, 3, 4, 5], [2, 3, 4, 6], [2, 4, 7, 8]),
+);
 
 // [2, 4]
 ```
@@ -320,24 +349,26 @@ Use the first array as the starting point, then keep only values found in every 
 This version returns unique common elements.
 
 ```javascript
-function commonInMultipleArrays(arrays) {
-  if (arrays.length === 0) return [];
+function findCommonInMultipleArrays(inputArrays) {
+  if (inputArrays.length === 0) return [];
 
-  let result = [...new Set(arrays[0])];
+  let commonItems = [...new Set(inputArrays[0])];
 
-  for (let i = 1; i < arrays.length; i++) {
-    const currentSet = new Set(arrays[i]);
+  for (let arrayIndex = 1; arrayIndex < inputArrays.length; arrayIndex++) {
+    const currentArraySet = new Set(inputArrays[arrayIndex]);
 
-    result = result.filter((num) => currentSet.has(num));
+    commonItems = commonItems.filter((currentElement) =>
+      currentArraySet.has(currentElement),
+    );
 
-    if (result.length === 0) break;
+    if (commonItems.length === 0) break;
   }
 
-  return result;
+  return commonItems;
 }
 
 console.log(
-  commonInMultipleArrays([
+  findCommonInMultipleArrays([
     [1, 2, 3, 4, 5],
     [2, 3, 4, 6],
     [2, 4, 7, 8],
@@ -367,38 +398,45 @@ Array 4: [2, 4, 9]
 Build a Set from the first array, then iterate over the second array.
 
 ```javascript
-function commonPreservingSecondOrder(arr1, arr2) {
-  const set1 = new Set(arr1);
+function findCommonPreservingSecondOrder(firstArray, secondArray) {
+  const firstArraySet = new Set(firstArray);
 
-  return arr2.filter((num) => set1.has(num));
+  return secondArray.filter((currentElement) =>
+    firstArraySet.has(currentElement),
+  );
 }
 
-console.log(commonPreservingSecondOrder([1, 2, 3, 4, 5], [4, 2, 45, 1, 2]));
+console.log(
+  findCommonPreservingSecondOrder([1, 2, 3, 4, 5], [4, 2, 45, 1, 2]),
+);
 
 // [4, 2, 1, 2]
 ```
 
-Notice that the result follows the order of `arr2`, not `arr1`.
+Notice that the result follows the order of `secondArray`, not `firstArray`.
 
 **If unique values are required:**
 
 ```javascript
-function uniqueCommonPreservingSecondOrder(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const added = new Set();
+function findUniqueCommonPreservingSecondOrder(firstArray, secondArray) {
+  const firstArraySet = new Set(firstArray);
+  const seenCommonItems = new Set();
 
-  return arr2.filter((num) => {
-    if (!set1.has(num) || added.has(num)) {
+  return secondArray.filter((currentElement) => {
+    if (
+      !firstArraySet.has(currentElement) ||
+      seenCommonItems.has(currentElement)
+    ) {
       return false;
     }
 
-    added.add(num);
+    seenCommonItems.add(currentElement);
     return true;
   });
 }
 
 console.log(
-  uniqueCommonPreservingSecondOrder([1, 2, 3, 4, 5], [4, 2, 45, 1, 2]),
+  findUniqueCommonPreservingSecondOrder([1, 2, 3, 4, 5], [4, 2, 45, 1, 2]),
 );
 
 // [4, 2, 1]
@@ -416,35 +454,40 @@ Because both arrays are sorted, we don't need nested loops or a Set.
 **Input:**
 
 ```javascript
-const a = [1, 2, 2, 3, 4, 6];
-const b = [2, 2, 4, 5, 6];
+const firstSortedArray = [1, 2, 2, 3, 4, 6];
+const secondSortedArray = [2, 2, 4, 5, 6];
 ```
 
 **Implementation:**
 
 ```javascript
-function commonSortedArrays(a, b) {
-  let i = 0;
-  let j = 0;
+function findCommonInSortedArrays(firstSortedArray, secondSortedArray) {
+  let firstIndex = 0;
+  let secondIndex = 0;
 
-  const result = [];
+  const commonItems = [];
 
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      result.push(a[i]);
-      i++;
-      j++;
-    } else if (a[i] < b[j]) {
-      i++;
+  while (
+    firstIndex < firstSortedArray.length &&
+    secondIndex < secondSortedArray.length
+  ) {
+    if (firstSortedArray[firstIndex] === secondSortedArray[secondIndex]) {
+      commonItems.push(firstSortedArray[firstIndex]);
+      firstIndex++;
+      secondIndex++;
+    } else if (firstSortedArray[firstIndex] < secondSortedArray[secondIndex]) {
+      firstIndex++;
     } else {
-      j++;
+      secondIndex++;
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonSortedArrays([1, 2, 2, 3, 4, 6], [2, 2, 4, 5, 6]));
+console.log(
+  findCommonInSortedArrays([1, 2, 2, 3, 4, 6], [2, 2, 4, 5, 6]),
+);
 
 // [2, 2, 4, 6]
 ```
@@ -453,17 +496,17 @@ console.log(commonSortedArrays([1, 2, 2, 3, 4, 6], [2, 2, 4, 5, 6]));
 
 **Two-pointer walkthrough**
 
-A = [1, 2, 2, 3, 4, 6] · B = [2, 2, 4, 5, 6]
+firstSortedArray = [1, 2, 2, 3, 4, 6] · secondSortedArray = [2, 2, 4, 5, 6]
 
-| **A[i]** | **B[j]** | **Action**   |
-| -------- | -------- | ------------ |
-| 1        | 2        | Move i       |
-| 2        | 2        | Match: add 2 |
-| 2        | 2        | Match: add 2 |
-| 3        | 4        | Move i       |
-| 4        | 4        | Match: add 4 |
-| 6        | 5        | Move j       |
-| 6        | 6        | Match: add 6 |
+| **firstSortedArray[firstIndex]** | **secondSortedArray[secondIndex]** | **Action**       |
+| -------------------------------- | ---------------------------------- | ---------------- |
+| 1                                | 2                                  | Move firstIndex  |
+| 2                                | 2                                  | Match: add 2     |
+| 2                                | 2                                  | Match: add 2     |
+| 3                                | 4                                  | Move firstIndex  |
+| 4                                | 4                                  | Match: add 4     |
+| 6                                | 5                                  | Move secondIndex |
+| 6                                | 6                                  | Match: add 6     |
 
 **Result: [2, 2, 4, 6]**
 
@@ -483,25 +526,27 @@ For unique common elements, skip repeated matches before adding them.
 Use a Set for efficient membership checking.
 
 ```javascript
-function commonUnsortedArrays(arr1, arr2) {
-  const set1 = new Set(arr1);
-  const result = [];
+function findCommonInUnsortedArrays(firstArray, secondArray) {
+  const firstArraySet = new Set(firstArray);
+  const commonItems = [];
 
-  for (const num of new Set(arr2)) {
-    if (set1.has(num)) {
-      result.push(num);
+  for (const currentNumber of new Set(secondArray)) {
+    if (firstArraySet.has(currentNumber)) {
+      commonItems.push(currentNumber);
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonUnsortedArrays([1, 2, 2, 3, 4], [2, 2, 3, 5, 4]));
+console.log(
+  findCommonInUnsortedArrays([1, 2, 2, 3, 4], [2, 2, 3, 5, 4]),
+);
 
 // [2, 3, 4]
 ```
 
-This version returns unique common elements in the order of their first occurrence in `arr2`.
+This version returns unique common elements in the order of their first occurrence in `secondArray`.
 
 **Complexity:**
 
@@ -523,25 +568,29 @@ For example:
 So compare their `id` properties.
 
 ```javascript
-function commonObjects(arr1, arr2) {
-  const ids = new Set(arr1.map((obj) => obj.id));
+function findCommonObjectsById(firstObjects, secondObjects) {
+  const firstObjectIds = new Set(
+    firstObjects.map((currentItem) => currentItem.id),
+  );
 
-  return arr2.filter((obj) => ids.has(obj.id));
+  return secondObjects.filter((currentItem) =>
+    firstObjectIds.has(currentItem.id),
+  );
 }
 
-const users1 = [
+const primaryUsers = [
   { id: 1, name: "Amit" },
   { id: 2, name: "Rahul" },
   { id: 3, name: "Priya" },
 ];
 
-const users2 = [
+const secondaryUsers = [
   { id: 2, name: "Rahul Updated" },
   { id: 3, name: "Priya" },
   { id: 4, name: "John" },
 ];
 
-console.log(commonObjects(users1, users2));
+console.log(findCommonObjectsById(primaryUsers, secondaryUsers));
 ```
 
 **Output:**
@@ -553,7 +602,7 @@ console.log(commonObjects(users1, users2));
 ];
 ```
 
-Notice that the returned objects come from `arr2`.
+Notice that the returned objects come from `secondObjects`.
 
 **Complexity:**
 
@@ -563,12 +612,17 @@ Notice that the returned objects come from `arr2`.
 **Important edge case:** This assumes every object has a valid `id`. If missing IDs should not match each other, explicitly validate them:
 
 ```javascript
-function commonObjects(arr1, arr2) {
-  const ids = new Set(
-    arr1.filter((obj) => obj.id != null).map((obj) => obj.id),
+function findCommonObjectsById(firstObjects, secondObjects) {
+  const firstObjectIds = new Set(
+    firstObjects
+      .filter((currentItem) => currentItem.id != null)
+      .map((currentItem) => currentItem.id),
   );
 
-  return arr2.filter((obj) => obj.id != null && ids.has(obj.id));
+  return secondObjects.filter(
+    (currentItem) =>
+      currentItem.id != null && firstObjectIds.has(currentItem.id),
+  );
 }
 ```
 
@@ -581,8 +635,8 @@ For every value, the result contains the minimum frequency from both arrays.
 **Input:**
 
 ```javascript
-const a = [1, 1, 1, 2, 2, 3, 4];
-const b = [1, 1, 2, 2, 2, 3, 5];
+const firstArray = [1, 1, 1, 2, 2, 3, 4];
+const secondArray = [1, 1, 2, 2, 2, 3, 5];
 ```
 
 **Output:**
@@ -594,49 +648,54 @@ const b = [1, 1, 2, 2, 2, 3, 5];
 ### **Implementation using Map**
 
 ```javascript
-function commonWithFrequency(arr1, arr2) {
-  const frequency = new Map();
-  const result = [];
+function findCommonWithFrequency(firstArray, secondArray) {
+  const elementFrequencyMap = new Map();
+  const commonItems = [];
 
   // Count elements in the first array
-  for (const num of arr1) {
-    frequency.set(num, (frequency.get(num) || 0) + 1);
+  for (const currentNumber of firstArray) {
+    elementFrequencyMap.set(
+      currentNumber,
+      (elementFrequencyMap.get(currentNumber) || 0) + 1,
+    );
   }
 
   // Match elements from the second array
-  for (const num of arr2) {
-    const count = frequency.get(num) || 0;
+  for (const currentNumber of secondArray) {
+    const remainingCount = elementFrequencyMap.get(currentNumber) || 0;
 
-    if (count > 0) {
-      result.push(num);
-      frequency.set(num, count - 1);
+    if (remainingCount > 0) {
+      commonItems.push(currentNumber);
+      elementFrequencyMap.set(currentNumber, remainingCount - 1);
     }
   }
 
-  return result;
+  return commonItems;
 }
 
-console.log(commonWithFrequency([1, 1, 1, 2, 2, 3, 4], [1, 1, 2, 2, 2, 3, 5]));
+console.log(
+  findCommonWithFrequency([1, 1, 1, 2, 2, 3, 4], [1, 1, 2, 2, 2, 3, 5]),
+);
 
 // [1, 1, 2, 2, 3]
 ```
 
 ### **Explanation**
 
-| Element | Frequency in A | Frequency in B | Result frequency |
-| ------- | -------------- | -------------- | ---------------- |
-| 1       | 3              | 2              | 2                |
-| 2       | 2              | 3              | 2                |
-| 3       | 1              | 1              | 1                |
-| 4       | 1              | 0              | 0                |
-| 5       | 0              | 1              | 0                |
+| Element | Frequency in firstArray | Frequency in secondArray | Result frequency |
+| ------- | ----------------------- | ------------------------ | ---------------- |
+| 1       | 3                       | 2                        | 2                |
+| 2       | 2                       | 3                        | 2                |
+| 3       | 1                       | 1                        | 1                |
+| 4       | 1                       | 0                        | 0                |
+| 5       | 0                       | 1                        | 0                |
 
 The result frequency is the minimum of the two frequencies.
 
 **Complexity:**
 
 - Time: O(n + m) average.
-- Auxiliary space: O(k), where k is the number of distinct values in `arr1`, excluding the result.
+- Auxiliary space: O(k), where k is the number of distinct values in `firstArray`, excluding the result.
 
 ## **Quick comparison for interviews**
 

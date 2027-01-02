@@ -1,20 +1,20 @@
 # range-of-numbers-and-characters
 
 ```js
-const startNum = 1;
-const endNum = 8;
+const startNumber = 1;
+const endNumber = 8;
 const numbers = Array.from(
-  { length: endNum - startNum + 1 },
-  (_, index) => startNum + index
+  { length: endNumber - startNumber + 1 },
+  (unusedValue, index) => startNumber + index
 );
 
 const startChar = "A";
 const endChar = "G";
-const CharCode1 = startChar.charCodeAt(0);
-const CharCode2 = endChar.charCodeAt(0);
+const startCharCode = startChar.charCodeAt(0);
+const endCharCode = endChar.charCodeAt(0);
 const characters = Array.from(
-  { length: CharCode2 - CharCode1 + 1 },
-  (_, index) => String.fromCharCode(CharCode1 + index)
+  { length: endCharCode - startCharCode + 1 },
+  (unusedValue, index) => String.fromCharCode(startCharCode + index)
 );
 
 console.log(numbers);
@@ -31,30 +31,30 @@ console.log(characters);
 
 /*************************** */
 
-function generateNumber(num1, num2) {
-  const result = [];
+function generateNumberRange(rangeStart, rangeEnd) {
+  const numberRange = [];
 
-  for (let i in [...Array(num2 - num1 + 1)]) {
-    result.push(Number(i) + num1);
+  for (let offset in [...Array(rangeEnd - rangeStart + 1)]) {
+    numberRange.push(Number(offset) + rangeStart);
   }
 
-  return result;
+  return numberRange;
 }
 
-const result = generateNumber(1, 8);
-console.log(result);
+const generatedNumbers = generateNumberRange(1, 8);
+console.log(generatedNumbers);
 /******************************** */
-const startChar = "A";
-const endChar = "G";
-const result = [];
+const firstChar = "A";
+const lastChar = "G";
+const characterRange = [];
 
 for (
-  let charCode = startChar.charCodeAt(0);
-  charCode <= endChar.charCodeAt(0);
+  let charCode = firstChar.charCodeAt(0);
+  charCode <= lastChar.charCodeAt(0);
   charCode++
 ) {
-  result.push(String.fromCharCode(charCode));
+  characterRange.push(String.fromCharCode(charCode));
 }
 
-console.log(result);
+console.log(characterRange);
 ```

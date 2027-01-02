@@ -37,31 +37,31 @@ const words = ["Hello", "Alaska", "Dad", "Peace"];
 
 ```javascript
 function findWords(words) {
-  const rows = "12210111011122000010020202";
-  const result = [];
+  const letterRowLookup = "12210111011122000010020202";
+  const matchingWords = [];
 
   for (const word of words) {
-    const lower = word.toLowerCase();
+    const lowercaseWord = word.toLowerCase();
 
-    const firstRow = rows[lower.charCodeAt(0) - 97];
+    const firstCharRow = letterRowLookup[lowercaseWord.charCodeAt(0) - 97];
 
-    let valid = true;
+    let isSingleRowWord = true;
 
-    for (const char of lower) {
-      const currentRow = rows[char.charCodeAt(0) - 97];
+    for (const character of lowercaseWord) {
+      const characterRow = letterRowLookup[character.charCodeAt(0) - 97];
 
-      if (currentRow !== firstRow) {
-        valid = false;
+      if (characterRow !== firstCharRow) {
+        isSingleRowWord = false;
         break;
       }
     }
 
-    if (valid) {
-      result.push(word);
+    if (isSingleRowWord) {
+      matchingWords.push(word);
     }
   }
 
-  return result;
+  return matchingWords;
 }
 ```
 
@@ -70,23 +70,24 @@ function findWords(words) {
 Each character position represents a letter from `a` to `z`.
 
 ```javascript
-const rows = "12210111011122000010020202";
+const letterRowLookup = "12210111011122000010020202";
 ```
 
 For example:
 
 ```javascript
-const row = (char) => rows[char.charCodeAt(0) - 97];
+const getKeyboardRow = (character) =>
+  letterRowLookup[character.charCodeAt(0) - 97];
 
-console.log(row("q")); // 1
-console.log(row("a")); // 2
-console.log(row("z")); // 3
+console.log(getKeyboardRow("q")); // 1
+console.log(getKeyboardRow("a")); // 2
+console.log(getKeyboardRow("z")); // 3
 ```
 
 The character code calculation:
 
 ```javascript
-char.charCodeAt(0) - 97;
+character.charCodeAt(0) - 97;
 ```
 
 Converts a lowercase letter into an array-like index:
@@ -111,16 +112,18 @@ We can create three Sets representing the keyboard rows.
 
 ```javascript
 function findWords(words) {
-  const rows = [
+  const keyboardRowSets = [
     new Set("qwertyuiop"),
     new Set("asdfghjkl"),
     new Set("zxcvbnm"),
   ];
 
   return words.filter((word) => {
-    const lower = word.toLowerCase();
+    const lowercaseWord = word.toLowerCase();
 
-    return rows.some((row) => [...lower].every((char) => row.has(char)));
+    return keyboardRowSets.some((rowSet) =>
+      [...lowercaseWord].every((character) => rowSet.has(character)),
+    );
   });
 }
 
@@ -145,9 +148,9 @@ Your regex solution is also correct for the LeetCode constraints.
 
 ```javascript
 function findWords(words) {
-  const regex = /^(?:[qwertyuiop]+|[asdfghjkl]+|[zxcvbnm]+)$/i;
+  const singleRowPattern = /^(?:[qwertyuiop]+|[asdfghjkl]+|[zxcvbnm]+)$/i;
 
-  return words.filter((word) => regex.test(word));
+  return words.filter((word) => singleRowPattern.test(word));
 }
 ```
 
@@ -202,40 +205,40 @@ Each character gets a row number:
 
 ```javascript
 function findWords(words) {
-  const row = new Array(26).fill(0);
+  const letterRowLookup = new Array(26).fill(0);
 
-  for (const char of "qwertyuiop") {
-    row[char.charCodeAt(0) - 97] = 1;
+  for (const character of "qwertyuiop") {
+    letterRowLookup[character.charCodeAt(0) - 97] = 1;
   }
 
-  for (const char of "asdfghjkl") {
-    row[char.charCodeAt(0) - 97] = 2;
+  for (const character of "asdfghjkl") {
+    letterRowLookup[character.charCodeAt(0) - 97] = 2;
   }
 
-  for (const char of "zxcvbnm") {
-    row[char.charCodeAt(0) - 97] = 3;
+  for (const character of "zxcvbnm") {
+    letterRowLookup[character.charCodeAt(0) - 97] = 3;
   }
 
-  const result = [];
+  const matchingWords = [];
 
   for (const word of words) {
-    const lower = word.toLowerCase();
-    const firstRow = row[lower.charCodeAt(0) - 97];
+    const lowercaseWord = word.toLowerCase();
+    const firstCharRow = letterRowLookup[lowercaseWord.charCodeAt(0) - 97];
 
-    let valid = firstRow !== 0;
+    let isSingleRowWord = firstCharRow !== 0;
 
-    for (let i = 1; i < lower.length && valid; i++) {
-      const currentRow = row[lower.charCodeAt(i) - 97];
+    for (let charIndex = 1; charIndex < lowercaseWord.length && isSingleRowWord; charIndex++) {
+      const characterRow = letterRowLookup[lowercaseWord.charCodeAt(charIndex) - 97];
 
-      if (currentRow !== firstRow) {
-        valid = false;
+      if (characterRow !== firstCharRow) {
+        isSingleRowWord = false;
       }
     }
 
-    if (valid) result.push(word);
+    if (isSingleRowWord) matchingWords.push(word);
   }
 
-  return result;
+  return matchingWords;
 }
 ```
 
@@ -244,7 +247,7 @@ function findWords(words) {
 Instead of searching for a character in a Map or Set, we directly access its row using its character code.
 
 ```javascript
-row[char.charCodeAt(0) - 97];
+letterRowLookup[character.charCodeAt(0) - 97];
 ```
 
 **Complexity:**
@@ -272,35 +275,40 @@ Stop checking a word immediately when a character belongs to another row.
 
 ```javascript
 function findWords(words) {
-  const rows = "12210111011122000010020202";
-  const result = [];
+  const letterRowLookup = "12210111011122000010020202";
+  const matchingWords = [];
 
   for (const word of words) {
-    const first = word.charCodeAt(0);
+    const firstCharCode = word.charCodeAt(0);
 
-    const target = rows[(first >= 65 && first <= 90 ? first + 32 : first) - 97];
+    const targetRow =
+      letterRowLookup[
+        (firstCharCode >= 65 && firstCharCode <= 90
+          ? firstCharCode + 32
+          : firstCharCode) - 97
+      ];
 
-    if (target === undefined) continue;
+    if (targetRow === undefined) continue;
 
-    let valid = true;
+    let isSingleRowWord = true;
 
-    for (let i = 1; i < word.length; i++) {
-      let code = word.charCodeAt(i);
+    for (let charIndex = 1; charIndex < word.length; charIndex++) {
+      let charCode = word.charCodeAt(charIndex);
 
-      if (code >= 65 && code <= 90) {
-        code += 32;
+      if (charCode >= 65 && charCode <= 90) {
+        charCode += 32;
       }
 
-      if (rows[code - 97] !== target) {
-        valid = false;
+      if (letterRowLookup[charCode - 97] !== targetRow) {
+        isSingleRowWord = false;
         break;
       }
     }
 
-    if (valid) result.push(word);
+    if (isSingleRowWord) matchingWords.push(word);
   }
 
-  return result;
+  return matchingWords;
 }
 ```
 
@@ -312,34 +320,34 @@ For millions of words, don't necessarily load the entire dataset into memory.
 
 ```javascript
 async function findWordsInBatches(wordStream) {
-  const rows = "12210111011122000010020202";
+  const letterRowLookup = "12210111011122000010020202";
 
-  const result = [];
+  const matchingWords = [];
 
-  for await (const batch of wordStream) {
-    for (const word of batch) {
-      const lower = word.toLowerCase();
-      const target = rows[lower.charCodeAt(0) - 97];
+  for await (const wordBatch of wordStream) {
+    for (const word of wordBatch) {
+      const lowercaseWord = word.toLowerCase();
+      const targetRow = letterRowLookup[lowercaseWord.charCodeAt(0) - 97];
 
-      let valid = target !== undefined;
+      let isSingleRowWord = targetRow !== undefined;
 
-      for (let i = 1; i < lower.length && valid; i++) {
-        if (rows[lower.charCodeAt(i) - 97] !== target) {
-          valid = false;
+      for (let charIndex = 1; charIndex < lowercaseWord.length && isSingleRowWord; charIndex++) {
+        if (letterRowLookup[lowercaseWord.charCodeAt(charIndex) - 97] !== targetRow) {
+          isSingleRowWord = false;
         }
       }
 
-      if (valid) result.push(word);
+      if (isSingleRowWord) matchingWords.push(word);
     }
   }
 
-  return result;
+  return matchingWords;
 }
 ```
 
 Here, `wordStream` is an async iterable that yields batches of words.
 
-If the result itself is enormous, write matching words to a file or downstream stream instead of retaining everything in `result`.
+If the result itself is enormous, write matching words to a file or downstream stream instead of retaining everything in `matchingWords`.
 
 ### **Complexity**
 
@@ -368,7 +376,7 @@ Instead of hardcoding keyboard rows, accept them as function arguments.
 Suppose the keyboard layout is:
 
 ```javascript
-const keyboard = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const keyboardRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 ```
 
 We want the same function to work with any keyboard layout.
@@ -376,27 +384,27 @@ We want the same function to work with any keyboard layout.
 ### **Solution: Dynamic lookup array**
 
 ```javascript
-function findWords(words, keyboard) {
-  const rowMap = {};
+function findWords(words, keyboardRows) {
+  const rowByCharacter = {};
 
-  keyboard.forEach((row, index) => {
-    for (const char of row.toLowerCase()) {
-      if (rowMap[char] !== undefined) {
-        throw new Error(`Duplicate keyboard character: ${char}`);
+  keyboardRows.forEach((keyboardRow, rowIndex) => {
+    for (const character of keyboardRow.toLowerCase()) {
+      if (rowByCharacter[character] !== undefined) {
+        throw new Error(`Duplicate keyboard character: ${character}`);
       }
 
-      rowMap[char] = index;
+      rowByCharacter[character] = rowIndex;
     }
   });
 
   return words.filter((word) => {
-    const lower = word.toLowerCase();
-    const targetRow = rowMap[lower[0]];
+    const lowercaseWord = word.toLowerCase();
+    const expectedRow = rowByCharacter[lowercaseWord[0]];
 
-    if (targetRow === undefined) return false;
+    if (expectedRow === undefined) return false;
 
-    for (const char of lower) {
-      if (rowMap[char] !== targetRow) {
+    for (const character of lowercaseWord) {
+      if (rowByCharacter[character] !== expectedRow) {
         return false;
       }
     }
@@ -405,9 +413,9 @@ function findWords(words, keyboard) {
   });
 }
 
-const keyboard = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const keyboardRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
-console.log(findWords(["Hello", "Alaska", "Dad", "Peace"], keyboard));
+console.log(findWords(["Hello", "Alaska", "Dad", "Peace"], keyboardRows));
 
 // ["Alaska", "Dad"]
 ```
@@ -415,9 +423,9 @@ console.log(findWords(["Hello", "Alaska", "Dad", "Peace"], keyboard));
 ### **What if the keyboard changes?**
 
 ```javascript
-const customKeyboard = ["abc", "def", "ghi"];
+const customKeyboardRows = ["abc", "def", "ghi"];
 
-console.log(findWords(["abc", "def", "ad", "ghi"], customKeyboard));
+console.log(findWords(["abc", "def", "ad", "ghi"], customKeyboardRows));
 
 // ["abc", "def", "ghi"]
 ```
@@ -457,12 +465,14 @@ For Unicode keyboard layouts, we should also consider:
 For example, these strings can look identical but have different Unicode representations:
 
 ```javascript
-const first = "é";
-const second = "e\u0301";
+const precomposedChar = "é";
+const decomposedChar = "e\u0301";
 
-console.log(first === second); // false
+console.log(precomposedChar === decomposedChar); // false
 
-console.log(first.normalize("NFC") === second.normalize("NFC")); // true
+console.log(
+  precomposedChar.normalize("NFC") === decomposedChar.normalize("NFC"),
+); // true
 ```
 
 Normalize input before matching.
@@ -470,25 +480,27 @@ Normalize input before matching.
 ### **Solution B: Use Unicode-aware character iteration**
 
 ```javascript
-function findUnicodeWords(words, keyboard) {
-  const rowMap = new Map();
+function findUnicodeWords(words, keyboardRows) {
+  const rowByCharacter = new Map();
 
-  keyboard.forEach((row, index) => {
-    for (const char of row.normalize("NFC").toLowerCase()) {
-      rowMap.set(char, index);
+  keyboardRows.forEach((keyboardRow, rowIndex) => {
+    for (const character of keyboardRow.normalize("NFC").toLowerCase()) {
+      rowByCharacter.set(character, rowIndex);
     }
   });
 
   return words.filter((word) => {
-    const chars = Array.from(word.normalize("NFC").toLowerCase());
+    const normalizedCharacters = Array.from(word.normalize("NFC").toLowerCase());
 
-    if (chars.length === 0) return false;
+    if (normalizedCharacters.length === 0) return false;
 
-    const targetRow = rowMap.get(chars[0]);
+    const expectedRow = rowByCharacter.get(normalizedCharacters[0]);
 
-    if (targetRow === undefined) return false;
+    if (expectedRow === undefined) return false;
 
-    return chars.every((char) => rowMap.get(char) === targetRow);
+    return normalizedCharacters.every(
+      (character) => rowByCharacter.get(character) === expectedRow,
+    );
   });
 }
 ```
@@ -496,9 +508,9 @@ function findUnicodeWords(words, keyboard) {
 Example:
 
 ```javascript
-const keyboard = ["qwertyuiop", "asdfghjklé", "zxcvbnm"];
+const unicodeKeyboardRows = ["qwertyuiop", "asdfghjklé", "zxcvbnm"];
 
-console.log(findUnicodeWords(["café", "hello", "dad"], keyboard));
+console.log(findUnicodeWords(["café", "hello", "dad"], unicodeKeyboardRows));
 
 // ["café"]
 ```
@@ -516,13 +528,15 @@ console.log(Array.from("👍🏽").length); // 2
 If keyboard keys can contain multi-code-point graphemes, use `Intl.Segmenter`:
 
 ```javascript
-const segmenter = new Intl.Segmenter("en", {
+const graphemeSegmenter = new Intl.Segmenter("en", {
   granularity: "grapheme",
 });
 
-const chars = [...segmenter.segment("👍🏽")].map((item) => item.segment);
+const graphemeClusters = [...graphemeSegmenter.segment("👍🏽")].map(
+  (segmentEntry) => segmentEntry.segment,
+);
 
-console.log(chars); // ["👍🏽"]
+console.log(graphemeClusters); // ["👍🏽"]
 ```
 
 **Interview takeaway:**
@@ -567,49 +581,49 @@ If the resulting mask is `111`, all three rows are required, so reject the word.
 
 ```javascript
 function findWordsAtMostTwoRows(words) {
-  const rowMap = new Array(26).fill(0);
+  const rowBitByCharacter = new Array(26).fill(0);
 
-  for (const char of "qwertyuiop") {
-    rowMap[char.charCodeAt(0) - 97] = 1;
+  for (const character of "qwertyuiop") {
+    rowBitByCharacter[character.charCodeAt(0) - 97] = 1;
   }
 
-  for (const char of "asdfghjkl") {
-    rowMap[char.charCodeAt(0) - 97] = 2;
+  for (const character of "asdfghjkl") {
+    rowBitByCharacter[character.charCodeAt(0) - 97] = 2;
   }
 
-  for (const char of "zxcvbnm") {
-    rowMap[char.charCodeAt(0) - 97] = 4;
+  for (const character of "zxcvbnm") {
+    rowBitByCharacter[character.charCodeAt(0) - 97] = 4;
   }
 
-  const result = [];
+  const matchingWords = [];
 
   for (const word of words) {
-    let mask = 0;
-    let valid = true;
+    let usedRowsMask = 0;
+    let isWithinTwoRows = true;
 
-    for (const char of word.toLowerCase()) {
-      const row = rowMap[char.charCodeAt(0) - 97];
+    for (const character of word.toLowerCase()) {
+      const rowBit = rowBitByCharacter[character.charCodeAt(0) - 97];
 
-      if (row === 0) {
-        valid = false;
+      if (rowBit === 0) {
+        isWithinTwoRows = false;
         break;
       }
 
-      mask |= row;
+      usedRowsMask |= rowBit;
 
       // All three rows are required.
-      if (mask === 7) {
-        valid = false;
+      if (usedRowsMask === 7) {
+        isWithinTwoRows = false;
         break;
       }
     }
 
-    if (valid) {
-      result.push(word);
+    if (isWithinTwoRows) {
+      matchingWords.push(word);
     }
   }
 
-  return result;
+  return matchingWords;
 }
 ```
 
@@ -650,42 +664,42 @@ Correct output:
 Instead of maintaining three Boolean variables:
 
 ```javascript
-let row1 = false;
-let row2 = false;
-let row3 = false;
+let usesFirstRow = false;
+let usesSecondRow = false;
+let usesThirdRow = false;
 ```
 
 We maintain one integer:
 
 ```javascript
-let mask = 0;
-mask |= row;
+let usedRowsMask = 0;
+usedRowsMask |= rowBit;
 ```
 
 We can also count the number of rows used with:
 
 ```javascript
-function countBits(mask) {
-  let count = 0;
+function countUsedRows(rowBitmask) {
+  let rowCount = 0;
 
-  while (mask > 0) {
-    count += mask & 1;
-    mask >>= 1;
+  while (rowBitmask > 0) {
+    rowCount += rowBitmask & 1;
+    rowBitmask >>= 1;
   }
 
-  return count;
+  return rowCount;
 }
 ```
 
 Then the condition becomes:
 
 ```javascript
-if (countBits(mask) <= 2) {
+if (countUsedRows(usedRowsMask) <= 2) {
   // Valid
 }
 ```
 
-However, checking `mask !== 7` is simpler when there are exactly three rows.
+However, checking `usedRowsMask !== 7` is simpler when there are exactly three rows.
 
 **Complexity:**
 

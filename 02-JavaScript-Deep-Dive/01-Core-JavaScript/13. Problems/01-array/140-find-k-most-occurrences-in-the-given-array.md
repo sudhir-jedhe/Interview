@@ -16,66 +16,66 @@ These four have the maximum frequency and 5 is largest among rest.
 */
 
 
-function frequentElements(arr, k) { 
+function findMostFrequentElements(numbers, topCount) { 
  const frequencyMap = new Map(); 
  
  // Count the occurrences of 
  // each element in the array 
- for (let i = 0; i < arr.length; i++) { 
-  const num = arr[i]; 
-  frequencyMap.has(num) 
+ for (let index = 0; index < numbers.length; index++) { 
+  const currentNumber = numbers[index]; 
+  frequencyMap.has(currentNumber) 
    ? frequencyMap. 
-    set(num, frequencyMap.get(num) + 1) 
-   : frequencyMap.set(num, 1); 
+    set(currentNumber, frequencyMap.get(currentNumber) + 1) 
+   : frequencyMap.set(currentNumber, 1); 
  } 
  
  // Sort the entries in the frequency 
  // map by frequency in descending order 
  const sortedEntries = 
   [...frequencyMap.entries()] 
-  .sort((a, b) => b[1] - a[1]); 
- const result = []; 
+  .sort((firstEntry, secondEntry) => secondEntry[1] - firstEntry[1]); 
+ const topFrequentNumbers = []; 
  
- // Extract the first k elements 
+ // Extract the first topCount elements 
  // from the sorted entries 
- for (let i = 0; i < k && 
-   i < sortedEntries.length; i++) { 
-   result.push(sortedEntries[i][0]); 
+ for (let entryIndex = 0; entryIndex < topCount && 
+   entryIndex < sortedEntries.length; entryIndex++) { 
+   topFrequentNumbers.push(sortedEntries[entryIndex][0]); 
  } 
- return result; 
+ return topFrequentNumbers; 
 } 
-const arr = [3, 1, 4, 4, 5, 2, 6, 1]; 
-const k = 2; 
-const kMostFrequent = frequentElements(arr, k); 
-console.log(...kMostFrequent);
+const sampleNumbers = [3, 1, 4, 4, 5, 2, 6, 1]; 
+const topCount = 2; 
+const mostFrequentNumbers = findMostFrequentElements(sampleNumbers, topCount); 
+console.log(...mostFrequentNumbers);
 
 
 
 /*************************** */
 
 
-function frequentElements(arr, k) { 
+function findMostFrequentElements(numbers, topCount) { 
  const frequencyMap = 
-  arr.reduce((map, num) => { 
-   map.set(num, (map.get(num) || 0) + 1); 
-   return map; 
+  numbers.reduce((frequencyAccumulator, currentNumber) => { 
+   frequencyAccumulator.set(currentNumber, (frequencyAccumulator.get(currentNumber) || 0) + 1); 
+   return frequencyAccumulator; 
   }, new Map()); 
   
  // Sort the entries in the frequency 
  // map by frequency in descending order 
  const sortedEntries = 
   [...frequencyMap.entries()] 
-   .sort((a, b) => b[1] - a[1]); 
- const result = []; 
- for (const [element, _] of 
-  sortedEntries.slice(0, k)) { 
-  result.push(element); 
+   .sort((firstEntry, secondEntry) => secondEntry[1] - firstEntry[1]); 
+ const topFrequentNumbers = []; 
+ for (const [number] of 
+  sortedEntries.slice(0, topCount)) { 
+  topFrequentNumbers.push(number); 
  } 
- return result; 
+ return topFrequentNumbers; 
 } 
-const arr = [3, 1, 4, 4, 5, 2, 6, 1]; 
-const k = 2; 
-const kMostFrequent = 
- frequentElements(arr, k); 
-console.log(...kMostFrequent);
+const sampleNumbers = [3, 1, 4, 4, 5, 2, 6, 1]; 
+const topCount = 2; 
+const mostFrequentNumbers = 
+ findMostFrequentElements(sampleNumbers, topCount); 
+console.log(...mostFrequentNumbers);
 ```

@@ -2,61 +2,67 @@
 
 ```js
 // Create input array of objects
-let arr = [
+let pairItems = [
   { first: 3, second: 4 },
   { first: 3, second: 1 },
   { first: 1, second: 10 },
 ];
 
 // Apply array.sort with custom comparision funtion
-arr.sort(function (a, b) {
+pairItems.sort(function (firstPair, secondPair) {
   // Compare first value then second
-  return a.first - b.first || a.second - b.second;
+  return (
+    firstPair.first - secondPair.first || firstPair.second - secondPair.second
+  );
 });
 
 // Display the output
 console.log(
   "'" +
-    JSON.stringify(arr[0]) +
+    JSON.stringify(pairItems[0]) +
     ", " +
-    JSON.stringify(arr[1]) +
+    JSON.stringify(pairItems[1]) +
     ", " +
-    JSON.stringify(arr[2]) +
+    JSON.stringify(pairItems[2]) +
     "'"
 );
 // '{"first":1,"second":10}, {"first":3,"second":1}, {"first":3,"second":4}'
 
 /********************************************************* */
 // Create an array of objects
-let arr = [
+let numberPairs = [
   { first: 3, second: 4 },
   { first: 3, second: 1 },
   { first: 1, second: 10 },
 ];
 
 // Apply array.sort with comparison function
-arr.sort(function (a, b) {
-  let af = a.first;
-  let bf = b.first;
-  let as = a.second;
-  let bs = b.second;
+numberPairs.sort(function (firstItem, secondItem) {
+  let firstItemPrimary = firstItem.first;
+  let secondItemPrimary = secondItem.first;
+  let firstItemSecondary = firstItem.second;
+  let secondItemSecondary = secondItem.second;
 
   // If first value is same
-  if (af == bf) {
-    return as < bs ? -1 : as > bs ? 1 : 0;
+  if (firstItemPrimary == secondItemPrimary) {
+    return firstItemSecondary < secondItemSecondary
+      ? -1
+      : firstItemSecondary > secondItemSecondary
+      ? 1
+      : 0;
   } else {
-    return af < bf ? -1 : 1;
+    return firstItemPrimary < secondItemPrimary ? -1 : 1;
   }
 });
 
 // Display output
 console.log(
   "'" +
-    JSON.stringify(arr[0]) +
+    JSON.stringify(numberPairs[0]) +
     ", " +
-    JSON.stringify(arr[1]) +
+    JSON.stringify(numberPairs[1]) +
     ", " +
-    JSON.stringify(arr[2]) +
+    JSON.stringify(numberPairs[2]) +
     "'"
 );
 

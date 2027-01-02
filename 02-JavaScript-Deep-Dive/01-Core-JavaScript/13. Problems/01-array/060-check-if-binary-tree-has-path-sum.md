@@ -1,34 +1,34 @@
 # check-if-binary-tree-has-path-sum
 
 ```js
-const hasPathSum = (root, sum) => {
+const hasPathSum = (rootNode, targetSum) => {
   //Tracker
-  const tracker = { b: false };
+  const matchTracker = { isFound: false };
 
   //Traverse the tree
   //Start with 0 and keep adding to it
-  traverse(root, 0, sum, tracker);
+  traversePathSum(rootNode, 0, targetSum, matchTracker);
 
-  return tracker["b"];
+  return matchTracker["isFound"];
 };
 
-const traverse = (root, sum, match, found) => {
-  //If no root then return
-  if (!root) {
+const traversePathSum = (currentNode, runningSum, targetSum, matchTracker) => {
+  //If no node then return
+  if (!currentNode) {
     return;
   }
 
   //Add the value with current sum
-  sum += root.val;
+  runningSum += currentNode.val;
 
   //If sum is present and is leaf node then mark true
-  if (sum === match && !root.left && !root.right) {
-    found["b"] = true;
+  if (runningSum === targetSum && !currentNode.left && !currentNode.right) {
+    matchTracker["isFound"] = true;
   }
 
   //Traverse the left and right child nodes
-  traverse(root.left, sum, match, found);
-  traverse(root.right, sum, match, found);
+  traversePathSum(currentNode.left, runningSum, targetSum, matchTracker);
+  traversePathSum(currentNode.right, runningSum, targetSum, matchTracker);
 };
 
 //Assume that this input array will be converted to tree.

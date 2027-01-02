@@ -30,37 +30,37 @@
 // Function to find the minimum operations
 // required to make elements of each array
 // equal of the given two arrays
-function minOperations(a, b, N) {
-  // Stores the minimum element in array a[]
-  let min_a = Math.min.apply(Math, a);
+function findMinDecrementOperations(firstArray, secondArray, arrayLength) {
+  // Stores the minimum element in firstArray[]
+  let firstArrayMin = Math.min.apply(Math, firstArray);
 
-  // Stores the minimum element in array b[]
-  let min_b = Math.min.apply(Math, b);
+  // Stores the minimum element in secondArray[]
+  let secondArrayMin = Math.min.apply(Math, secondArray);
 
-  // Variable to store the required ans
-  let ans = 0;
+  // Variable to store the required totalOperations
+  let totalOperations = 0;
 
   // Iterate over the elements
-  for (let i = 0; i < N; i++) {
+  for (let index = 0; index < arrayLength; index++) {
     // Store the difference between current
     // element and minimum of respective array
-    let x = a[i] - min_a;
-    let y = b[i] - min_b;
+    let firstArrayDiff = firstArray[index] - firstArrayMin;
+    let secondArrayDiff = secondArray[index] - secondArrayMin;
 
-    // Add maximum of x and y to ans
-    ans += Math.max(x, y);
+    // Add maximum of firstArrayDiff and secondArrayDiff to totalOperations
+    totalOperations += Math.max(firstArrayDiff, secondArrayDiff);
   }
 
   // Return Answer
-  return ans;
+  return totalOperations;
 }
 
 // Driver Code
-let a = [7, 2, 8, 5, 3];
-let b = [3, 4, 5, 9, 1];
-let N = a.length;
+let firstArray = [7, 2, 8, 5, 3];
+let secondArray = [3, 4, 5, 9, 1];
+let arrayLength = firstArray.length;
 
-document.write(minOperations(a, b, N));
+document.write(findMinDecrementOperations(firstArray, secondArray, arrayLength));
 
 // This code is contributed by Samim Hossain Mondal.
 ```

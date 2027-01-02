@@ -20,86 +20,104 @@ class Pair {
     return JSON.stringify([this.first, this.second]);
   }
 
-  equals(obj) {
-    if (this === obj) return true;
-    if (obj == null || typeof obj !== "object" || obj.constructor !== Pair)
+  equals(otherPair) {
+    if (this === otherPair) return true;
+    if (
+      otherPair == null ||
+      typeof otherPair !== "object" ||
+      otherPair.constructor !== Pair
+    )
       return false;
-    return this.first === obj.first && this.second === obj.second;
+    return this.first === otherPair.first && this.second === otherPair.second;
   }
 }
 
 // Initialize DSU
-function make(i, parent) {
-  parent.set(i, i);
+function initializeSet(pairNode, parentMap) {
+  parentMap.set(pairNode, pairNode);
 }
 
 // Find the parent of each component
-function find(v, parent) {
-  if (parent.get(v).equals(v)) return v;
-  return find(parent.get(v), parent);
+function findRootPair(pairNode, parentMap) {
+  if (parentMap.get(pairNode).equals(pairNode)) return pairNode;
+  return findRootPair(parentMap.get(pairNode), parentMap);
 }
 
 // Merge two components together
-function Union(a, b, parent) {
-  a = find(a, parent);
-  b = find(b, parent);
-  if (!a.equals(b)) {
-    parent.set(b, a);
+function unionPairs(firstPair, secondPair, parentMap) {
+  firstPair = findRootPair(firstPair, parentMap);
+  secondPair = findRootPair(secondPair, parentMap);
+  if (!firstPair.equals(secondPair)) {
+    parentMap.set(secondPair, firstPair);
   }
 }
 
 // Solve the problem
-function solve(arr, n) {
-  let parent = new Map();
+function countMinimumSwapsForAdjacentPairs(elements, pairCount) {
+  let parentMap = new Map();
 
   // Initializing the DSU
-  for (let i = 0; i < n; i++) {
-    let p = new Pair(2 * i, 2 * i + 1);
-    make(p, parent);
+  for (let pairIndex = 0; pairIndex < pairCount; pairIndex++) {
+    let initialPair = new Pair(2 * pairIndex, 2 * pairIndex + 1);
+    initializeSet(initialPair, parentMap);
   }
 
-  // For all vertices i and j
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      if (i === j) continue;
+  // For all vertices firstPairIndex and secondPairIndex
+  for (let firstPairIndex = 0; firstPairIndex < pairCount; firstPairIndex++) {
+    for (
+      let secondPairIndex = 0;
+      secondPairIndex < pairCount;
+      secondPairIndex++
+    ) {
+      if (firstPairIndex === secondPairIndex) continue;
 
-      // Vertex formed by i
-      let a = new Pair(2 * i, 2 * i + 1);
+      // Vertex formed by firstPairIndex
+      let firstPair = new Pair(2 * firstPairIndex, 2 * firstPairIndex + 1);
 
-      // Vertex formed by j
-      let b = new Pair(2 * j, 2 * j + 1);
+      // Vertex formed by secondPairIndex
+      let secondPair = new Pair(2 * secondPairIndex, 2 * secondPairIndex + 1);
 
       // Condition to find E and E+1 vertices
       if (
-        arr[2 * i] / 2 === arr[2 * j] / 2 ||
-        arr[2 * i] / 2 === arr[2 * j + 1] / 2 ||
-        arr[2 * i + 1] / 2 === arr[2 * j] / 2 ||
-        arr[2 * i + 1] / 2 === arr[2 * j + 1] / 2
+        elements[2 * firstPairIndex] / 2 ===
+          elements[2 * secondPairIndex] / 2 ||
+        elements[2 * firstPairIndex] / 2 ===
+          elements[2 * secondPairIndex + 1] / 2 ||
+        elements[2 * firstPairIndex + 1] / 2 ===
+          elements[2 * secondPairIndex] / 2 ||
+        elements[2 * firstPairIndex + 1] / 2 ===
+          elements[2 * secondPairIndex + 1] / 2
       ) {
         // Union of valid vertices.
-        Union(a, b, parent);
+        unionPairs(firstPair, secondPair, parentMap);
       }
     }
   }
 
-  let comp = new Map();
+  let componentCounts = new Map();
 
   // Finding total unique components.
-  for (let i = 0; i < n; i++) {
-    let component = find(new Pair(2 * i, 2 * i + 1), parent);
-    comp.set(component, (comp.get(component) || 0) + 1);
+  for (let pairIndex = 0; pairIndex < pairCount; pairIndex++) {
+    let rootComponent = findRootPair(
+      new Pair(2 * pairIndex, 2 * pairIndex + 1),
+      parentMap
+    );
+    componentCounts.set(
+      rootComponent,
+      (componentCounts.get(rootComponent) || 0) + 1
+    );
   }
 
-  // n-unique components is our answer
-  return n - comp.size;
+  // pairCount - unique components is our answer
+  return pairCount - componentCounts.size;
 }
 
 // Driver function
-let N = 2;
-let arr = [3, 0, 2, 1];
+let pairCount = 2;
+let inputArray = [3, 0, 2, 1];
 
 // Function call
-console.log(solve(arr, N));
+console.log(countMinimumSwapsForAdjacentPairs(inputArray, pairCount));
 
 // code contributed by shinjanpatra
 ```

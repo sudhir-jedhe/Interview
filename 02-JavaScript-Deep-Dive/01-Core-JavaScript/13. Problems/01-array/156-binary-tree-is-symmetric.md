@@ -18,35 +18,35 @@ Input:
    3    3 This not
 
 
-   const isMirror = (node1, node2) => {
-    if(node1 === null && node2 === null){
+   const areMirrorSubtrees = (leftSubtreeNode, rightSubtreeNode) => {
+    if(leftSubtreeNode === null && rightSubtreeNode === null){
       return true;
     }
     
     //Check if node at left and right corner are same or not
-    if(node1 !== null && node2 !== null && node1.val === node2.val){
-      return(isMirror(node1.left, node2.right) && isMirror(node1.right, node2.left));
+    if(leftSubtreeNode !== null && rightSubtreeNode !== null && leftSubtreeNode.val === rightSubtreeNode.val){
+      return(areMirrorSubtrees(leftSubtreeNode.left, rightSubtreeNode.right) && areMirrorSubtrees(leftSubtreeNode.right, rightSubtreeNode.left));
     }
     
     return false;
   }
 
   Input:
-function Node(val) {
-  this.val = val;
+function TreeNode(value) {
+  this.val = value;
   this.left = null;
   this.right = null;
 }
 
-let root = new Node(1);
-root.left = new Node(2);
-root.right = new Node(2);
-root.left.left = new Node(3);
-root.left.right = new Node(4);
-root.right.left = new Node(4);
-root.right.right = new Node(3);
+let rootNode = new TreeNode(1);
+rootNode.left = new TreeNode(2);
+rootNode.right = new TreeNode(2);
+rootNode.left.left = new TreeNode(3);
+rootNode.left.right = new TreeNode(4);
+rootNode.right.left = new TreeNode(4);
+rootNode.right.right = new TreeNode(3);
 
-console.log(isMirror(root, root));
+console.log(areMirrorSubtrees(rootNode, rootNode));
 
 Output:
 true
@@ -54,41 +54,41 @@ true
 
 
 /************************** */
-const isMirrorIterative = (node) => {
-    const q = [];
+const isSymmetricTreeIterative = (rootNode) => {
+    const nodeQueue = [];
     
     /* Initially, add left and right nodes of root */
-    q.unshift(node.left);
-    q.unshift(node.right);
+    nodeQueue.unshift(rootNode.left);
+    nodeQueue.unshift(rootNode.right);
     
-    while(q.length > 0){
+    while(nodeQueue.length > 0){
       /* remove the front 2 nodes to check for equality */
-      let tempLeft = q.pop();
-      let tempRight = q.pop();
+      let leftNode = nodeQueue.pop();
+      let rightNode = nodeQueue.pop();
       
       /* if both are null, continue and chcek for further elements */
-      if(tempLeft === null && tempRight === null){
+      if(leftNode === null && rightNode === null){
           continue;
       }
       
       /* if only one is null*/
-      if ((tempLeft == null && tempRight != null) || (tempLeft != null && tempRight == null)) {
+      if ((leftNode == null && rightNode != null) || (leftNode != null && rightNode == null)) {
           return false; 
       }
       
       /* if both left and right nodes exist, but 
       have different value*/
-      if (tempLeft.val !== tempRight.val) return false; 
+      if (leftNode.val !== rightNode.val) return false; 
         
        /* Note the order of insertion of elements to the queue : 
        1) left child of left subtree 
        2) right child of right subtree 
        3) right child of left subtree 
        4) left child of right subtree */
-      q.unshift(tempLeft.left); 
-      q.unshift(tempRight.right); 
-      q.unshift(tempLeft.right); 
-      q.unshift(tempRight.left);   
+      nodeQueue.unshift(leftNode.left); 
+      nodeQueue.unshift(rightNode.right); 
+      nodeQueue.unshift(leftNode.right); 
+      nodeQueue.unshift(rightNode.left);   
     }
     
     return true;

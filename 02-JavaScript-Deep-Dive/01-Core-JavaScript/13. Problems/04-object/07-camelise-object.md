@@ -1,56 +1,64 @@
 # camelise-object
 
 ```js
-export const camelise = (obj) => {
-  if (typeof obj !== "object" || obj === null) {
-    return obj;
+export const camelise = (sourceValue) => {
+  if (typeof sourceValue !== "object" || sourceValue === null) {
+    return sourceValue;
   }
-  if (Array.isArray(obj)) {
-    return obj.map(camelise);
+  if (Array.isArray(sourceValue)) {
+    return sourceValue.map(camelise);
   }
-  return Object.keys(obj).reduce((acc, key) => {
-    const camelKey = key.replace(/_([a-z])/g, (match, p1) => p1.toUpperCase());
-    const camelisedValue = camelise(obj[key]);
-    acc[camelKey] = camelisedValue;
-    return acc;
+  return Object.keys(sourceValue).reduce((camelisedObject, propertyKey) => {
+    const camelCaseKey = propertyKey.replace(
+      /_([a-z])/g,
+      (matchedSegment, capturedLetter) => capturedLetter.toUpperCase()
+    );
+    const camelisedValue = camelise(sourceValue[propertyKey]);
+    camelisedObject[camelCaseKey] = camelisedValue;
+    return camelisedObject;
   }, {});
 };
 
 test("Camelise an object with one key", () => {
-  const obj = { foo_bar: 42 };
+  const snakeCaseObject = { foo_bar: 42 };
   const expectedOutput = { fooBar: 42 };
-  expect(camelise(obj)).toEqual(expectedOutput);
+  expect(camelise(snakeCaseObject)).toEqual(expectedOutput);
 });
 
 /************************** */
 
-export const camelise = (obj) => {
-  const result = {};
-  const keys = Object.keys(obj);
+export const camelise = (sourceObject) => {
+  const camelisedObject = {};
+  const propertyKeys = Object.keys(sourceObject);
 
-  for (let i = 0; i < keys.length; i++) {
-    const key = keys[i];
-    const value = obj[key];
+  for (let keyIndex = 0; keyIndex < propertyKeys.length; keyIndex++) {
+    const propertyKey = propertyKeys[keyIndex];
+    const propertyValue = sourceObject[propertyKey];
 
-    if (Array.isArray(value)) {
-      result[camelCase(key)] = value.map((v) => {
-        if (typeof v === "object" && v !== null) {
-          return camelise(v);
-        } else {
-          return v;
+    if (Array.isArray(propertyValue)) {
+      camelisedObject[toCamelCase(propertyKey)] = propertyValue.map(
+        (arrayItem) => {
+          if (typeof arrayItem === "object" && arrayItem !== null) {
+            return camelise(arrayItem);
+          } else {
+            return arrayItem;
+          }
         }
-      });
-    } else if (typeof value === "object" && value !== null) {
-      result[camelCase(key)] = camelise(value);
+      );
+    } else if (typeof propertyValue === "object" && propertyValue !== null) {
+      camelisedObject[toCamelCase(propertyKey)] = camelise(propertyValue);
     } else {
-      result[camelCase(key)] = value;
+      camelisedObject[toCamelCase(propertyKey)] = propertyValue;
     }
   }
 
-  return result;
+  return camelisedObject;
 };
 
-function camelCase(str) {
-  return str.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
+function toCamelCase(snakeCaseKey) {
+  return snakeCaseKey.replace(
+    /_([a-z])/g,
+    (matchedSegment, capturedLetter) => capturedLetter.toUpperCase()
+  );
 }
 ```

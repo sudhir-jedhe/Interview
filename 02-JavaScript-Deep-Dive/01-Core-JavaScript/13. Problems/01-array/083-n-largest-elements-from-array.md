@@ -1,58 +1,60 @@
 # n-largest-elements-from-array-
 
 ```js
-// Input: arr = [1, 2, 3, 4, 5, 6], n = 3;
+// Input: numbers = [1, 2, 3, 4, 5, 6], targetCount = 3;
 // Output: 4, 5, 6
 // Explanation: Here we will see the 3 largest elements in the given array are 4, 5, 6.
 
-// Input: arr = [5, 76, 32, 98, 52, 57] n = 2;
+// Input: numbers = [5, 76, 32, 98, 52, 57] targetCount = 2;
 // Output: 98 , 76
-let largArr = new Array();
-let arr = new Array(93, 17, 56, 91, 98, 33, 9, 38, 55, 78, 29, 81, 60);
+let topThreeLargest = new Array();
+let numbers = new Array(93, 17, 56, 91, 98, 33, 9, 38, 55, 78, 29, 81, 60);
 
-function largest() {
-  largArr[0] = 0;
-  largArr[1] = 0;
-  largArr[2] = 0;
+function findTopThreeLargest() {
+  topThreeLargest[0] = 0;
+  topThreeLargest[1] = 0;
+  topThreeLargest[2] = 0;
 
-  for (i = 0; i < arr.length; i++) {
-    if (arr[i] > largArr[0]) {
-      largArr[0] = arr[i];
+  for (let index = 0; index < numbers.length; index++) {
+    if (numbers[index] > topThreeLargest[0]) {
+      topThreeLargest[0] = numbers[index];
     }
   }
 
-  for (i = 0; i < arr.length; i++) {
-    if (arr[i] > largArr[1] && arr[i] < largArr[0]) {
-      largArr[1] = arr[i];
+  for (let index = 0; index < numbers.length; index++) {
+    if (numbers[index] > topThreeLargest[1] && numbers[index] < topThreeLargest[0]) {
+      topThreeLargest[1] = numbers[index];
     }
   }
 
-  for (i = 0; i < arr.length; i++) {
-    if (arr[i] > largArr[2] && arr[i] < largArr[1]) {
-      largArr[2] = arr[i];
+  for (let index = 0; index < numbers.length; index++) {
+    if (numbers[index] > topThreeLargest[2] && numbers[index] < topThreeLargest[1]) {
+      topThreeLargest[2] = numbers[index];
     }
   }
 
-  console.log(largArr[0]);
-  console.log(largArr[1]);
-  console.log(largArr[2]);
+  console.log(topThreeLargest[0]);
+  console.log(topThreeLargest[1]);
+  console.log(topThreeLargest[2]);
 }
 
-largest();
+findTopThreeLargest();
 
 /***************************************************************** */
-let largArr = new Array();
-let arr = new Array(93, 17, 56, 91, 98, 33, 9, 38, 55, 78, 29, 81, 60);
+let largestBuffer = new Array();
+let sampleNumbers = new Array(93, 17, 56, 91, 98, 33, 9, 38, 55, 78, 29, 81, 60);
 
-findLargest3();
+logTopThreeLargest();
 
-function findLargest3() {
-  arr.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+function logTopThreeLargest() {
+  sampleNumbers.sort((firstNumber, secondNumber) =>
+    firstNumber < secondNumber ? 1 : firstNumber > secondNumber ? -1 : 0
+  );
 
-  console.log(arr[0]);
-  console.log(arr[1]);
-  console.log(arr[2]);
+  console.log(sampleNumbers[0]);
+  console.log(sampleNumbers[1]);
+  console.log(sampleNumbers[2]);
 
-  console.log(arr.slice(0, 3));
+  console.log(sampleNumbers.slice(0, 3));
 }
 ```

@@ -1,35 +1,50 @@
 # convert-integer-array-to-string-array
 
 ```js
-let Arr = [1, 4, 56, 43, 67, 98];
+const integerList = [1, 4, 56, 43, 67, 98];
 
-function gfg_Run() {
-  let strArr = Arr.map(function (e) {
-    return e.toString();
+function convertIntegersUsingMap() {
+  const stringifiedList = integerList.map(function (currentInteger) {
+    return currentInteger.toString();
   });
 
-  console.log("Array - " + strArr + "\ntypeof(Array[0]) - " + typeof strArr[0]);
+  console.log(
+    "Array - " +
+      stringifiedList +
+      "\ntypeof(Array[0]) - " +
+      typeof stringifiedList[0]
+  );
 }
 
-gfg_Run();
+convertIntegersUsingMap();
 
 /*************************** */
-let Arr = [1, 4, 56, 43, 67, 98];
+const numbersToConvert = [1, 4, 56, 43, 67, 98];
 
-function gfg_Run() {
-  let strArr = Arr.join().split(", ");
+function convertIntegersUsingJoinSplit() {
+  const splitStringList = numbersToConvert.join().split(", ");
 
-  console.log("Array - " + strArr + "\ntypeof(Array[0]) - " + typeof strArr[0]);
+  console.log(
+    "Array - " +
+      splitStringList +
+      "\ntypeof(Array[0]) - " +
+      typeof splitStringList[0]
+  );
 }
 
-gfg_Run();
+convertIntegersUsingJoinSplit();
 
 /*********************** */
-const Arr = [1, 2, 3, 4, 5];
-const strArr = [];
+const sourceIntegers = [1, 2, 3, 4, 5];
+const convertedStrings = [];
 
-Arr.forEach(function (num) {
-  strArr.push(String(num));
+sourceIntegers.forEach(function (currentNumber) {
+  convertedStrings.push(String(currentNumber));
 });
-console.log("Array - " + strArr + "\ntypeof(Array[0]) - " + typeof strArr[0]);
+console.log(
+  "Array - " +
+    convertedStrings +
+    "\ntypeof(Array[0]) - " +
+    typeof convertedStrings[0]
+);
 ```

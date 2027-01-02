@@ -12,33 +12,33 @@
 
 // Returns sum of longest
 // increasing subarray.
-function largestSum(arr, n) {
-  // Initialize result
-  var result = -1000000000;
+function findLargestIncreasingSubarraySum(numbers, arrayLength) {
+  // Initialize maximumSum
+  var maximumSum = -1000000000;
 
-  // Note that i is incremented
+  // Note that index is incremented
   // by inner loop also, so overall
   // time complexity is O(n)
-  for (var i = 0; i < n; i++) {
+  for (var index = 0; index < arrayLength; index++) {
     // Find sum of longest
     // increasing subarray
-    // starting from arr[i]
-    var curr_sum = arr[i];
-    while (i + 1 < n && arr[i + 1] > arr[i]) {
-      curr_sum += arr[i + 1];
-      i++;
+    // starting from numbers[index]
+    var currentSubarraySum = numbers[index];
+    while (index + 1 < arrayLength && numbers[index + 1] > numbers[index]) {
+      currentSubarraySum += numbers[index + 1];
+      index++;
     }
 
-    // Update result if required
-    if (curr_sum > result) result = curr_sum;
+    // Update maximumSum if required
+    if (currentSubarraySum > maximumSum) maximumSum = currentSubarraySum;
   }
 
   // required largest sum
-  return result;
+  return maximumSum;
 }
 
 // Driver Code
-var arr = [1, 1, 4, 7, 3, 6];
-var n = arr.length;
-document.write("Largest sum = " + largestSum(arr, n));
+var numbers = [1, 1, 4, 7, 3, 6];
+var arrayLength = numbers.length;
+document.write("Largest sum = " + findLargestIncreasingSubarraySum(numbers, arrayLength));
 ```

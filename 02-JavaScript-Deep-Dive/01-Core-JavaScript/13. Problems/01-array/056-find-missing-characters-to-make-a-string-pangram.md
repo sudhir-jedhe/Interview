@@ -6,33 +6,33 @@
 // Input : The quick brown fox jumps
 // Output : adglvyz
 
-let inputStr = "welcome to geeksforgeeks";
-let letters = "abcdefghijklmnopqrstuvwxyz";
-let inputSet = new Set(inputStr);
-let missingChars = [...letters].filter((char) => !inputSet.has(char)).join("");
-console.log(missingChars);
+let inputText = "welcome to geeksforgeeks";
+let alphabet = "abcdefghijklmnopqrstuvwxyz";
+let presentCharacters = new Set(inputText);
+let missingCharacters = [...alphabet].filter((letter) => !presentCharacters.has(letter)).join("");
+console.log(missingCharacters);
 
 /****************************************** */
-let inputStr = "welcome to geeksforgeeks";
-let letters = "abcdefghijklmnopqrstuvwxyz";
-let output = "";
-inputStr = inputStr.toLowerCase();
-for (let c of letters) {
-  if (!inputStr.includes(c)) {
-    output += c;
+let inputText = "welcome to geeksforgeeks";
+let alphabet = "abcdefghijklmnopqrstuvwxyz";
+let missingCharacters = "";
+inputText = inputText.toLowerCase();
+for (let letter of alphabet) {
+  if (!inputText.includes(letter)) {
+    missingCharacters += letter;
   }
 }
-console.log(output);
+console.log(missingCharacters);
 
 /******************************* */
-let inputStr = "welcome to geeksforgeeks";
-let letters = "abcdefghijklmnopqrstuvwxyz";
-let output = "";
-inputStr = inputStr.toLowerCase();
-for (let i = 0; i < letters.length; i++) {
-  if (inputStr.indexOf(letters[i]) === -1) {
-    output += letters[i];
+let inputText = "welcome to geeksforgeeks";
+let alphabet = "abcdefghijklmnopqrstuvwxyz";
+let missingCharacters = "";
+inputText = inputText.toLowerCase();
+for (let letterIndex = 0; letterIndex < alphabet.length; letterIndex++) {
+  if (inputText.indexOf(alphabet[letterIndex]) === -1) {
+    missingCharacters += alphabet[letterIndex];
   }
 }
-console.log(output);
+console.log(missingCharacters);
 ```

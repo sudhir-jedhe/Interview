@@ -8,24 +8,28 @@ Carries forward the remainder to subsequent recursive calls until all nodes and 
 * **Space Complexity:** $\mathcal{O}(\max(N, M))$ recursion stack depth
 
 ```javascript
-function addTwoNumbersRecursive(l1, l2, carry = 0) {
-  if (!l1 && !l2 && carry === 0) {
+function addTwoNumbersRecursive(firstNode, secondNode, carry = 0) {
+  if (!firstNode && !secondNode && carry === 0) {
     return null;
   }
 
-  let sum = carry;
-  if (l1) {
-    sum += l1.val;
-    l1 = l1.next;
+  let digitSum = carry;
+  if (firstNode) {
+    digitSum += firstNode.val;
+    firstNode = firstNode.next;
   }
-  if (l2) {
-    sum += l2.val;
-    l2 = l2.next;
+  if (secondNode) {
+    digitSum += secondNode.val;
+    secondNode = secondNode.next;
   }
 
-  const newNode = new ListNode(sum % 10);
-  newNode.next = addTwoNumbersRecursive(l1, l2, Math.floor(sum / 10));
-  return newNode;
+  const sumNode = new ListNode(digitSum % 10);
+  sumNode.next = addTwoNumbersRecursive(
+    firstNode,
+    secondNode,
+    Math.floor(digitSum / 10)
+  );
+  return sumNode;
 }
 
 ```

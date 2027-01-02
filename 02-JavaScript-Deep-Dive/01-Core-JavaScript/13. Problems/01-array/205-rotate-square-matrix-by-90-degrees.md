@@ -25,38 +25,38 @@
 // matrix by 90 degrees
 
 // An Inplace function to
-// rotate a N x N matrix
+// rotate a matrixSize x matrixSize matrix
 // by 90 degrees in
 // anti-clockwise direction
-function rotateMatrix(N, mat) {
+function rotateSquareMatrix90(matrixSize, matrix) {
   // Consider all squares one by one
-  for (let x = 0; x < N / 2; x++) {
+  for (let layerIndex = 0; layerIndex < matrixSize / 2; layerIndex++) {
     // Consider elements in group
     // of 4 in current square
-    for (let y = x; y < N - x - 1; y++) {
+    for (let elementIndex = layerIndex; elementIndex < matrixSize - layerIndex - 1; elementIndex++) {
       // Store current cell in
-      // temp variable
-      let temp = mat[x][y];
+      // temporary variable
+      let topLeftValue = matrix[layerIndex][elementIndex];
 
       // Move values from right to top
-      mat[x][y] = mat[y][N - 1 - x];
+      matrix[layerIndex][elementIndex] = matrix[elementIndex][matrixSize - 1 - layerIndex];
 
       // Move values from bottom to right
-      mat[y][N - 1 - x] = mat[N - 1 - x][N - 1 - y];
+      matrix[elementIndex][matrixSize - 1 - layerIndex] = matrix[matrixSize - 1 - layerIndex][matrixSize - 1 - elementIndex];
 
       // Move values from left to bottom
-      mat[N - 1 - x][N - 1 - y] = mat[N - 1 - y][x];
+      matrix[matrixSize - 1 - layerIndex][matrixSize - 1 - elementIndex] = matrix[matrixSize - 1 - elementIndex][layerIndex];
 
-      // Assign temp to left
-      mat[N - 1 - y][x] = temp;
+      // Assign topLeftValue to left
+      matrix[matrixSize - 1 - elementIndex][layerIndex] = topLeftValue;
     }
   }
 }
 
 // Function to print the matrix
-function displayMatrix(N, mat) {
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < N; j++) document.write(" " + mat[i][j]);
+function displayMatrix(matrixSize, matrix) {
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    for (let colIndex = 0; colIndex < matrixSize; colIndex++) document.write(" " + matrix[rowIndex][colIndex]);
 
     document.write("<br>");
   }
@@ -64,19 +64,19 @@ function displayMatrix(N, mat) {
 }
 
 /* Driver program to test above functions */
-let N = 4;
-let mat = [
+let matrixSize = 4;
+let matrix = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11, 12],
   [13, 14, 15, 16],
 ];
 
-// displayMatrix(mat);
-rotateMatrix(N, mat);
+// displayMatrix(matrixSize, matrix);
+rotateSquareMatrix90(matrixSize, matrix);
 
 // Print rotated matrix
-displayMatrix(N, mat);
+displayMatrix(matrixSize, matrix);
 
 // This code is contributed by rag2127.
 
@@ -84,68 +84,68 @@ displayMatrix(N, mat);
 
 // JavaScript program to rotate
 // a matrix by 90 degrees
-function rotateMatrix(mat) {
+function rotateSquareMatrix90(matrix) {
   // reversing the matrix
-  for (let i = 0; i < mat.length; i++) {
-    mat[i].reverse();
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    matrix[rowIndex].reverse();
   }
 
   // make transpose of the matrix
-  for (let i = 0; i < mat.length; i++) {
-    for (let j = i; j < mat.length; j++) {
-      // swapping mat[i][j] and mat[j][i]
-      let temp = mat[i][j];
-      mat[i][j] = mat[j][i];
-      mat[j][i] = temp;
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    for (let colIndex = rowIndex; colIndex < matrix.length; colIndex++) {
+      // swapping matrix[rowIndex][colIndex] and matrix[colIndex][rowIndex]
+      let swappedValue = matrix[rowIndex][colIndex];
+      matrix[rowIndex][colIndex] = matrix[colIndex][rowIndex];
+      matrix[colIndex][rowIndex] = swappedValue;
     }
   }
 }
 
 // Function to print the matrix
-function displayMatrix(mat) {
-  for (let i = 0; i < mat.length; i++) {
-    for (let j = 0; j < mat.length; j++) {
-      document.write(mat[i][j], " ");
+function displayMatrix(matrix) {
+  for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+    for (let colIndex = 0; colIndex < matrix.length; colIndex++) {
+      document.write(matrix[rowIndex][colIndex], " ");
     }
     document.write("</br>");
   }
 }
 
-let mat = [
+let matrix = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11, 12],
   [13, 14, 15, 16],
 ];
 
-rotateMatrix(mat);
+rotateSquareMatrix90(matrix);
 
 // Print rotated matrix
-displayMatrix(mat);
+displayMatrix(matrix);
 
 // This code is contributed by shinjanpatra
 
 /************************************************ */
 
 // JavaScript program for the above approach
-function rotateMatrix(matrix) {
-  let n = matrix.length;
+function rotateSquareMatrix90(matrix) {
+  let matrixSize = matrix.length;
 
   // transpose the matrix
-  for (let i = 0; i < n; i++) {
-    for (let j = i; j < n; j++) {
-      let temp = matrix[i][j];
-      matrix[i][j] = matrix[j][i];
-      matrix[j][i] = temp;
+  for (let rowIndex = 0; rowIndex < matrixSize; rowIndex++) {
+    for (let colIndex = rowIndex; colIndex < matrixSize; colIndex++) {
+      let swappedValue = matrix[rowIndex][colIndex];
+      matrix[rowIndex][colIndex] = matrix[colIndex][rowIndex];
+      matrix[colIndex][rowIndex] = swappedValue;
     }
   }
 
   // reverse each column
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n / 2; j++) {
-      temp = matrix[n - j - 1][i];
-      matrix[n - j - 1][i] = matrix[j][i];
-      matrix[j][i] = temp;
+  for (let colIndex = 0; colIndex < matrixSize; colIndex++) {
+    for (let rowIndex = 0; rowIndex < matrixSize / 2; rowIndex++) {
+      let swappedValue = matrix[matrixSize - rowIndex - 1][colIndex];
+      matrix[matrixSize - rowIndex - 1][colIndex] = matrix[rowIndex][colIndex];
+      matrix[rowIndex][colIndex] = swappedValue;
     }
   }
 }
@@ -156,10 +156,10 @@ let matrix = [
   [4, 5, 6],
   [7, 8, 9],
 ];
-rotateMatrix(matrix);
-for (let i = 0; i < matrix.length; i++) {
-  for (let j = 0; j < matrix[0].length; j++) {
-    console.log(matrix[i][j] + " ");
+rotateSquareMatrix90(matrix);
+for (let rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+  for (let colIndex = 0; colIndex < matrix[0].length; colIndex++) {
+    console.log(matrix[rowIndex][colIndex] + " ");
   }
   console.log("<br>");
 }

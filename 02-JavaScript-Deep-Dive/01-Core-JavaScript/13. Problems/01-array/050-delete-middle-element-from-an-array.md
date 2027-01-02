@@ -2,43 +2,43 @@
 
 ```js
 // Input array
-let Arr = [1, 2, 3, 4, 5, 6];
+let numbers = [1, 2, 3, 4, 5, 6];
 
 // Index of deleting element
-let middleIndex = Math.floor(Arr.length / 2);
-let newArray = [...Arr.slice(0, middleIndex), ...Arr.slice(middleIndex + 1)];
+let middleIndex = Math.floor(numbers.length / 2);
+let arrayWithoutMiddle = [...numbers.slice(0, middleIndex), ...numbers.slice(middleIndex + 1)];
 
-console.log(newArray);
+console.log(arrayWithoutMiddle);
 
 /*********************************************** */
 
 // Input array
-let Arr = [1, 2, 3, 4, 5, 6];
+let numbers = [1, 2, 3, 4, 5, 6];
 
 // Index of deleting element
-let middleIndex = Math.floor(Arr.length / 2);
-Arr.splice(middleIndex, 1);
+let middleIndex = Math.floor(numbers.length / 2);
+numbers.splice(middleIndex, 1);
 
-console.log(Arr);
+console.log(numbers);
 
 /********************************************************** */
 
 // Input array
-let Arr = [1, 2, 3, 4, 5, 6];
+let numbers = [1, 2, 3, 4, 5, 6];
 
 // Index of deleting element
-let index = Math.floor(Arr.length / 2);
-delete Arr[index];
+let middleIndex = Math.floor(numbers.length / 2);
+delete numbers[middleIndex];
 
-console.log(Arr);
+console.log(numbers);
 
 /***************************************************************** */
 // Input array
-let Arr = [1, 2, 3, 4, 5, 6];
+let numbers = [1, 2, 3, 4, 5, 6];
 
 // Index of deleting element
-let middleIndex = Math.floor(Arr.length / 2);
-let newArray = Arr.filter((e, i) => i !== middleIndex);
+let middleIndex = Math.floor(numbers.length / 2);
+let arrayWithoutMiddle = numbers.filter((element, currentIndex) => currentIndex !== middleIndex);
 
-console.log(newArray);
+console.log(arrayWithoutMiddle);
 ```

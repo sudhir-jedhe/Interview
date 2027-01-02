@@ -2,15 +2,15 @@
 
 ## **1. Problem statement**
 
-Given two arrays, remove every occurrence of values from `arr2` in `arr1`.
+Given two arrays, remove every occurrence of values from `excludedValues` in `sourceArray`.
 
 Return the remaining elements.
 
 ### **Input**
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [3, 4, 6];
+const sourceArray = [1, 2, 3, 4, 5];
+const excludedValues = [3, 4, 6];
 ```
 
 ### **Output**
@@ -21,51 +21,51 @@ const arr2 = [3, 4, 6];
 
 ### **Explanation**
 
-- `3` exists in `arr2`, so remove it from `arr1`.
-- `4` exists in `arr2`, so remove it from `arr1`.
-- `6` does not exist in `arr1`.
+- `3` exists in `excludedValues`, so remove it from `sourceArray`.
+- `4` exists in `excludedValues`, so remove it from `sourceArray`.
+- `6` does not exist in `sourceArray`.
 - Remaining elements are `[1, 2, 5]`.
 
 ## **2. Explanation of your implementation**
 
 ```javascript
-export const removeValues = (arr1, arr2) => {
-  for (let i = 0; i < arr2.length; i++) {
-    let index = arr1.indexOf(arr2[i]);
+export const removeValues = (sourceArray, excludedValues) => {
+  for (let excludedIndex = 0; excludedIndex < excludedValues.length; excludedIndex++) {
+    let matchIndex = sourceArray.indexOf(excludedValues[excludedIndex]);
 
-    while (index !== -1) {
-      arr1.splice(index, 1);
-      index = arr1.indexOf(arr2[i]);
+    while (matchIndex !== -1) {
+      sourceArray.splice(matchIndex, 1);
+      matchIndex = sourceArray.indexOf(excludedValues[excludedIndex]);
     }
   }
 
-  return arr1;
+  return sourceArray;
 };
 ```
 
 **How it works:**
 
-1. Loop through every element of `arr2`.
-2. Use `indexOf()` to find that element in `arr1`.
+1. Loop through every element of `excludedValues`.
+2. Use `indexOf()` to find that element in `sourceArray`.
 3. If found, remove it using `splice()`.
 4. Search again because duplicate values may exist.
 5. Continue until no occurrence remains.
-6. Return the modified `arr1`.
+6. Return the modified `sourceArray`.
 
 ### **Step-by-step execution**
 
 Initial arrays:
 
 ```javascript
-arr1 = [1, 2, 3, 4, 5];
-arr2 = [3, 4, 6];
+sourceArray = [1, 2, 3, 4, 5];
+excludedValues = [3, 4, 6];
 ```
 
-| Iteration | Value | Operation      | Updated `arr1` |
-| --------- | ----- | -------------- | -------------- |
-| 1         | 3     | Remove index 2 | `[1, 2, 4, 5]` |
-| 2         | 4     | Remove index 2 | `[1, 2, 5]`    |
-| 3         | 6     | Not found      | `[1, 2, 5]`    |
+| Iteration | Value | Operation      | Updated `sourceArray` |
+| --------- | ----- | -------------- | --------------------- |
+| 1         | 3     | Remove index 2 | `[1, 2, 4, 5]`        |
+| 2         | 4     | Remove index 2 | `[1, 2, 5]`           |
+| 3         | 6     | Not found      | `[1, 2, 5]`           |
 
 Final result:
 
@@ -73,21 +73,21 @@ Final result:
 [1, 2, 5];
 ```
 
-**Important:** Your implementation modifies the original `arr1` array.
+**Important:** Your implementation modifies the original `sourceArray` array.
 
 ## **3. Alternative approaches**
 
 ### **Approach 1: Using&#x20;**`filter()`**&#x20;and&#x20;**`includes()`**&#x20;– Simple solution**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  return arr1.filter((value) => !arr2.includes(value));
+function removeValues(sourceArray, excludedValues) {
+  return sourceArray.filter((currentValue) => !excludedValues.includes(currentValue));
 }
 
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [3, 4, 6];
+const sourceArray = [1, 2, 3, 4, 5];
+const excludedValues = [3, 4, 6];
 
-console.log(removeValues(arr1, arr2));
+console.log(removeValues(sourceArray, excludedValues));
 // [1, 2, 5]
 ```
 
@@ -102,25 +102,25 @@ Complexity:
 - Time: O(n × m)
 - Space: O(n), for the returned array.
 
-Here, `n` is `arr1.length` and `m` is `arr2.length`.
+Here, `n` is `sourceArray.length` and `m` is `excludedValues.length`.
 
 ### **Approach 2: Using&#x20;**`Set`**&#x20;– Optimized solution**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const valuesToRemove = new Set(arr2);
+function removeValues(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !valuesToRemove.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 ```
 
 Example:
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 3, 3];
-const arr2 = [3, 4, 6];
+const sourceArray = [1, 2, 3, 4, 5, 3, 3];
+const excludedValues = [3, 4, 6];
 
-console.log(removeValues(arr1, arr2));
+console.log(removeValues(sourceArray, excludedValues));
 // [1, 2, 5]
 ```
 
@@ -145,25 +145,25 @@ Recommended
 ### **Approach 3: Using nested loops without built-in membership methods**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const result = [];
+function removeValues(sourceArray, excludedValues) {
+  const remainingValues = [];
 
-  for (let i = 0; i < arr1.length; i++) {
+  for (let sourceIndex = 0; sourceIndex < sourceArray.length; sourceIndex++) {
     let shouldRemove = false;
 
-    for (let j = 0; j < arr2.length; j++) {
-      if (arr1[i] === arr2[j]) {
+    for (let excludedIndex = 0; excludedIndex < excludedValues.length; excludedIndex++) {
+      if (sourceArray[sourceIndex] === excludedValues[excludedIndex]) {
         shouldRemove = true;
         break;
       }
     }
 
     if (!shouldRemove) {
-      result.push(arr1[i]);
+      remainingValues.push(sourceArray[sourceIndex]);
     }
   }
 
-  return result;
+  return remainingValues;
 }
 ```
 
@@ -190,10 +190,10 @@ This is useful when an interviewer asks you to solve the problem without `filter
 Consider:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3];
-const arr2 = [2];
+const sourceArray = [1, 2, 2, 2, 3];
+const excludedValues = [2];
 
-console.log(removeValues(arr1, arr2));
+console.log(removeValues(sourceArray, excludedValues));
 // [1, 3]
 ```
 
@@ -202,11 +202,11 @@ All occurrences of `2` are removed, not just the first occurrence.
 ### **Important: Object comparison**
 
 ```javascript
-const arr1 = [{ id: 1 }, { id: 2 }, { id: 3 }];
+const sourceObjects = [{ id: 1 }, { id: 2 }, { id: 3 }];
 
-const arr2 = [{ id: 2 }];
+const excludedObjects = [{ id: 2 }];
 
-console.log(arr1.filter((item) => !arr2.includes(item)));
+console.log(sourceObjects.filter((currentObject) => !excludedObjects.includes(currentObject)));
 ```
 
 This does not remove `{ id: 2 }` because objects are compared by reference.
@@ -214,10 +214,10 @@ This does not remove `{ id: 2 }` because objects are compared by reference.
 To remove objects based on their IDs:
 
 ```javascript
-function removeObjectsById(arr1, arr2) {
-  const idsToRemove = new Set(arr2.map((item) => item.id));
+function removeObjectsById(sourceObjects, excludedObjects) {
+  const excludedIds = new Set(excludedObjects.map((excludedObject) => excludedObject.id));
 
-  return arr1.filter((item) => !idsToRemove.has(item.id));
+  return sourceObjects.filter((currentObject) => !excludedIds.has(currentObject.id));
 }
 ```
 
@@ -231,10 +231,10 @@ function removeObjectsById(arr1, arr2) {
 6. What is the difference between `indexOf()` and `includes()` when comparing `NaN`?
 7. How would you implement this using a `Map` to preserve duplicate counts?
 8. How would you remove values in-place using a two-pointer technique?
-9. What happens when `arr1` contains sparse array holes?
+9. What happens when `sourceArray` contains sparse array holes?
 10. How would you implement multiset difference, where duplicate counts matter?
 
-**Key distinction:** Your original implementation mutates `arr1` and repeatedly searches it. The Set-based solution avoids repeated linear searches and preserves the original input.
+**Key distinction:** Your original implementation mutates `sourceArray` and repeatedly searches it. The Set-based solution avoids repeated linear searches and preserves the original input.
 
 # `removeValues()`**&#x20;– 10 Advanced JavaScript Interview Follow-ups**
 
@@ -243,23 +243,23 @@ function removeObjectsById(arr1, arr2) {
 **Approach:&#x20;**`filter()`**&#x20;+&#x20;**`includes()`
 
 ```javascript
-function removeValues(arr1, arr2) {
-  return arr1.filter((value) => !arr2.includes(value));
+function removeValues(sourceArray, excludedValues) {
+  return sourceArray.filter((currentValue) => !excludedValues.includes(currentValue));
 }
 
-const arr1 = [1, 2, 3, 4, 5];
-const arr2 = [3, 4, 6];
+const sourceArray = [1, 2, 3, 4, 5];
+const excludedValues = [3, 4, 6];
 
-const result = removeValues(arr1, arr2);
+const remainingValues = removeValues(sourceArray, excludedValues);
 
-console.log(result); // [1, 2, 5]
-console.log(arr1); // [1, 2, 3, 4, 5]
+console.log(remainingValues); // [1, 2, 5]
+console.log(sourceArray); // [1, 2, 3, 4, 5]
 ```
 
 **Explanation:**
 
 - `filter()` creates a new array.
-- `includes()` checks whether each value exists in `arr2`.
+- `includes()` checks whether each value exists in `excludedValues`.
 - `!` keeps only values that should not be removed.
 
 **Complexity:**
@@ -272,10 +272,10 @@ console.log(arr1); // [1, 2, 3, 4, 5]
 **Optimized approach:**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValues(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !removeSet.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 
 console.log(removeValues([1, 2, 3, 4, 5, 3], [3, 4]));
@@ -285,19 +285,19 @@ console.log(removeValues([1, 2, 3, 4, 5, 3], [3, 4]));
 
 **Explanation:**
 
-1. Create a Set from `arr2`.
+1. Create a Set from `excludedValues`.
 2. Set membership checking is expected O(1).
-3. Iterate through `arr1` once.
+3. Iterate through `sourceArray` once.
 4. Keep values that are not in the Set.
 
 **Complexity:**
 
-| Operation   | Complexity        |
-| ----------- | ----------------- |
-| Create Set  | O(m) expected     |
-| Filter arr1 | O(n) expected     |
-| Total       | O(n + m) expected |
-| Extra space | O(n + m)          |
+| Operation          | Complexity        |
+| ------------------ | ----------------- |
+| Create Set         | O(m) expected     |
+| Filter sourceArray | O(n) expected     |
+| Total              | O(n + m) expected |
+| Extra space        | O(n + m)          |
 
 `Set` uses SameValueZero equality, so it correctly recognizes `NaN` as equal to `NaN`.
 
@@ -306,8 +306,8 @@ console.log(removeValues([1, 2, 3, 4, 5, 3], [3, 4]));
 Suppose:
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3];
-const arr2 = [2];
+const sourceArray = [1, 2, 2, 2, 3];
+const excludedValues = [2];
 ```
 
 Expected output:
@@ -321,18 +321,18 @@ Only the first matching occurrence is removed.
 **Solution:**
 
 ```javascript
-function removeOneOccurrence(arr1, arr2) {
-  const result = [...arr1];
+function removeOneOccurrence(sourceArray, excludedValues) {
+  const remainingValues = [...sourceArray];
 
-  for (const value of arr2) {
-    const index = result.indexOf(value);
+  for (const targetValue of excludedValues) {
+    const matchIndex = remainingValues.indexOf(targetValue);
 
-    if (index !== -1) {
-      result.splice(index, 1);
+    if (matchIndex !== -1) {
+      remainingValues.splice(matchIndex, 1);
     }
   }
 
-  return result;
+  return remainingValues;
 }
 
 console.log(removeOneOccurrence([1, 2, 2, 2, 3], [2]));
@@ -340,7 +340,7 @@ console.log(removeOneOccurrence([1, 2, 2, 2, 3], [2]));
 // [1, 2, 2, 3]
 ```
 
-**Important:** This removes at most one occurrence for each element in `arr2`.
+**Important:** This removes at most one occurrence for each element in `excludedValues`.
 
 For example:
 
@@ -358,25 +358,25 @@ Suppose objects should be compared by `id`, not by reference.
 **Input:**
 
 ```javascript
-const arr1 = [
+const sourceItems = [
   { id: 1, name: "Apple" },
   { id: 2, name: "Banana" },
   { id: 3, name: "Orange" },
 ];
 
-const arr2 = [{ id: 2, name: "Banana" }];
+const excludedItems = [{ id: 2, name: "Banana" }];
 ```
 
 **Solution:**
 
 ```javascript
-function removeObjectsById(arr1, arr2) {
-  const idsToRemove = new Set(arr2.map((item) => item.id));
+function removeObjectsById(sourceItems, excludedItems) {
+  const excludedIds = new Set(excludedItems.map((excludedItem) => excludedItem.id));
 
-  return arr1.filter((item) => !idsToRemove.has(item.id));
+  return sourceItems.filter((currentItem) => !excludedIds.has(currentItem.id));
 }
 
-console.log(removeObjectsById(arr1, arr2));
+console.log(removeObjectsById(sourceItems, excludedItems));
 ```
 
 **Output:**
@@ -393,37 +393,37 @@ console.log(removeObjectsById(arr1, arr2));
 - Time: O(n + m) expected.
 - Space: O(n + m), including the result and Set.
 
-**Interview consideration:** Decide how to handle `null`, missing IDs, and duplicate IDs. The implementation above treats a missing `id` as `undefined`, so objects without IDs can also be removed if `arr2` contains an object without an ID.
+**Interview consideration:** Decide how to handle `null`, missing IDs, and duplicate IDs. The implementation above treats a missing `id` as `undefined`, so objects without IDs can also be removed if `excludedItems` contains an object without an ID.
 
 ## **5. What happens when arrays contain&#x20;**`NaN`**?**
 
 Consider:
 
 ```javascript
-const arr1 = [1, NaN, 2, NaN, 3];
-const arr2 = [NaN];
+const sourceArray = [1, NaN, 2, NaN, 3];
+const excludedValues = [NaN];
 ```
 
 Using `indexOf()`:
 
 ```javascript
-console.log(arr1.indexOf(NaN));
+console.log(sourceArray.indexOf(NaN));
 // -1
 ```
 
 Using `includes()`:
 
 ```javascript
-console.log(arr1.includes(NaN));
+console.log(sourceArray.includes(NaN));
 // true
 ```
 
 Using `Set`:
 
 ```javascript
-const removeSet = new Set(arr2);
+const excludedValueSet = new Set(excludedValues);
 
-console.log(removeSet.has(NaN));
+console.log(excludedValueSet.has(NaN));
 // true
 ```
 
@@ -440,10 +440,10 @@ Therefore, `NaN` matches itself with `includes()` and `Set`, but not with `index
 A Set-based implementation correctly removes all `NaN` values:
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValues(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !removeSet.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 
 console.log(removeValues([1, NaN, 2, NaN, 3], [NaN]));
@@ -464,32 +464,32 @@ console.log(removeValues([1, NaN, 2, NaN, 3], [NaN]));
 Example:
 
 ```javascript
-const arr = [1, NaN, 3];
+const numbersWithNaN = [1, NaN, 3];
 
-console.log(arr.indexOf(NaN)); // -1
-console.log(arr.includes(NaN)); // true
+console.log(numbersWithNaN.indexOf(NaN)); // -1
+console.log(numbersWithNaN.includes(NaN)); // true
 ```
 
 Sparse-array example:
 
 ```javascript
-const arr = [1, , 3];
+const sparseNumbers = [1, , 3];
 
-console.log(arr.indexOf(undefined)); // -1
-console.log(arr.includes(undefined)); // true
+console.log(sparseNumbers.indexOf(undefined)); // -1
+console.log(sparseNumbers.includes(undefined)); // true
 ```
 
 `includes()` reads the missing index as `undefined`, whereas `indexOf()` checks whether the index exists before comparing.
 
 ## **7. Use&#x20;**`Map`**&#x20;to preserve duplicate counts**
 
-This approach is useful when you want to remove only as many occurrences as appear in `arr2`.
+This approach is useful when you want to remove only as many occurrences as appear in `excludedValues`.
 
 **Input:**
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3, 4];
-const arr2 = [2, 2, 4];
+const sourceArray = [1, 2, 2, 2, 3, 4];
+const excludedValues = [2, 2, 4];
 ```
 
 **Expected output:**
@@ -498,32 +498,32 @@ const arr2 = [2, 2, 4];
 [1, 2, 3];
 ```
 
-There are three occurrences of `2` in `arr1`, but only two in `arr2`. Therefore, one `2` remains.
+There are three occurrences of `2` in `sourceArray`, but only two in `excludedValues`. Therefore, one `2` remains.
 
 **Solution:**
 
 ```javascript
-function removeValuesWithCounts(arr1, arr2) {
-  const counts = new Map();
+function removeValuesWithCounts(sourceArray, excludedValues) {
+  const excludedValueCounts = new Map();
 
-  // Count occurrences in arr2
-  for (const value of arr2) {
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+  // Count occurrences in excludedValues
+  for (const excludedValue of excludedValues) {
+    excludedValueCounts.set(excludedValue, (excludedValueCounts.get(excludedValue) ?? 0) + 1);
   }
 
-  const result = [];
+  const remainingValues = [];
 
-  for (const value of arr1) {
-    const count = counts.get(value) ?? 0;
+  for (const currentValue of sourceArray) {
+    const remainingRemovalCount = excludedValueCounts.get(currentValue) ?? 0;
 
-    if (count > 0) {
-      counts.set(value, count - 1);
+    if (remainingRemovalCount > 0) {
+      excludedValueCounts.set(currentValue, remainingRemovalCount - 1);
     } else {
-      result.push(value);
+      remainingValues.push(currentValue);
     }
   }
 
-  return result;
+  return remainingValues;
 }
 
 console.log(removeValuesWithCounts([1, 2, 2, 2, 3, 4], [2, 2, 4]));
@@ -535,14 +535,14 @@ console.log(removeValuesWithCounts([1, 2, 2, 2, 3, 4], [2, 2, 4]));
 
 Initial counts:
 
-**Map created from&#x20;**`arr2`
+**Map created from&#x20;**`excludedValues`
 
 | Key | Count |
 | --- | ----- |
 | 2   | 2     |
 | 4   | 1     |
 
-**Processing&#x20;**`arr1`
+**Processing&#x20;**`sourceArray`
 
 | Value | Action | Remaining count |
 | ----- | ------ | --------------- |
@@ -562,7 +562,7 @@ Initial counts:
 - Time: O(n + m) expected.
 - Space: O(m + n), including the count Map and result.
 
-This is called a **multiset difference**: each occurrence in `arr2` removes at most one matching occurrence from `arr1`.
+This is called a **multiset difference**: each occurrence in `excludedValues` removes at most one matching occurrence from `sourceArray`.
 
 ## **8. Remove values in-place using a two-pointer technique**
 
@@ -570,35 +570,35 @@ The two-pointer technique avoids repeatedly calling `splice()`.
 
 **Idea:**
 
-- `read` traverses the original array.
-- `write` tracks where the next retained value should go.
+- `readIndex` traverses the original array.
+- `writeIndex` tracks where the next retained value should go.
 - Copy retained values toward the beginning.
 - Update the array length after traversal.
 
 ```javascript
-function removeValuesInPlace(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValuesInPlace(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  let write = 0;
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr1.length; read++) {
-    if (!removeSet.has(arr1[read])) {
-      arr1[write] = arr1[read];
-      write++;
+  for (let readIndex = 0; readIndex < sourceArray.length; readIndex++) {
+    if (!excludedValueSet.has(sourceArray[readIndex])) {
+      sourceArray[writeIndex] = sourceArray[readIndex];
+      writeIndex++;
     }
   }
 
-  arr1.length = write;
+  sourceArray.length = writeIndex;
 
-  return arr1;
+  return sourceArray;
 }
 
-const arr1 = [1, 2, 3, 4, 5, 3];
+const sourceArray = [1, 2, 3, 4, 5, 3];
 
-console.log(removeValuesInPlace(arr1, [3, 4]));
+console.log(removeValuesInPlace(sourceArray, [3, 4]));
 // [1, 2, 5]
 
-console.log(arr1);
+console.log(sourceArray);
 // [1, 2, 5]
 ```
 
@@ -656,16 +656,16 @@ The array length is reduced to 3.
 
 **Important:** This simple implementation assumes a dense array. It reads sparse holes as `undefined` and can turn them into actual elements during compaction. See the next section for sparse-array behavior.
 
-## **9. What happens when&#x20;**`arr1`**&#x20;contains sparse array holes?**
+## **9. What happens when&#x20;**`sourceArray`**&#x20;contains sparse array holes?**
 
 A sparse array contains empty slots.
 
 ```javascript
-const arr1 = [1, , 3, undefined, 5];
+const sparseArray = [1, , 3, undefined, 5];
 
-console.log(arr1.length); // 5
-console.log(1 in arr1); // false
-console.log(3 in arr1); // true
+console.log(sparseArray.length); // 5
+console.log(1 in sparseArray); // false
+console.log(3 in sparseArray); // true
 ```
 
 There is a difference between an empty slot and an explicit `undefined`.
@@ -673,15 +673,15 @@ There is a difference between an empty slot and an explicit `undefined`.
 ### **Behavior of different methods**
 
 ```javascript
-const arr = [1, , 3];
+const sparseNumbers = [1, , 3];
 
-console.log(arr.filter(() => true));
+console.log(sparseNumbers.filter(() => true));
 // [1, 3]
 
-console.log(arr.includes(undefined));
+console.log(sparseNumbers.includes(undefined));
 // true
 
-console.log(arr.indexOf(undefined));
+console.log(sparseNumbers.indexOf(undefined));
 // -1
 ```
 
@@ -697,15 +697,15 @@ console.log(arr.indexOf(undefined));
 ### **What about our Set implementation?**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValues(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !removeSet.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 
-const arr1 = [1, , 3, undefined, 5];
+const sparseArray = [1, , 3, undefined, 5];
 
-console.log(removeValues(arr1, [undefined]));
+console.log(removeValues(sparseArray, [undefined]));
 // [1, 3, 5]
 ```
 
@@ -718,25 +718,25 @@ If the requirement is to preserve sparse-array holes, you must explicitly decide
 For example, the two-pointer implementation can be adjusted to skip holes:
 
 ```javascript
-function removeValuesInPlace(arr1, arr2) {
-  const removeSet = new Set(arr2);
-  let write = 0;
+function removeValuesInPlace(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr1.length; read++) {
-    if (!(read in arr1)) {
+  for (let readIndex = 0; readIndex < sourceArray.length; readIndex++) {
+    if (!(readIndex in sourceArray)) {
       continue;
     }
 
-    const value = arr1[read];
+    const currentValue = sourceArray[readIndex];
 
-    if (!removeSet.has(value)) {
-      arr1[write++] = value;
+    if (!excludedValueSet.has(currentValue)) {
+      sourceArray[writeIndex++] = currentValue;
     }
   }
 
-  arr1.length = write;
+  sourceArray.length = writeIndex;
 
-  return arr1;
+  return sourceArray;
 }
 ```
 
@@ -748,17 +748,17 @@ This is closely related to Question 7, but let's define the mathematical behavio
 
 **Problem statement:**
 
-Remove occurrences from `arr1` according to their frequency in `arr2`.
+Remove occurrences from `sourceArray` according to their frequency in `excludedValues`.
 
 For each value:
 
-\\[ \text{remainingCount}(x) = \max(0,\text{count}\_{arr1}(x)-\text{count}\_{arr2}(x)) \\]
+\\[ \text{remainingCount}(x) = \max(0,\text{count}\_{\text{sourceArray}}(x)-\text{count}\_{\text{excludedValues}}(x)) \\]
 
 ### **Input**
 
 ```javascript
-const arr1 = [1, 2, 2, 2, 3, 3, 4];
-const arr2 = [2, 2, 3, 5];
+const sourceArray = [1, 2, 2, 2, 3, 3, 4];
+const excludedValues = [2, 2, 3, 5];
 ```
 
 ### **Output**
@@ -769,43 +769,43 @@ const arr2 = [2, 2, 3, 5];
 
 ### **Explanation**
 
-| Value | Count in arr1 | Count in arr2 | Remaining |
-| ----- | ------------- | ------------- | --------- |
-| 1     | 1             | 0             | 1         |
-| 2     | 3             | 2             | 1         |
-| 3     | 2             | 1             | 1         |
-| 4     | 1             | 0             | 1         |
-| 5     | 0             | 1             | 0         |
+| Value | Count in sourceArray | Count in excludedValues | Remaining |
+| ----- | -------------------- | ----------------------- | --------- |
+| 1     | 1                    | 0                       | 1         |
+| 2     | 3                    | 2                       | 1         |
+| 3     | 2                    | 1                       | 1         |
+| 4     | 1                    | 0                       | 1         |
+| 5     | 0                    | 1                       | 0         |
 
 ### **Implementation**
 
 ```javascript
-function multisetDifference(arr1, arr2) {
-  const counts = new Map();
+function multisetDifference(sourceArray, excludedValues) {
+  const excludedValueCounts = new Map();
 
-  for (const value of arr2) {
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+  for (const excludedValue of excludedValues) {
+    excludedValueCounts.set(excludedValue, (excludedValueCounts.get(excludedValue) ?? 0) + 1);
   }
 
-  const result = [];
+  const remainingValues = [];
 
-  for (const value of arr1) {
-    const count = counts.get(value) ?? 0;
+  for (const currentValue of sourceArray) {
+    const remainingRemovalCount = excludedValueCounts.get(currentValue) ?? 0;
 
-    if (count > 0) {
-      counts.set(value, count - 1);
+    if (remainingRemovalCount > 0) {
+      excludedValueCounts.set(currentValue, remainingRemovalCount - 1);
     } else {
-      result.push(value);
+      remainingValues.push(currentValue);
     }
   }
 
-  return result;
+  return remainingValues;
 }
 
-const arr1 = [1, 2, 2, 2, 3, 3, 4];
-const arr2 = [2, 2, 3, 5];
+const sourceArray = [1, 2, 2, 2, 3, 3, 4];
+const excludedValues = [2, 2, 3, 5];
 
-console.log(multisetDifference(arr1, arr2));
+console.log(multisetDifference(sourceArray, excludedValues));
 // [1, 2, 3, 4]
 ```
 
@@ -831,7 +831,7 @@ console.log(multisetDifference(arr1, arr2));
 
 1. How would you implement `removeValues()` for arrays containing nested objects?
 2. How would you compare objects using multiple properties, such as `id` and `type`?
-3. How would you implement a generic `difference(arr1, arr2, comparator)` function?
+3. How would you implement a generic `difference(sourceArray, excludedValues, comparator)` function?
 4. How would you handle arrays containing `NaN`, `undefined`, `null`, and objects?
 5. How would you implement the solution without allocating a new array?
 6. How would you preserve the original order of remaining elements?
@@ -851,14 +851,14 @@ JavaScript compares objects by reference, not by their contents.
 For example:
 
 ```javascript
-const arr1 = [
+const sourceItems = [
   { id: 1, user: { name: "Alex" } },
   { id: 2, user: { name: "Sam" } },
 ];
 
-const arr2 = [{ id: 1, user: { name: "Alex" } }];
+const excludedItems = [{ id: 1, user: { name: "Alex" } }];
 
-console.log(arr1.includes(arr2[0])); // false
+console.log(sourceItems.includes(excludedItems[0])); // false
 ```
 
 Even though the objects have identical properties, they are different object references.
@@ -866,50 +866,55 @@ Even though the objects have identical properties, they are different object ref
 ### **Approach A: Compare nested objects using a comparator**
 
 ```javascript
-function deepEqual(a, b) {
-  if (Object.is(a, b)) return true;
+function deepEqual(firstValue, secondValue) {
+  if (Object.is(firstValue, secondValue)) return true;
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
-  if (Array.isArray(a) !== Array.isArray(b)) {
+  if (Array.isArray(firstValue) !== Array.isArray(secondValue)) {
     return false;
   }
 
-  const keysA = Reflect.ownKeys(a);
-  const keysB = Reflect.ownKeys(b);
+  const firstKeys = Reflect.ownKeys(firstValue);
+  const secondKeys = Reflect.ownKeys(secondValue);
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  return keysA.every(
-    (key) => Object.hasOwn(b, key) && deepEqual(a[key], b[key]),
+  return firstKeys.every(
+    (propertyKey) =>
+      Object.hasOwn(secondValue, propertyKey) &&
+      deepEqual(firstValue[propertyKey], secondValue[propertyKey]),
   );
 }
 
-function removeValues(arr1, arr2) {
-  return arr1.filter((item) => !arr2.some((value) => deepEqual(item, value)));
+function removeValues(sourceItems, excludedItems) {
+  return sourceItems.filter(
+    (sourceItem) =>
+      !excludedItems.some((excludedItem) => deepEqual(sourceItem, excludedItem)),
+  );
 }
 ```
 
 Example:
 
 ```javascript
-const arr1 = [
+const sourceItems = [
   { id: 1, user: { name: "Alex" } },
   { id: 2, user: { name: "Sam" } },
 ];
 
-const arr2 = [{ id: 1, user: { name: "Alex" } }];
+const excludedItems = [{ id: 1, user: { name: "Alex" } }];
 
-console.log(removeValues(arr1, arr2));
+console.log(removeValues(sourceItems, excludedItems));
 
 // [{ id: 2, user: { name: "Sam" } }]
 ```
@@ -926,10 +931,10 @@ console.log(removeValues(arr1, arr2));
 If objects have a unique `id`, this is generally preferable:
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const ids = new Set(arr2.map((item) => item.id));
+function removeValues(sourceItems, excludedItems) {
+  const excludedIds = new Set(excludedItems.map((excludedItem) => excludedItem.id));
 
-  return arr1.filter((item) => !ids.has(item.id));
+  return sourceItems.filter((sourceItem) => !excludedIds.has(sourceItem.id));
 }
 ```
 
@@ -944,13 +949,13 @@ Suppose two objects should match only when both `id` and `type` are equal.
 **Input:**
 
 ```javascript
-const arr1 = [
+const sourceItems = [
   { id: 1, type: "user", name: "Alex" },
   { id: 1, type: "admin", name: "Sam" },
   { id: 2, type: "user", name: "John" },
 ];
 
-const arr2 = [{ id: 1, type: "user" }];
+const excludedItems = [{ id: 1, type: "user" }];
 ```
 
 **Expected output:**
@@ -965,14 +970,14 @@ const arr2 = [{ id: 1, type: "user" }];
 ### **Solution: Composite key**
 
 ```javascript
-function removeByIdAndType(arr1, arr2) {
-  const keys = new Set(
-    arr2.map((item) => JSON.stringify([item.id, item.type])),
+function removeByIdAndType(sourceItems, excludedItems) {
+  const excludedCompositeKeys = new Set(
+    excludedItems.map((excludedItem) => JSON.stringify([excludedItem.id, excludedItem.type])),
   );
 
-  return arr1.filter((item) => {
-    const key = JSON.stringify([item.id, item.type]);
-    return !keys.has(key);
+  return sourceItems.filter((sourceItem) => {
+    const compositeKey = JSON.stringify([sourceItem.id, sourceItem.type]);
+    return !excludedCompositeKeys.has(compositeKey);
   });
 }
 ```
@@ -984,18 +989,20 @@ Using an array as the serialized key avoids simple delimiter collisions such as 
 **Alternative:** Use nested Maps:
 
 ```javascript
-function removeByIdAndType(arr1, arr2) {
-  const lookup = new Map();
+function removeByIdAndType(sourceItems, excludedItems) {
+  const excludedTypesById = new Map();
 
-  for (const item of arr2) {
-    if (!lookup.has(item.id)) {
-      lookup.set(item.id, new Set());
+  for (const excludedItem of excludedItems) {
+    if (!excludedTypesById.has(excludedItem.id)) {
+      excludedTypesById.set(excludedItem.id, new Set());
     }
 
-    lookup.get(item.id).add(item.type);
+    excludedTypesById.get(excludedItem.id).add(excludedItem.type);
   }
 
-  return arr1.filter((item) => !lookup.get(item.id)?.has(item.type));
+  return sourceItems.filter(
+    (sourceItem) => !excludedTypesById.get(sourceItem.id)?.has(sourceItem.type),
+  );
 }
 ```
 
@@ -1003,19 +1010,22 @@ This avoids string serialization and preserves the distinction between different
 
 **Interview tip:** Prefer nested Maps when keys can be numbers, strings, objects, or other types. `Map` uses SameValueZero for key comparison.
 
-## **3. Implement a generic&#x20;**`difference(arr1, arr2, comparator)`**&#x20;function**
+## **3. Implement a generic&#x20;**`difference(sourceArray, excludedValues, comparator)`**&#x20;function**
 
 A comparator allows callers to decide when two values are considered equal.
 
 ### **Problem statement**
 
-Remove every element from `arr1` that matches at least one element in `arr2`, according to the supplied comparator.
+Remove every element from `sourceArray` that matches at least one element in `excludedValues`, according to the supplied comparator.
 
 ### **Implementation**
 
 ```javascript
-function difference(arr1, arr2, comparator = Object.is) {
-  return arr1.filter((item) => !arr2.some((value) => comparator(item, value)));
+function difference(sourceArray, excludedValues, comparator = Object.is) {
+  return sourceArray.filter(
+    (sourceItem) =>
+      !excludedValues.some((excludedItem) => comparator(sourceItem, excludedItem)),
+  );
 }
 ```
 
@@ -1030,33 +1040,38 @@ console.log(difference([1, 2, 3, 4], [2, 4]));
 ### **Example 2: Objects by ID**
 
 ```javascript
-const arr1 = [
+const sourceItems = [
   { id: 1, name: "Alex" },
   { id: 2, name: "Sam" },
   { id: 3, name: "John" },
 ];
 
-const arr2 = [{ id: 2 }, { id: 3 }];
+const excludedItems = [{ id: 2 }, { id: 3 }];
 
-const result = difference(arr1, arr2, (a, b) => a.id === b.id);
+const remainingItems = difference(
+  sourceItems,
+  excludedItems,
+  (sourceItem, excludedItem) => sourceItem.id === excludedItem.id,
+);
 
-console.log(result);
+console.log(remainingItems);
 // [{ id: 1, name: "Alex" }]
 ```
 
 ### **Example 3: Multiple properties**
 
 ```javascript
-const result = difference(
+const remainingItems = difference(
   [
     { id: 1, type: "user" },
     { id: 1, type: "admin" },
   ],
   [{ id: 1, type: "user" }],
-  (a, b) => a.id === b.id && a.type === b.type,
+  (sourceItem, excludedItem) =>
+    sourceItem.id === excludedItem.id && sourceItem.type === excludedItem.type,
 );
 
-console.log(result);
+console.log(remainingItems);
 // [{ id: 1, type: "admin" }]
 ```
 
@@ -1065,7 +1080,7 @@ console.log(result);
 - Time: O(n × m × c), where `c` is the comparator cost.
 - Result space: O(n).
 
-The comparator approach is flexible, but it can be slow for large arrays because it repeatedly scans `arr2`.
+The comparator approach is flexible, but it can be slow for large arrays because it repeatedly scans `excludedValues`.
 
 For primitive values or simple keys, prefer a `Set` or `Map` lookup.
 
@@ -1076,9 +1091,9 @@ First, decide the equality rules.
 Consider these values:
 
 ```javascript
-const arr1 = [NaN, undefined, null, { id: 1 }, { id: 2 }];
+const sourceItems = [NaN, undefined, null, { id: 1 }, { id: 2 }];
 
-const arr2 = [NaN, undefined, null, { id: 1 }];
+const excludedItems = [NaN, undefined, null, { id: 1 }];
 ```
 
 ### **Recommended equality behavior**
@@ -1093,24 +1108,24 @@ const arr2 = [NaN, undefined, null, { id: 1 }];
 ### **Implementation: Remove primitives and objects by ID**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const primitiveSet = new Set();
-  const objectIds = new Set();
+function removeValues(sourceItems, excludedItems) {
+  const excludedPrimitives = new Set();
+  const excludedObjectIds = new Set();
 
-  for (const value of arr2) {
-    if (value !== null && typeof value === "object") {
-      objectIds.add(value.id);
+  for (const excludedItem of excludedItems) {
+    if (excludedItem !== null && typeof excludedItem === "object") {
+      excludedObjectIds.add(excludedItem.id);
     } else {
-      primitiveSet.add(value);
+      excludedPrimitives.add(excludedItem);
     }
   }
 
-  return arr1.filter((value) => {
-    if (value !== null && typeof value === "object") {
-      return !objectIds.has(value.id);
+  return sourceItems.filter((sourceItem) => {
+    if (sourceItem !== null && typeof sourceItem === "object") {
+      return !excludedObjectIds.has(sourceItem.id);
     }
 
-    return !primitiveSet.has(value);
+    return !excludedPrimitives.has(sourceItem);
   });
 }
 ```
@@ -1118,11 +1133,11 @@ function removeValues(arr1, arr2) {
 Example:
 
 ```javascript
-const arr1 = [NaN, undefined, null, { id: 1 }, { id: 2 }];
+const sourceItems = [NaN, undefined, null, { id: 1 }, { id: 2 }];
 
-const arr2 = [NaN, undefined, null, { id: 1 }];
+const excludedItems = [NaN, undefined, null, { id: 1 }];
 
-console.log(removeValues(arr1, arr2));
+console.log(removeValues(sourceItems, excludedItems));
 
 // [{ id: 2 }]
 ```
@@ -1137,46 +1152,46 @@ If modifying the original array is allowed, use a read pointer and a write point
 
 ### **Problem statement**
 
-Remove all values in `arr2` from `arr1`, while reusing the original array.
+Remove all values in `excludedValues` from `sourceArray`, while reusing the original array.
 
 ### **Implementation**
 
 ```javascript
-function removeValuesInPlace(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValuesInPlace(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  let write = 0;
+  let writeIndex = 0;
 
-  for (let read = 0; read < arr1.length; read++) {
-    const value = arr1[read];
+  for (let readIndex = 0; readIndex < sourceArray.length; readIndex++) {
+    const currentValue = sourceArray[readIndex];
 
-    if (!removeSet.has(value)) {
-      arr1[write] = value;
-      write++;
+    if (!excludedValueSet.has(currentValue)) {
+      sourceArray[writeIndex] = currentValue;
+      writeIndex++;
     }
   }
 
-  arr1.length = write;
+  sourceArray.length = writeIndex;
 
-  return arr1;
+  return sourceArray;
 }
 ```
 
 Example:
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 3];
+const sourceArray = [1, 2, 3, 4, 5, 3];
 
-removeValuesInPlace(arr1, [3, 4]);
+removeValuesInPlace(sourceArray, [3, 4]);
 
-console.log(arr1);
+console.log(sourceArray);
 // [1, 2, 5]
 ```
 
 ### **Why does this work?**
 
-- `read` examines every original position.
-- `write` points to the next position for a retained value.
+- `readIndex` examines every original position.
+- `writeIndex` points to the next position for a retained value.
 - Removed values are ignored.
 - Retained values are copied toward the beginning.
 - Setting `length` removes the unused tail.
@@ -1198,8 +1213,8 @@ Both `filter()` and the two-pointer approach preserve the relative order of reta
 **Input:**
 
 ```javascript
-const arr1 = [5, 2, 8, 1, 4, 2, 9];
-const arr2 = [2, 4];
+const sourceArray = [5, 2, 8, 1, 4, 2, 9];
+const excludedValues = [2, 4];
 ```
 
 **Expected output:**
@@ -1211,10 +1226,10 @@ const arr2 = [2, 4];
 ### **Non-mutating solution**
 
 ```javascript
-function removeValues(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeValues(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !removeSet.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 ```
 
@@ -1237,8 +1252,8 @@ Let's compare the two approaches.
 ### **Approach A:&#x20;**`filter()`**&#x20;+&#x20;**`includes()`
 
 ```javascript
-function removeWithIncludes(arr1, arr2) {
-  return arr1.filter((value) => !arr2.includes(value));
+function removeWithIncludes(sourceArray, excludedValues) {
+  return sourceArray.filter((currentValue) => !excludedValues.includes(currentValue));
 }
 ```
 
@@ -1247,10 +1262,10 @@ Expected time complexity: O(n × m).
 ### **Approach B:&#x20;**`filter()`**&#x20;+&#x20;**`Set`
 
 ```javascript
-function removeWithSet(arr1, arr2) {
-  const removeSet = new Set(arr2);
+function removeWithSet(sourceArray, excludedValues) {
+  const excludedValueSet = new Set(excludedValues);
 
-  return arr1.filter((value) => !removeSet.has(value));
+  return sourceArray.filter((currentValue) => !excludedValueSet.has(currentValue));
 }
 ```
 
@@ -1259,28 +1274,28 @@ Expected time complexity: O(n + m).
 ### **Benchmark code**
 
 ```javascript
-function benchmark(fn, arr1, arr2, iterations = 5) {
+function benchmark(removeFunction, sourceArray, excludedValues, iterations = 5) {
   // Warm-up
-  fn(arr1, arr2);
+  removeFunction(sourceArray, excludedValues);
 
-  const start = performance.now();
+  const startTime = performance.now();
 
-  for (let i = 0; i < iterations; i++) {
-    fn(arr1, arr2);
+  for (let iterationIndex = 0; iterationIndex < iterations; iterationIndex++) {
+    removeFunction(sourceArray, excludedValues);
   }
 
-  const end = performance.now();
+  const endTime = performance.now();
 
-  return (end - start) / iterations;
+  return (endTime - startTime) / iterations;
 }
 
-const arr1 = Array.from({ length: 100_000 }, (_, i) => i);
+const sourceArray = Array.from({ length: 100_000 }, (_unusedItem, index) => index);
 
-const arr2 = Array.from({ length: 10_000 }, (_, i) => i * 2);
+const excludedValues = Array.from({ length: 10_000 }, (_unusedItem, index) => index * 2);
 
-console.log("includes:", benchmark(removeWithIncludes, arr1, arr2), "ms");
+console.log("includes:", benchmark(removeWithIncludes, sourceArray, excludedValues), "ms");
 
-console.log("Set:", benchmark(removeWithSet, arr1, arr2), "ms");
+console.log("Set:", benchmark(removeWithSet, sourceArray, excludedValues), "ms");
 ```
 
 ### **Expected performance characteristics**
@@ -1313,8 +1328,8 @@ For very large datasets, the main concern is no longer just time complexity. It 
 
 Consider:
 
-- `arr1` contains 100 million records.
-- `arr2` contains 20 million records.
+- `sourceArray` contains 100 million records.
+- `excludedValues` contains 20 million records.
 - Creating a complete result array could consume substantial additional memory.
 
 There are several strategies.
@@ -1324,15 +1339,15 @@ There are several strategies.
 Instead of processing the entire dataset at once, process smaller batches.
 
 ```javascript
-function* removeValuesInChunks(arr1, removeSet, chunkSize = 10_000) {
-  for (let start = 0; start < arr1.length; start += chunkSize) {
-    const end = Math.min(start + chunkSize, arr1.length);
+function* removeValuesInChunks(sourceArray, excludedValueSet, chunkSize = 10_000) {
+  for (let chunkStartIndex = 0; chunkStartIndex < sourceArray.length; chunkStartIndex += chunkSize) {
+    const chunkEndIndex = Math.min(chunkStartIndex + chunkSize, sourceArray.length);
 
-    for (let i = start; i < end; i++) {
-      const value = arr1[i];
+    for (let itemIndex = chunkStartIndex; itemIndex < chunkEndIndex; itemIndex++) {
+      const currentValue = sourceArray[itemIndex];
 
-      if (!removeSet.has(value)) {
-        yield value;
+      if (!excludedValueSet.has(currentValue)) {
+        yield currentValue;
       }
     }
   }
@@ -1342,11 +1357,11 @@ function* removeValuesInChunks(arr1, removeSet, chunkSize = 10_000) {
 Usage:
 
 ```javascript
-const arr1 = [1, 2, 3, 4, 5, 6];
-const removeSet = new Set([2, 4]);
+const sourceArray = [1, 2, 3, 4, 5, 6];
+const excludedValueSet = new Set([2, 4]);
 
-for (const value of removeValuesInChunks(arr1, removeSet, 2)) {
-  console.log(value);
+for (const retainedValue of removeValuesInChunks(sourceArray, excludedValueSet, 2)) {
+  console.log(retainedValue);
 }
 
 // 1
@@ -1362,7 +1377,7 @@ for (const value of removeValuesInChunks(arr1, removeSet, 2)) {
 - Preserves original order.
 - Useful when results can be consumed or written elsewhere.
 
-**Limitation:** `arr1` and `removeSet` are still in memory. Chunking reduces result-memory requirements, but does not solve the problem if the input arrays themselves cannot fit in memory.
+**Limitation:** `sourceArray` and `excludedValueSet` are still in memory. Chunking reduces result-memory requirements, but does not solve the problem if the input arrays themselves cannot fit in memory.
 
 ### **Approach B: Use a database**
 
@@ -1371,12 +1386,12 @@ If the data already lives in a database, perform the difference there instead of
 For example, SQL:
 
 ```sql
-SELECT a.*
-FROM arr1 AS a
+SELECT sourceRow.*
+FROM sourceArray AS sourceRow
 WHERE NOT EXISTS (
   SELECT 1
-  FROM arr2 AS b
-  WHERE b.id = a.id
+  FROM excludedValues AS excludedRow
+  WHERE excludedRow.id = sourceRow.id
 );
 ```
 

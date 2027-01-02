@@ -1,59 +1,78 @@
 # find-minimum-rotations-required-to-get-the-same-string
 
 ```js
-// Input: str = "geeks"
+// Input: inputString = "geeks"
 // Output: 5
 // Explanation:
-// i=1 : substring ="eekgeeks"
-// i=2 : substring ="ekgeeks"
-// i=3 : substring ="kgeeks"
-// i=4 : substring ="kgee"
-// i=5 : substring ="geeks"
+// rotationCount=1 : substring ="eekgeeks"
+// rotationCount=2 : substring ="ekgeeks"
+// rotationCount=3 : substring ="kgeeks"
+// rotationCount=4 : substring ="kgee"
+// rotationCount=5 : substring ="geeks"
 // Example 2:
 
-// Input: str = "abc"
+// Input: inputString = "abc"
 // Output: 3
 
-function minRotations(str) {
-  let temp = str + str;
-  let n = str.length;
+function findMinRotations(inputString) {
+  let doubledString = inputString + inputString;
+  let stringLength = inputString.length;
 
-  for (let i = 1; i <= n; i++) {
-    // Use i + n to get the correct substring
-    let substr = temp.substring(i, i + n);
-    if (str === substr) {
-      return i;
+  for (let rotationCount = 1; rotationCount <= stringLength; rotationCount++) {
+    // Use rotationCount + stringLength to get the correct substring
+    let rotatedSubstring = doubledString.substring(
+      rotationCount,
+      rotationCount + stringLength
+    );
+    if (inputString === rotatedSubstring) {
+      return rotationCount;
     }
   }
-  return n;
+  return stringLength;
 }
 
-let str = "geeks";
-console.log("Minimum Number of Rotations Required are:", minRotations(str));
+let firstInput = "geeks";
+console.log(
+  "Minimum Number of Rotations Required are:",
+  findMinRotations(firstInput)
+);
 
-let str2 = "zzzz";
-console.log("Minimum Number of Rotations Required are:", minRotations(str2));
+let secondInput = "zzzz";
+console.log(
+  "Minimum Number of Rotations Required are:",
+  findMinRotations(secondInput)
+);
 
 /********************************************* */
-function minRotations(str) {
-  let res = 0;
-  let n = str.length;
+function getMinRotationsBySplit(inputString) {
+  let minimumRotations = 0;
+  let stringLength = inputString.length;
 
-  for (let i = 1; i < n; i++) {
-    if (str.substring(i) + str.substring(0, i) === str) {
-      res = i;
+  for (let rotationIndex = 1; rotationIndex < stringLength; rotationIndex++) {
+    if (
+      inputString.substring(rotationIndex) +
+        inputString.substring(0, rotationIndex) ===
+      inputString
+    ) {
+      minimumRotations = rotationIndex;
       break;
     }
   }
 
-  if (res === 0) return n;
+  if (minimumRotations === 0) return stringLength;
 
-  return res;
+  return minimumRotations;
 }
 
-let str = "Geeks";
-console.log("Minimum Number of Rotations Required are:", minRotations(str));
+let mixedCaseInput = "Geeks";
+console.log(
+  "Minimum Number of Rotations Required are:",
+  getMinRotationsBySplit(mixedCaseInput)
+);
 
-let str2 = "aaa";
-console.log("Minimum Number of Rotations Required are:", minRotations(str2));
+let repeatedCharInput = "aaa";
+console.log(
+  "Minimum Number of Rotations Required are:",
+  getMinRotationsBySplit(repeatedCharInput)
+);
 ```

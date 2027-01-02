@@ -42,7 +42,7 @@ This is the main function for validating a credit card. It performs several step
 
 ### **Response Structure:**
 
-The `response` function returns an object with the following structure:
+The `createResponse` function returns an object with the following structure:
 
 - `message`: A message describing the result (e.g., error or success message).
 - `success`: A boolean indicating whether the validation was successful.
@@ -50,7 +50,7 @@ The `response` function returns an object with the following structure:
 
 ### **Card Type Definitions:**
 
-The card types are predefined in the `cards` array. Each card type includes:
+The card types are predefined in the `cardTypes` array. Each card type includes:
 
 - `name`: The name of the card (e.g., Visa, MasterCard, etc.).
 - `length`: The valid lengths for the card number (e.g., 13, 16, etc.).
@@ -113,7 +113,7 @@ The output would be:
 
 ### **Improvements or Enhancements:**
 
-- **Additional card types:** More cards can be added to the `cards` array if needed.
+- **Additional card types:** More cards can be added to the `cardTypes` array if needed.
 - **Spam number detection:** More spam numbers can be added to the check.
 - **Internationalization:** Error messages and card types can be localized or configured based on the user's region.
 - **Additional card checks:** You could add more specific checks, such as validation of the card's expiration date or issuing country, although those would require more data.
@@ -121,34 +121,34 @@ The output would be:
 ### **Complete Code Example:**
 
 ```javascript
-const validateCardNumber = (number) => {
-  const regex = new RegExp("^[0-9]{13,19}$");
-  if (!regex.test(number)) {
+const validateCardNumber = (cardNumber) => {
+  const cardFormatRegex = new RegExp("^[0-9]{13,19}$");
+  if (!cardFormatRegex.test(cardNumber)) {
     return false;
   }
-  return luhnCheck(number);
+  return luhnCheck(cardNumber);
 };
 
-const luhnCheck = (val) => {
+const luhnCheck = (cardNumber) => {
   let checksum = 0;
-  let j = 1;
+  let multiplier = 1;
 
-  for (let i = val.length - 1; i >= 0; i--) {
-    let calc = Number(val.charAt(i)) * j;
-    if (calc > 9) {
+  for (let digitIndex = cardNumber.length - 1; digitIndex >= 0; digitIndex--) {
+    let weightedDigit = Number(cardNumber.charAt(digitIndex)) * multiplier;
+    if (weightedDigit > 9) {
       checksum += 1;
-      calc -= 10;
+      weightedDigit -= 10;
     }
-    checksum += calc;
+    checksum += weightedDigit;
 
-    j = j === 1 ? 2 : 1;
+    multiplier = multiplier === 1 ? 2 : 1;
   }
 
   return checksum % 10 === 0;
 };
 
-const checkCreditCard = (cardnumber) => {
-  const ccErrors = [
+const checkCreditCard = (rawCardNumber) => {
+  const errorMessages = [
     "Unknown card type",
     "No card number provided",
     "Credit card number is in invalid format",
@@ -157,13 +157,13 @@ const checkCreditCard = (cardnumber) => {
     "Warning! This credit card number is associated with a scam attempt",
   ];
 
-  const response = (success, message = null, type = null) => ({
+  const createResponse = (success, message = null, type = null) => ({
     message,
     success,
     type,
   });
 
-  const cards = [
+  const cardTypes = [
     { name: "Visa", length: "13,16", prefixes: "4", checkdigit: true },
     { name: "MasterCard", length: "16", prefixes: "51,52,53,54,55", checkdigit: true },
     { name: "DinersClub", length: "14,16", prefixes: "36,38,54,55", checkdigit: true },
@@ -179,59 +179,57 @@ const checkCreditCard = (cardnumber) => {
     { name: "LaserCard", length: "16,17,18,19", prefixes: "6304,6706,6771,6709", checkdigit: true },
   ];
 
-  if (cardnumber.length === 0) {
-    return response(false, ccErrors[1]);
+  if (rawCardNumber.length === 0) {
+    return createResponse(false, errorMessages[1]);
   }
 
-  cardnumber = cardnumber.replace(/\s/g, "");
+  const normalizedCardNumber = rawCardNumber.replace(/\s/g, "");
 
-  if (!validateCardNumber(cardnumber)) {
-    return response(false, ccErrors[2]);
+  if (!validateCardNumber(normalizedCardNumber)) {
+    return createResponse(false, errorMessages[2]);
   }
 
-  if (cardnumber === "5490997771092064") {
-    return response(false, ccErrors[5]);
+  if (normalizedCardNumber === "5490997771092064") {
+    return createResponse(false, errorMessages[5]);
   }
 
-  let lengthValid = false;
-  let prefixValid = false;
-  let cardCompany = "";
+  let isLengthValid = false;
+  let isPrefixValid = false;
+  let matchedCardType = "";
 
-  for (let i = 0; i < cards.length; i++) {
-    const prefix = cards[i].prefixes.split(",");
-    for (let j = 0; j < prefix.length; j++) {
-      const exp = new RegExp("^" + prefix[j]);
-      if (exp.test(cardnumber)) {
-        prefixValid = true;
+  for (let cardIndex = 0; cardIndex < cardTypes.length; cardIndex++) {
+    const prefixes = cardTypes[cardIndex].prefixes.split(",");
+    for (let prefixIndex = 0; prefixIndex < prefixes.length; prefixIndex++) {
+      const prefixRegex = new RegExp("^" + prefixes[prefixIndex]);
+      if (prefixRegex.test(normalizedCardNumber)) {
+        isPrefixValid = true;
       }
     }
 
-    if (prefixValid) {
-      const lengths = cards[i].length.split(",");
-      for (let j = 0; j < lengths.length; j++) {
-        if (cardnumber.length == lengths[j]) {
-          lengthValid = true;
+    if (isPrefixValid) {
+      const validLengths = cardTypes[cardIndex].length.split(",");
+      for (let lengthIndex = 0; lengthIndex < validLengths.length; lengthIndex++) {
+        if (normalizedCardNumber.length == validLengths[lengthIndex]) {
+          isLengthValid = true;
         }
       }
     }
 
-    if (lengthValid && prefixValid) {
-      cardCompany = cards[i].name;
-      return response
-
-(true, null, cardCompany);
+    if (isLengthValid && isPrefixValid) {
+      matchedCardType = cardTypes[cardIndex].name;
+      return createResponse(true, null, matchedCardType);
     }
   }
 
-  if (!prefixValid) {
-    return response(false, ccErrors[3]);
+  if (!isPrefixValid) {
+    return createResponse(false, errorMessages[3]);
   }
 
-  if (!lengthValid) {
-    return response(false, ccErrors[4]);
+  if (!isLengthValid) {
+    return createResponse(false, errorMessages[4]);
   }
 
-  return response(true, null, cardCompany);
+  return createResponse(true, null, matchedCardType);
 };
 ```
 

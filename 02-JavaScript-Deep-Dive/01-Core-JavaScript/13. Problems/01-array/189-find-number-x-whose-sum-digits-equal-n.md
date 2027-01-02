@@ -12,93 +12,99 @@
 // Output : X = 99999937
 //          X = 100000000
 
-// JavaScript program to find x such that
-// X + sumOfDigits(X) = N
+// JavaScript program to find candidateNumber such that
+// candidateNumber + calculateDigitSum(candidateNumber) = targetSum
 
-// Computing the sum of digits of x
-function sumOfDigits(x) {
-  let sum = 0;
-  while (x > 0) {
-    sum += x % 10;
-    x = Math.floor(x / 10);
+// Computing the sum of digits of number
+function calculateDigitSum(number) {
+  let digitTotal = 0;
+  while (number > 0) {
+    digitTotal += number % 10;
+    number = Math.floor(number / 10);
   }
-  return sum;
+  return digitTotal;
 }
 
 // Checks for 100 numbers on both left
 // and right side of the given number to
 // find such numbers X such that
-// X + sumOfDigits(X) = N and prints solution.
-function compute(n) {
-  let answer = [];
-  let pos = 0;
+// X + calculateDigitSum(X) = targetSum and prints solution.
+function findNumbersMatchingDigitSum(targetSum) {
+  let matchingNumbers = [];
+  let matchCount = 0;
 
   // Checking for all possibilities
   // of the answer in the given range
-  for (let i = 0; i <= 100; i++) {
+  for (let offset = 0; offset <= 100; offset++) {
     // Evaluating the value on the
     // left side of the given number
-    let valueOnLeft = Math.abs(n - i) + sumOfDigits(Math.abs(n - i));
+    let leftCandidateSum =
+      Math.abs(targetSum - offset) +
+      calculateDigitSum(Math.abs(targetSum - offset));
 
     // Evaluating the value on the right
     // side of the given number
-    let valueOnRight = n + i + sumOfDigits(n + i);
+    let rightCandidateSum =
+      targetSum + offset + calculateDigitSum(targetSum + offset);
 
     // Checking the condition of equality
-    // on both sides of the given number N
-    // and updating the answer vector
-    if (valueOnRight == n) answer[pos++] = n + i;
-    if (valueOnLeft == n) answer[pos++] = Math.abs(n - i);
+    // on both sides of the given number targetSum
+    // and updating the matchingNumbers array
+    if (rightCandidateSum == targetSum)
+      matchingNumbers[matchCount++] = targetSum + offset;
+    if (leftCandidateSum == targetSum)
+      matchingNumbers[matchCount++] = Math.abs(targetSum - offset);
   }
 
-  if (pos == 0) document.write(-1);
+  if (matchCount == 0) document.write(-1);
   else
-    for (let i = 0; i < pos; i++) document.write("X = " + answer[i] + "<br/>");
+    for (let printIndex = 0; printIndex < matchCount; printIndex++)
+      document.write("X = " + matchingNumbers[printIndex] + "<br/>");
 }
 
 // Driver Code
-let N = 100000001;
+let targetSumBruteForce = 100000001;
 
-compute(N);
+findNumbersMatchingDigitSum(targetSumBruteForce);
 
 /****************************************************** */
 
 // Function to calculate the sum of the digits of a number
-function digitSum(n) {
-  let sum = 0;
-  while (n > 0) {
-    sum += n % 10; // Add the last digit of n to the sum
-    n = Math.floor(n / 10); // Remove the last digit of n
+function getDigitSum(number) {
+  let digitTotal = 0;
+  while (number > 0) {
+    digitTotal += number % 10; // Add the last digit of number to the digitTotal
+    number = Math.floor(number / 10); // Remove the last digit of number
   }
-  return sum;
+  return digitTotal;
 }
 
-// Function to check if a number X has the desired digit sum N
-function checkNumberWithDigitSum(X, N) {
-  return X + digitSum(X) === N; // Return true if X + its digit sum equals N
+// Function to check if a candidateNumber has the desired sum targetSum
+function matchesTargetDigitSum(candidateNumber, targetSum) {
+  return candidateNumber + getDigitSum(candidateNumber) === targetSum; // Return true if candidateNumber + its digit sum equals targetSum
 }
 
-// Function to find the smallest number that has the desired digit sum N
-function findNumberWithDigitSum(N) {
-  let low = 1;
-  let high = N; // Set the search range to [1, N]
-  while (low <= high) {
+// Function to find the smallest number that has the desired sum targetSum
+function findNumberWithDigitSumBinarySearch(targetSum) {
+  let lowerBound = 1;
+  let upperBound = targetSum; // Set the search range to [1, targetSum]
+  while (lowerBound <= upperBound) {
     // Perform binary search until the range is empty
-    let mid = Math.floor((low + high) / 2); // Calculate the midpoint of the range
-    if (checkNumberWithDigitSum(mid, N)) {
-      // Check if the midpoint has the desired digit sum
-      return mid; // Return the midpoint if it does
-    } else if (mid + digitSum(mid) < N) {
-      // If the midpoint has a digit sum less than N
-      low = mid + 1; // Search the upper half of the range
+    let middleCandidate = Math.floor((lowerBound + upperBound) / 2); // Calculate the midpoint of the range
+    if (matchesTargetDigitSum(middleCandidate, targetSum)) {
+      // Check if the midpoint has the desired sum
+      return middleCandidate; // Return the midpoint if it does
+    } else if (middleCandidate + getDigitSum(middleCandidate) < targetSum) {
+      // If the midpoint sum is less than targetSum
+      lowerBound = middleCandidate + 1; // Search the upper half of the range
     } else {
-      // If the midpoint has a digit sum greater than or equal to N
-      high = mid - 1; // Search the lower half of the range
+      // If the midpoint sum is greater than or equal to targetSum
+      upperBound = middleCandidate - 1; // Search the lower half of the range
     }
   }
-  return -1; // If no number with the desired digit sum is found, return -1
+  return -1; // If no number with the desired sum is found, return -1
 }
 
-const N = 100000001; // Choose a desired digit sum
-console.log(findNumberWithDigitSum(N)); // Find the smallest number with that digit sum and output it
+const targetSumBinarySearch = 100000001; // Choose a desired target sum
+console.log(findNumberWithDigitSumBinarySearch(targetSumBinarySearch)); // Find the smallest number with that sum and output it
 ```

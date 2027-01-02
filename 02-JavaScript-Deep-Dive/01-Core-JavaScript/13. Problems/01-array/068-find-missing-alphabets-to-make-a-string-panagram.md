@@ -7,35 +7,35 @@ We will find all the missing alphabets that will make the string panagram and re
 
 Panagram: A sentence containing every letter in the English alphabet.
 
-let missingAlphabets = (str) => {
+let findMissingAlphabets = (inputText) => {
     //create a new array and initilize it with 0
-    let arr = new Array(26);
-    arr.fill(0, 0, 25);
+    let presentLetters = new Array(26);
+    presentLetters.fill(0, 0, 25);
     
     //convert the string to lowercase
-    str.toLowerCase();
+    inputText.toLowerCase();
    
     //Mark the present string as true
-    for(let i = 0; i < str.length; i++){
-       if (str[i] >= 'a' && str[i] <= 'z') {
-            arr[str[i].charCodeAt(0) - 'a'.charCodeAt(0)] = true; 
+    for(let charIndex = 0; charIndex < inputText.length; charIndex++){
+       if (inputText[charIndex] >= 'a' && inputText[charIndex] <= 'z') {
+            presentLetters[inputText[charIndex].charCodeAt(0) - 'a'.charCodeAt(0)] = true; 
        }
     }
     
    //Create the string of the missing alphabets
-    let missing = '';
-    for(let i = 0; i < arr.length; i++){
-       if(!arr[i]){
-         missing += String.fromCharCode(97 + i);
+    let missingLetters = '';
+    for(let alphabetIndex = 0; alphabetIndex < presentLetters.length; alphabetIndex++){
+       if(!presentLetters[alphabetIndex]){
+         missingLetters += String.fromCharCode(97 + alphabetIndex);
        }
     }
     
-   return missing;
+   return missingLetters;
   }
 
   Input:
-console.log(missingAlphabets("Learn just don't study"));
-console.log(missingAlphabets("Hi from learnersbucket"));
+console.log(findMissingAlphabets("Learn just don't study"));
+console.log(findMissingAlphabets("Hi from learnersbucket"));
 
 Output:
 "bcfghiklmpqvwxz"

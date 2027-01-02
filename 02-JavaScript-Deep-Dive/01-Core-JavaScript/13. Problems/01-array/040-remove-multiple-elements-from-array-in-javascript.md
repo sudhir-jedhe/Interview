@@ -1,47 +1,47 @@
 # remove-multiple-elements-from-array-in-javascript
 
 ```js
-const arr = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
-function GFG_Fun() {
- const remove = [0, 2];
+const wordsForSplice = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
+function removeElementsWithSplice() {
+ const indicesToRemove = [0, 2];
 
- for (let i = remove.length - 1; i >= 0; i--)
-  arr.splice(remove[i], 1);
+ for (let positionIndex = indicesToRemove.length - 1; positionIndex >= 0; positionIndex--)
+  wordsForSplice.splice(indicesToRemove[positionIndex], 1);
 
- console.log(arr);
+ console.log(wordsForSplice);
 }
 
-GFG_Fun();
+removeElementsWithSplice();
 
 /*********************************** */
 
-let arr = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
+let wordsForFilter = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
 
-function GFG_Fun() {
- const indexes = [0, 1];
+function removeElementsWithFilter() {
+ const indicesToRemove = [0, 1];
 
- arr = arr.filter((value, index) => !indexes.includes(index));
+ wordsForFilter = wordsForFilter.filter((word, currentIndex) => !indicesToRemove.includes(currentIndex));
 
- console.log(arr);
+ console.log(wordsForFilter);
 }
-GFG_Fun();
+removeElementsWithFilter();
 
 
 /************************************************* */
 
-let arr = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
+let wordsForReduce = ['Geeks', 'GFG', 'Geek', 'GeeksForGeeks'];
 
-function GFG_Fun() {
- const indexes = [0, 1];
+function removeElementsWithReduce() {
+ const indicesToRemove = [0, 1];
 
- arr = arr.reduce((acc, value, index) => {
-  if (!indexes.includes(index)) {
-   acc.push(value);
+ wordsForReduce = wordsForReduce.reduce((keptWords, currentWord, currentIndex) => {
+  if (!indicesToRemove.includes(currentIndex)) {
+   keptWords.push(currentWord);
   }
-  return acc;
+  return keptWords;
  }, []);
 
- console.log(arr);
+ console.log(wordsForReduce);
 }
-GFG_Fun();
+removeElementsWithReduce();
 ```

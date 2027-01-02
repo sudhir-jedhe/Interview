@@ -1,18 +1,18 @@
 # superset-subset-of-array
 
 ```js
-const superset = (a, b) => {
-    const sA = new Set(a), sB = new Set(b);
-    return [...sB].every(v => sA.has(v));
+const isSuperset = (supersetCandidate, subsetCandidate) => {
+    const supersetSet = new Set(supersetCandidate), subsetSet = new Set(subsetCandidate);
+    return [...subsetSet].every(element => supersetSet.has(element));
   };
   
-  const subset = (a, b) => superset(b, a);
+  const isSubset = (subsetCandidate, supersetCandidate) => isSuperset(supersetCandidate, subsetCandidate);
   
-  superset([1, 2, 3, 4], [1, 2, 2]); // true
-  superset([1, 2, 3, 4], [1, 3, 5]); // false
+  isSuperset([1, 2, 3, 4], [1, 2, 2]); // true
+  isSuperset([1, 2, 3, 4], [1, 3, 5]); // false
   
-  subset(new Set([1, 2]), new Set([1, 2, 3, 4])); // true
-  subset(new Set([1, 5]), new Set([1, 2, 3, 4])); // false
+  isSubset(new Set([1, 2]), new Set([1, 2, 3, 4])); // true
+  isSubset(new Set([1, 5]), new Set([1, 2, 3, 4])); // false
 
 
 //   A superset is a set that contains all the elements of another set, and possibly more. Knowing how to check if an array is a superset of another array might come in handy from time to time.

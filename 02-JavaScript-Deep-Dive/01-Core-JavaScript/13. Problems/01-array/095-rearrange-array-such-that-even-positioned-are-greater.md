@@ -3,14 +3,16 @@
 ```js
 //Using Reverse Iteration
 function rearrangeArrayUsingReverseIteration(arrayInput) {
-  const n = arrayInput.length;
-  const descSortedArray = arrayInput.slice().sort((a, b) => b - a);
+  const arrayLength = arrayInput.length;
+  const descendingNumbers = arrayInput
+    .slice()
+    .sort((firstValue, secondValue) => secondValue - firstValue);
   const rearrangedArray = [];
-  for (let i = 0; i < n; i++) {
-    if (i % 2 === 0) {
-      rearrangedArray[i] = descSortedArray.pop();
+  for (let currentIndex = 0; currentIndex < arrayLength; currentIndex++) {
+    if (currentIndex % 2 === 0) {
+      rearrangedArray[currentIndex] = descendingNumbers.pop();
     } else {
-      rearrangedArray[i] = descSortedArray.shift();
+      rearrangedArray[currentIndex] = descendingNumbers.shift();
     }
   }
   return rearrangedArray;
@@ -21,22 +23,28 @@ console.log(rearrangedArray); //  [2, 6, 3, 5, 4 ]
 
 /************************************************** */
 // Using Element Swapping
-function rearrangeArrayUsingElementSwapping(arrInput, sizeOfArray) {
-  for (let i = 0; i < sizeOfArray - 1; i++) {
-    if (i % 2 === 0) {
-      if (arrInput[i] > arrInput[i + 1]) {
-        [arrInput[i], arrInput[i + 1]] = [arrInput[i + 1], arrInput[i]];
+function rearrangeArrayUsingElementSwapping(numbers, arrayLength) {
+  for (let currentIndex = 0; currentIndex < arrayLength - 1; currentIndex++) {
+    if (currentIndex % 2 === 0) {
+      if (numbers[currentIndex] > numbers[currentIndex + 1]) {
+        [numbers[currentIndex], numbers[currentIndex + 1]] = [
+          numbers[currentIndex + 1],
+          numbers[currentIndex],
+        ];
       }
     }
-    if (i % 2 !== 0) {
-      if (arrInput[i] < arrInput[i + 1]) {
-        [arrInput[i], arrInput[i + 1]] = [arrInput[i + 1], arrInput[i]];
+    if (currentIndex % 2 !== 0) {
+      if (numbers[currentIndex] < numbers[currentIndex + 1]) {
+        [numbers[currentIndex], numbers[currentIndex + 1]] = [
+          numbers[currentIndex + 1],
+          numbers[currentIndex],
+        ];
       }
     }
   }
 }
-let arrayInput = [2, 1, 4, 3, 6, 5, 8, 7];
-let totalSize = arrayInput.length;
-rearrangeArrayUsingElementSwapping(arrayInput, totalSize);
-console.log(`[${arrayInput.join(", ")}]`);
+let sampleNumbers = [2, 1, 4, 3, 6, 5, 8, 7];
+let sampleLength = sampleNumbers.length;
+rearrangeArrayUsingElementSwapping(sampleNumbers, sampleLength);
+console.log(`[${sampleNumbers.join(", ")}]`);
 ```

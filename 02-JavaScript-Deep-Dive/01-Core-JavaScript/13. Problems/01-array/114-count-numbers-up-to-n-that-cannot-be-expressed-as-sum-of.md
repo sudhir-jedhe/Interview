@@ -11,42 +11,41 @@
 
 // JavaScript program for the above approach
 
-// Function to check if a number can
-// be expressed as a power of 2
-function isPowerof2(n) {
-  // f N is power of
-  // two
-  return n & (n - 1) && n;
+// Function to check if a number is not
+// a power of 2 (returns 0 when it is a power of 2)
+function isNotPowerOfTwo(candidateNumber) {
+  // Returns falsy when candidateNumber is a power of two
+  return candidateNumber & (candidateNumber - 1) && candidateNumber;
 }
 
 // Function to count numbers that
 // cannot be expressed as sum of
 // two or more consecutive +ve integers
-function countNum(N) {
+function countNonConsecutiveSums(upperLimit) {
   // Stores the resultant
   // count of integers
-  let count = 0;
+  let powerOfTwoCount = 0;
 
-  // Iterate over the range [1, N]
-  for (let i = 1; i <= N; i++) {
-    // Check if i is power of 2
-    let flag = isPowerof2(i);
+  // Iterate over the range [1, upperLimit]
+  for (let currentNumber = 1; currentNumber <= upperLimit; currentNumber++) {
+    // Check if currentNumber is a power of 2
+    let nonPowerOfTwoFlag = isNotPowerOfTwo(currentNumber);
 
-    // Increment the count if i
-    // is not power of 2
-    if (!flag) {
-      count++;
+    // Increment powerOfTwoCount if currentNumber
+    // is a power of 2
+    if (!nonPowerOfTwoFlag) {
+      powerOfTwoCount++;
     }
   }
 
-  // Print the value of count
-  document.write(count + "\n");
+  // Print the value of powerOfTwoCount
+  document.write(powerOfTwoCount + "\n");
 }
 
 // Driver code
 
-let N = 100;
-countNum(N);
+let upperLimit = 100;
+countNonConsecutiveSums(upperLimit);
 
 // This code is contributed by souravghosh0416.
 
@@ -57,17 +56,17 @@ countNum(N);
 // Function to count numbers that
 // cannot be expressed as sum of
 // two or more consecutive +ve integers
-function countNum(N) {
+function countNonConsecutiveSumsLogarithmic(upperLimit) {
   // Stores the count
   // of such numbers
-  var ans = parseInt(Math.log(N) / Math.log(2)) + 1;
+  var powerOfTwoCount = parseInt(Math.log(upperLimit) / Math.log(2)) + 1;
 
-  document.write(ans);
+  document.write(powerOfTwoCount);
 }
 
 // Driver Code
-var N = 100;
-countNum(N);
+var maxLimit = 100;
+countNonConsecutiveSumsLogarithmic(maxLimit);
 
 // This code contributed by shikhasingrajput
 ```

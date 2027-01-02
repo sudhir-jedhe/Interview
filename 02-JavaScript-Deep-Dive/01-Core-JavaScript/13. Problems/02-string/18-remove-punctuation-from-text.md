@@ -6,28 +6,28 @@
 
 /*      ! " # $ % & ' ( ) * + , - . / : ; ? @ [ \ ] ^ _ ` { | } ~   */
 
-function remove(str) {
-  return str.replace(/[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/g, "");
+function removePunctuationWithRegex(inputText) {
+  return inputText.replace(/[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~]/g, "");
 }
-let str = "Welcome, to the geeksforgeeks!!!";
-console.log(remove(str));
+const regexSampleText = "Welcome, to the geeksforgeeks!!!";
+console.log(removePunctuationWithRegex(regexSampleText));
 
 /******************************** */
-function remove(str) {
-  let res = "";
-  for (let i = 0; i < str.length; i++) {
-    let character = str.charAt(i);
-    if (!checkPunctuation(character)) {
-      res += character;
+function removePunctuationWithLoop(inputText) {
+  let cleanedText = "";
+  for (let charIndex = 0; charIndex < inputText.length; charIndex++) {
+    const currentCharacter = inputText.charAt(charIndex);
+    if (!isPunctuation(currentCharacter)) {
+      cleanedText += currentCharacter;
     }
   }
-  return res;
+  return cleanedText;
 }
 
-function checkPunctuation(char) {
-  const punctuation = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
-  return punctuation.includes(char);
+function isPunctuation(character) {
+  const punctuationCharacters = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+  return punctuationCharacters.includes(character);
 }
-let str = "Welcome, to the geeksforgeeks!!!";
-console.log(remove(str));
+const loopSampleText = "Welcome, to the geeksforgeeks!!!";
+console.log(removePunctuationWithLoop(loopSampleText));
 ```

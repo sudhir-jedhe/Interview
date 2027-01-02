@@ -311,11 +311,11 @@ Determine whether an array contains a particular value.
 Your code:
 
 ```javascript
-const array = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-console.log(array.includes(3)); // true
-console.log(array.includes(6)); // false
-console.log(array.includes(3, 3)); // false
+console.log(numbers.includes(3)); // true
+console.log(numbers.includes(6)); // false
+console.log(numbers.includes(3, 3)); // false
 ```
 
 ### **How does&#x20;**`includes()`**&#x20;work?**
@@ -334,14 +334,14 @@ array.includes(searchElement, fromIndex);
 Example:
 
 ```javascript
-const array = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-console.log(array.includes(3)); // true
-console.log(array.includes(3, 2)); // true
-console.log(array.includes(3, 3)); // false
+console.log(numbers.includes(3)); // true
+console.log(numbers.includes(3, 2)); // true
+console.log(numbers.includes(3, 3)); // false
 ```
 
-**Why does&#x20;**`array.includes(3, 3)`**&#x20;return false?**
+**Why does&#x20;**`numbers.includes(3, 3)`**&#x20;return false?**
 
 Because searching starts at index `3`, not index `0`.
 
@@ -372,10 +372,10 @@ Starting at index 3 skips indices 0, 1 and 2. The value 3 is at index 2.
 Negative `fromIndex` counts from the end:
 
 ```javascript
-const array = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-console.log(array.includes(3, -3)); // true
-console.log(array.includes(3, -2)); // false
+console.log(numbers.includes(3, -3)); // true
+console.log(numbers.includes(3, -2)); // false
 ```
 
 ## **3. Checking objects using&#x20;**`some()`
@@ -383,13 +383,14 @@ console.log(array.includes(3, -2)); // false
 Your code:
 
 ```javascript
-const array = [{ a: 1 }, { a: 2 }, { a: 3 }];
+const items = [{ a: 1 }, { a: 2 }, { a: 3 }];
 
-const equals = (a, b) => Object.keys(a).every((key) => a[key] === b[key]);
+const equals = (firstObject, secondObject) =>
+  Object.keys(firstObject).every((key) => firstObject[key] === secondObject[key]);
 
-console.log(array.some((item) => equals(item, { a: 2 }))); // true
+console.log(items.some((currentItem) => equals(currentItem, { a: 2 }))); // true
 
-console.log(array.some((item) => equals(item, { a: 4 }))); // false
+console.log(items.some((currentItem) => equals(currentItem, { a: 4 }))); // false
 ```
 
 ### **Why not use&#x20;**`includes()`**&#x20;for objects?**
@@ -397,19 +398,19 @@ console.log(array.some((item) => equals(item, { a: 4 }))); // false
 JavaScript compares objects by reference, not by their contents.
 
 ```javascript
-const array = [{ a: 1 }, { a: 2 }];
+const items = [{ a: 1 }, { a: 2 }];
 
-console.log(array.includes({ a: 2 })); // false
+console.log(items.includes({ a: 2 })); // false
 ```
 
 Although both objects contain `{ a: 2 }`, they are different object references.
 
 ```javascript
-const obj = { a: 2 };
+const targetObject = { a: 2 };
 
-const array = [obj];
+const items = [targetObject];
 
-console.log(array.includes(obj)); // true
+console.log(items.includes(targetObject)); // true
 ```
 
 ### **How does&#x20;**`some()`**&#x20;work?**
@@ -427,8 +428,8 @@ Example:
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-console.log(numbers.some((num) => num > 3)); // true
-console.log(numbers.some((num) => num > 10)); // false
+console.log(numbers.some((currentNumber) => currentNumber > 3)); // true
+console.log(numbers.some((currentNumber) => currentNumber > 10)); // false
 ```
 
 It short-circuits after finding the first matching element.
@@ -438,7 +439,8 @@ It short-circuits after finding the first matching element.
 Your implementation works for the supplied simple objects, but it has an edge case.
 
 ```javascript
-const equals = (a, b) => Object.keys(a).every((key) => a[key] === b[key]);
+const equals = (firstObject, secondObject) =>
+  Object.keys(firstObject).every((key) => firstObject[key] === secondObject[key]);
 
 console.log(equals({ a: 1 }, { a: 1, b: 2 }));
 // true
@@ -446,31 +448,33 @@ console.log(equals({ a: 1 }, { a: 1, b: 2 }));
 
 This returns `true` even though the second object has an additional property.
 
-Why? Because `Object.keys(a)` only checks the keys in the first object.
+Why? Because `Object.keys(firstObject)` only checks the keys in the first object.
 
 ### **Improved shallow equality**
 
 ```javascript
-const equals = (a, b) => {
-  if (a === b) return true;
+const equals = (firstObject, secondObject) => {
+  if (firstObject === secondObject) return true;
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstObject === null ||
+    secondObject === null ||
+    typeof firstObject !== "object" ||
+    typeof secondObject !== "object"
   ) {
     return false;
   }
 
-  const keysA = Object.keys(a);
-  const keysB = Object.keys(b);
+  const firstKeys = Object.keys(firstObject);
+  const secondKeys = Object.keys(secondObject);
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  return keysA.every((key) => Object.hasOwn(b, key) && a[key] === b[key]);
+  return firstKeys.every(
+    (key) => Object.hasOwn(secondObject, key) && firstObject[key] === secondObject[key],
+  );
 };
 ```
 
@@ -531,13 +535,13 @@ const numbers = [1, 2, 3, 4, 5];
 console.log(numbers.includes(3));
 // true
 
-console.log(numbers.some((n) => n > 3));
+console.log(numbers.some((currentNumber) => currentNumber > 3));
 // true
 
-console.log(numbers.find((n) => n > 3));
+console.log(numbers.find((currentNumber) => currentNumber > 3));
 // 4
 
-console.log(numbers.filter((n) => n > 3));
+console.log(numbers.filter((currentNumber) => currentNumber > 3));
 // [4, 5]
 ```
 
@@ -557,8 +561,8 @@ console.log([1, , 3].includes(undefined)); // true
 console.log([].includes(1)); // false
 
 // Object reference comparison
-const obj = { id: 1 };
-console.log([obj].includes({ id: 1 })); // false
+const targetObject = { id: 1 };
+console.log([targetObject].includes({ id: 1 })); // false
 
 // Duplicate values
 console.log([1, 2, 2, 3].includes(2)); // true
@@ -614,10 +618,10 @@ In JavaScript, `NaN` is not equal to itself.
 ```javascript
 console.log(NaN === NaN); // false
 
-const arr = [1, 2, NaN, 4];
+const sampleValues = [1, 2, NaN, 4];
 
-console.log(arr.includes(NaN)); // true
-console.log(arr.indexOf(NaN)); // -1
+console.log(sampleValues.includes(NaN)); // true
+console.log(sampleValues.indexOf(NaN)); // -1
 ```
 
 `includes()` specifically handles `NaN` as equal to `NaN`.
@@ -645,8 +649,11 @@ It treats `NaN` as equal to itself and considers positive zero and negative zero
 You can implement SameValueZero like this:
 
 ```javascript
-function sameValueZero(a, b) {
-  return a === b || (a !== a && b !== b);
+function sameValueZero(firstValue, secondValue) {
+  return (
+    firstValue === secondValue ||
+    (firstValue !== firstValue && secondValue !== secondValue)
+  );
 }
 
 console.log(sameValueZero(1, 1)); // true
@@ -658,10 +665,10 @@ console.log(sameValueZero(1, "1")); // false
 Why does this work?
 
 ```javascript
-a !== a;
+firstValue !== firstValue;
 ```
 
-This condition is true only when `a` is `NaN`.
+This condition is true only when `firstValue` is `NaN`.
 
 ## **3. Why does&#x20;**`includes()`**&#x20;compare objects by reference?**
 
@@ -670,10 +677,10 @@ JavaScript objects are reference types.
 When you create an object, the variable stores a reference to that object rather than comparing its properties automatically.
 
 ```javascript
-const obj1 = { id: 1 };
-const obj2 = { id: 1 };
+const firstObject = { id: 1 };
+const secondObject = { id: 1 };
 
-console.log(obj1 === obj2); // false
+console.log(firstObject === secondObject); // false
 ```
 
 Although their properties are identical, they are separate objects.
@@ -681,14 +688,14 @@ Although their properties are identical, they are separate objects.
 Now consider:
 
 ```javascript
-const obj1 = { id: 1 };
-const obj2 = obj1;
+const firstObject = { id: 1 };
+const secondObject = firstObject;
 
-console.log(obj1 === obj2); // true
+console.log(firstObject === secondObject); // true
 
-const arr = [obj1];
+const objects = [firstObject];
 
-console.log(arr.includes(obj2)); // true
+console.log(objects.includes(secondObject)); // true
 ```
 
 Both variables refer to the same object.
@@ -702,19 +709,19 @@ When two variables point to the same object, reference equality is true. Separat
 We can use a simple `for` loop and SameValueZero equality.
 
 ```javascript
-function customIncludes(array, searchElement, fromIndex = 0) {
-  const length = array.length;
+function customIncludes(items, searchElement, fromIndex = 0) {
+  const arrayLength = items.length;
 
-  let start = Math.trunc(Number(fromIndex) || 0);
+  let startIndex = Math.trunc(Number(fromIndex) || 0);
 
-  if (start < 0) {
-    start = Math.max(length + start, 0);
+  if (startIndex < 0) {
+    startIndex = Math.max(arrayLength + startIndex, 0);
   }
 
-  for (let i = start; i < length; i++) {
+  for (let index = startIndex; index < arrayLength; index++) {
     if (
-      array[i] === searchElement ||
-      (array[i] !== array[i] && searchElement !== searchElement)
+      items[index] === searchElement ||
+      (items[index] !== items[index] && searchElement !== searchElement)
     ) {
       return true;
     }
@@ -727,13 +734,13 @@ function customIncludes(array, searchElement, fromIndex = 0) {
 Test:
 
 ```javascript
-const arr = [1, 2, NaN, 4, 5];
+const sampleValues = [1, 2, NaN, 4, 5];
 
-console.log(customIncludes(arr, 2)); // true
-console.log(customIncludes(arr, NaN)); // true
-console.log(customIncludes(arr, 6)); // false
-console.log(customIncludes(arr, 2, 2)); // false
-console.log(customIncludes(arr, 4, -2)); // true
+console.log(customIncludes(sampleValues, 2)); // true
+console.log(customIncludes(sampleValues, NaN)); // true
+console.log(customIncludes(sampleValues, 6)); // false
+console.log(customIncludes(sampleValues, 2, 2)); // false
+console.log(customIncludes(sampleValues, 4, -2)); // true
 ```
 
 **Important:** This is an interview-level implementation for ordinary arrays. A fully specification-compatible polyfill must additionally handle nullish receivers, array-like objects, BigInt `fromIndex`, and other coercion details.
@@ -750,21 +757,21 @@ Deep equality compares the contents of objects recursively rather than comparing
 Example:
 
 ```javascript
-const obj1 = {
+const firstPerson = {
   name: "John",
   address: {
     city: "Pune",
   },
 };
 
-const obj2 = {
+const secondPerson = {
   name: "John",
   address: {
     city: "Pune",
   },
 };
 
-console.log(obj1 === obj2); // false
+console.log(firstPerson === secondPerson); // false
 ```
 
 Their contents are equal, but their references are different.
@@ -774,47 +781,49 @@ Their contents are equal, but their references are different.
 The following implementation handles primitives, arrays, plain objects, and circular references.
 
 ```javascript
-function deepEqual(a, b, seen = new WeakMap()) {
-  if (Object.is(a, b)) {
+function deepEqual(firstValue, secondValue, visitedPairs = new WeakMap()) {
+  if (Object.is(firstValue, secondValue)) {
     return true;
   }
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
-  if (Array.isArray(a) !== Array.isArray(b)) {
+  if (Array.isArray(firstValue) !== Array.isArray(secondValue)) {
     return false;
   }
 
-  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) {
+  if (
+    Object.getPrototypeOf(firstValue) !== Object.getPrototypeOf(secondValue)
+  ) {
     return false;
   }
 
-  if (seen.has(a)) {
-    return seen.get(a) === b;
+  if (visitedPairs.has(firstValue)) {
+    return visitedPairs.get(firstValue) === secondValue;
   }
 
-  seen.set(a, b);
+  visitedPairs.set(firstValue, secondValue);
 
-  const keysA = Reflect.ownKeys(a);
-  const keysB = Reflect.ownKeys(b);
+  const firstKeys = Reflect.ownKeys(firstValue);
+  const secondKeys = Reflect.ownKeys(secondValue);
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  for (const key of keysA) {
-    if (!Object.hasOwn(b, key)) {
+  for (const key of firstKeys) {
+    if (!Object.hasOwn(secondValue, key)) {
       return false;
     }
 
-    if (!deepEqual(a[key], b[key], seen)) {
+    if (!deepEqual(firstValue[key], secondValue[key], visitedPairs)) {
       return false;
     }
   }
@@ -826,7 +835,7 @@ function deepEqual(a, b, seen = new WeakMap()) {
 Test:
 
 ```javascript
-const obj1 = {
+const firstUser = {
   name: "John",
   address: {
     city: "Pune",
@@ -834,7 +843,7 @@ const obj1 = {
   },
 };
 
-const obj2 = {
+const secondUser = {
   name: "John",
   address: {
     city: "Pune",
@@ -842,19 +851,19 @@ const obj2 = {
   },
 };
 
-console.log(deepEqual(obj1, obj2)); // true
+console.log(deepEqual(firstUser, secondUser)); // true
 ```
 
 Circular reference:
 
 ```javascript
-const a = { value: 1 };
-a.self = a;
+const firstNode = { value: 1 };
+firstNode.self = firstNode;
 
-const b = { value: 1 };
-b.self = b;
+const secondNode = { value: 1 };
+secondNode.self = secondNode;
 
-console.log(deepEqual(a, b)); // true
+console.log(deepEqual(firstNode, secondNode)); // true
 ```
 
 **Limitations:** This is an illustrative deep comparator, not a complete replacement for a production equality library. Special handling is needed for `Date`, `RegExp`, `Map`, `Set`, typed arrays, property descriptors, and complex circular-reference graphs. Also, getters and proxies can execute code during property access.
@@ -918,16 +927,16 @@ All four methods accept callback functions, but their return values and purposes
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-console.log(numbers.some((n) => n > 3));
+console.log(numbers.some((currentNumber) => currentNumber > 3));
 // true
 
-console.log(numbers.every((n) => n > 0));
+console.log(numbers.every((currentNumber) => currentNumber > 0));
 // true
 
-console.log(numbers.find((n) => n > 3));
+console.log(numbers.find((currentNumber) => currentNumber > 3));
 // 4
 
-console.log(numbers.filter((n) => n > 3));
+console.log(numbers.filter((currentNumber) => currentNumber > 3));
 // [4, 5]
 ```
 
@@ -983,17 +992,17 @@ Remember:
 A sparse array contains empty slots (holes).
 
 ```javascript
-const arr = [1, , 3];
+const sparseArray = [1, , 3];
 
-console.log(arr.length); // 3
-console.log(arr[1]); // undefined
-console.log(1 in arr); // false
+console.log(sparseArray.length); // 3
+console.log(sparseArray[1]); // undefined
+console.log(1 in sparseArray); // false
 ```
 
 Interestingly:
 
 ```javascript
-console.log(arr.includes(undefined)); // true
+console.log(sparseArray.includes(undefined)); // true
 ```
 
 Why?
@@ -1003,7 +1012,7 @@ Why?
 Compare this with `indexOf()`:
 
 ```javascript
-console.log(arr.indexOf(undefined)); // -1
+console.log(sparseArray.indexOf(undefined)); // -1
 ```
 
 `indexOf()` skips holes.
@@ -1011,18 +1020,18 @@ console.log(arr.indexOf(undefined)); // -1
 ### **Comparison of array methods**
 
 ```javascript
-const arr = [1, , 3];
+const sparseArray = [1, , 3];
 
-console.log(arr.includes(undefined));
+console.log(sparseArray.includes(undefined));
 // true
 
-console.log(arr.indexOf(undefined));
+console.log(sparseArray.indexOf(undefined));
 // -1
 
-console.log(arr.some((x) => x === undefined));
+console.log(sparseArray.some((currentValue) => currentValue === undefined));
 // false
 
-console.log(arr.find((x) => x === undefined));
+console.log(sparseArray.find((currentValue) => currentValue === undefined));
 // undefined
 ```
 
@@ -1047,9 +1056,9 @@ Suppose you have 100,000 user IDs and need to check membership repeatedly.
 ### **Approach 1: Using&#x20;**`includes()`
 
 ```javascript
-const ids = [101, 102, 103, 104, 105];
+const userIds = [101, 102, 103, 104, 105];
 
-console.log(ids.includes(103));
+console.log(userIds.includes(103));
 ```
 
 Each lookup can take O(n) time.
@@ -1057,12 +1066,12 @@ Each lookup can take O(n) time.
 ### **Approach 2: Using&#x20;**`Set`
 
 ```javascript
-const ids = [101, 102, 103, 104, 105];
+const userIds = [101, 102, 103, 104, 105];
 
-const idSet = new Set(ids);
+const userIdSet = new Set(userIds);
 
-console.log(idSet.has(103)); // true
-console.log(idSet.has(200)); // false
+console.log(userIdSet.has(103)); // true
+console.log(userIdSet.has(200)); // false
 ```
 
 Set lookup is expected O(1) on average.
@@ -1095,9 +1104,9 @@ Comparison for n = 100,000 and q = 10,000. These are operation-count estimates, 
 **Important:** `Set` does not perform deep object comparison.
 
 ```javascript
-const set = new Set([{ id: 1 }]);
+const objectSet = new Set([{ id: 1 }]);
 
-console.log(set.has({ id: 1 })); // false
+console.log(objectSet.has({ id: 1 })); // false
 ```
 
 For object IDs, use a Set of IDs:
@@ -1172,9 +1181,9 @@ console.log(Object.entries(user));
 **Using&#x20;**`Object.keys()`**&#x20;to count properties:**
 
 ```javascript
-const count = Object.keys(user).length;
+const propertyCount = Object.keys(user).length;
 
-console.log(count); // 3
+console.log(propertyCount); // 3
 ```
 
 **Using&#x20;**`Object.values()`**&#x20;to calculate a total:**
@@ -1186,16 +1195,19 @@ const prices = {
   orange: 75,
 };
 
-const total = Object.values(prices).reduce((sum, price) => sum + price, 0);
+const totalPrice = Object.values(prices).reduce(
+  (runningSum, price) => runningSum + price,
+  0,
+);
 
-console.log(total); // 225
+console.log(totalPrice); // 225
 ```
 
 **Using&#x20;**`Object.entries()`**&#x20;to iterate over properties:**
 
 ```javascript
-Object.entries(user).forEach(([key, value]) => {
-  console.log(key, value);
+Object.entries(user).forEach(([propertyKey, propertyValue]) => {
+  console.log(propertyKey, propertyValue);
 });
 ```
 
@@ -1210,26 +1222,26 @@ city Pune
 ### **Important edge cases**
 
 ```javascript
-const obj = {
+const sampleObject = {
   a: 1,
   b: 2,
 };
 
-Object.defineProperty(obj, "hidden", {
+Object.defineProperty(sampleObject, "hidden", {
   value: 3,
   enumerable: false,
 });
 
-const symbol = Symbol("id");
-obj[symbol] = 4;
+const idSymbol = Symbol("id");
+sampleObject[idSymbol] = 4;
 
-console.log(Object.keys(obj));
+console.log(Object.keys(sampleObject));
 // ["a", "b"]
 
-console.log(Object.values(obj));
+console.log(Object.values(sampleObject));
 // [1, 2]
 
-console.log(Object.entries(obj));
+console.log(Object.entries(sampleObject));
 // [["a", 1], ["b", 2]]
 ```
 
@@ -1308,35 +1320,35 @@ For each implementation, we'll cover:
 ### **Implementation**
 
 ```javascript
-function customIncludes(array, searchElement, fromIndex = 0) {
-  if (array == null) {
+function customIncludes(items, searchElement, fromIndex = 0) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
-  const length = array.length >>> 0;
+  const arrayLength = items.length >>> 0;
 
-  let start = Number(fromIndex);
+  let startIndex = Number(fromIndex);
 
-  if (Number.isNaN(start)) {
-    start = 0;
+  if (Number.isNaN(startIndex)) {
+    startIndex = 0;
   }
 
-  if (start === Infinity) return false;
-  if (start === -Infinity) start = 0;
+  if (startIndex === Infinity) return false;
+  if (startIndex === -Infinity) startIndex = 0;
 
-  start = Math.trunc(start);
+  startIndex = Math.trunc(startIndex);
 
-  if (start < 0) {
-    start = Math.max(length + start, 0);
+  if (startIndex < 0) {
+    startIndex = Math.max(arrayLength + startIndex, 0);
   }
 
-  for (let i = start; i < length; i++) {
-    const current = array[i];
+  for (let index = startIndex; index < arrayLength; index++) {
+    const currentValue = items[index];
 
     // SameValueZero equality
     if (
-      current === searchElement ||
-      (Number.isNaN(current) && Number.isNaN(searchElement))
+      currentValue === searchElement ||
+      (Number.isNaN(currentValue) && Number.isNaN(searchElement))
     ) {
       return true;
     }
@@ -1376,8 +1388,8 @@ console.log(customIncludes([1, , 3], undefined)); // true
 ### **Implementation**
 
 ```javascript
-function customSome(array, callback, thisArg) {
-  if (array == null) {
+function customSome(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -1385,12 +1397,12 @@ function customSome(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const length = array.length >>> 0;
+  const arrayLength = items.length >>> 0;
 
-  for (let i = 0; i < length; i++) {
+  for (let index = 0; index < arrayLength; index++) {
     // Skip holes, but visit inherited indexed properties.
-    if (i in array) {
-      if (callback.call(thisArg, array[i], i, array)) {
+    if (index in items) {
+      if (callback.call(thisArg, items[index], index, items)) {
         return true;
       }
     }
@@ -1405,19 +1417,19 @@ function customSome(array, callback, thisArg) {
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-console.log(customSome(numbers, (n) => n > 3)); // true
-console.log(customSome(numbers, (n) => n > 10)); // false
-console.log(customSome(numbers, (n) => n === 3)); // true
+console.log(customSome(numbers, (currentNumber) => currentNumber > 3)); // true
+console.log(customSome(numbers, (currentNumber) => currentNumber > 10)); // false
+console.log(customSome(numbers, (currentNumber) => currentNumber === 3)); // true
 
-console.log(customSome([], (n) => n > 0)); // false
+console.log(customSome([], (currentNumber) => currentNumber > 0)); // false
 ```
 
 ### **Important behavior: Short-circuiting**
 
 ```javascript
-customSome([1, 2, 3, 4], (n) => {
-  console.log(n);
-  return n === 2;
+customSome([1, 2, 3, 4], (currentNumber) => {
+  console.log(currentNumber);
+  return currentNumber === 2;
 });
 ```
 
@@ -1442,8 +1454,8 @@ It stops immediately after finding the first match.
 ### **Implementation**
 
 ```javascript
-function customEvery(array, callback, thisArg) {
-  if (array == null) {
+function customEvery(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -1451,11 +1463,11 @@ function customEvery(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const length = array.length >>> 0;
+  const arrayLength = items.length >>> 0;
 
-  for (let i = 0; i < length; i++) {
-    if (i in array) {
-      if (!callback.call(thisArg, array[i], i, array)) {
+  for (let index = 0; index < arrayLength; index++) {
+    if (index in items) {
+      if (!callback.call(thisArg, items[index], index, items)) {
         return false;
       }
     }
@@ -1470,13 +1482,13 @@ function customEvery(array, callback, thisArg) {
 ```javascript
 const numbers = [2, 4, 6, 8];
 
-console.log(customEvery(numbers, (n) => n % 2 === 0));
+console.log(customEvery(numbers, (currentNumber) => currentNumber % 2 === 0));
 // true
 
-console.log(customEvery(numbers, (n) => n > 5));
+console.log(customEvery(numbers, (currentNumber) => currentNumber > 5));
 // false
 
-console.log(customEvery([], (n) => n > 0));
+console.log(customEvery([], (currentNumber) => currentNumber > 0));
 // true
 ```
 
@@ -1498,8 +1510,8 @@ There are no elements that violate the condition, so `every()` returns `true`.
 ### **Implementation**
 
 ```javascript
-function customFind(array, callback, thisArg) {
-  if (array == null) {
+function customFind(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -1507,14 +1519,14 @@ function customFind(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const length = array.length >>> 0;
+  const arrayLength = items.length >>> 0;
 
-  for (let i = 0; i < length; i++) {
+  for (let index = 0; index < arrayLength; index++) {
     // Do not skip holes.
-    const value = array[i];
+    const currentValue = items[index];
 
-    if (callback.call(thisArg, value, i, array)) {
-      return value;
+    if (callback.call(thisArg, currentValue, index, items)) {
+      return currentValue;
     }
   }
 
@@ -1527,23 +1539,23 @@ function customFind(array, callback, thisArg) {
 ```javascript
 const numbers = [10, 20, 30, 40];
 
-console.log(customFind(numbers, (n) => n > 20));
+console.log(customFind(numbers, (currentNumber) => currentNumber > 20));
 // 30
 
-console.log(customFind(numbers, (n) => n > 100));
+console.log(customFind(numbers, (currentNumber) => currentNumber > 100));
 // undefined
 ```
 
 ### **Important: Sparse arrays**
 
 ```javascript
-const arr = [10, , 30];
+const sparseArray = [10, , 30];
 
-console.log(1 in arr); // false
+console.log(1 in sparseArray); // false
 
-customFind(arr, (value, index) => {
-  console.log(index, value);
-  return value === undefined;
+customFind(sparseArray, (currentValue, index) => {
+  console.log(index, currentValue);
+  return currentValue === undefined;
 });
 ```
 
@@ -1577,21 +1589,23 @@ Compare:
 ### **Implementation**
 
 ```javascript
-function arrayContainsObjectById(array, id) {
-  if (!Array.isArray(array)) {
+function arrayContainsObjectById(items, targetId) {
+  if (!Array.isArray(items)) {
     throw new TypeError("Expected an array");
   }
 
-  return array.some(
-    (item) =>
-      item !== null && typeof item === "object" && Object.is(item.id, id),
+  return items.some(
+    (currentItem) =>
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      Object.is(currentItem.id, targetId),
   );
 }
 ```
 
 We use `Object.is()` for ID comparison. This means `NaN` matches `NaN`, while `0` and `-0` are considered different.
 
-If you prefer the usual strict equality behavior, replace `Object.is(item.id, id)` with `item.id === id`.
+If you prefer the usual strict equality behavior, replace `Object.is(currentItem.id, targetId)` with `currentItem.id === targetId`.
 
 ### **Test cases**
 
@@ -1630,9 +1644,12 @@ console.log(productExists); // true
 ### **Alternative: Return the matching object**
 
 ```javascript
-function findObjectById(array, id) {
-  return array.find(
-    (item) => item !== null && typeof item === "object" && item.id === id,
+function findObjectById(items, targetId) {
+  return items.find(
+    (currentItem) =>
+      currentItem !== null &&
+      typeof currentItem === "object" &&
+      currentItem.id === targetId,
   );
 }
 
@@ -1654,59 +1671,65 @@ Shallow equality means nested objects are compared by reference, not recursively
 ### **Implementation**
 
 ```javascript
-function shallowEqual(a, b) {
-  if (Object.is(a, b)) {
+function shallowEqual(firstValue, secondValue) {
+  if (Object.is(firstValue, secondValue)) {
     return true;
   }
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
-  const isArrayA = Array.isArray(a);
-  const isArrayB = Array.isArray(b);
+  const isFirstArray = Array.isArray(firstValue);
+  const isSecondArray = Array.isArray(secondValue);
 
-  if (isArrayA !== isArrayB) {
+  if (isFirstArray !== isSecondArray) {
     return false;
   }
 
-  if (!isArrayA) {
-    const protoA = Object.getPrototypeOf(a);
-    const protoB = Object.getPrototypeOf(b);
+  if (!isFirstArray) {
+    const firstPrototype = Object.getPrototypeOf(firstValue);
+    const secondPrototype = Object.getPrototypeOf(secondValue);
 
-    const isPlainA = protoA === Object.prototype || protoA === null;
+    const isFirstPlainObject =
+      firstPrototype === Object.prototype || firstPrototype === null;
 
-    const isPlainB = protoB === Object.prototype || protoB === null;
+    const isSecondPlainObject =
+      secondPrototype === Object.prototype || secondPrototype === null;
 
-    if (!isPlainA || !isPlainB || protoA !== protoB) {
+    if (
+      !isFirstPlainObject ||
+      !isSecondPlainObject ||
+      firstPrototype !== secondPrototype
+    ) {
       return false;
     }
   }
 
   // Compare own enumerable string and symbol keys.
-  const keysA = Reflect.ownKeys(a).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(a, key),
+  const firstKeys = Reflect.ownKeys(firstValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(firstValue, key),
   );
 
-  const keysB = Reflect.ownKeys(b).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(b, key),
+  const secondKeys = Reflect.ownKeys(secondValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(secondValue, key),
   );
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  for (const key of keysA) {
-    if (!Object.hasOwn(b, key)) {
+  for (const key of firstKeys) {
+    if (!Object.hasOwn(secondValue, key)) {
       return false;
     }
 
-    if (!Object.is(a[key], b[key])) {
+    if (!Object.is(firstValue[key], secondValue[key])) {
       return false;
     }
   }
@@ -1738,21 +1761,21 @@ console.log(shallowEqual({ a: 1 }, { a: 1, b: 2 })); // false
 **Case 4: Nested objects**
 
 ```javascript
-const obj1 = {
+const firstObject = {
   user: { id: 1 },
 };
 
-const obj2 = {
+const secondObject = {
   user: { id: 1 },
 };
 
-console.log(shallowEqual(obj1, obj2));
+console.log(shallowEqual(firstObject, secondObject));
 // false
 ```
 
 Why false?
 
-Because `obj1.user` and `obj2.user` are different references.
+Because `firstObject.user` and `secondObject.user` are different references.
 
 **Case 5: Arrays**
 
@@ -1784,7 +1807,7 @@ Let `n` be the number of own enumerable properties.
 ### **Example**
 
 ```javascript
-const obj1 = {
+const firstUser = {
   name: "John",
   address: {
     city: "Pune",
@@ -1792,7 +1815,7 @@ const obj1 = {
   },
 };
 
-const obj2 = {
+const secondUser = {
   name: "John",
   address: {
     city: "Pune",
@@ -1800,77 +1823,93 @@ const obj2 = {
   },
 };
 
-console.log(deepEqual(obj1, obj2)); // true
+console.log(deepEqual(firstUser, secondUser)); // true
 ```
 
 ### **Implementation**
 
 ```javascript
-function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
+function deepEqual(
+  firstValue,
+  secondValue,
+  firstVisitedMap = new WeakMap(),
+  secondVisitedMap = new WeakMap(),
+) {
   // Handles primitives, NaN, and identical references.
-  if (Object.is(a, b)) {
+  if (Object.is(firstValue, secondValue)) {
     return true;
   }
 
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
-  const arrayA = Array.isArray(a);
-  const arrayB = Array.isArray(b);
+  const isFirstArray = Array.isArray(firstValue);
+  const isSecondArray = Array.isArray(secondValue);
 
-  if (arrayA !== arrayB) {
+  if (isFirstArray !== isSecondArray) {
     return false;
   }
 
-  const protoA = Object.getPrototypeOf(a);
-  const protoB = Object.getPrototypeOf(b);
+  const firstPrototype = Object.getPrototypeOf(firstValue);
+  const secondPrototype = Object.getPrototypeOf(secondValue);
 
-  if (protoA !== protoB) {
+  if (firstPrototype !== secondPrototype) {
     return false;
   }
 
   // This implementation supports arrays and plain objects.
-  if (!arrayA) {
-    const isPlain = protoA === Object.prototype || protoA === null;
+  if (!isFirstArray) {
+    const isPlainObject =
+      firstPrototype === Object.prototype || firstPrototype === null;
 
-    if (!isPlain) {
+    if (!isPlainObject) {
       return false;
     }
   }
 
   // Check previously visited object pairs.
-  if (seenA.has(a) || seenB.has(b)) {
-    return seenA.get(a) === b && seenB.get(b) === a;
+  if (firstVisitedMap.has(firstValue) || secondVisitedMap.has(secondValue)) {
+    return (
+      firstVisitedMap.get(firstValue) === secondValue &&
+      secondVisitedMap.get(secondValue) === firstValue
+    );
   }
 
   // Track both directions to preserve circular-reference structure.
-  seenA.set(a, b);
-  seenB.set(b, a);
+  firstVisitedMap.set(firstValue, secondValue);
+  secondVisitedMap.set(secondValue, firstValue);
 
-  const keysA = Reflect.ownKeys(a).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(a, key),
+  const firstKeys = Reflect.ownKeys(firstValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(firstValue, key),
   );
 
-  const keysB = Reflect.ownKeys(b).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(b, key),
+  const secondKeys = Reflect.ownKeys(secondValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(secondValue, key),
   );
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  for (const key of keysA) {
-    if (!Object.hasOwn(b, key)) {
+  for (const key of firstKeys) {
+    if (!Object.hasOwn(secondValue, key)) {
       return false;
     }
 
-    if (!deepEqual(a[key], b[key], seenA, seenB)) {
+    if (
+      !deepEqual(
+        firstValue[key],
+        secondValue[key],
+        firstVisitedMap,
+        secondVisitedMap,
+      )
+    ) {
       return false;
     }
   }
@@ -1882,7 +1921,7 @@ function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
 ### **Test 1: Nested objects**
 
 ```javascript
-const a = {
+const firstUser = {
   user: {
     id: 1,
     profile: {
@@ -1891,7 +1930,7 @@ const a = {
   },
 };
 
-const b = {
+const secondUser = {
   user: {
     id: 1,
     profile: {
@@ -1900,25 +1939,25 @@ const b = {
   },
 };
 
-console.log(deepEqual(a, b)); // true
+console.log(deepEqual(firstUser, secondUser)); // true
 ```
 
 ### **Test 2: Different nested values**
 
 ```javascript
-const a = {
+const firstWrapper = {
   user: {
     id: 1,
   },
 };
 
-const b = {
+const secondWrapper = {
   user: {
     id: 2,
   },
 };
 
-console.log(deepEqual(a, b)); // false
+console.log(deepEqual(firstWrapper, secondWrapper)); // false
 ```
 
 ### **Test 3: Arrays**
@@ -1930,13 +1969,13 @@ console.log(deepEqual([1, [2, 3]], [1, [2, 3]])); // true
 ### **Test 4: Circular references**
 
 ```javascript
-const a = { name: "John" };
-a.self = a;
+const firstNode = { name: "John" };
+firstNode.self = firstNode;
 
-const b = { name: "John" };
-b.self = b;
+const secondNode = { name: "John" };
+secondNode.self = secondNode;
 
-console.log(deepEqual(a, b)); // true
+console.log(deepEqual(firstNode, secondNode)); // true
 ```
 
 ### **Why do we need two WeakMaps?**
@@ -1945,19 +1984,19 @@ We need to track relationships in both directions.
 
 **Circular-reference tracking**
 
-**Object A**
+**firstNode**
 
-A.self → A
+firstNode.self → firstNode
 
-seenA
+firstVisitedMap
 
-**Object B**
+**secondNode**
 
-B.self → B
+secondNode.self → secondNode
 
-seenB
+secondVisitedMap
 
-The maps establish A → B and B → A. When recursion reaches the same pair again, the comparison can stop safely.
+The maps establish firstNode → secondNode and secondNode → firstNode. When recursion reaches the same pair again, the comparison can stop safely.
 
 If only one mapping were used, certain different circular structures could incorrectly be treated as equal.
 
@@ -1999,22 +2038,22 @@ const users = [
 ### **Implementation**
 
 ```javascript
-function arrayToMap(array) {
-  const result = new Map();
+function arrayToMap(items) {
+  const itemsById = new Map();
 
-  for (const item of array) {
+  for (const currentItem of items) {
     if (
-      item === null ||
-      typeof item !== "object" ||
-      !Object.hasOwn(item, "id")
+      currentItem === null ||
+      typeof currentItem !== "object" ||
+      !Object.hasOwn(currentItem, "id")
     ) {
       continue;
     }
 
-    result.set(item.id, item);
+    itemsById.set(currentItem.id, currentItem);
   }
 
-  return result;
+  return itemsById;
 }
 ```
 
@@ -2051,9 +2090,9 @@ const users = [
   { id: 1, name: "Alex" },
 ];
 
-const map = arrayToMap(users);
+const userMap = arrayToMap(users);
 
-console.log(map.get(1));
+console.log(userMap.get(1));
 // { id: 1, name: "Alex" }
 ```
 
@@ -2064,26 +2103,26 @@ console.log(map.get(1));
 If you want to preserve all objects with the same ID:
 
 ```javascript
-function arrayToGroupedMap(array) {
-  const result = new Map();
+function arrayToGroupedMap(items) {
+  const groupedById = new Map();
 
-  for (const item of array) {
+  for (const currentItem of items) {
     if (
-      item === null ||
-      typeof item !== "object" ||
-      !Object.hasOwn(item, "id")
+      currentItem === null ||
+      typeof currentItem !== "object" ||
+      !Object.hasOwn(currentItem, "id")
     ) {
       continue;
     }
 
-    if (!result.has(item.id)) {
-      result.set(item.id, []);
+    if (!groupedById.has(currentItem.id)) {
+      groupedById.set(currentItem.id, []);
     }
 
-    result.get(item.id).push(item);
+    groupedById.get(currentItem.id).push(currentItem);
   }
 
-  return result;
+  return groupedById;
 }
 ```
 
@@ -2199,8 +2238,11 @@ function toLength(value) {
   return Math.min(Math.trunc(number), MAX_SAFE_LENGTH);
 }
 
-function sameValueZero(a, b) {
-  return a === b || (a !== a && b !== b);
+function sameValueZero(firstValue, secondValue) {
+  return (
+    firstValue === secondValue ||
+    (firstValue !== firstValue && secondValue !== secondValue)
+  );
 }
 
 function customIncludes(arrayLike, searchElement, fromIndex = 0) {
@@ -2208,37 +2250,37 @@ function customIncludes(arrayLike, searchElement, fromIndex = 0) {
     throw new TypeError("Cannot convert null or undefined");
   }
 
-  const object = Object(arrayLike);
-  const length = toLength(object.length);
+  const targetObject = Object(arrayLike);
+  const arrayLength = toLength(targetObject.length);
 
-  if (length === 0) {
+  if (arrayLength === 0) {
     return false;
   }
 
-  let start = Number(fromIndex);
+  let startIndex = Number(fromIndex);
 
-  if (Number.isNaN(start)) {
-    start = 0;
+  if (Number.isNaN(startIndex)) {
+    startIndex = 0;
   }
 
-  if (start === Infinity) {
+  if (startIndex === Infinity) {
     return false;
   }
 
-  if (start === -Infinity) {
-    start = 0;
+  if (startIndex === -Infinity) {
+    startIndex = 0;
   }
 
-  start = Math.trunc(start);
+  startIndex = Math.trunc(startIndex);
 
-  if (start < 0) {
-    start = Math.max(length + start, 0);
+  if (startIndex < 0) {
+    startIndex = Math.max(arrayLength + startIndex, 0);
   }
 
-  for (let i = start; i < length; i++) {
+  for (let index = startIndex; index < arrayLength; index++) {
     // Deliberately do not check whether the index exists.
     // A hole is read as undefined.
-    if (sameValueZero(object[i], searchElement)) {
+    if (sameValueZero(targetObject[index], searchElement)) {
       return true;
     }
   }
@@ -2268,13 +2310,13 @@ console.log(customIncludes([0], -0));
 console.log(customIncludes([1, , 3], undefined));
 // true
 
-const obj = {
+const arrayLikeObject = {
   0: "React",
   1: "JavaScript",
   length: 2,
 };
 
-console.log(customIncludes(obj, "JavaScript"));
+console.log(customIncludes(arrayLikeObject, "JavaScript"));
 // true
 
 console.log(customIncludes("JavaScript", "Script"));
@@ -2306,8 +2348,8 @@ Both methods must:
 ### **Implementation**
 
 ```javascript
-function customFindIndex(array, callback, thisArg) {
-  if (array == null) {
+function customFindIndex(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -2315,14 +2357,14 @@ function customFindIndex(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const object = Object(array);
-  const length = toLength(object.length);
+  const targetObject = Object(items);
+  const arrayLength = toLength(targetObject.length);
 
-  for (let i = 0; i < length; i++) {
-    const value = object[i];
+  for (let index = 0; index < arrayLength; index++) {
+    const currentValue = targetObject[index];
 
-    if (callback.call(thisArg, value, i, object)) {
-      return i;
+    if (callback.call(thisArg, currentValue, index, targetObject)) {
+      return index;
     }
   }
 
@@ -2331,8 +2373,8 @@ function customFindIndex(array, callback, thisArg) {
 ```
 
 ```javascript
-function customFindLast(array, callback, thisArg) {
-  if (array == null) {
+function customFindLast(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -2340,14 +2382,14 @@ function customFindLast(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const object = Object(array);
-  const length = toLength(object.length);
+  const targetObject = Object(items);
+  const arrayLength = toLength(targetObject.length);
 
-  for (let i = length - 1; i >= 0; i--) {
-    const value = object[i];
+  for (let index = arrayLength - 1; index >= 0; index--) {
+    const currentValue = targetObject[index];
 
-    if (callback.call(thisArg, value, i, object)) {
-      return value;
+    if (callback.call(thisArg, currentValue, index, targetObject)) {
+      return currentValue;
     }
   }
 
@@ -2360,23 +2402,27 @@ function customFindLast(array, callback, thisArg) {
 ```javascript
 const numbers = [10, 20, 30, 40, 50];
 
-console.log(customFindIndex(numbers, (n) => n > 25)); // 2
+console.log(customFindIndex(numbers, (currentNumber) => currentNumber > 25)); // 2
 
-console.log(customFindLast(numbers, (n) => n > 25)); // 50
+console.log(customFindLast(numbers, (currentNumber) => currentNumber > 25)); // 50
 
-console.log(customFindIndex(numbers, (n) => n > 100)); // -1
+console.log(customFindIndex(numbers, (currentNumber) => currentNumber > 100)); // -1
 
-console.log(customFindLast(numbers, (n) => n > 100)); // undefined
+console.log(customFindLast(numbers, (currentNumber) => currentNumber > 100)); // undefined
 ```
 
 ### **Sparse array test**
 
 ```javascript
-const arr = [10, , 30];
+const sparseArray = [10, , 30];
 
-console.log(customFindIndex(arr, (value) => value === undefined)); // 1
+console.log(
+  customFindIndex(sparseArray, (currentValue) => currentValue === undefined),
+); // 1
 
-console.log(customFindLast(arr, (value) => value === undefined)); // undefined
+console.log(
+  customFindLast(sparseArray, (currentValue) => currentValue === undefined),
+); // undefined
 ```
 
 Why is the second result `undefined`?
@@ -2414,8 +2460,8 @@ Both methods skip holes but visit inherited indexed properties.
 ### **Implementation**
 
 ```javascript
-function customMap(array, callback, thisArg) {
-  if (array == null) {
+function customMap(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -2423,19 +2469,24 @@ function customMap(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const object = Object(array);
-  const length = toLength(object.length);
+  const targetObject = Object(items);
+  const arrayLength = toLength(targetObject.length);
 
-  const result = new Array(length);
+  const mappedArray = new Array(arrayLength);
 
-  for (let i = 0; i < length; i++) {
+  for (let index = 0; index < arrayLength; index++) {
     // HasProperty includes inherited indexed properties.
-    if (i in object) {
-      result[i] = callback.call(thisArg, object[i], i, object);
+    if (index in targetObject) {
+      mappedArray[index] = callback.call(
+        thisArg,
+        targetObject[index],
+        index,
+        targetObject,
+      );
     }
   }
 
-  return result;
+  return mappedArray;
 }
 ```
 
@@ -2444,24 +2495,27 @@ function customMap(array, callback, thisArg) {
 ```javascript
 const numbers = [1, 2, 3, 4];
 
-const result = customMap(numbers, (n) => n * 2);
+const doubledNumbers = customMap(numbers, (currentNumber) => currentNumber * 2);
 
-console.log(result);
+console.log(doubledNumbers);
 // [2, 4, 6, 8]
 ```
 
 ### **Sparse array behavior**
 
 ```javascript
-const arr = [1, , 3];
+const sparseArray = [1, , 3];
 
-const result = customMap(arr, (n) => n * 2);
+const mappedSparseArray = customMap(
+  sparseArray,
+  (currentNumber) => currentNumber * 2,
+);
 
-console.log(result);
+console.log(mappedSparseArray);
 // [2, empty, 6]
 
-console.log(result.length); // 3
-console.log(1 in result); // false
+console.log(mappedSparseArray.length); // 3
+console.log(1 in mappedSparseArray); // false
 ```
 
 The hole remains a hole.
@@ -2471,8 +2525,8 @@ The hole remains a hole.
 ### **Implementation**
 
 ```javascript
-function customFilter(array, callback, thisArg) {
-  if (array == null) {
+function customFilter(items, callback, thisArg) {
+  if (items == null) {
     throw new TypeError("Array cannot be null or undefined");
   }
 
@@ -2480,22 +2534,22 @@ function customFilter(array, callback, thisArg) {
     throw new TypeError("Callback must be a function");
   }
 
-  const object = Object(array);
-  const length = toLength(object.length);
+  const targetObject = Object(items);
+  const arrayLength = toLength(targetObject.length);
 
-  const result = [];
+  const filteredArray = [];
 
-  for (let i = 0; i < length; i++) {
-    if (i in object) {
-      const value = object[i];
+  for (let index = 0; index < arrayLength; index++) {
+    if (index in targetObject) {
+      const currentValue = targetObject[index];
 
-      if (callback.call(thisArg, value, i, object)) {
-        result[result.length] = value;
+      if (callback.call(thisArg, currentValue, index, targetObject)) {
+        filteredArray[filteredArray.length] = currentValue;
       }
     }
   }
 
-  return result;
+  return filteredArray;
 }
 ```
 
@@ -2504,23 +2558,29 @@ function customFilter(array, callback, thisArg) {
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const result = customFilter(numbers, (n) => n > 3);
+const filteredNumbers = customFilter(
+  numbers,
+  (currentNumber) => currentNumber > 3,
+);
 
-console.log(result);
+console.log(filteredNumbers);
 // [4, 5]
 ```
 
 ### **Sparse array behavior**
 
 ```javascript
-const arr = [1, , 3, 4];
+const sparseArray = [1, , 3, 4];
 
-const result = customFilter(arr, (n) => n > 1);
+const filteredSparseArray = customFilter(
+  sparseArray,
+  (currentNumber) => currentNumber > 1,
+);
 
-console.log(result);
+console.log(filteredSparseArray);
 // [3, 4]
 
-console.log(result.length); // 2
+console.log(filteredSparseArray.length); // 2
 ```
 
 ### **Comparison**
@@ -2617,63 +2677,83 @@ For this implementation, Map and Set comparisons are deliberately insertion-orde
 ## **Implementation**
 
 ```javascript
-function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
+function deepEqual(
+  firstValue,
+  secondValue,
+  firstVisitedMap = new WeakMap(),
+  secondVisitedMap = new WeakMap(),
+) {
   // 1. Same primitive or reference
-  if (Object.is(a, b)) {
+  if (Object.is(firstValue, secondValue)) {
     return true;
   }
 
   // 2. Null and primitive checks
   if (
-    a === null ||
-    b === null ||
-    typeof a !== "object" ||
-    typeof b !== "object"
+    firstValue === null ||
+    secondValue === null ||
+    typeof firstValue !== "object" ||
+    typeof secondValue !== "object"
   ) {
     return false;
   }
 
   // 3. Circular reference handling
-  if (seenA.has(a) || seenB.has(b)) {
-    return seenA.get(a) === b && seenB.get(b) === a;
+  if (firstVisitedMap.has(firstValue) || secondVisitedMap.has(secondValue)) {
+    return (
+      firstVisitedMap.get(firstValue) === secondValue &&
+      secondVisitedMap.get(secondValue) === firstValue
+    );
   }
 
   // 4. Check prototypes
-  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) {
+  if (
+    Object.getPrototypeOf(firstValue) !== Object.getPrototypeOf(secondValue)
+  ) {
     return false;
   }
 
   // Register the pair before descending into children.
-  seenA.set(a, b);
-  seenB.set(b, a);
+  firstVisitedMap.set(firstValue, secondValue);
+  secondVisitedMap.set(secondValue, firstValue);
 
   // 5. Date
-  if (a instanceof Date) {
-    return Object.is(a.getTime(), b.getTime());
+  if (firstValue instanceof Date) {
+    return Object.is(firstValue.getTime(), secondValue.getTime());
   }
 
   // 6. RegExp
-  if (a instanceof RegExp) {
+  if (firstValue instanceof RegExp) {
     return (
-      a.source === b.source &&
-      a.flags === b.flags &&
-      a.lastIndex === b.lastIndex
+      firstValue.source === secondValue.source &&
+      firstValue.flags === secondValue.flags &&
+      firstValue.lastIndex === secondValue.lastIndex
     );
   }
 
   // 7. Map
-  if (a instanceof Map) {
-    if (a.size !== b.size) {
+  if (firstValue instanceof Map) {
+    if (firstValue.size !== secondValue.size) {
       return false;
     }
 
-    const entriesA = Array.from(a.entries());
-    const entriesB = Array.from(b.entries());
+    const firstEntries = Array.from(firstValue.entries());
+    const secondEntries = Array.from(secondValue.entries());
 
-    for (let i = 0; i < entriesA.length; i++) {
+    for (let index = 0; index < firstEntries.length; index++) {
       if (
-        !deepEqual(entriesA[i][0], entriesB[i][0], seenA, seenB) ||
-        !deepEqual(entriesA[i][1], entriesB[i][1], seenA, seenB)
+        !deepEqual(
+          firstEntries[index][0],
+          secondEntries[index][0],
+          firstVisitedMap,
+          secondVisitedMap,
+        ) ||
+        !deepEqual(
+          firstEntries[index][1],
+          secondEntries[index][1],
+          firstVisitedMap,
+          secondVisitedMap,
+        )
       ) {
         return false;
       }
@@ -2683,16 +2763,23 @@ function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
   }
 
   // 8. Set
-  if (a instanceof Set) {
-    if (a.size !== b.size) {
+  if (firstValue instanceof Set) {
+    if (firstValue.size !== secondValue.size) {
       return false;
     }
 
-    const valuesA = Array.from(a.values());
-    const valuesB = Array.from(b.values());
+    const firstValues = Array.from(firstValue.values());
+    const secondValues = Array.from(secondValue.values());
 
-    for (let i = 0; i < valuesA.length; i++) {
-      if (!deepEqual(valuesA[i], valuesB[i], seenA, seenB)) {
+    for (let index = 0; index < firstValues.length; index++) {
+      if (
+        !deepEqual(
+          firstValues[index],
+          secondValues[index],
+          firstVisitedMap,
+          secondVisitedMap,
+        )
+      ) {
         return false;
       }
     }
@@ -2701,31 +2788,38 @@ function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
   }
 
   // 9. Array
-  if (Array.isArray(a)) {
-    if (a.length !== b.length) {
+  if (Array.isArray(firstValue)) {
+    if (firstValue.length !== secondValue.length) {
       return false;
     }
   }
 
   // 10. Plain objects and arrays
-  const keysA = Reflect.ownKeys(a).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(a, key),
+  const firstKeys = Reflect.ownKeys(firstValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(firstValue, key),
   );
 
-  const keysB = Reflect.ownKeys(b).filter((key) =>
-    Object.prototype.propertyIsEnumerable.call(b, key),
+  const secondKeys = Reflect.ownKeys(secondValue).filter((key) =>
+    Object.prototype.propertyIsEnumerable.call(secondValue, key),
   );
 
-  if (keysA.length !== keysB.length) {
+  if (firstKeys.length !== secondKeys.length) {
     return false;
   }
 
-  for (const key of keysA) {
-    if (!Object.hasOwn(b, key)) {
+  for (const key of firstKeys) {
+    if (!Object.hasOwn(secondValue, key)) {
       return false;
     }
 
-    if (!deepEqual(a[key], b[key], seenA, seenB)) {
+    if (
+      !deepEqual(
+        firstValue[key],
+        secondValue[key],
+        firstVisitedMap,
+        secondVisitedMap,
+      )
+    ) {
       return false;
     }
   }
@@ -2739,57 +2833,57 @@ function deepEqual(a, b, seenA = new WeakMap(), seenB = new WeakMap()) {
 ### **A. Date**
 
 ```javascript
-const date1 = new Date("2024-01-01");
-const date2 = new Date("2024-01-01");
+const firstDate = new Date("2024-01-01");
+const secondDate = new Date("2024-01-01");
 
-console.log(deepEqual(date1, date2)); // true
+console.log(deepEqual(firstDate, secondDate)); // true
 ```
 
 ### **B. RegExp**
 
 ```javascript
-const regex1 = /react/gi;
-const regex2 = /react/gi;
+const firstRegex = /react/gi;
+const secondRegex = /react/gi;
 
-console.log(deepEqual(regex1, regex2)); // true
+console.log(deepEqual(firstRegex, secondRegex)); // true
 ```
 
 ### **C. Map**
 
 ```javascript
-const map1 = new Map([
+const firstMap = new Map([
   ["a", { value: 1 }],
   ["b", { value: 2 }],
 ]);
 
-const map2 = new Map([
+const secondMap = new Map([
   ["a", { value: 1 }],
   ["b", { value: 2 }],
 ]);
 
-console.log(deepEqual(map1, map2)); // true
+console.log(deepEqual(firstMap, secondMap)); // true
 ```
 
 ### **D. Set**
 
 ```javascript
-const set1 = new Set([{ id: 1 }, { id: 2 }]);
+const firstSet = new Set([{ id: 1 }, { id: 2 }]);
 
-const set2 = new Set([{ id: 1 }, { id: 2 }]);
+const secondSet = new Set([{ id: 1 }, { id: 2 }]);
 
-console.log(deepEqual(set1, set2)); // true
+console.log(deepEqual(firstSet, secondSet)); // true
 ```
 
 ### **E. Circular objects**
 
 ```javascript
-const obj1 = { name: "John" };
-obj1.self = obj1;
+const firstNode = { name: "John" };
+firstNode.self = firstNode;
 
-const obj2 = { name: "John" };
-obj2.self = obj2;
+const secondNode = { name: "John" };
+secondNode.self = secondNode;
 
-console.log(deepEqual(obj1, obj2)); // true
+console.log(deepEqual(firstNode, secondNode)); // true
 ```
 
 ### **Important limitations**
@@ -2833,49 +2927,58 @@ This version supports the same core types as the previous implementation:
 Map and Set comparisons remain insertion-order-sensitive.
 
 ```javascript
-function deepEqualIterative(a, b) {
-  const stack = [[a, b]];
+function deepEqualIterative(firstValue, secondValue) {
+  const comparisonStack = [[firstValue, secondValue]];
 
-  const seenA = new WeakMap();
-  const seenB = new WeakMap();
+  const firstVisitedMap = new WeakMap();
+  const secondVisitedMap = new WeakMap();
 
-  while (stack.length > 0) {
-    const [left, right] = stack.pop();
+  while (comparisonStack.length > 0) {
+    const [currentFirst, currentSecond] = comparisonStack.pop();
 
     // Same primitive or reference
-    if (Object.is(left, right)) {
+    if (Object.is(currentFirst, currentSecond)) {
       continue;
     }
 
     // Null and primitive comparison
     if (
-      left === null ||
-      right === null ||
-      typeof left !== "object" ||
-      typeof right !== "object"
+      currentFirst === null ||
+      currentSecond === null ||
+      typeof currentFirst !== "object" ||
+      typeof currentSecond !== "object"
     ) {
       return false;
     }
 
     // Circular reference handling
-    if (seenA.has(left) || seenB.has(right)) {
-      if (seenA.get(left) !== right || seenB.get(right) !== left) {
+    if (
+      firstVisitedMap.has(currentFirst) ||
+      secondVisitedMap.has(currentSecond)
+    ) {
+      if (
+        firstVisitedMap.get(currentFirst) !== currentSecond ||
+        secondVisitedMap.get(currentSecond) !== currentFirst
+      ) {
         return false;
       }
 
       continue;
     }
 
-    if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) {
+    if (
+      Object.getPrototypeOf(currentFirst) !==
+      Object.getPrototypeOf(currentSecond)
+    ) {
       return false;
     }
 
-    seenA.set(left, right);
-    seenB.set(right, left);
+    firstVisitedMap.set(currentFirst, currentSecond);
+    secondVisitedMap.set(currentSecond, currentFirst);
 
     // Date
-    if (left instanceof Date) {
-      if (!Object.is(left.getTime(), right.getTime())) {
+    if (currentFirst instanceof Date) {
+      if (!Object.is(currentFirst.getTime(), currentSecond.getTime())) {
         return false;
       }
 
@@ -2883,11 +2986,11 @@ function deepEqualIterative(a, b) {
     }
 
     // RegExp
-    if (left instanceof RegExp) {
+    if (currentFirst instanceof RegExp) {
       if (
-        left.source !== right.source ||
-        left.flags !== right.flags ||
-        left.lastIndex !== right.lastIndex
+        currentFirst.source !== currentSecond.source ||
+        currentFirst.flags !== currentSecond.flags ||
+        currentFirst.lastIndex !== currentSecond.lastIndex
       ) {
         return false;
       }
@@ -2896,71 +2999,74 @@ function deepEqualIterative(a, b) {
     }
 
     // Map
-    if (left instanceof Map) {
-      if (left.size !== right.size) {
+    if (currentFirst instanceof Map) {
+      if (currentFirst.size !== currentSecond.size) {
         return false;
       }
 
-      const entriesA = Array.from(left.entries());
-      const entriesB = Array.from(right.entries());
+      const firstEntries = Array.from(currentFirst.entries());
+      const secondEntries = Array.from(currentSecond.entries());
 
-      for (let i = 0; i < entriesA.length; i++) {
-        stack.push([entriesA[i][0], entriesB[i][0]]);
+      for (let index = 0; index < firstEntries.length; index++) {
+        comparisonStack.push([firstEntries[index][0], secondEntries[index][0]]);
 
-        stack.push([entriesA[i][1], entriesB[i][1]]);
+        comparisonStack.push([firstEntries[index][1], secondEntries[index][1]]);
       }
 
       continue;
     }
 
     // Set
-    if (left instanceof Set) {
-      if (left.size !== right.size) {
+    if (currentFirst instanceof Set) {
+      if (currentFirst.size !== currentSecond.size) {
         return false;
       }
 
-      const valuesA = Array.from(left.values());
-      const valuesB = Array.from(right.values());
+      const firstValues = Array.from(currentFirst.values());
+      const secondValues = Array.from(currentSecond.values());
 
-      for (let i = 0; i < valuesA.length; i++) {
-        stack.push([valuesA[i], valuesB[i]]);
+      for (let index = 0; index < firstValues.length; index++) {
+        comparisonStack.push([firstValues[index], secondValues[index]]);
       }
 
       continue;
     }
 
     // Arrays
-    if (Array.isArray(left)) {
-      if (!Array.isArray(right) || left.length !== right.length) {
+    if (Array.isArray(currentFirst)) {
+      if (
+        !Array.isArray(currentSecond) ||
+        currentFirst.length !== currentSecond.length
+      ) {
         return false;
       }
     } else {
-      const proto = Object.getPrototypeOf(left);
+      const prototype = Object.getPrototypeOf(currentFirst);
 
-      if (proto !== Object.prototype && proto !== null) {
+      if (prototype !== Object.prototype && prototype !== null) {
         return false;
       }
     }
 
     // Compare enumerable own keys
-    const keysA = Reflect.ownKeys(left).filter((key) =>
-      Object.prototype.propertyIsEnumerable.call(left, key),
+    const firstKeys = Reflect.ownKeys(currentFirst).filter((key) =>
+      Object.prototype.propertyIsEnumerable.call(currentFirst, key),
     );
 
-    const keysB = Reflect.ownKeys(right).filter((key) =>
-      Object.prototype.propertyIsEnumerable.call(right, key),
+    const secondKeys = Reflect.ownKeys(currentSecond).filter((key) =>
+      Object.prototype.propertyIsEnumerable.call(currentSecond, key),
     );
 
-    if (keysA.length !== keysB.length) {
+    if (firstKeys.length !== secondKeys.length) {
       return false;
     }
 
-    for (const key of keysA) {
-      if (!Object.hasOwn(right, key)) {
+    for (const key of firstKeys) {
+      if (!Object.hasOwn(currentSecond, key)) {
         return false;
       }
 
-      stack.push([left[key], right[key]]);
+      comparisonStack.push([currentFirst[key], currentSecond[key]]);
     }
   }
 
@@ -2971,7 +3077,7 @@ function deepEqualIterative(a, b) {
 ### **Test 1: Nested objects**
 
 ```javascript
-const a = {
+const firstUser = {
   user: {
     profile: {
       address: {
@@ -2981,7 +3087,7 @@ const a = {
   },
 };
 
-const b = {
+const secondUser = {
   user: {
     profile: {
       address: {
@@ -2991,20 +3097,20 @@ const b = {
   },
 };
 
-console.log(deepEqualIterative(a, b));
+console.log(deepEqualIterative(firstUser, secondUser));
 // true
 ```
 
 ### **Test 2: Circular references**
 
 ```javascript
-const a = { name: "John" };
-a.self = a;
+const firstNode = { name: "John" };
+firstNode.self = firstNode;
 
-const b = { name: "John" };
-b.self = b;
+const secondNode = { name: "John" };
+secondNode.self = secondNode;
 
-console.log(deepEqualIterative(a, b));
+console.log(deepEqualIterative(firstNode, secondNode));
 // true
 ```
 
@@ -3012,19 +3118,19 @@ console.log(deepEqualIterative(a, b));
 
 ```javascript
 function createNestedObject(depth) {
-  let result = { value: 1 };
+  let nestedObject = { value: 1 };
 
-  for (let i = 0; i < depth; i++) {
-    result = { child: result };
+  for (let level = 0; level < depth; level++) {
+    nestedObject = { child: nestedObject };
   }
 
-  return result;
+  return nestedObject;
 }
 
-const a = createNestedObject(20000);
-const b = createNestedObject(20000);
+const firstDeepObject = createNestedObject(20000);
+const secondDeepObject = createNestedObject(20000);
 
-console.log(deepEqualIterative(a, b));
+console.log(deepEqualIterative(firstDeepObject, secondDeepObject));
 // true
 ```
 
@@ -3057,10 +3163,10 @@ Support three duplicate-ID strategies:
 ### **Implementation**
 
 ```javascript
-function arrayToMap(array, options = {}) {
+function arrayToMap(items, options = {}) {
   const { onDuplicate = "error" } = options;
 
-  if (!Array.isArray(array)) {
+  if (!Array.isArray(items)) {
     throw new TypeError("Expected an array");
   }
 
@@ -3068,29 +3174,29 @@ function arrayToMap(array, options = {}) {
     throw new TypeError('onDuplicate must be "error", "first", or "last"');
   }
 
-  const result = new Map();
+  const itemsById = new Map();
 
-  for (let i = 0; i < array.length; i++) {
+  for (let index = 0; index < items.length; index++) {
     // Reject sparse holes.
-    if (!Object.hasOwn(array, i)) {
-      throw new TypeError(`Missing object at index ${i}`);
+    if (!Object.hasOwn(items, index)) {
+      throw new TypeError(`Missing object at index ${index}`);
     }
 
-    const item = array[i];
+    const currentItem = items[index];
 
     if (
-      item === null ||
-      typeof item !== "object" ||
-      !Object.hasOwn(item, "id")
+      currentItem === null ||
+      typeof currentItem !== "object" ||
+      !Object.hasOwn(currentItem, "id")
     ) {
-      throw new TypeError(`Invalid object or missing id at index ${i}`);
+      throw new TypeError(`Invalid object or missing id at index ${index}`);
     }
 
-    const id = item.id;
+    const itemId = currentItem.id;
 
-    if (result.has(id)) {
+    if (itemsById.has(itemId)) {
       if (onDuplicate === "error") {
-        throw new Error(`Duplicate ID: ${String(id)}`);
+        throw new Error(`Duplicate ID: ${String(itemId)}`);
       }
 
       if (onDuplicate === "first") {
@@ -3098,10 +3204,10 @@ function arrayToMap(array, options = {}) {
       }
     }
 
-    result.set(id, item);
+    itemsById.set(itemId, currentItem);
   }
 
-  return result;
+  return itemsById;
 }
 ```
 
@@ -3118,7 +3224,7 @@ const users = [
 **Strategy 1: Error**
 
 ```javascript
-const map = arrayToMap(users);
+const userMap = arrayToMap(users);
 ```
 
 Throws:
@@ -3159,11 +3265,11 @@ console.log(lastMap.get(1));
 `Map` uses SameValueZero equality for keys.
 
 ```javascript
-const map = new Map();
+const nanKeyMap = new Map();
 
-map.set(NaN, "first");
+nanKeyMap.set(NaN, "first");
 
-console.log(map.has(NaN)); // true
+console.log(nanKeyMap.has(NaN)); // true
 ```
 
 Therefore, duplicate IDs such as `NaN` are detected correctly.
@@ -3206,12 +3312,12 @@ console.log(users.has(102)); // false
 ### **Practical example**
 
 ```javascript
-function getUser(map, id) {
-  if (!map.has(id)) {
+function getUser(userMap, userId) {
+  if (!userMap.has(userId)) {
     return "User not found";
   }
 
-  return map.get(id);
+  return userMap.get(userId);
 }
 
 const users = new Map([
@@ -3229,14 +3335,14 @@ console.log(getUser(users, 103));
 ### **What is wrong with this implementation?**
 
 ```javascript
-function getUser(map, id) {
-  const user = map.get(id);
+function getUser(userMap, userId) {
+  const foundUser = userMap.get(userId);
 
-  if (user === undefined) {
+  if (foundUser === undefined) {
     return "User not found";
   }
 
-  return user;
+  return foundUser;
 }
 ```
 
@@ -3271,20 +3377,20 @@ This means:
 ## **A. Adding elements during iteration**
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-const result = arr.some((value, index) => {
-  console.log(value);
+const hasMatch = numbers.some((currentValue, index) => {
+  console.log(currentValue);
 
   if (index === 0) {
-    arr.push(4);
+    numbers.push(4);
   }
 
   return false;
 });
 
-console.log(result);
-console.log(arr);
+console.log(hasMatch);
+console.log(numbers);
 ```
 
 Output:
@@ -3308,19 +3414,19 @@ The same initial-length behavior applies to `every()` and `find()`.
 ## **B. Modifying future elements**
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-const result = arr.some((value, index) => {
+const hasMatch = numbers.some((currentValue, index) => {
   if (index === 0) {
-    arr[1] = 100;
+    numbers[1] = 100;
   }
 
-  console.log(value);
+  console.log(currentValue);
 
-  return value === 100;
+  return currentValue === 100;
 });
 
-console.log(result);
+console.log(hasMatch);
 ```
 
 Output:
@@ -3342,19 +3448,19 @@ Index `1` was modified before the iteration reached it.
 Here is the difference between `some()` and `find()`.
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-const result = arr.some((value, index) => {
+const hasMatch = numbers.some((currentValue, index) => {
   if (index === 0) {
-    delete arr[1];
+    delete numbers[1];
   }
 
-  console.log(value);
+  console.log(currentValue);
 
   return false;
 });
 
-console.log(result);
+console.log(hasMatch);
 ```
 
 Output:
@@ -3370,19 +3476,19 @@ false
 Now try `find()`:
 
 ```javascript
-const arr = [1, 2, 3];
+const numbers = [1, 2, 3];
 
-const result = arr.find((value, index) => {
+const foundValue = numbers.find((currentValue, index) => {
   if (index === 0) {
-    delete arr[1];
+    delete numbers[1];
   }
 
-  console.log(value);
+  console.log(currentValue);
 
-  return value === undefined;
+  return currentValue === undefined;
 });
 
-console.log(result);
+console.log(foundValue);
 ```
 
 Output:
@@ -3400,13 +3506,13 @@ undefined
 This is a common interview trap.
 
 ```javascript
-const arr = [1, 2, 3, 4, 5];
+const numbers = [1, 2, 3, 4, 5];
 
-arr.some((value, index) => {
-  console.log(value);
+numbers.some((currentValue, index) => {
+  console.log(currentValue);
 
   if (index === 0) {
-    arr.splice(1, 1);
+    numbers.splice(1, 1);
   }
 
   return false;
@@ -3483,13 +3589,13 @@ The original length was 5, so the method considers indexes 0 through 4. But afte
 ## **E. Removing elements using&#x20;**`shift()`
 
 ```javascript
-const arr = [1, 2, 3, 4];
+const numbers = [1, 2, 3, 4];
 
-arr.some((value, index) => {
-  console.log(value);
+numbers.some((currentValue, index) => {
+  console.log(currentValue);
 
   if (index === 0) {
-    arr.shift();
+    numbers.shift();
   }
 
   return false;
@@ -3526,8 +3632,8 @@ Instead of:
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-numbers.some((value, index) => {
-  if (value === 2) {
+numbers.some((currentValue, index) => {
+  if (currentValue === 2) {
     numbers.splice(index, 1);
   }
 
@@ -3540,9 +3646,9 @@ Prefer creating a new array:
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-const result = numbers.filter((value) => value !== 2);
+const filteredNumbers = numbers.filter((currentValue) => currentValue !== 2);
 
-console.log(result);
+console.log(filteredNumbers);
 // [1, 3, 4, 5]
 
 console.log(numbers);
@@ -3554,9 +3660,9 @@ If you must mutate the original array, iterate backward when removing elements b
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
-for (let i = numbers.length - 1; i >= 0; i--) {
-  if (numbers[i] % 2 === 0) {
-    numbers.splice(i, 1);
+for (let index = numbers.length - 1; index >= 0; index--) {
+  if (numbers[index] % 2 === 0) {
+    numbers.splice(index, 1);
   }
 }
 

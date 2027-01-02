@@ -18,27 +18,27 @@
 // JavaScript program for Hilbert Matrix
 
 // Function that generates a Hilbert matrix
-function printMatrix(n) {
-  let H = new Array(n);
+function printHilbertMatrix(matrixOrder) {
+  let hilbertMatrix = new Array(matrixOrder);
 
-  for (var i = 0; i < n; i++) {
-    H[i] = new Array(n);
-    for (var j = 0; j < n; j++) {
+  for (var rowIndex = 0; rowIndex < matrixOrder; rowIndex++) {
+    hilbertMatrix[rowIndex] = new Array(matrixOrder);
+    for (var columnIndex = 0; columnIndex < matrixOrder; columnIndex++) {
       // using the formula to generate
       // hilbert matrix
-      H[i][j] = 1.0 / (i + 1 + (j + 1) - 1.0);
+      hilbertMatrix[rowIndex][columnIndex] = 1.0 / (rowIndex + 1 + (columnIndex + 1) - 1.0);
     }
   }
 
-  for (var i = 0; i < n; i++) {
-    for (var j = 0; j < n; j++) process.stdout.write(H[i][j] + " ");
+  for (var rowIndex = 0; rowIndex < matrixOrder; rowIndex++) {
+    for (var columnIndex = 0; columnIndex < matrixOrder; columnIndex++) process.stdout.write(hilbertMatrix[rowIndex][columnIndex] + " ");
     process.stdout.write("\n");
   }
 }
 
 // driver function
-n = 3;
-printMatrix(n);
+let matrixOrder = 3;
+printHilbertMatrix(matrixOrder);
 
 // This code is contributed by phasing17
 /*

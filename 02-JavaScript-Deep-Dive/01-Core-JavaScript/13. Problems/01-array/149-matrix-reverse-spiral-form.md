@@ -19,87 +19,86 @@
 // https://www.geeksforgeeks.org/
 // print-a-given-matrix-in-spiral-form/
 
-let R = 3;
-let C = 6;
+let rowCount = 3;
+let colCount = 6;
 
 // Function that print matrix in
 // reverse spiral form.
-function ReversespiralPrint(m, n, a) {
+function printReverseSpiral(rowEnd, colEnd, matrix) {
   // Large array to initialize it
   // with elements of matrix
-  let b = new Array(100);
+  let spiralElements = new Array(100);
 
-  /* k - starting row index 
- l - starting column index*/
-  let i,
-    k = 0,
-    l = 0;
+  /* startRow - starting row index
+ startCol - starting column index*/
+  let startRow = 0,
+    startCol = 0;
 
   // Counter for single dimension array
-  //in which elements will be stored
-  let z = 0;
+  // in which elements will be stored
+  let spiralIndex = 0;
 
   // Total elements in matrix
-  let size = m * n;
+  let totalElements = rowEnd * colEnd;
 
-  while (k < m && l < n) {
+  while (startRow < rowEnd && startCol < colEnd) {
     // Variable to store value of matrix.
-    let val;
+    let currentValue;
 
-    /* Print the first row from 
+    /* Print the first row from
   the remaining rows */
-    for (i = l; i < n; ++i) {
-      // printf("%d ", a[k][i]);
-      val = a[k][i];
-      b[z] = val;
-      ++z;
+    for (let colIndex = startCol; colIndex < colEnd; ++colIndex) {
+      // printf("%d ", matrix[startRow][colIndex]);
+      currentValue = matrix[startRow][colIndex];
+      spiralElements[spiralIndex] = currentValue;
+      ++spiralIndex;
     }
-    k++;
+    startRow++;
 
-    /* Print the last column from 
+    /* Print the last column from
   the remaining columns */
-    for (i = k; i < m; ++i) {
-      // printf("%d ", a[i][n-1]);
-      val = a[i][n - 1];
-      b[z] = val;
-      ++z;
+    for (let rowIndex = startRow; rowIndex < rowEnd; ++rowIndex) {
+      // printf("%d ", matrix[rowIndex][colEnd-1]);
+      currentValue = matrix[rowIndex][colEnd - 1];
+      spiralElements[spiralIndex] = currentValue;
+      ++spiralIndex;
     }
-    n--;
+    colEnd--;
 
-    /* Print the last row from the 
+    /* Print the last row from the
   remaining rows */
-    if (k < m) {
-      for (i = n - 1; i >= l; --i) {
-        // printf("%d ", a[m-1][i]);
-        val = a[m - 1][i];
-        b[z] = val;
-        ++z;
+    if (startRow < rowEnd) {
+      for (let colIndex = colEnd - 1; colIndex >= startCol; --colIndex) {
+        // printf("%d ", matrix[rowEnd-1][colIndex]);
+        currentValue = matrix[rowEnd - 1][colIndex];
+        spiralElements[spiralIndex] = currentValue;
+        ++spiralIndex;
       }
-      m--;
+      rowEnd--;
     }
 
-    /* Print the first column from the 
+    /* Print the first column from the
   remaining columns */
-    if (l < n) {
-      for (i = m - 1; i >= k; --i) {
-        // printf("%d ", a[i][l]);
-        val = a[i][l];
-        b[z] = val;
-        ++z;
+    if (startCol < colEnd) {
+      for (let rowIndex = rowEnd - 1; rowIndex >= startRow; --rowIndex) {
+        // printf("%d ", matrix[rowIndex][startCol]);
+        currentValue = matrix[rowIndex][startCol];
+        spiralElements[spiralIndex] = currentValue;
+        ++spiralIndex;
       }
-      l++;
+      startCol++;
     }
   }
-  for (let i = size - 1; i >= 0; --i) {
-    document.write(b[i] + " ");
+  for (let index = totalElements - 1; index >= 0; --index) {
+    document.write(spiralElements[index] + " ");
   }
 }
 
 /* Driver program to test above functions */
-let a = [
+let inputMatrix = [
   [1, 2, 3, 4, 5, 6],
   [7, 8, 9, 10, 11, 12],
   [13, 14, 15, 16, 17, 18],
 ];
-ReversespiralPrint(R, C, a);
+printReverseSpiral(rowCount, colCount, inputMatrix);
 ```

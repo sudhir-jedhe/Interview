@@ -1,96 +1,96 @@
 # produce
 
 ```js
-function deepCopy(obj) {
-    if (Array.isArray(obj)) {
-      const output = Array.isArray ? [] : {};
+function deepCopy(sourceObject) {
+    if (Array.isArray(sourceObject)) {
+      const copiedArray = Array.isArray ? [] : {};
     
-      for (const item of obj) {
-        if (typeof item === 'object') {
-          output.push(deepCopy(item));
+      for (const currentItem of sourceObject) {
+        if (typeof currentItem === 'object') {
+          copiedArray.push(deepCopy(currentItem));
         } else {
-          output.push(item);
+          copiedArray.push(currentItem);
         }
       }
-      return output;
+      return copiedArray;
     }
-    const output = {};
-    const keys = Object.keys(obj);
-    for (const key of keys) {
-      const item = obj[key];
-      if (typeof item === 'object') {
-        output[key] = deepCopy(item);
+    const copiedObject = {};
+    const objectKeys = Object.keys(sourceObject);
+    for (const propertyKey of objectKeys) {
+      const propertyValue = sourceObject[propertyKey];
+      if (typeof propertyValue === 'object') {
+        copiedObject[propertyKey] = deepCopy(propertyValue);
       } else {
-        output[key] = item;
+        copiedObject[propertyKey] = propertyValue;
       }
     }
-    return output;
+    return copiedObject;
   }
-  function compare(base, copy) {
-    let isEqual = true;
-    if (typeof base !== typeof copy) {
+  function compareAndReuse(baseValue, copiedValue) {
+    let areEqual = true;
+    if (typeof baseValue !== typeof copiedValue) {
       return false;
     }
-    if (typeof copy !== 'object') {
-      return copy === base;
+    if (typeof copiedValue !== 'object') {
+      return copiedValue === baseValue;
     }
-    for (const key in copy) {
-      if (base.hasOwnProperty(key)) {
-        if (compare(base[key], copy[key])) {
-          copy[key] = base[key];
+    for (const propertyKey in copiedValue) {
+      if (baseValue.hasOwnProperty(propertyKey)) {
+        if (compareAndReuse(baseValue[propertyKey], copiedValue[propertyKey])) {
+          copiedValue[propertyKey] = baseValue[propertyKey];
         } else {
-          isEqual = false;
+          areEqual = false;
         }
       } else {
-        isEqual = false;
+        areEqual = false;
       }
     }
-    for (const key in base) {
-      if (!copy.hasOwnProperty(key)) {
-        isEqual = false;
+    for (const propertyKey in baseValue) {
+      if (!copiedValue.hasOwnProperty(propertyKey)) {
+        areEqual = false;
       }
     }
-    return isEqual;
+    return areEqual;
   }
   /**
-   * @param {any} base
+   * @param {any} baseState
    * @param {(draft: any) => any} recipe
    * @returns {any}
    */
-  function produce(base, recipe) {
-    const copy = deepCopy(base);
-    recipe(copy);
-    if (compare(base, copy)) {
-      return base;
+  function produce(baseState, recipe) {
+    const draftCopy = deepCopy(baseState);
+    recipe(draftCopy);
+    if (compareAndReuse(baseState, draftCopy)) {
+      return baseState;
     }
-    return copy;
+    return draftCopy;
   }
 
   /************************************* */
 
 
   /**
- * @param {any} base
+ * @param {any} baseState
  * @param {(draft: any) => any} recipe
  * @returns {any}
  */
-function produce(base, recipe) {
+function produce(baseState, recipe) {
     // your code here
-    let clone = JSON.parse(JSON.stringify(base));
-    recipe(clone);
-    if (JSON.stringify(clone) === JSON.stringify(base)) return base;
-    cloneObjects(base, clone);
-    return clone;
+    let draftClone = JSON.parse(JSON.stringify(baseState));
+    recipe(draftClone);
+    if (JSON.stringify(draftClone) === JSON.stringify(baseState)) return baseState;
+    reuseUnchangedBranches(baseState, draftClone);
+    return draftClone;
   }
-  function cloneObjects(base, clone) {
-    if (!base || !clone) return;
-    const keys = Object.keys(clone);
-    for (let key of keys) {
-      if (JSON.stringify(base[key]) === JSON.stringify(clone[key])) {
-        clone[key] = base[key];
+  function reuseUnchangedBranches(baseState, draftClone) {
+    if (!baseState || !draftClone) return;
+    const objectKeys = Object.keys(draftClone);
+    for (let propertyKey of objectKeys) {
+      if (JSON.stringify(baseState[propertyKey]) === JSON.stringify(draftClone[propertyKey])) {
+        draftClone[propertyKey] = baseState[propertyKey];
       }
-      if (typeof clone[key] === 'object') {
-        cloneObjects(base[key], clone[key]);
+      if (typeof draftClone[propertyKey] === 'object') {
+        reuseUnchangedBranches(baseState[propertyKey], draftClone[propertyKey]);
       }
     }
   }

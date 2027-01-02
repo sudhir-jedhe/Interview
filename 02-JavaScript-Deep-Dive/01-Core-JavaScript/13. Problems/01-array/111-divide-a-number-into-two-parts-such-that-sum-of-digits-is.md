@@ -11,37 +11,39 @@
 
 // JavaScript implementation of above approach
 
-// Returns sum of digits of x
-function sumOfDigitsSingle(x) {
-  let ans = 0;
-  while (x) {
-    ans += x % 10;
-    x = Math.floor(x / 10);
+// Returns sum of digits of number
+function calculateDigitSum(number) {
+  let digitSum = 0;
+  while (number) {
+    digitSum += number % 10;
+    number = Math.floor(number / 10);
   }
-  return ans;
+  return digitSum;
 }
 
 // Function to find the sum of digits
 // of two parts
-function sumOfDigitsTwoParts(N) {
+function findMaxTwoPartDigitSum(targetNumber) {
   // To store answer
-  let ans = Number.MIN_VALUE;
+  let maxDigitSum = Number.MIN_VALUE;
 
-  for (let i = 0; i <= N; i++) {
+  for (let firstPart = 0; firstPart <= targetNumber; firstPart++) {
     // Find sum of Digits of both
     // first number and second number
-    let temp = sumOfDigitsSingle(i) + sumOfDigitsSingle(N - i);
+    let combinedDigitSum =
+      calculateDigitSum(firstPart) +
+      calculateDigitSum(targetNumber - firstPart);
 
-    // Update ans with maximum
+    // Update maxDigitSum with maximum
     // sum of digits
-    ans = Math.max(ans, temp);
+    maxDigitSum = Math.max(maxDigitSum, combinedDigitSum);
   }
-  return ans;
+  return maxDigitSum;
 }
 
 // Driver Code
-let N = 35;
-console.log(sumOfDigitsTwoParts(N));
+let inputNumber = 35;
+console.log(findMaxTwoPartDigitSum(inputNumber));
 
 /******************
  *
@@ -49,35 +51,36 @@ console.log(sumOfDigitsTwoParts(N));
 
 // JavaScript implementation of above approach
 
-// Returns sum of digits of x
-function sumOfDigitsSingle(x) {
-  let ans = 0;
-  while (x) {
-    ans += x % 10;
-    x = Math.floor(x / 10);
+// Returns sum of digits of number
+function getDigitSum(number) {
+  let digitSum = 0;
+  while (number) {
+    digitSum += number % 10;
+    number = Math.floor(number / 10);
   }
-  return ans;
+  return digitSum;
 }
 
-// Returns closest number to x
+// Returns closest number to upperBound
 // in terms of 9's.
-function closest(x) {
-  let ans = 0;
+function findLargestAllNinesNumber(upperBound) {
+  let allNinesNumber = 0;
 
-  while (ans * 10 + 9 <= x) ans = ans * 10 + 9;
+  while (allNinesNumber * 10 + 9 <= upperBound)
+    allNinesNumber = allNinesNumber * 10 + 9;
 
-  return ans;
+  return allNinesNumber;
 }
 
-function sumOfDigitsTwoParts(N) {
-  let A = closest(N);
-  return sumOfDigitsSingle(A) + sumOfDigitsSingle(N - A);
+function findMaxSplitDigitSum(targetNumber) {
+  let firstPart = findLargestAllNinesNumber(targetNumber);
+  return getDigitSum(firstPart) + getDigitSum(targetNumber - firstPart);
 }
 
 // Driver code
-let N = 35;
+let targetValue = 35;
 
-document.write(sumOfDigitsTwoParts(N));
+document.write(findMaxSplitDigitSum(targetValue));
 
 // This code is contributed by Surbhi Tyagi.
 ```

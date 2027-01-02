@@ -115,13 +115,13 @@ function doubleLinkedList() {
     }
     
     //Get the indexOf item 
-    this.indexOf = function(elm){
+    this.indexOf = function(element){
       let current = head,
       index = -1;
   
       //If element found then return its position
       while(current){
-        if(elm === current.element){
+        if(element === current.element){
            return ++index;
         }
   
@@ -134,13 +134,13 @@ function doubleLinkedList() {
     };
     
     //Find the item in the list
-    this.isPresent = (elm) => {
-      return this.indexOf(elm) !== -1;
+    this.isPresent = (element) => {
+      return this.indexOf(element) !== -1;
     };
     
     //Delete an item from the list
-    this.delete = (elm) => {
-       return this.removeAt(this.indexOf(elm));
+    this.delete = (element) => {
+       return this.removeAt(this.indexOf(element));
     };  
     
     //Delete first item from the list
@@ -156,27 +156,27 @@ function doubleLinkedList() {
     //Print item of the string
     this.toString = function(){
       let current = head,
-      string = '';
+      formattedList = '';
   
       while(current){
-        string += current.element + (current.next ? '\n' : '');
+        formattedList += current.element + (current.next ? '\n' : '');
         current = current.next;
       }
   
-      return string;
+      return formattedList;
     };
     
     //Convert list to array
     this.toArray = function(){
-      let arr = [],
+      let elements = [],
       current = head;
   
       while(current){
-        arr.push(current.element);
+        elements.push(current.element);
         current = current.next;
       }
   
-      return arr;
+      return elements;
     };
     
     //Check if list is empty
@@ -202,15 +202,15 @@ function doubleLinkedList() {
 
 
   Input:
-let dll = new doubleLinkedList();
-dll.append('prashant');
-dll.append('surag');
-dll.append('sachin');
-dll.insert(1, 'omkar');
-dll.deleteHead();
-dll.deleteTail();
-dll.deleteHead();
-console.log(dll.toArray());
+let namesList = new doubleLinkedList();
+namesList.append('prashant');
+namesList.append('surag');
+namesList.append('sachin');
+namesList.insert(1, 'omkar');
+namesList.deleteHead();
+namesList.deleteTail();
+namesList.deleteHead();
+console.log(namesList.toArray());
 
 Output:
 ["surag"]

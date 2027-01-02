@@ -24,18 +24,17 @@
 // JavaScript Program to Check if a string contains
 // uppercase, lowercase, special characters and
 // numeric values
-function isAllCharPresent(str) {
-  let pattern = new RegExp(
+function hasAllCharacterTypes(inputText) {
+  const requiredPattern = new RegExp(
     "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[-+_!@#$%^&*.,?]).+$"
   );
 
-  if (pattern.test(str)) return true;
+  if (requiredPattern.test(inputText)) return true;
   else return false;
-  return;
 }
 
 // Driver Code
-const str = "#GeeksForGeeks123@";
+const sampleText = "#GeeksForGeeks123@";
 
-console.log(isAllCharPresent(str));
+console.log(hasAllCharacterTypes(sampleText));
 ```

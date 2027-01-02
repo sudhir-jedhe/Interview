@@ -17,36 +17,47 @@
 
 // Function to compute the element at
 // given index
-let findElement = (arr, ranges, rotations, index) => {
-  for (let i = rotations - 1; i >= 0; i--) {
-    // Range[left...right]
-    let left = ranges[i][0];
-    let right = ranges[i][1];
+let findElementAfterRotations = (
+  numbers,
+  rotationRanges,
+  rotationCount,
+  targetIndex
+) => {
+  for (
+    let rotationIndex = rotationCount - 1;
+    rotationIndex >= 0;
+    rotationIndex--
+  ) {
+    // Range[rangeStart...rangeEnd]
+    let rangeStart = rotationRanges[rotationIndex][0];
+    let rangeEnd = rotationRanges[rotationIndex][1];
 
     // Rotation will not have any effect
-    if (left <= index && right >= index) {
-      if (index == left) index = right;
-      else index--;
+    if (rangeStart <= targetIndex && rangeEnd >= targetIndex) {
+      if (targetIndex == rangeStart) targetIndex = rangeEnd;
+      else targetIndex--;
     }
   }
 
   // Returning new element
-  return arr[index];
+  return numbers[targetIndex];
 };
 
 // Driver Code
-let arr = [1, 2, 3, 4, 5];
+let numbers = [1, 2, 3, 4, 5];
 
 // No. of rotations
-let rotations = 2;
+let rotationCount = 2;
 
 // Ranges according to 0-based indexing
-let ranges = [
+let rotationRanges = [
   [0, 2],
   [0, 3],
 ];
 
-let index = 1;
+let targetIndex = 1;
 
-document.write(findElement(arr, ranges, rotations, index));
+document.write(
+  findElementAfterRotations(numbers, rotationRanges, rotationCount, targetIndex)
+);
 ```

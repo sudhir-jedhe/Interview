@@ -18,15 +18,15 @@ Given two variables or two array elements, exchange their values without losing 
 **Input:**
 
 ```javascript
-let a = 3;
-let b = 5;
+let firstValue = 3;
+let secondValue = 5;
 ```
 
 **Output:**
 
 ```javascript
-a = 5;
-b = 3;
+firstValue = 5;
+secondValue = 3;
 ```
 
 ## **2. Approach 1: Using a temporary variable**
@@ -34,26 +34,26 @@ b = 3;
 Recommended for general logic
 
 ```javascript
-let a = 3;
-let b = 5;
+let firstValue = 3;
+let secondValue = 5;
 
-let temp = a;
+let temporaryValue = firstValue;
 
-a = b;
-b = temp;
+firstValue = secondValue;
+secondValue = temporaryValue;
 
-console.log(a); // 5
-console.log(b); // 3
+console.log(firstValue); // 5
+console.log(secondValue); // 3
 ```
 
 **Explanation:**
 
-| Step       | a   | b   | temp |
-| ---------- | --- | --- | ---- |
-| Initial    | 3   | 5   | -    |
-| `temp = a` | 3   | 5   | 3    |
-| `a = b`    | 5   | 5   | 3    |
-| `b = temp` | 5   | 3   | 3    |
+| Step                            | firstValue | secondValue | temporaryValue |
+| ------------------------------- | ---------- | ----------- | -------------- |
+| Initial                         | 3          | 5           | -              |
+| `temporaryValue = firstValue`   | 3          | 5           | 3              |
+| `firstValue = secondValue`      | 5          | 5           | 3              |
+| `secondValue = temporaryValue`  | 5          | 3           | 3              |
 
 **Complexity:**
 
@@ -65,13 +65,13 @@ console.log(b); // 3
 Recommended modern JavaScript approach
 
 ```javascript
-let a = 3;
-let b = 5;
+let firstValue = 3;
+let secondValue = 5;
 
-[a, b] = [b, a];
+[firstValue, secondValue] = [secondValue, firstValue];
 
-console.log(a); // 5
-console.log(b); // 3
+console.log(firstValue); // 5
+console.log(secondValue); // 3
 ```
 
 **Explanation:**
@@ -81,11 +81,11 @@ JavaScript evaluates the right-hand array first and then assigns its values to t
 The same technique works for array elements:
 
 ```javascript
-let array = [10, 2, 5, 12, 7];
+let numbers = [10, 2, 5, 12, 7];
 
-[array[0], array[1]] = [array[1], array[0]];
+[numbers[0], numbers[1]] = [numbers[1], numbers[0]];
 
-console.log(array);
+console.log(numbers);
 // [2, 10, 5, 12, 7]
 ```
 
@@ -97,25 +97,25 @@ console.log(array);
 ## **4. Approach 3: Using addition and subtraction**
 
 ```javascript
-let a = 3;
-let b = 5;
+let firstValue = 3;
+let secondValue = 5;
 
-a = a + b; // 8
-b = a - b; // 3
-a = a - b; // 5
+firstValue = firstValue + secondValue; // 8
+secondValue = firstValue - secondValue; // 3
+firstValue = firstValue - secondValue; // 5
 
-console.log(a); // 5
-console.log(b); // 3
+console.log(firstValue); // 5
+console.log(secondValue); // 3
 ```
 
 **Dry run:**
 
-| Operation   | a   | b   |
-| ----------- | --- | --- |
-| Initial     | 3   | 5   |
-| `a = a + b` | 8   | 5   |
-| `b = a - b` | 8   | 3   |
-| `a = a - b` | 5   | 3   |
+| Operation                              | firstValue | secondValue |
+| -------------------------------------- | ---------- | ----------- |
+| Initial                                | 3          | 5           |
+| `firstValue = firstValue + secondValue` | 8          | 5           |
+| `secondValue = firstValue - secondValue` | 8          | 3           |
+| `firstValue = firstValue - secondValue` | 5          | 3           |
 
 **Limitations:**
 
@@ -134,15 +134,15 @@ This approach is mainly useful as an arithmetic interview exercise, not as a pro
 ## **5. Approach 4: Using XOR bitwise operator**
 
 ```javascript
-let a = 20;
-let b = 60;
+let firstValue = 20;
+let secondValue = 60;
 
-a = a ^ b;
-b = a ^ b;
-a = a ^ b;
+firstValue = firstValue ^ secondValue;
+secondValue = firstValue ^ secondValue;
+firstValue = firstValue ^ secondValue;
 
-console.log(a); // 60
-console.log(b); // 20
+console.log(firstValue); // 60
+console.log(secondValue); // 20
 ```
 
 **Explanation:**
@@ -150,19 +150,19 @@ console.log(b); // 20
 XOR has three important properties:
 
 ```javascript
-a ^ (a === 0);
-a ^ (0 === a);
-a ^ b ^ (b === a);
+firstValue ^ (firstValue === 0);
+firstValue ^ (0 === firstValue);
+firstValue ^ secondValue ^ (secondValue === firstValue);
 ```
 
 Dry run:
 
-| Operation   | a   | b   |
-| ----------- | --- | --- |
-| Initial     | 20  | 60  |
-| `a = a ^ b` | 40  | 60  |
-| `b = a ^ b` | 40  | 20  |
-| `a = a ^ b` | 60  | 20  |
+| Operation                              | firstValue | secondValue |
+| -------------------------------------- | ---------- | ----------- |
+| Initial                                | 20         | 60          |
+| `firstValue = firstValue ^ secondValue` | 40         | 60          |
+| `secondValue = firstValue ^ secondValue` | 40         | 20          |
+| `firstValue = firstValue ^ secondValue` | 60         | 20          |
 
 **Important JavaScript limitation:**
 
@@ -173,15 +173,15 @@ Therefore, XOR swapping is unsuitable for arbitrary JavaScript Numbers, decimal 
 For BigInt, XOR works with BigInt operands:
 
 ```javascript
-let a = 20n;
-let b = 60n;
+let firstBigInt = 20n;
+let secondBigInt = 60n;
 
-a ^= b;
-b ^= a;
-a ^= b;
+firstBigInt ^= secondBigInt;
+secondBigInt ^= firstBigInt;
+firstBigInt ^= secondBigInt;
 
-console.log(a); // 60n
-console.log(b); // 20n
+console.log(firstBigInt); // 60n
+console.log(secondBigInt); // 20n
 ```
 
 **Complexity:**
@@ -205,39 +205,42 @@ console.log(b); // 20n
 ### **Q1. How would you swap two array elements dynamically?**
 
 ```javascript
-function swap(arr, i, j) {
+function swapElements(items, firstIndex, secondIndex) {
   if (
-    !Number.isInteger(i) ||
-    !Number.isInteger(j) ||
-    i < 0 ||
-    j < 0 ||
-    i >= arr.length ||
-    j >= arr.length
+    !Number.isInteger(firstIndex) ||
+    !Number.isInteger(secondIndex) ||
+    firstIndex < 0 ||
+    secondIndex < 0 ||
+    firstIndex >= items.length ||
+    secondIndex >= items.length
   ) {
-    return arr;
+    return items;
   }
 
-  [arr[i], arr[j]] = [arr[j], arr[i]];
+  [items[firstIndex], items[secondIndex]] = [
+    items[secondIndex],
+    items[firstIndex],
+  ];
 
-  return arr;
+  return items;
 }
 
-console.log(swap([10, 20, 30, 40], 1, 3));
+console.log(swapElements([10, 20, 30, 40], 1, 3));
 // [10, 40, 30, 20]
 ```
 
 ### **Q2. How would you swap the first and last elements?**
 
 ```javascript
-function swapFirstLast(arr) {
-  if (arr.length < 2) return arr;
+function swapFirstAndLast(items) {
+  if (items.length < 2) return items;
 
-  [arr[0], arr[arr.length - 1]] = [arr[arr.length - 1], arr[0]];
+  [items[0], items[items.length - 1]] = [items[items.length - 1], items[0]];
 
-  return arr;
+  return items;
 }
 
-console.log(swapFirstLast([10, 20, 30, 40]));
+console.log(swapFirstAndLast([10, 20, 30, 40]));
 // [40, 20, 30, 10]
 ```
 
@@ -246,18 +249,21 @@ console.log(swapFirstLast([10, 20, 30, 40]));
 Use two pointers.
 
 ```javascript
-function reverseArray(arr) {
-  let left = 0;
-  let right = arr.length - 1;
+function reverseArray(items) {
+  let leftPointer = 0;
+  let rightPointer = items.length - 1;
 
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+  while (leftPointer < rightPointer) {
+    [items[leftPointer], items[rightPointer]] = [
+      items[rightPointer],
+      items[leftPointer],
+    ];
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 
-  return arr;
+  return items;
 }
 
 console.log(reverseArray([1, 2, 3, 4, 5]));
@@ -275,11 +281,11 @@ For general values, a temporary variable is the safer solution.
 ### **Q5. What happens when both indexes are the same?**
 
 ```javascript
-let arr = [10, 20, 30];
+let numbers = [10, 20, 30];
 
-[arr[1], arr[1]] = [arr[1], arr[1]];
+[numbers[1], numbers[1]] = [numbers[1], numbers[1]];
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 30]
 ```
 
@@ -306,13 +312,13 @@ console.log(user);
 ### **Q7. How would you swap two variables containing objects?**
 
 ```javascript
-let a = { id: 1 };
-let b = { id: 2 };
+let firstObject = { id: 1 };
+let secondObject = { id: 2 };
 
-[a, b] = [b, a];
+[firstObject, secondObject] = [secondObject, firstObject];
 
-console.log(a); // { id: 2 }
-console.log(b); // { id: 1 }
+console.log(firstObject); // { id: 2 }
+console.log(secondObject); // { id: 1 }
 ```
 
 This swaps references, not the contents of the objects.
@@ -356,37 +362,37 @@ For each problem, we'll cover the problem statement, input, output, explanation,
 **Input:**
 
 ```javascript
-let a = 10;
-let b = 20;
+let firstValue = 10;
+let secondValue = 20;
 ```
 
 **Output:**
 
 ```javascript
-a = 20;
-b = 10;
+firstValue = 20;
+secondValue = 10;
 ```
 
 **Solution:**
 
 ```javascript
-function swap(a, b) {
-  let temp = a;
-  a = b;
-  b = temp;
+function swapValues(firstValue, secondValue) {
+  let temporaryValue = firstValue;
+  firstValue = secondValue;
+  secondValue = temporaryValue;
 
-  return [a, b];
+  return [firstValue, secondValue];
 }
 
-console.log(swap(10, 20));
+console.log(swapValues(10, 20));
 // [20, 10]
 ```
 
 **Explanation:**
 
-1. Store `a` in `temp`.
-2. Assign `b` to `a`.
-3. Assign `temp` to `b`.
+1. Store `firstValue` in `temporaryValue`.
+2. Assign `secondValue` to `firstValue`.
+3. Assign `temporaryValue` to `secondValue`.
 
 **Complexity:**
 
@@ -402,9 +408,9 @@ console.log(swap(10, 20));
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-swap(arr, 1, 3);
+swapElements(numbers, 1, 3);
 ```
 
 **Output:**
@@ -416,36 +422,36 @@ swap(arr, 1, 3);
 **Solution:**
 
 ```javascript
-function swap(arr, i, j) {
+function swapElements(numbers, firstIndex, secondIndex) {
   if (
-    !Number.isInteger(i) ||
-    !Number.isInteger(j) ||
-    i < 0 ||
-    j < 0 ||
-    i >= arr.length ||
-    j >= arr.length
+    !Number.isInteger(firstIndex) ||
+    !Number.isInteger(secondIndex) ||
+    firstIndex < 0 ||
+    secondIndex < 0 ||
+    firstIndex >= numbers.length ||
+    secondIndex >= numbers.length
   ) {
-    return arr;
+    return numbers;
   }
 
-  const temp = arr[i];
-  arr[i] = arr[j];
-  arr[j] = temp;
+  const temporaryValue = numbers[firstIndex];
+  numbers[firstIndex] = numbers[secondIndex];
+  numbers[secondIndex] = temporaryValue;
 
-  return arr;
+  return numbers;
 }
 
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-console.log(swap(arr, 1, 3));
+console.log(swapElements(numbers, 1, 3));
 // [10, 40, 30, 20, 50]
 ```
 
 **Explanation:**
 
-- `temp = arr[1]` stores `20`.
-- `arr[1] = arr[3]` assigns `40`.
-- `arr[3] = temp` assigns `20`.
+- `temporaryValue = numbers[1]` stores `20`.
+- `numbers[1] = numbers[3]` assigns `40`.
+- `numbers[3] = temporaryValue` assigns `20`.
 
 **Complexity:**
 
@@ -461,7 +467,7 @@ console.log(swap(arr, 1, 3));
 **Input:**
 
 ```javascript
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 ```
 
 **Output:**
@@ -473,26 +479,26 @@ const arr = [10, 20, 30, 40, 50];
 **Solution:**
 
 ```javascript
-function swapFirstLast(arr) {
-  if (arr.length < 2) {
-    return [...arr];
+function swapFirstAndLast(numbers) {
+  if (numbers.length < 2) {
+    return [...numbers];
   }
 
-  const result = [...arr];
+  const copiedNumbers = [...numbers];
 
-  const temp = result[0];
-  result[0] = result[result.length - 1];
-  result[result.length - 1] = temp;
+  const temporaryValue = copiedNumbers[0];
+  copiedNumbers[0] = copiedNumbers[copiedNumbers.length - 1];
+  copiedNumbers[copiedNumbers.length - 1] = temporaryValue;
 
-  return result;
+  return copiedNumbers;
 }
 
-const arr = [10, 20, 30, 40, 50];
+const numbers = [10, 20, 30, 40, 50];
 
-console.log(swapFirstLast(arr));
+console.log(swapFirstAndLast(numbers));
 // [50, 20, 30, 40, 10]
 
-console.log(arr);
+console.log(numbers);
 // [10, 20, 30, 40, 50]
 ```
 
@@ -530,21 +536,21 @@ Because nested objects and arrays still share references with the original array
 **Solution:**
 
 ```javascript
-function reverseArray(arr) {
-  let left = 0;
-  let right = arr.length - 1;
+function reverseArray(numbers) {
+  let leftPointer = 0;
+  let rightPointer = numbers.length - 1;
 
-  while (left < right) {
-    const temp = arr[left];
+  while (leftPointer < rightPointer) {
+    const temporaryValue = numbers[leftPointer];
 
-    arr[left] = arr[right];
-    arr[right] = temp;
+    numbers[leftPointer] = numbers[rightPointer];
+    numbers[rightPointer] = temporaryValue;
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 
-  return arr;
+  return numbers;
 }
 
 console.log(reverseArray([1, 2, 3, 4, 5]));
@@ -631,41 +637,41 @@ The visualization above illustrates adjacent swaps in bubble sort; for this prob
 
 **Approach: Two pointers**
 
-- `i` tracks the position where the next non-zero element belongs.
-- `j` scans the array.
-- When a non-zero element is found, swap it with the element at `i`.
+- `insertPosition` tracks the position where the next non-zero element belongs.
+- `scanIndex` scans the array.
+- When a non-zero element is found, swap it with the element at `insertPosition`.
 
 **Solution:**
 
 ```javascript
-function moveZeros(arr) {
-  let i = 0;
+function moveZerosToEnd(numbers) {
+  let insertPosition = 0;
 
-  for (let j = 0; j < arr.length; j++) {
-    if (arr[j] !== 0) {
-      const temp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = temp;
+  for (let scanIndex = 0; scanIndex < numbers.length; scanIndex++) {
+    if (numbers[scanIndex] !== 0) {
+      const temporaryValue = numbers[insertPosition];
+      numbers[insertPosition] = numbers[scanIndex];
+      numbers[scanIndex] = temporaryValue;
 
-      i++;
+      insertPosition++;
     }
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(moveZeros([0, 1, 0, 3, 12]));
+console.log(moveZerosToEnd([0, 1, 0, 3, 12]));
 // [1, 3, 12, 0, 0]
 ```
 
 **Dry run:**
 
-| Step    | i   | j   | Array          |
-| ------- | --- | --- | -------------- |
-| Initial | 0   | -   | `[0,1,0,3,12]` |
-| Find 1  | 1   | 1   | `[1,0,0,3,12]` |
-| Find 3  | 2   | 3   | `[1,3,0,0,12]` |
-| Find 12 | 3   | 4   | `[1,3,12,0,0]` |
+| Step    | insertPosition | scanIndex | Array          |
+| ------- | -------------- | --------- | -------------- |
+| Initial | 0              | -         | `[0,1,0,3,12]` |
+| Find 1  | 1              | 1         | `[1,0,0,3,12]` |
+| Find 3  | 2              | 3         | `[1,3,0,0,12]` |
+| Find 12 | 3              | 4         | `[1,3,12,0,0]` |
 
 **Complexity:**
 
@@ -699,26 +705,30 @@ console.log(moveZeros([0, 1, 0, 3, 12]));
 **Solution:**
 
 ```javascript
-function selectionSort(arr) {
-  const n = arr.length;
+function selectionSort(numbers) {
+  const arrayLength = numbers.length;
 
-  for (let i = 0; i < n - 1; i++) {
-    let minIndex = i;
+  for (let currentIndex = 0; currentIndex < arrayLength - 1; currentIndex++) {
+    let minimumIndex = currentIndex;
 
-    for (let j = i + 1; j < n; j++) {
-      if (arr[j] < arr[minIndex]) {
-        minIndex = j;
+    for (
+      let searchIndex = currentIndex + 1;
+      searchIndex < arrayLength;
+      searchIndex++
+    ) {
+      if (numbers[searchIndex] < numbers[minimumIndex]) {
+        minimumIndex = searchIndex;
       }
     }
 
-    if (minIndex !== i) {
-      const temp = arr[i];
-      arr[i] = arr[minIndex];
-      arr[minIndex] = temp;
+    if (minimumIndex !== currentIndex) {
+      const temporaryValue = numbers[currentIndex];
+      numbers[currentIndex] = numbers[minimumIndex];
+      numbers[minimumIndex] = temporaryValue;
     }
   }
 
-  return arr;
+  return numbers;
 }
 
 console.log(selectionSort([64, 25, 12, 22, 11]));
@@ -807,28 +817,32 @@ Give feedback
 **Solution:**
 
 ```javascript
-function bubbleSort(arr) {
-  const n = arr.length;
+function bubbleSort(numbers) {
+  const arrayLength = numbers.length;
 
-  for (let i = 0; i < n - 1; i++) {
-    let swapped = false;
+  for (let passIndex = 0; passIndex < arrayLength - 1; passIndex++) {
+    let hasSwapped = false;
 
-    for (let j = 0; j < n - 1 - i; j++) {
-      if (arr[j] > arr[j + 1]) {
-        const temp = arr[j];
+    for (
+      let currentIndex = 0;
+      currentIndex < arrayLength - 1 - passIndex;
+      currentIndex++
+    ) {
+      if (numbers[currentIndex] > numbers[currentIndex + 1]) {
+        const temporaryValue = numbers[currentIndex];
 
-        arr[j] = arr[j + 1];
-        arr[j + 1] = temp;
+        numbers[currentIndex] = numbers[currentIndex + 1];
+        numbers[currentIndex + 1] = temporaryValue;
 
-        swapped = true;
+        hasSwapped = true;
       }
     }
 
     // Already sorted
-    if (!swapped) break;
+    if (!hasSwapped) break;
   }
 
-  return arr;
+  return numbers;
 }
 
 console.log(bubbleSort([5, 1, 4, 2, 8]));
@@ -913,8 +927,8 @@ Give feedback
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6, 7];
-const k = 3;
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const rotationSteps = 3;
 ```
 
 **Output:**
@@ -925,49 +939,49 @@ const k = 3;
 
 **Approach: Reversal algorithm**
 
-For right rotation by `k`:
+For right rotation by `rotationSteps`:
 
 1. Reverse the entire array.
-2. Reverse the first `k` elements.
+2. Reverse the first `rotationSteps` elements.
 3. Reverse the remaining elements.
 
 **Solution:**
 
 ```javascript
-function reverse(arr, left, right) {
-  while (left < right) {
-    const temp = arr[left];
+function reverseRange(numbers, leftPointer, rightPointer) {
+  while (leftPointer < rightPointer) {
+    const temporaryValue = numbers[leftPointer];
 
-    arr[left] = arr[right];
-    arr[right] = temp;
+    numbers[leftPointer] = numbers[rightPointer];
+    numbers[rightPointer] = temporaryValue;
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 }
 
-function rotateRight(arr, k) {
-  const n = arr.length;
+function rotateArrayRight(numbers, rotationSteps) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  rotationSteps = ((rotationSteps % arrayLength) + arrayLength) % arrayLength;
 
-  if (k === 0) return arr;
+  if (rotationSteps === 0) return numbers;
 
   // Step 1: Reverse entire array
-  reverse(arr, 0, n - 1);
+  reverseRange(numbers, 0, arrayLength - 1);
 
-  // Step 2: Reverse first k elements
-  reverse(arr, 0, k - 1);
+  // Step 2: Reverse first rotationSteps elements
+  reverseRange(numbers, 0, rotationSteps - 1);
 
   // Step 3: Reverse remaining elements
-  reverse(arr, k, n - 1);
+  reverseRange(numbers, rotationSteps, arrayLength - 1);
 
-  return arr;
+  return numbers;
 }
 
-console.log(rotateRight([1, 2, 3, 4, 5, 6, 7], 3));
+console.log(rotateArrayRight([1, 2, 3, 4, 5, 6, 7], 3));
 // [5, 6, 7, 1, 2, 3, 4]
 ```
 
@@ -1049,16 +1063,16 @@ Final result
 **Important edge cases:**
 
 ```javascript
-rotateRight([1, 2, 3], 0);
+rotateArrayRight([1, 2, 3], 0);
 // [1, 2, 3]
 
-rotateRight([1, 2, 3], 3);
+rotateArrayRight([1, 2, 3], 3);
 // [1, 2, 3]
 
-rotateRight([1, 2, 3], 5);
+rotateArrayRight([1, 2, 3], 5);
 // [2, 3, 1]
 
-rotateRight([1, 2, 3], -1);
+rotateArrayRight([1, 2, 3], -1);
 // [2, 3, 1]
 ```
 
@@ -1127,42 +1141,42 @@ The order of elements does not need to be preserved.
 
 ### **Approach: Two pointers**
 
-- `left` searches for a non-negative number.
-- `right` searches for a negative number.
+- `leftPointer` searches for a non-negative number.
+- `rightPointer` searches for a negative number.
 - Swap them when both are found.
 
 **Solution:**
 
 ```javascript
-function moveNegatives(arr) {
-  let left = 0;
-  let right = arr.length - 1;
+function moveNegativesToFront(numbers) {
+  let leftPointer = 0;
+  let rightPointer = numbers.length - 1;
 
-  while (left < right) {
+  while (leftPointer < rightPointer) {
     // Find a non-negative value from the left
-    while (left < right && arr[left] < 0) {
-      left++;
+    while (leftPointer < rightPointer && numbers[leftPointer] < 0) {
+      leftPointer++;
     }
 
     // Find a negative value from the right
-    while (left < right && arr[right] >= 0) {
-      right--;
+    while (leftPointer < rightPointer && numbers[rightPointer] >= 0) {
+      rightPointer--;
     }
 
-    if (left < right) {
-      const temp = arr[left];
-      arr[left] = arr[right];
-      arr[right] = temp;
+    if (leftPointer < rightPointer) {
+      const temporaryValue = numbers[leftPointer];
+      numbers[leftPointer] = numbers[rightPointer];
+      numbers[rightPointer] = temporaryValue;
 
-      left++;
-      right--;
+      leftPointer++;
+      rightPointer--;
     }
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(moveNegatives([1, -2, 3, -4, 5, -6]));
+console.log(moveNegativesToFront([1, -2, 3, -4, 5, -6]));
 // [-6, -2, -4, 3, 5, 1]
 ```
 
@@ -1182,8 +1196,11 @@ The algorithm places negative numbers on the left and non-negative numbers on th
 If the interviewer requires stable partitioning:
 
 ```javascript
-function moveNegativesStable(arr) {
-  return [...arr.filter((num) => num < 0), ...arr.filter((num) => num >= 0)];
+function moveNegativesStable(numbers) {
+  return [
+    ...numbers.filter((number) => number < 0),
+    ...numbers.filter((number) => number >= 0),
+  ];
 }
 
 console.log(moveNegativesStable([1, -2, 3, -4, 5, -6]));
@@ -1204,8 +1221,8 @@ Complexity: O(n) time and O(n) extra space.
 **Input:**
 
 ```javascript
-const arr = [9, 3, 7, 1, 8, 2, 5];
-const pivot = 5;
+const numbers = [9, 3, 7, 1, 8, 2, 5];
+const pivotValue = 5;
 ```
 
 **Output (one possible result):**
@@ -1218,36 +1235,36 @@ const pivot = 5;
 
 Use two pointers:
 
-- `i` tracks the boundary of values smaller than the pivot.
-- `j` scans the array.
+- `smallerBoundaryIndex` tracks the boundary of values smaller than the pivot.
+- `scanIndex` scans the array.
 
 **Solution:**
 
 ```javascript
-function partition(arr, pivot) {
-  let i = 0;
+function partitionAroundPivot(numbers, pivotValue) {
+  let smallerBoundaryIndex = 0;
 
-  for (let j = 0; j < arr.length; j++) {
-    if (arr[j] < pivot) {
-      const temp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = temp;
+  for (let scanIndex = 0; scanIndex < numbers.length; scanIndex++) {
+    if (numbers[scanIndex] < pivotValue) {
+      const temporaryValue = numbers[smallerBoundaryIndex];
+      numbers[smallerBoundaryIndex] = numbers[scanIndex];
+      numbers[scanIndex] = temporaryValue;
 
-      i++;
+      smallerBoundaryIndex++;
     }
   }
 
-  return i;
+  return smallerBoundaryIndex;
 }
 
-const arr = [9, 3, 7, 1, 8, 2, 5];
+const numbers = [9, 3, 7, 1, 8, 2, 5];
 
-const pivotIndex = partition(arr, 5);
+const partitionIndex = partitionAroundPivot(numbers, 5);
 
-console.log(arr);
+console.log(numbers);
 // [3, 1, 2, 9, 8, 7, 5]
 
-console.log(pivotIndex);
+console.log(partitionIndex);
 // 3
 ```
 
@@ -1262,30 +1279,40 @@ After partitioning:
 If you want the pivot itself placed in its final sorted position, use a Lomuto partition with the pivot at the end:
 
 ```javascript
-function partitionAroundLast(arr, low, high) {
-  const pivot = arr[high];
-  let i = low;
+function partitionAroundLastElement(numbers, lowIndex, highIndex) {
+  const pivotValue = numbers[highIndex];
+  let smallerBoundaryIndex = lowIndex;
 
-  for (let j = low; j < high; j++) {
-    if (arr[j] <= pivot) {
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-      i++;
+  for (let scanIndex = lowIndex; scanIndex < highIndex; scanIndex++) {
+    if (numbers[scanIndex] <= pivotValue) {
+      [numbers[smallerBoundaryIndex], numbers[scanIndex]] = [
+        numbers[scanIndex],
+        numbers[smallerBoundaryIndex],
+      ];
+      smallerBoundaryIndex++;
     }
   }
 
-  [arr[i], arr[high]] = [arr[high], arr[i]];
+  [numbers[smallerBoundaryIndex], numbers[highIndex]] = [
+    numbers[highIndex],
+    numbers[smallerBoundaryIndex],
+  ];
 
-  return i;
+  return smallerBoundaryIndex;
 }
 
-const values = [9, 3, 7, 1, 8, 2, 5];
+const sampleNumbers = [9, 3, 7, 1, 8, 2, 5];
 
-const index = partitionAroundLast(values, 0, values.length - 1);
+const partitionBoundaryIndex = partitionAroundLastElement(
+  sampleNumbers,
+  0,
+  sampleNumbers.length - 1
+);
 
-console.log(values);
+console.log(sampleNumbers);
 // [3, 1, 2, 5, 8, 9, 7]
 
-console.log(index);
+console.log(partitionBoundaryIndex);
 // 3
 ```
 
@@ -1316,63 +1343,69 @@ console.log(index);
 
 Maintain three regions:
 
-| Pointer | Purpose           |
-| ------- | ----------------- |
-| `low`   | Boundary of zeros |
-| `mid`   | Current element   |
-| `high`  | Boundary of twos  |
+| Pointer       | Purpose           |
+| ------------- | ----------------- |
+| `lowPointer`  | Boundary of zeros |
+| `midPointer`  | Current element   |
+| `highPointer` | Boundary of twos  |
 
 The rules:
 
-1. If `arr[mid] === 0`, swap `low` and `mid`, then increment both.
-2. If `arr[mid] === 1`, increment `mid`.
-3. If `arr[mid] === 2`, swap `mid` and `high`, then decrement `high`.
+1. If `numbers[midPointer] === 0`, swap `lowPointer` and `midPointer`, then increment both.
+2. If `numbers[midPointer] === 1`, increment `midPointer`.
+3. If `numbers[midPointer] === 2`, swap `midPointer` and `highPointer`, then decrement `highPointer`.
 
 **Solution:**
 
 ```javascript
-function sortColors(arr) {
-  let low = 0;
-  let mid = 0;
-  let high = arr.length - 1;
+function sortZeroOneTwo(numbers) {
+  let lowPointer = 0;
+  let midPointer = 0;
+  let highPointer = numbers.length - 1;
 
-  while (mid <= high) {
-    if (arr[mid] === 0) {
-      [arr[low], arr[mid]] = [arr[mid], arr[low]];
+  while (midPointer <= highPointer) {
+    if (numbers[midPointer] === 0) {
+      [numbers[lowPointer], numbers[midPointer]] = [
+        numbers[midPointer],
+        numbers[lowPointer],
+      ];
 
-      low++;
-      mid++;
-    } else if (arr[mid] === 1) {
-      mid++;
-    } else if (arr[mid] === 2) {
-      [arr[mid], arr[high]] = [arr[high], arr[mid]];
+      lowPointer++;
+      midPointer++;
+    } else if (numbers[midPointer] === 1) {
+      midPointer++;
+    } else if (numbers[midPointer] === 2) {
+      [numbers[midPointer], numbers[highPointer]] = [
+        numbers[highPointer],
+        numbers[midPointer],
+      ];
 
-      high--;
+      highPointer--;
     } else {
       throw new Error("Array must contain only 0, 1, and 2");
     }
   }
 
-  return arr;
+  return numbers;
 }
 
-console.log(sortColors([2, 0, 2, 1, 1, 0]));
+console.log(sortZeroOneTwo([2, 0, 2, 1, 1, 0]));
 // [0, 0, 1, 1, 2, 2]
 ```
 
 **Dry run:**
 
-| Step      | low | mid | high | Array           |
-| --------- | --- | --- | ---- | --------------- |
-| Initial   | 0   | 0   | 5    | `[2,0,2,1,1,0]` |
-| Swap 2    | 0   | 0   | 4    | `[0,0,2,1,1,2]` |
-| Process 0 | 1   | 1   | 4    | `[0,0,2,1,1,2]` |
-| Process 0 | 2   | 2   | 4    | `[0,0,2,1,1,2]` |
-| Swap 2    | 2   | 2   | 3    | `[0,0,1,1,2,2]` |
-| Process 1 | 2   | 3   | 3    | `[0,0,1,1,2,2]` |
-| Process 1 | 2   | 4   | 3    | `[0,0,1,1,2,2]` |
+| Step      | lowPointer | midPointer | highPointer | Array           |
+| --------- | ---------- | ---------- | ----------- | --------------- |
+| Initial   | 0          | 0          | 5           | `[2,0,2,1,1,0]` |
+| Swap 2    | 0          | 0          | 4           | `[0,0,2,1,1,2]` |
+| Process 0 | 1          | 1          | 4           | `[0,0,2,1,1,2]` |
+| Process 0 | 2          | 2          | 4           | `[0,0,2,1,1,2]` |
+| Swap 2    | 2          | 2          | 3           | `[0,0,1,1,2,2]` |
+| Process 1 | 2          | 3          | 3           | `[0,0,1,1,2,2]` |
+| Process 1 | 2          | 4          | 3           | `[0,0,1,1,2,2]` |
 
-At the final step, mid exceeds high, so the algorithm stops.
+At the final step, `midPointer` exceeds `highPointer`, so the algorithm stops.
 
 **Complexity:**
 
@@ -1390,8 +1423,8 @@ At the final step, mid exceeds high, so the algorithm stops.
 **Input:**
 
 ```javascript
-const arr = [3, 2, 1, 5, 6, 4];
-const k = 2;
+const numbers = [3, 2, 1, 5, 6, 4];
+const kthPosition = 2;
 ```
 
 **Output:**
@@ -1423,52 +1456,62 @@ For `n = 6` and `k = 2`:
 **Solution:**
 
 ```javascript
-function findKthLargest(arr, k) {
-  const n = arr.length;
+function findKthLargest(numbers, kthPosition) {
+  const arrayLength = numbers.length;
 
-  if (!Number.isInteger(k) || k < 1 || k > n) {
-    throw new Error("Invalid k");
+  if (
+    !Number.isInteger(kthPosition) ||
+    kthPosition < 1 ||
+    kthPosition > arrayLength
+  ) {
+    throw new Error("Invalid kthPosition");
   }
 
-  const target = n - k;
+  const targetIndex = arrayLength - kthPosition;
 
-  let left = 0;
-  let right = n - 1;
+  let leftPointer = 0;
+  let rightPointer = arrayLength - 1;
 
-  while (left <= right) {
-    const pivotIndex = partition(arr, left, right);
+  while (leftPointer <= rightPointer) {
+    const partitionIndex = partitionRange(numbers, leftPointer, rightPointer);
 
-    if (pivotIndex === target) {
-      return arr[pivotIndex];
+    if (partitionIndex === targetIndex) {
+      return numbers[partitionIndex];
     }
 
-    if (pivotIndex < target) {
-      left = pivotIndex + 1;
+    if (partitionIndex < targetIndex) {
+      leftPointer = partitionIndex + 1;
     } else {
-      right = pivotIndex - 1;
+      rightPointer = partitionIndex - 1;
     }
   }
 }
 
-function partition(arr, low, high) {
-  const pivot = arr[high];
-  let i = low;
+function partitionRange(numbers, lowIndex, highIndex) {
+  const pivotValue = numbers[highIndex];
+  let smallerBoundaryIndex = lowIndex;
 
-  for (let j = low; j < high; j++) {
-    if (arr[j] <= pivot) {
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-      i++;
+  for (let scanIndex = lowIndex; scanIndex < highIndex; scanIndex++) {
+    if (numbers[scanIndex] <= pivotValue) {
+      [numbers[smallerBoundaryIndex], numbers[scanIndex]] = [
+        numbers[scanIndex],
+        numbers[smallerBoundaryIndex],
+      ];
+      smallerBoundaryIndex++;
     }
   }
 
-  [arr[i], arr[high]] = [arr[high], arr[i]];
+  [numbers[smallerBoundaryIndex], numbers[highIndex]] = [
+    numbers[highIndex],
+    numbers[smallerBoundaryIndex],
+  ];
 
-  return i;
+  return smallerBoundaryIndex;
 }
 
-const arr = [3, 2, 1, 5, 6, 4];
+const numbers = [3, 2, 1, 5, 6, 4];
 
-console.log(findKthLargest(arr, 2));
+console.log(findKthLargest(numbers, 2));
 // 5
 ```
 
@@ -1512,8 +1555,8 @@ These are different problems. Clarify whether duplicates count.
 **Input:**
 
 ```javascript
-const arr = [1, 2, 3, 4, 5, 6, 7];
-const k = 2;
+const numbers = [1, 2, 3, 4, 5, 6, 7];
+const rotationSteps = 2;
 ```
 
 **Output:**
@@ -1524,46 +1567,49 @@ const k = 2;
 
 ### **Approach: Three reversals**
 
-For left rotation by `k`:
+For left rotation by `rotationSteps`:
 
-1. Reverse the first `k` elements.
+1. Reverse the first `rotationSteps` elements.
 2. Reverse the remaining elements.
 3. Reverse the entire array.
 
 **Solution:**
 
 ```javascript
-function reverse(arr, left, right) {
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+function reverseRange(numbers, leftPointer, rightPointer) {
+  while (leftPointer < rightPointer) {
+    [numbers[leftPointer], numbers[rightPointer]] = [
+      numbers[rightPointer],
+      numbers[leftPointer],
+    ];
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 }
 
-function rotateLeft(arr, k) {
-  const n = arr.length;
+function rotateArrayLeft(numbers, rotationSteps) {
+  const arrayLength = numbers.length;
 
-  if (n === 0) return arr;
+  if (arrayLength === 0) return numbers;
 
-  k = ((k % n) + n) % n;
+  rotationSteps = ((rotationSteps % arrayLength) + arrayLength) % arrayLength;
 
-  if (k === 0) return arr;
+  if (rotationSteps === 0) return numbers;
 
-  // Reverse first k elements
-  reverse(arr, 0, k - 1);
+  // Reverse first rotationSteps elements
+  reverseRange(numbers, 0, rotationSteps - 1);
 
   // Reverse remaining elements
-  reverse(arr, k, n - 1);
+  reverseRange(numbers, rotationSteps, arrayLength - 1);
 
   // Reverse entire array
-  reverse(arr, 0, n - 1);
+  reverseRange(numbers, 0, arrayLength - 1);
 
-  return arr;
+  return numbers;
 }
 
-console.log(rotateLeft([1, 2, 3, 4, 5, 6, 7], 2));
+console.log(rotateArrayLeft([1, 2, 3, 4, 5, 6, 7], 2));
 // [3, 4, 5, 6, 7, 1, 2]
 ```
 
@@ -1646,16 +1692,16 @@ Result
 **Edge cases:**
 
 ```javascript
-rotateLeft([1, 2, 3], 0);
+rotateArrayLeft([1, 2, 3], 0);
 // [1, 2, 3]
 
-rotateLeft([1, 2, 3], 3);
+rotateArrayLeft([1, 2, 3], 3);
 // [1, 2, 3]
 
-rotateLeft([1, 2, 3], 5);
+rotateArrayLeft([1, 2, 3], 5);
 // [3, 1, 2]
 
-rotateLeft([1, 2, 3], -1);
+rotateArrayLeft([1, 2, 3], -1);
 // [3, 1, 2]
 ```
 
@@ -1680,23 +1726,23 @@ JavaScript strings are immutable, so convert the string into an array first.
 **Solution:**
 
 ```javascript
-function reverseString(str) {
-  const arr = Array.from(str);
+function reverseString(inputText) {
+  const characters = Array.from(inputText);
 
-  let left = 0;
-  let right = arr.length - 1;
+  let leftPointer = 0;
+  let rightPointer = characters.length - 1;
 
-  while (left < right) {
-    const temp = arr[left];
+  while (leftPointer < rightPointer) {
+    const temporaryValue = characters[leftPointer];
 
-    arr[left] = arr[right];
-    arr[right] = temp;
+    characters[leftPointer] = characters[rightPointer];
+    characters[rightPointer] = temporaryValue;
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 
-  return arr.join("");
+  return characters.join("");
 }
 
 console.log(reverseString("javascript"));
@@ -1732,22 +1778,27 @@ For example, some accented characters and family emoji consist of multiple code 
 For grapheme-aware reversal, use `Intl.Segmenter`:
 
 ```javascript
-function reverseGraphemes(str) {
+function reverseGraphemes(inputText) {
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-  const arr = [...segmenter.segment(str)].map((item) => item.segment);
+  const graphemes = [...segmenter.segment(inputText)].map(
+    (segmentData) => segmentData.segment
+  );
 
-  let left = 0;
-  let right = arr.length - 1;
+  let leftPointer = 0;
+  let rightPointer = graphemes.length - 1;
 
-  while (left < right) {
-    [arr[left], arr[right]] = [arr[right], arr[left]];
+  while (leftPointer < rightPointer) {
+    [graphemes[leftPointer], graphemes[rightPointer]] = [
+      graphemes[rightPointer],
+      graphemes[leftPointer],
+    ];
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 
-  return arr.join("");
+  return graphemes.join("");
 }
 ```
 
@@ -1778,26 +1829,26 @@ true
 **Solution:**
 
 ```javascript
-function isPalindrome(arr) {
-  let left = 0;
-  let right = arr.length - 1;
+function isArrayPalindrome(items) {
+  let leftPointer = 0;
+  let rightPointer = items.length - 1;
 
-  while (left < right) {
-    if (!Object.is(arr[left], arr[right])) {
+  while (leftPointer < rightPointer) {
+    if (!Object.is(items[leftPointer], items[rightPointer])) {
       return false;
     }
 
-    left++;
-    right--;
+    leftPointer++;
+    rightPointer--;
   }
 
   return true;
 }
 
-console.log(isPalindrome([1, 2, 3, 2, 1]));
+console.log(isArrayPalindrome([1, 2, 3, 2, 1]));
 // true
 
-console.log(isPalindrome([1, 2, 3, 4]));
+console.log(isArrayPalindrome([1, 2, 3, 4]));
 // false
 ```
 
@@ -1826,16 +1877,16 @@ All comparisons match, so the array is a palindrome.
 **Important:** Objects are compared by reference, not by their contents.
 
 ```javascript
-const a = [{ id: 1 }, { id: 2 }, { id: 1 }];
+const objectItems = [{ id: 1 }, { id: 2 }, { id: 1 }];
 
-console.log(isPalindrome(a));
+console.log(isArrayPalindrome(objectItems));
 // false
 ```
 
 To compare objects by `id`, change the comparison:
 
 ```javascript
-if (arr[left].id !== arr[right].id) {
+if (items[leftPointer].id !== items[rightPointer].id) {
   return false;
 }
 ```
@@ -1867,33 +1918,39 @@ Quicksort works in three steps:
 **Solution:**
 
 ```javascript
-function partition(arr, low, high) {
-  const pivot = arr[high];
+function partitionRange(numbers, lowIndex, highIndex) {
+  const pivotValue = numbers[highIndex];
 
-  let i = low;
+  let smallerBoundaryIndex = lowIndex;
 
-  for (let j = low; j < high; j++) {
-    if (arr[j] <= pivot) {
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-      i++;
+  for (let scanIndex = lowIndex; scanIndex < highIndex; scanIndex++) {
+    if (numbers[scanIndex] <= pivotValue) {
+      [numbers[smallerBoundaryIndex], numbers[scanIndex]] = [
+        numbers[scanIndex],
+        numbers[smallerBoundaryIndex],
+      ];
+      smallerBoundaryIndex++;
     }
   }
 
   // Place pivot in its correct position
-  [arr[i], arr[high]] = [arr[high], arr[i]];
+  [numbers[smallerBoundaryIndex], numbers[highIndex]] = [
+    numbers[highIndex],
+    numbers[smallerBoundaryIndex],
+  ];
 
-  return i;
+  return smallerBoundaryIndex;
 }
 
-function quickSort(arr, low = 0, high = arr.length - 1) {
-  if (low < high) {
-    const pivotIndex = partition(arr, low, high);
+function quickSort(numbers, lowIndex = 0, highIndex = numbers.length - 1) {
+  if (lowIndex < highIndex) {
+    const partitionIndex = partitionRange(numbers, lowIndex, highIndex);
 
-    quickSort(arr, low, pivotIndex - 1);
-    quickSort(arr, pivotIndex + 1, high);
+    quickSort(numbers, lowIndex, partitionIndex - 1);
+    quickSort(numbers, partitionIndex + 1, highIndex);
   }
 
-  return arr;
+  return numbers;
 }
 
 console.log(quickSort([10, 7, 8, 9, 1, 5]));
@@ -1950,27 +2007,39 @@ Space complexity:
 Choose a randomized pivot instead of always selecting the last element.
 
 ```javascript
-function partitionRandom(arr, low, high) {
-  const randomIndex = low + Math.floor(Math.random() * (high - low + 1));
+function partitionWithRandomPivot(numbers, lowIndex, highIndex) {
+  const randomIndex =
+    lowIndex + Math.floor(Math.random() * (highIndex - lowIndex + 1));
 
-  [arr[randomIndex], arr[high]] = [arr[high], arr[randomIndex]];
+  [numbers[randomIndex], numbers[highIndex]] = [
+    numbers[highIndex],
+    numbers[randomIndex],
+  ];
 
-  return partition(arr, low, high);
+  return partitionRange(numbers, lowIndex, highIndex);
 }
 ```
 
 Use this partition function inside Quicksort:
 
 ```javascript
-function quickSortRandom(arr, low = 0, high = arr.length - 1) {
-  if (low < high) {
-    const pivotIndex = partitionRandom(arr, low, high);
+function quickSortWithRandomPivot(
+  numbers,
+  lowIndex = 0,
+  highIndex = numbers.length - 1
+) {
+  if (lowIndex < highIndex) {
+    const partitionIndex = partitionWithRandomPivot(
+      numbers,
+      lowIndex,
+      highIndex
+    );
 
-    quickSortRandom(arr, low, pivotIndex - 1);
-    quickSortRandom(arr, pivotIndex + 1, high);
+    quickSortWithRandomPivot(numbers, lowIndex, partitionIndex - 1);
+    quickSortWithRandomPivot(numbers, partitionIndex + 1, highIndex);
   }
 
-  return arr;
+  return numbers;
 }
 ```
 

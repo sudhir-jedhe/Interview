@@ -19,9 +19,9 @@ const person = {
 
       */
 
-// The object literal Person from which we
+// The object literal personProfile from which we
 // need to extract the arrays
-const Person = {
+const personProfile = {
   first_name: "John",
   last_name: "Doe",
   skill_set: ["C++", "python", "java", "javascript", "pascal", "C#"],
@@ -31,21 +31,21 @@ const Person = {
 
 // Method 1 : Object.values converts the object
 // literal into an array of its values
-const result = Object.values(Person)
-  .filter(function (per) {
+const arrayProperties = Object.values(personProfile)
+  .filter(function (propertyValue) {
     //typeof array in javascript is 'object'
-    // we can also do (typeof per) === (typeof []) here
-    return typeof per === "object";
+    // we can also do (typeof propertyValue) === (typeof []) here
+    return typeof propertyValue === "object";
   })
-  .map(function (per) {
-    return per;
+  .map(function (arrayProperty) {
+    return arrayProperty;
   });
 
 //output the array containing the required arrays
-console.log(result);
+console.log(arrayProperties);
 
 /****************************************** */
-const person = [
+const personDetails = [
   "John",
   8.6,
   ["C++", "python", "java", "javascript", "pascal", "C#"],
@@ -53,16 +53,16 @@ const person = [
   [10, 19, 17, 62.98, 76, 32.9],
 ];
 
-const res = person
-  .filter(function (per) {
+const arrayEntries = personDetails
+  .filter(function (entryValue) {
     // The typeof array in javascript is 'object'
-    // We can also do (typeof per) === (typeof []) here
-    return typeof per === "object";
+    // We can also do (typeof entryValue) === (typeof []) here
+    return typeof entryValue === "object";
   })
-  .map(function (per) {
-    return per;
+  .map(function (arrayEntry) {
+    return arrayEntry;
   });
 
 // Output the array containing the required arrays
-console.log(res);
+console.log(arrayEntries);
 ```
